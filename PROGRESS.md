@@ -8,7 +8,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
       smoke test, hotspot "Private" profile + phone reaches /api/health, adb reverse check
 - [x] P1 Engine core: backends, langs, detect, segment, protect ([N] + ZZNZZ retry), postfix, validate,
       tm (exact + pattern), pipeline with modes full / no_glossary / raw + tests
-- [ ] P2 Glossary + confidence + seed TM; compare script (raw vs no_glossary vs full); 10-min native review of ml/hi/ta
+- [~] P2 Glossary + confidence + seed TM; compare script (raw vs no_glossary vs full); 10-min native review of ml/hi/ta
+      (code + tests done; native review of ml/hi/ta pending)
 - [ ] P3 Formats: i18n JSON (+ incremental sync, bundles saved to SQLite), chat, HTML/Markdown, DOCX + tests
 - [ ] P4 Templates + locale formatting (Babel)
 - [ ] P5a API exactly as in CLAUDE.md + TestClient tests
@@ -24,6 +25,10 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Raw model smoke test: `.venv\Scripts\python scripts\smoke_translate.py "text"` (`--bench` compares thread counts)
 - Tests: `.venv\Scripts\python -m pytest` (all, ~35 s incl. the real model) or `-m "not slow"` (no model, ~1 s).
 - Pipeline measurement: `.venv\Scripts\python scripts\measure_p1.py` (writes evidence/p1_pipeline_measure.txt).
+- Raw vs no_glossary vs full: `.venv\Scripts\python scripts\compare_modes.py` (writes evidence/compare_modes.txt;
+  uses a fresh temp TM with data/seed_tm.csv, so it shows human corrections and never a stale cache).
+- Glossary: edit data/glossary.csv (rules in engine/glossary.py docstring). Human translations: data/seed_tm.csv
+  (`src,tgt,source_text,target_text`, one sentence per row), loaded the first time the shared TM is used.
 - Use the engine from Python: `from engine.pipeline import localize_batch`;
   `localize_batch(["Hello {{customer}}"], "en", "ml", mode="full")` (one text = one segment; split paragraphs with
   `engine.segment.split` first and re-join with `engine.segment.join`).
@@ -98,10 +103,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   browser. Left alone on purpose (`npm audit fix --force` would change pinned versions).
 - Unused scaffold files the user may delete: web/src/App.css, web/src/assets/{hero.png,react.svg,vite.svg},
   web/public/icons.svg, web/README.md.
-- Expected P1 gaps that P2 fixes (glossary): ml still transliterates SolYield/Sungrow ("സോളി യില് ഡ്"); ar still
-  says محول (transformer) for inverter; jargon (plant yield, soiling, generation, AMC) is still wrong in full mode.
-  tests/test_pipeline.py::test_full_fixes_solar_jargon is `xfail` until then; the `test_raw_*` tests prove each
-  problem exists in the bare model.
+- P1 jargon gaps are fixed in full mode (brand names kept, Arabic inverter, plant yield / soiling / generation /
+  AMC): tests/test_pipeline.py::test_full_fixes_solar_jargon and test_full_mode_has_no_crop_or_botanical_words.
 - A paragraph sent as ONE segment can lose a sentence (ml chat message 1 lost "What is the problem?"). Always split
   with engine/segment.py first; P3's formats must do this.
 - Human corrections only reach the EXACT tier: nothing writes a human PATTERN entry yet, so a human edit of
@@ -109,7 +112,42 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   PUT /api/tm and inline edits should also store a human pattern entry when the masked source has tokens (target
   masked with the same tokens, in canonical [N] form). `TranslationMemory.lookup` already prefers human entries.
 - For the P2 native review: in full mode Hindi often ends sentences with ASCII '.' where raw used '।'.
-- Next: P2 glossary + confidence + seed TM + native review.
+- P2 (2026-12-05), before the native review:
+  - engine/glossary.py loads data/glossary.csv (copied from the repo root by engine/paths.py if missing):
+    dnt (step 3), rewrite (step 2, English sources only, longest first, ONE pass, never inside protected tokens,
+    keeps a leading capital), replace (step 5, applied to the masked text so it can never touch a token).
+    Whole-word matching uses our own boundary (Python's  breaks inside Hindi/Malayalam/Tamil words: कम matches
+    inside कमी). `condition` = space-separated English words; "!word" must NOT appear (new).
+    glossary_version = first 10 hex of SHA-256 of the file; used in every machine TM key; /api/health reports it.
+    `reload_glossary()` exists for P5a's glossary editor.
+  - Arabic inverter rule changed from `word محول -> العاكس` to `regex مت?حوّ?ل -> عاكس` with condition
+    `inverter !transformer`. Measured: the model writes محولك / المتحول / المحول / محولات, and a whole-word rule
+    caught only 1 of 6 sentences. Stem replace gives عاكسك, العاكس, عاكسات. "Restart the inverter and check the
+    transformer" -> the model uses المحول for BOTH, so the rule is skipped there. NOT yet confirmed by a native speaker.
+  - New rewrite `plant energy output -> solar site energy output` (ar still said النباتي, sw mmea for the probe's
+    hand-rewritten sentence).
+  - postfix: a space the model puts between a token and the final punctuation is removed when the source never
+    spaces its punctuation ("عاكسك Sungrow ." -> "Sungrow.").
+  - get_tm() imports data/seed_tm.csv as human entries. Segment results gained `memory_origin` (human/machine)
+    and `confidence` (None unless asked).
+  - engine/quality.py: `localize_batch(..., confidence=True)` back-translates in one batched call and scores chrF
+    (0-100) against the glossary-REWRITTEN source; protected tokens are left out of the score; needs_review = 0;
+    human memory and "unchanged" = 100. Good sentences typically score 45-90. Known blind spot: a glossary-replaced
+    word can back-translate badly (Arabic عاكس -> "reflector"), so the ar inverter lines score 26-33 although the
+    fix is right.
+  - Cleanup at the start of P2: no dead code found (no `if False`, no unreachable lines, no unused imports, no temp
+    files). protect.split_around_markers (split rung) and tests' _drop helper are both used. Removed the unused
+    `fake` fixture.
+- Findings from evidence/compare_modes.txt for the review (not fixed yet):
+  - hi [7] full is WRONG: "बिजली उत्पादन खोने के लिए सौर पैनलों को साफ करें" = "clean the panels to LOSE production".
+  - Hindi '.' instead of '।': full 3/19, no_glossary 5/19, raw 2/19. In full mode every case ends with a protected
+    token at the end of the sentence (`{{visit_date}}.`, `11:40 AM.`, `E-21.`); one also leaves "at" untranslated
+    ("INV-02 at {site_name} से ऑफ़लाइन है"). No post-fix rule added: user decides.
+  - ar [6] "سيزورني فني في %s." = "a technician will visit ME" (no_glossary and full). sw [5]: masking SolYield made
+    "SolYield kugundua" (infinitive) where no_glossary had "aligundua". ta [1] renders string 3 as "3 வது கம்பி" (wire).
+- For P5a: `import_csv` upserts the seed file every time the shared TM is created, so a seed line overwrites a later
+  UI edit of the same sentence. Either import only new rows or let UI edits also update data/seed_tm.csv.
+- Next: native review of the ml/hi/ta rows, then P2 is done.
 
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
@@ -135,7 +173,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing: 51 passed, 1 xfailed (P2 glossary) — `pytest` ~35 s; 32 fast tests without the model.
+- Tests passing: 82 passed, 0 xfail — `pytest` ~66 s; 57 fast tests without the model (~2 s).
 
 ## Agent / quota log
 | Time | Agent | Phase | Note |
@@ -143,3 +181,4 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 13:05 | Claude Code (Opus 5.5) | P0 | setup done and tested; Expo scaffold next |
 | 2026-12-05 13:15 | Claude Code (Opus 5.5) | P0 | Expo scaffold done; P0 complete (Wi-Fi path waits on manual steps) |
 | 2026-12-05 | Claude Code (Opus 5.5) | P1 | engine core done; 51 tests pass + 1 xfail (glossary, P2); next P2 |
+| 2026-12-05 | Claude Code (Opus 5.5) | P2 | glossary + confidence + seed TM + compare script; 82 tests pass; waiting for native review |

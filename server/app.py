@@ -12,6 +12,8 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
+from engine.glossary import get_glossary
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "web" / "dist"
 MODEL_DIR = ROOT / "models" / "nllb-200-distilled-600M-int8"
@@ -27,7 +29,7 @@ def health() -> dict:
         "model_loaded": False,  # P0: the server does not load the model yet
         "model_files_present": (MODEL_DIR / "model.bin").exists(),
         "languages": LANGUAGES,
-        "glossary_version": "none",
+        "glossary_version": get_glossary().version,
         "offline": True,
     }
 

@@ -1,8 +1,8 @@
 """P1 tests against the real NLLB model ("slow") plus language detection on the chat sample.
 
 Each test maps to a line in CLAUDE.md "Known model behaviour" or the P1 prompt. Tests named test_raw_* prove the
-bare model really has the problem (they document the model, they are not goals). Fixes that need the glossary
-(jargon rewrites, brand names, the Arabic inverter word) arrive in P2: those full-mode tests are xfail for now.
+bare model really has the problem (they document the model, they are not goals). The full-mode tests prove the
+glossary (P2: jargon rewrites, brand names, the Arabic inverter word) fixes them.
 Run all:  .venv\\Scripts\\python -m pytest        fast only:  .venv\\Scripts\\python -m pytest -m "not slow"
 """
 from __future__ import annotations
@@ -129,6 +129,21 @@ def test_raw_mode_is_the_untouched_model_output(nllb, tm):
 
 
 # ---- solar jargon: the problems exist (P1) and the glossary fixes them (P2) -----------------------------------
+# Crop / botanical / "human generation" words the bare model used for plant, yield and generation
+# (evidence/jargon_output.txt and the raw runs in P1). None of them may appear in full mode.
+WRONG_SENSE_WORDS = {
+    "hi": ["पौधे", "पौधों", "उपज", "पीढ़ी"],
+    "ml": ["സസ്യ", "വിളവ്", "തലമുറ"],
+    "ta": ["தலைமுறை"],
+    "ar": ["النبات", "الجيل"],
+    "sw": ["Mazao", "mazao", "mimea", "mmea", "kizazi"],
+}
+PROBE_JARGON = [  # evidence/probe_jargon.py
+    "Your plant yield dropped because of soiling on string 3.",
+    "Your plant energy output dropped because of dust on the panels of panel string 3.",
+    "Raise a ticket under your AMC.",
+    "Raise a service request under your annual maintenance contract.",
+]
 RAW_JARGON_PROBLEMS = [  # (lang, sentence index, wrong word the bare model uses, meaning)
     ("ml", 0, "വിളവ്", "crop yield"),
     ("ar", 0, "النباتات", "botanical plants"),
@@ -150,13 +165,30 @@ def test_raw_model_gets_solar_jargon_wrong(nllb):
 
 
 @pytest.mark.slow
-@pytest.mark.xfail(reason="glossary rewrites / DNT / replace rules arrive in P2", strict=False)
 def test_full_fixes_solar_jargon(nllb, tm):
     full = {lang: [r["text"] for r in localize_batch(JARGON, "en", lang, "full", backend=nllb, tm=tm)]
             for lang in TARGETS}
     for lang, i, wrong, _ in RAW_JARGON_PROBLEMS:
-        assert wrong not in full[lang][i]
-    assert "محول" not in full["ar"][3] and "SolYield" in full["ml"][3]
+        assert wrong not in full[lang][i], f"{lang}: {full[lang][i]}"
+    assert "محول" not in full["ar"][3] and "عاكس" in full["ar"][3], full["ar"][3]
+    for lang in TARGETS:
+        assert "SolYield" in full[lang][3], f"{lang}: brand name lost in {full[lang][3]}"
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("lang", TARGETS)
+def test_full_mode_has_no_crop_or_botanical_words(nllb, tm, lang):
+    outputs = [r["text"] for r in localize_batch(PROBE_JARGON + JARGON, "en", lang, "full", backend=nllb, tm=tm)]
+    for out in outputs:
+        for wrong in WRONG_SENSE_WORDS[lang]:
+            assert wrong not in out, f"{lang}: {wrong!r} (wrong sense) in {out}"
+
+
+@pytest.mark.slow
+def test_report_generation_is_not_rewritten(nllb, tm):
+    counting = CountingBackend(nllb)
+    localize_batch(["Weekly report generation is scheduled for Monday."], "en", "hi", "full", backend=counting, tm=tm)
+    assert counting.inputs == [["Weekly report generation is scheduled for Monday."]]  # what the model was given
 
 
 # ---- reverse direction ---------------------------------------------------------------------------------------

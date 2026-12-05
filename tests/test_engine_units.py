@@ -206,6 +206,14 @@ def test_punctuation_glued_to_a_token_stays_glued():
     assert postfix.fix_tag_spacing("Hello [0] , hi", "मरहबा [0] , हाय", ["{{c}}"]) == "मरहबा [0] , हाय"
 
 
+def test_space_between_a_token_and_the_full_stop_is_removed():
+    src = "Hello [0], [1] detected a fault on your [2] inverter."
+    assert postfix.fix_tag_spacing(src, "مرحبا [0]، [1] اكتشفت خطأ في عاكسك [2] .", ["{{c}}", "SolYield", "Sungrow"]) \
+        == "مرحبا [0]، [1] اكتشفت خطأ في عاكسك [2]."
+    # the source itself spaces its punctuation: leave the output alone
+    assert postfix.fix_tag_spacing("See [0] .", "देखें [0] .", ["{{x}}"]) == "देखें [0] ."
+
+
 def test_memory_hits_still_report_protected_tokens(tm):
     fb = FakeBackend()
     localize_batch(["Hello {{customer}}"], "en", "hi", backend=fb, tm=tm)

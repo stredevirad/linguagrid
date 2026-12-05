@@ -6,7 +6,8 @@
    Real words such as दुःख (Hindi) or எஃகு (Tamil) have the sign in the middle and are left alone.
 2. Spaces around tags. The model likes "<b> ചേതാവനി </b>" even when the source was "<b>Warning</b>". If the source
    had no space between a tag and its neighbour, we remove the space the model added. Same for punctuation glued
-   to a token in the source ("{{customer}}," must not become "{{customer}} ،" in Arabic).
+   to a token in the source ("{{customer}}," must not become "{{customer}} ،" in Arabic), and for a space the
+   model puts between a token and the full stop ("عاكسك Sungrow ." -> "عاكسك Sungrow.").
 """
 from __future__ import annotations
 
@@ -52,6 +53,10 @@ def fix_tag_spacing(masked_source: str, masked_output: str, tokens: list[str]) -
             out = re.sub(r"[ \t]+" + re.escape(marker), marker, out)
         if after and after in _GLUED_PUNCT:  # "{{customer}}," must not become "{{customer}} ،"
             out = re.sub(re.escape(marker) + rf"[ \t]+(?=[{_GLUED_PUNCT}{_TARGET_PUNCT}])", marker, out)
+    if tokens and not re.search(rf"[ \t][{_GLUED_PUNCT}]", masked_source):
+        # The source never puts a space before punctuation, so a space the model put between a marker and the
+        # final punctuation is a quirk: "عاكسك [0] ." -> "عاكسك [0]." (measured in Arabic, P2).
+        out = re.sub(rf"(\[\d+\])[ \t]+(?=[{_GLUED_PUNCT}{_TARGET_PUNCT}](?:\s|$))", r"\1", out)
     return out
 
 

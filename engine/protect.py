@@ -57,12 +57,11 @@ class Masked:
     tokens: list[str] = field(default_factory=list)  # tokens[N] is what marker [N] stands for
 
 
-def mask(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = ()) -> Masked:
-    """Replace protected spans with [0], [1], ... from left to right.
+def protected_spans(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = ()) -> list[list[int]]:
+    """Find the [start, end] spans to protect, left to right, without overlaps.
 
-    dnt_patterns: extra regexes for do-not-translate terms (glossary, from P2). Where two matches overlap, the one
-    that starts first wins, then the longer one. Tokens that touch ("<b>{{name}}</b>") are merged into one marker,
-    because every extra marker is another chance for the model to drop one.
+    Where two matches overlap, the one that starts first wins, then the longer one. Spans that touch
+    ("<b>{{name}}</b>") are merged into one, because every extra marker is another chance for the model to drop one.
     """
     spans: list[tuple[int, int]] = []
     for pattern in [*PROTECT_PATTERNS.values(), *dnt_patterns]:
@@ -76,8 +75,16 @@ def mask(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = ()
             chosen[-1][1] = end  # touching: merge
         else:
             chosen.append([start, end])
+    return chosen
+
+
+def mask(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = ()) -> Masked:
+    """Replace protected spans with [0], [1], ... from left to right.
+
+    dnt_patterns: extra regexes for do-not-translate terms (from the glossary).
+    """
     out, tokens, cursor = [], [], 0
-    for start, end in chosen:
+    for start, end in protected_spans(text, dnt_patterns):
         out.append(text[cursor:start])
         out.append(f"[{len(tokens)}]")
         tokens.append(text[start:end])

@@ -30,14 +30,16 @@ class FakeBackend:
 
 
 class CountingBackend:
-    """Wraps a real backend and counts how many sentences reach the model."""
+    """Wraps a real backend; counts how many sentences reach the model and remembers what it was given."""
 
     def __init__(self, inner) -> None:
         self.inner, self.name, self.calls, self.sentences = inner, inner.name, 0, 0
+        self.inputs: list[list[str]] = []
 
     def translate_batch(self, texts, src, tgt):
         self.calls += 1
         self.sentences += len(texts)
+        self.inputs.append(list(texts))
         return self.inner.translate_batch(texts, src, tgt)
 
 

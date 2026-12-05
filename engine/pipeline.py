@@ -4,13 +4,14 @@ localize_batch(texts, src, tgt, mode) runs these steps (see the table in CLAUDE.
 
   step                                              full   no_glossary   raw
   1  exact TM lookup (human entries win)            yes    -             -
-  2  glossary rewrite (English pre-edit)            yes    -             -      <- arrives in P2
+  2  glossary rewrite (English pre-edit)            yes    -             -
   3  protect: placeholders, tags, numbers, ...      yes    yes (no DNT)  -
   3b pattern TM lookup on the masked text           yes    -             -
   4  translate (one batched model call)             yes    yes           yes
-  5  restore tokens, fix model quirks               yes    yes           -
+  5  fix model quirks, glossary replace, restore    yes    yes (no rep.) -
   6  validate + retry ladder                        yes    yes           -
   7  store clean results in the TM                  yes    -             -
+  +  optional confidence (back-translation + chrF)  any mode, only when asked (engine/quality.py)
 
 Retry ladder (step 6), in this order, for segments that fail validation:
   1. primary attempt with [N] markers
@@ -20,19 +21,21 @@ Retry ladder (step 6), in this order, for segments that fail validation:
   4. keep the best attempt, add any missing token at the end, flag needs_review (red). A token is never dropped.
 
 Each input text is treated as ONE segment (split paragraphs into sentences first with engine/segment.py).
+The glossary rules are in engine/glossary.py (data/glossary.csv); human translations from data/seed_tm.csv are loaded
+into the TM the first time the shared TM is used.
 """
 from __future__ import annotations
 
-import re
 import threading
 from dataclasses import dataclass, field
 
-from engine import langs, postfix, protect, validate
+from engine import langs, postfix, protect, quality, validate
 from engine.backends.base import TranslationBackend
+from engine.glossary import Glossary, get_glossary
+from engine.paths import data_file
 from engine.tm import TranslationMemory
 
 MODES = ("full", "no_glossary", "raw")
-GLOSSARY_VERSION = "none"  # P2 replaces this with a hash of data/glossary.csv
 
 _default_backend: TranslationBackend | None = None
 _default_tm: TranslationMemory | None = None
@@ -50,28 +53,13 @@ def get_backend() -> TranslationBackend:
 
 
 def get_tm() -> TranslationMemory:
-    """The shared translation memory in data/linguagrid.db."""
+    """The shared translation memory in data/linguagrid.db, with data/seed_tm.csv loaded as human entries."""
     global _default_tm
     with _defaults_lock:
         if _default_tm is None:
             _default_tm = TranslationMemory()
+            _default_tm.import_csv(data_file("seed_tm.csv"))
         return _default_tm
-
-
-# ---- glossary hooks (P2 fills these in from engine/glossary.py) -----------------------------------------------
-def glossary_rewrite(text: str, src: str, tgt: str) -> str:
-    """Step 2: English pre-edit of ambiguous solar jargon. P1: no rules yet."""
-    return text
-
-
-def glossary_dnt_patterns(mode: str) -> tuple[re.Pattern, ...]:
-    """Step 3: do-not-translate terms (brand names, IDs). P1: none yet; never used in no_glossary mode."""
-    return ()
-
-
-def glossary_replace(text: str, source: str, src: str, tgt: str) -> str:
-    """Step 5: target-language post-edit rules. P1: no rules yet."""
-    return text
 
 
 # ---- one attempt ---------------------------------------------------------------------------------------------
@@ -84,14 +72,15 @@ class Attempt:
 
 
 def finish(source: str, masked: protect.Masked, output: str, style: str, rung: str, src: str, tgt: str,
-           mode: str) -> Attempt:
-    """Step 5 + 6 for one model output: read markers back, fix quirks, restore tokens, validate."""
+           glossary: Glossary | None) -> Attempt:
+    """Step 5 + 6 for one model output: read markers back, fix quirks, apply glossary replace rules (while the
+    tokens are still hidden, so a rule can never change one), restore tokens, validate."""
     canonical, counts = protect.canonicalize(output, style)
     canonical = postfix.fix_tag_spacing(masked.text, canonical, masked.tokens)
     canonical = postfix.fix_colons(masked.text, canonical)
+    if glossary is not None:
+        canonical = glossary.replace(canonical, source, src, tgt)
     text = protect.restore(canonical, masked.tokens)
-    if mode == "full":
-        text = glossary_replace(text, source, src, tgt)
     return Attempt(rung, canonical, text, validate.validate(source, text, counts, masked.tokens))
 
 
@@ -134,24 +123,24 @@ def _translate_split(maskeds: list[protect.Masked], backend: TranslationBackend,
 
 
 def translate_with_ladder(sources: list[str], maskeds: list[protect.Masked], backend: TranslationBackend,
-                          src: str, tgt: str, mode: str) -> list[Attempt]:
+                          src: str, tgt: str, glossary: Glossary | None) -> list[Attempt]:
     """Steps 4-6 for many segments: one batched model call per rung, only failing segments go to the next rung."""
     attempts: list[list[Attempt]] = [[] for _ in sources]
     primary = backend.translate_batch([m.text for m in maskeds], src, tgt)
     for i, out in enumerate(primary):
-        attempts[i].append(finish(sources[i], maskeds[i], out, "bracket", "primary", src, tgt, mode))
+        attempts[i].append(finish(sources[i], maskeds[i], out, "bracket", "primary", src, tgt, glossary))
 
     failing = [i for i, a in enumerate(attempts) if a[-1].issues]
     if failing:  # rung 2: ZZNZZ markers
         outs = backend.translate_batch([protect.with_style(maskeds[i].text, "zz") for i in failing], src, tgt)
         for i, out in zip(failing, outs):
-            attempts[i].append(finish(sources[i], maskeds[i], out, "zz", "zz_retry", src, tgt, mode))
+            attempts[i].append(finish(sources[i], maskeds[i], out, "zz", "zz_retry", src, tgt, glossary))
 
     failing = [i for i, a in enumerate(attempts) if a[-1].issues]
     if failing:  # rung 3: split around the markers
         outs = _translate_split([maskeds[i] for i in failing], backend, src, tgt)
         for i, out in zip(failing, outs):
-            attempts[i].append(finish(sources[i], maskeds[i], out, "bracket", "split", src, tgt, mode))
+            attempts[i].append(finish(sources[i], maskeds[i], out, "bracket", "split", src, tgt, glossary))
 
     results = []
     for i, tries in enumerate(attempts):
@@ -171,19 +160,23 @@ def translate_with_ladder(sources: list[str], maskeds: list[protect.Masked], bac
 
 # ---- the public entry point ----------------------------------------------------------------------------------
 def _segment_result(source: str, text: str, *, issues=None, from_memory=False, fallback_split=False,
-                    needs_review=False, tokens=None, rung: str) -> dict:
+                    needs_review=False, tokens=None, rung: str, memory_origin: str | None = None) -> dict:
     return {"source": source, "text": text, "issues": issues or [], "from_memory": from_memory,
-            "fallback_split": fallback_split, "needs_review": needs_review,
-            "protected_tokens": list(tokens or []), "rung": rung}
+            "memory_origin": memory_origin, "fallback_split": fallback_split, "needs_review": needs_review,
+            "protected_tokens": list(tokens or []), "rung": rung, "confidence": None}
 
 
 def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
-                   backend: TranslationBackend | None = None, tm: TranslationMemory | None = None) -> list[dict]:
+                   backend: TranslationBackend | None = None, tm: TranslationMemory | None = None,
+                   glossary: Glossary | None = None, confidence: bool = False) -> list[dict]:
     """Translate each text (one segment each) from src to tgt.
 
-    Returns, per input, {source, text, issues, from_memory, fallback_split, needs_review, protected_tokens, rung}.
+    Returns, per input, {source, text, issues, from_memory, memory_origin, fallback_split, needs_review,
+    protected_tokens, rung, confidence}.
     rung says where the answer came from: memory_exact, memory_pattern, primary, zz_retry, split, needs_review,
-    unchanged (nothing to translate) or raw.
+    unchanged (nothing to translate) or raw. memory_origin is "human" or "machine" for memory hits, else None.
+    confidence is None unless confidence=True (then 0-100, see engine/quality.py; costs one more model call).
+    glossary and tm default to the shared ones (data/glossary.csv, data/linguagrid.db); tests pass their own.
     """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
@@ -193,44 +186,49 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
 
     if mode == "raw":  # what the bare model does - untouched
         outs = backend.translate_batch(list(texts), src, tgt)
-        return [_segment_result(t, o, rung="raw") for t, o in zip(texts, outs)]
+        results = [_segment_result(t, o, rung="raw") for t, o in zip(texts, outs)]
+        if confidence:
+            quality.add_confidence(results, list(texts), src, tgt, backend)
+        return results
 
-    use_tm = mode == "full"
-    if use_tm:
-        tm = tm or get_tm()
+    full = mode == "full"  # only full mode uses the glossary and the TM
+    gloss = (glossary or get_glossary()) if full else None
+    tm = (tm or get_tm()) if full else None
+    version = gloss.version if gloss else ""
+    dnt = gloss.dnt_patterns(tgt) if gloss else ()
 
-    done: dict[str, dict] = {}
     unique = list(dict.fromkeys(texts))  # identical segments are translated once
+    pre = {t: gloss.rewrite(t, src, tgt) if gloss else t for t in unique}  # step 2 (English pre-edit)
+    done: dict[str, dict] = {}
     for text in unique:
         if src == tgt or not any(ch.isalpha() for ch in text):
             done[text] = _segment_result(text, text, rung="unchanged")
             continue
-        if use_tm and (hit := tm.lookup_exact(text, src, tgt, GLOSSARY_VERSION)):  # step 1
-            tokens = protect.mask(glossary_rewrite(text, src, tgt), glossary_dnt_patterns(mode)).tokens  # for the UI
+        if tm and (hit := tm.lookup_exact(text, src, tgt, version)):  # step 1
+            tokens = protect.mask(pre[text], dnt).tokens  # so the UI can still highlight them
             done[text] = _segment_result(text, hit.target_text, from_memory=True, tokens=tokens,
-                                         rung="memory_exact")
+                                         rung="memory_exact", memory_origin=hit.origin)
 
     todo = [t for t in unique if t not in done]
     maskeds = {}
     for text in todo:
-        pre = glossary_rewrite(text, src, tgt) if use_tm else text           # step 2
-        maskeds[text] = protect.mask(pre, glossary_dnt_patterns(mode) if use_tm else ())  # step 3
+        maskeds[text] = protect.mask(pre[text], dnt)  # step 3
         if not any(ch.isalpha() for ch in maskeds[text].text):  # only protected tokens, e.g. "412.5 kWh"
             done[text] = _segment_result(text, text, tokens=maskeds[text].tokens, rung="unchanged")
     todo = [t for t in todo if t not in done]
 
-    if use_tm:  # step 3b: pattern TM (only meaningful when something was masked)
+    if tm:  # step 3b: pattern TM (only meaningful when something was masked)
         for text in todo:
             m = maskeds[text]
-            if m.tokens and (hit := tm.lookup_pattern(m.text, src, tgt, GLOSSARY_VERSION)):
-                a = finish(text, m, hit.target_text, "bracket", "memory_pattern", src, tgt, mode)
+            if m.tokens and (hit := tm.lookup_pattern(m.text, src, tgt, version)):
+                a = finish(text, m, hit.target_text, "bracket", "memory_pattern", src, tgt, gloss)
                 if not a.issues:
                     done[text] = _segment_result(text, a.text, from_memory=True, tokens=m.tokens,
-                                                 rung="memory_pattern")
+                                                 rung="memory_pattern", memory_origin=hit.origin)
         todo = [t for t in todo if t not in done]
 
     if todo:  # steps 4-6
-        attempts = translate_with_ladder(todo, [maskeds[t] for t in todo], backend, src, tgt, mode)
+        attempts = translate_with_ladder(todo, [maskeds[t] for t in todo], backend, src, tgt, gloss)
         for text, a in zip(todo, attempts):
             m = maskeds[text]
             issues = list(a.issues)
@@ -239,9 +237,12 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
                                                                "word order may need a check"))
             done[text] = _segment_result(text, a.text, issues=issues, fallback_split=a.rung == "split",
                                          needs_review=a.rung == "needs_review", tokens=m.tokens, rung=a.rung)
-            if use_tm and a.rung in ("primary", "zz_retry"):  # step 7: only clean results are remembered
-                tm.store("exact", text, a.text, src, tgt, glossary_version=GLOSSARY_VERSION)
+            if tm and a.rung in ("primary", "zz_retry"):  # step 7: only clean results are remembered
+                tm.store("exact", text, a.text, src, tgt, glossary_version=version)
                 if m.tokens:
-                    tm.store("pattern", m.text, a.canonical, src, tgt, glossary_version=GLOSSARY_VERSION)
+                    tm.store("pattern", m.text, a.canonical, src, tgt, glossary_version=version)
+
+    if confidence:  # optional: back-translate and compare with the English the model was given
+        quality.add_confidence([done[t] for t in unique], [pre[t] for t in unique], src, tgt, backend, dnt)
 
     return [dict(done[t]) for t in texts]
