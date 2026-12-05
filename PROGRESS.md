@@ -64,9 +64,10 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   (12,50,000.5), and format_currency does for en_IN/hi_IN (₹1,25,000.00), but NOT for ml_IN (₹125,000.00) or ta_IN
   (₹ 125,000.00). P4 needs an explicit `#,##,##0.00` currency pattern for ml/ta. sw_KE gives "Ksh 125,000.00".
   indic-nlp sentence_split (ml/hi/ta) and pysbd work offline with no extra resource files.
-- The phone's default browser is Samsung Internet (not Chrome), and its dark mode recolours pages. For the P6 PWA
-  demo, open Chrome explicitly (`adb shell am start -n com.android.chrome/com.google.android.apps.chrome.Main -d URL`)
-  or also test the service worker in Samsung Internet.
+- **Phone demo: always open URLs in Chrome explicitly**, never via a plain VIEW intent. The S24's default browser is
+  Samsung Internet, whose service-worker behaviour and forced dark mode differ from what we test. Use:
+  `adb shell am start -n com.android.chrome/com.google.android.apps.chrome.Main -d http://localhost:8000/m`
+  (P6 step 3 and DEMO.md must use this form).
 - In Git Bash, stopping `./run.sh` can leave the Python server running on port 8000; stop it with
   `Get-NetTCPConnection -LocalPort 8000 | % { Stop-Process -Id $_.OwningProcess }` in PowerShell.
 - `npm audit`: 4 moderate advisories in build-time tooling (glob/minimatch under workbox); nothing shipped to the
