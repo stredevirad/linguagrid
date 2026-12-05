@@ -13,15 +13,23 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P4 Templates + locale formatting (Babel)
 - [x] P5a API exactly as in CLAUDE.md + TestClient tests
 - [x] P5b Web UI: 6 tabs incl. Compare switch, inline edit -> PUT /api/tm
-- [ ] P6 Offline proof script, phone view /m as PWA with localStorage cache, hotspot + adb reverse demo, polish
+- [~] P6 Offline proof script, phone view /m as PWA with localStorage cache, hotspot + adb reverse demo, polish
 - [ ] P7 (stretch) Expo React Native app using /api/bundles/{lang}
 - [ ] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## How to run (keep this current)
 - Start: `run.bat` (PowerShell/cmd) or `./run.sh` (Git Bash). Serves UI + API on http://0.0.0.0:8000 and prints the
   LAN URLs. Builds web/dist first if it is missing. API docs: http://localhost:8000/docs
-- Rebuild the UI after changes: `cd web; npm run build`. The service worker (PWA) keeps serving the OLD build in a
-  browser that already opened the app: hard-reload, or DevTools > Application > Service workers > Unregister.
+- Rebuild the UI after changes: `cd web; npm run build` (no server restart needed). Since P6 the next load of any
+  open page switches to the new build by itself (the new service worker skips waiting, claims the page, and every
+  open tab reloads once). Check the **build stamp** in the footer of / and /m ("Build 2026-12-05 21:17 · d2b9eb9";
+  the time identifies the build, the hash is the last commit).
+- Offline proof: `.venv\Scripts\python scripts\offline_check.py` (~40 s, real model, on a temporary COPY of
+  data/linguagrid.db) -> pass/fail table, exit code 0 = "OFFLINE OK". Last run: evidence/offline_check.txt.
+- Phone view: http://localhost:8000/m (laptop) · over USB: `adb reverse tcp:8000 tcp:8000`, then open it IN CHROME:
+  `adb shell am start -n com.android.chrome/com.google.android.apps.chrome.Main -d http://localhost:8000/m`.
+- PWA icons: `.venv\Scripts\python scripts\make_icons.py` rewrites web/public/icon-192.png / icon-512.png (pure
+  Python, no Pillow; committed, so only needed to change the design).
 - Web UI (P5b): http://localhost:8000/ - tabs Translate · App UI strings · Chat · Documents · Templates · Glossary &
   Memory (URL hash #translate, #app-strings, #chat, #documents, #templates, #glossary). Every tab has "Load sample".
 - API (P5a): everything is listed with examples at http://localhost:8000/docs. Quick checks from Git Bash:
@@ -437,7 +445,53 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
     which changes glossary_version (945873c5aa instead of e2534729af) and so invalidates the whole machine TM. Convert
     the file back to LF after a checkout. **Fixed:** .gitattributes now has `data/*.csv text eol=lf` (checked: delete +
     `git checkout` of data/glossary.csv gives LF and e2534729af).
-- Next: P6 (offline proof script, phone view /m as PWA with localStorage cache, polish).
+- P6 (2026-12-05): offline proof, phone view /m, service-worker update fix, build stamp.
+  - **scripts/offline_check.py**: installs a network guard BEFORE importing engine/server (socket.create_connection,
+    socket.socket.connect/connect_ex, socket.getaddrinfo refuse every non-loopback host and RECORD the attempt, so a
+    library that swallows the error still fails the check; a self-test proves example.com is refused). Then the real
+    server (model load + warm-up) on a SQLite-backup copy of data/linguagrid.db through TestClient: health; translate
+    raw / no_glossary / full (en -> 5); full + confidence; field_app sync (sw forced to re-translate 19 keys); chat
+    replay with auto-detect (ml, ml, hi, sw); render 3 templates x ml/ar/hi (0 model calls); HTML + DOCX document
+    jobs; /docs; / and /m. Plus two static checks of web/dist: (a) **no external http(s) URL** - only the www.w3.org
+    XML namespace names and two text-only strings are allowed, each printed with its reason:
+    `https://react.dev/errors/` (React's production error-message link, never fetched) and
+    `https://bit.ly/wb-precache` (Workbox error text in sw.js, never fetched); protocol-relative src/href/url("//")
+    also fail; (b) every .woff2 in web/dist/assets is in the precache list of sw.js (44/44). Result: **16/16 passed,
+    0 blocked network attempts** (evidence/offline_check.txt). Nothing needed fixing: no runtime download, CDN,
+    font or telemetry call was found (FastAPI telemetry was already off, /docs already local).
+  - **Phone view /m** (web/src/phone/PhoneApp.tsx; main.tsx picks it by path, no router): six big language buttons
+    (choice remembered), the field-app phone mock (now shared: components/PhoneMock.tsx, also used by the App UI
+    strings tab), "Reports & forms" = the three templates rendered with their example values, "Refresh from laptop".
+    On load it shows the localStorage copy at once, then fetches every saved bundle (GET /api/bundles/{lang}) and every
+    localized template rendered for every language (POST render without values = example values; no model call),
+    with an 8 s timeout, and saves it (key `linguagrid.phone.v1`, ~21 KB). Word templates are left out on the phone.
+    Status line: green "Live from laptop · saved <time>" or amber "Laptop not reachable · saved copy from <time>";
+    "✓ Ready offline (reload works)" once the service worker is active, or "reload needs the laptop" where there is
+    no service worker (hotspot LAN IP = not a secure context). Template rendering on the phone shows the example
+    values only (the Babel formatting lives on the server; live "Fill" stays a laptop feature).
+  - **Service worker / PWA** (web/vite.config.ts, web/src/lib/pwa.ts): **measured on the S24: vite-plugin-pwa 2.0.0's
+    generated sw.js did NOT call skipWaiting** (only a SKIP_WAITING message listener), so after a rebuild the new
+    worker sat "waiting" and the phone kept showing the old build even after reloads - that was the stale screen.
+    Now `workbox.skipWaiting` + `clientsClaim` are set explicitly, registerSW({ immediate: true }) comes from
+    `virtual:pwa-register` (injectRegister false, no registerSW.js), and a `controllerchange` listener reloads every
+    open tab once (registerSW alone reloaded only the tab that found the update; a second tab stayed old - also
+    measured). Verified on the S24: rebuild, reload ONE tab -> both tabs show the new stamp. globPatterns list
+    `**/*.woff2` explicitly (the .woff copies are no longer precached: every current browser uses woff2);
+    navigateFallback index.html, denylist /api /docs /openapi.json /static/; cleanupOutdatedCaches. Manifest: PNG
+    icons 192/512 (+ maskable) so Chrome offers "Install LinguaGrid" (seen on the S24), scope /, start_url /m.
+  - **Server cache headers** (web_ui in server/app.py): index.html (also for /m), sw.js, workbox-*.js and
+    manifest.webmanifest -> `Cache-Control: no-cache`; assets/* (hashed names) -> `max-age=31536000, immutable`;
+    explicit content types for .webmanifest / .js / .woff2 (Windows' registry can lack them). Test:
+    test_ui_cache_headers_let_a_new_build_replace_the_old_one.
+  - Build stamp `__BUILD_ID__` (vite `define`: local build time + `git rev-parse --short HEAD`) in the footer of / and
+    /m. Polish: components/ErrorBoundary.tsx wraps both pages (a crash shows "Something went wrong... Reload", details
+    only in the console). Warm-up at startup, timed spinners, empty states and plain-English errors already existed.
+  - Phone (S24 over USB, Chrome): evidence/phone.png = /m in Malayalam with "Live from laptop" + "✓ Ready offline".
+    Arabic: right-to-left, Arabic dates, ₹53,884.50. Tip for testing without touching the phone: `adb forward tcp:9222
+    localabstract:chrome_devtools_remote` exposes Chrome DevTools; reload/evaluate only the localhost:8000 tabs.
+  - Known, not fixed: the Arabic weekly-report heading shows "Kakkanad Rooftop, — Kochi" (bidi ordering of the
+    Latin site name next to the dash in RTL; template content from P4, also on the laptop). HEAD requests to UI
+    paths answer 405 (route is GET only; browsers never send HEAD for these).
 
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
@@ -463,6 +517,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
+- Tests passing (P6): 219 passed - `pytest` ~2.7 min (+1 test: UI cache headers).
 - Tests passing (P5b): 184 fast tests `-m "not slow"` (~16 s; +1 tests/test_samples.py).
 - Tests passing (P5a): 217 passed - `pytest` ~1.5 min; 183 fast tests `-m "not slow"` (~16 s).
 - Tests passing (P4): 184 passed, 0 xfail — `pytest` ~2 min; 151 fast tests without the model: `-m "not slow"` (~6 s).
@@ -474,6 +529,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 ## Agent / quota log
 | Time | Agent | Phase | Note |
 |---|---|---|---|
+| 2026-12-05 | Claude Code (Opus 5.5) | P6 | offline_check 16/16, /m phone view + cache, SW update fix (measured on S24), build stamp; 219 pass |
 | 2026-12-05 13:05 | Claude Code (Opus 5.5) | P0 | setup done and tested; Expo scaffold next |
 | 2026-12-05 13:15 | Claude Code (Opus 5.5) | P0 | Expo scaffold done; P0 complete (Wi-Fi path waits on manual steps) |
 | 2026-12-05 | Claude Code (Opus 5.5) | P1 | engine core done; 51 tests pass + 1 xfail (glossary, P2); next P2 |

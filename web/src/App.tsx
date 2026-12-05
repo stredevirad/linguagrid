@@ -112,7 +112,8 @@ export default function App() {
         )}
       </main>
       <footer className="mx-auto max-w-6xl px-4 pb-6 text-xs text-slate-400">
-        Runs entirely on this laptop · no paid APIs · API docs at <a className="underline" href="/docs">/docs</a>
+        Runs entirely on this laptop · no paid APIs · API docs at <a className="underline" href="/docs">/docs</a> ·
+        phone view at <a className="underline" href="/m">/m</a> · build {__BUILD_ID__}
       </footer>
     </div>
   )

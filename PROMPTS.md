@@ -189,7 +189,8 @@ Read CLAUDE.md (especially "Phone") and PROGRESS.md. Do phase P6 only.
    `adb reverse tcp:8000 tcp:8000` and http://localhost:8000/m on the phone. Over the hotspot (LAN IP) localStorage
    still works but reloads need the laptop.
 3. If the S24 is connected (`adb devices`), run adb reverse, open the URL with
-   `adb shell am start -a android.intent.action.VIEW -d http://localhost:8000/m`, and save a screenshot with
+   `adb shell am start -n com.android.chrome/com.google.android.apps.chrome.Main -d http://localhost:8000/m` (Chrome, not
+   the S24 default Samsung Internet), and save a screenshot with
    `adb exec-out screencap -p > evidence/phone.png`. Then tell me to unplug the cable and reload, and confirm with me
    that it still works.
 4. Speed and polish: warm-up at startup, spinners with timings on long jobs, empty states, plain-English errors, no

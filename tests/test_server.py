@@ -122,6 +122,27 @@ def test_unknown_api_paths_are_404_and_other_paths_serve_the_ui(db, fake):
         assert c.get("/docs").status_code == 200  # OpenAPI docs are not swallowed by the UI route
 
 
+def test_ui_cache_headers_let_a_new_build_replace_the_old_one(db, fake, tmp_path, monkeypatch):
+    """P6: the page, service worker and manifest are always revalidated (so a rebuild is picked up on the next
+    load); hashed files in assets/ are cached forever; /m gets index.html with no-cache too."""
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    for name, text in {"index.html": "<html></html>", "sw.js": "//sw", "manifest.webmanifest": "{}",
+                       "assets/index-abc123.js": "//js", "assets/noto-sans-x.woff2": "font"}.items():
+        (dist / name).write_text(text, encoding="utf-8")
+    monkeypatch.setattr(server, "DIST", dist)
+    with start(db, fake) as c:
+        for path in ("/", "/m", "/index.html", "/sw.js", "/manifest.webmanifest"):
+            r = c.get(path)
+            assert r.status_code == 200 and r.headers["cache-control"] == "no-cache", path
+        assert c.get("/m").text == "<html></html>"
+        assert c.get("/sw.js").headers["content-type"].startswith("text/javascript")
+        assert c.get("/manifest.webmanifest").headers["content-type"].startswith("application/manifest+json")
+        for path in ("/assets/index-abc123.js", "/assets/noto-sans-x.woff2"):
+            assert "immutable" in c.get(path).headers["cache-control"], path
+        assert c.get("/assets/noto-sans-x.woff2").headers["content-type"] == "font/woff2"
+
+
 def test_api_docs_load_nothing_from_the_internet(db, fake):
     """FastAPI's default /docs page loads Swagger UI from a CDN; ours must work with the network cable pulled."""
     with start(db, fake) as c:

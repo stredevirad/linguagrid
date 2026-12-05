@@ -184,8 +184,8 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
-  const init: RequestInit = { method }
+async function request<T>(method: string, url: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  const init: RequestInit = { method, signal }
   if (body instanceof FormData) init.body = body
   else if (body !== undefined) {
     init.body = JSON.stringify(body)
@@ -251,6 +251,16 @@ export const api = {
     ),
   renderTemplate: (id: number, lang: Lang, values: Record<string, unknown>, arabic_digits = false) =>
     request<RenderResult>('POST', `/api/templates/${id}/render`, { lang, values, arabic_digits }),
+
+  // Phone view (/m): the same calls with a time limit, so a dropped hotspot link fails fast instead of hanging.
+  phone: {
+    getBundle: (lang: Lang, signal: AbortSignal, name = 'field_app') =>
+      request<Record<string, unknown>>('GET', `/api/bundles/${lang}?name=${encodeURIComponent(name)}`, undefined, signal),
+    listTemplates: (signal: AbortSignal) => request<Template[]>('GET', '/api/templates', undefined, signal),
+    /** Render with the template's own example values (no `values` sent); no model call on the server. */
+    renderExample: (id: number, lang: Lang, signal: AbortSignal) =>
+      request<RenderResult>('POST', `/api/templates/${id}/render`, { lang }, signal),
+  },
 
   glossary: () => request<{ version: string; rules: GlossaryRule[] }>('GET', '/api/glossary'),
   addRule: (rule: Omit<GlossaryRule, 'id'>) =>

@@ -1,0 +1,23 @@
+Network blocked in this process. Working on a copy of the database: C:\Users\LENOVO\AppData\Local\Temp\linguagrid-offline-c2fkw3j_\linguagrid.db
+
+check                                                          result  time    detail
+-------------------------------------------------------------------------------------------------------------------------
+network guard self-test (example.com refused)                  PASS      0.0s  lookup + connect both refused
+server start: load + warm up NLLB, open TM/bundles/templates   PASS      1.2s  
+GET /api/health                                                PASS      0.0s  NLLB-200 distilled 600M · int8 · CTranslate2 (CPU) · glossary e2534729af
+translate, mode=raw (en -> 5 languages)                        PASS      5.6s  ml: ഹലോ, സോളി യില് ഡ് നിങ്ങളുടെ സുങ് റോവ് ഇൻവെര് റ്ററിലെ ഒരു തകര
+translate, mode=no_glossary (en -> 5 languages)                PASS      6.1s  ml: ഹലോ {{customer}}, സോളിഇൽ ഡ് നിങ്ങളുടെ സുന് ഗ്രോ ഇൻവെർറ്ററിലെ
+translate, mode=full (en -> 5 languages)                       PASS      4.6s  ml: നമസ്കാരം {{customer}}, നിങ്ങളുടെ Sungrow ഇൻവെർട്ടറിൽ SolYiel
+translate full + confidence (back-translation, chrF)           PASS      1.4s  confidence [100, 80, 33, 65]
+app JSON: field_app sync (sw forced to re-translate)           PASS      3.2s  sw translated 19 keys; ml reused 19
+chat replay with auto-detect (script + fastText/stop-words)    PASS      6.8s  owner languages detected: ['ml', 'ml', 'hi', 'sw']
+template render: 3 templates x ml/ar/hi, no model call         PASS      0.1s  9 renders, 0 model calls
+document: HTML (maintenance quote) -> ml, ar                   PASS      0.2s  ml 1055 B, ar 829 B
+document: Word (sample_report.docx) -> ml, ar                  PASS      4.6s  ml 38111 B, ar 37916 B
+GET /docs works offline (local Swagger UI)                     PASS      0.1s  no http(s) URL in the page
+GET / and /m serve the built web UI                            PASS      0.1s  index.html + sw.js
+web/dist: no external http(s) asset/CDN URL                    PASS      0.3s  allowed (never fetched): http://www.w3.org/*  (XML namespace name (SVG, XLink, MathML, xml:) - an identifier, never fetched) | https://bit.ly/wb-precache  (Workbox error-message text inside the service worker, never fetched) | https://react.dev/errors/  (React's production error text (console message link), never fetched)
+web/dist: every .woff2 font is in the service-worker precache  PASS      0.0s  44/44 .woff2 precached
+-------------------------------------------------------------------------------------------------------------------------
+Blocked network attempts: 0
+16/16 passed - OFFLINE OK

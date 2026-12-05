@@ -488,6 +488,26 @@ def put_tm(edit: TmEdit, eng: Engine = Depends(get_engine)) -> dict:
 
 
 # ---- the app -----------------------------------------------------------------------------------------------------
+# Files that must never come from a stale browser cache: the page itself, the service worker and the manifest.
+# After `npm run build` the browser then always sees the new service worker, which swaps in the new build.
+ALWAYS_REVALIDATE = {"index.html", "sw.js", "manifest.webmanifest"}
+
+
+def _cache_headers(file: Path) -> dict[str, str]:
+    """no-cache for the page / service worker / manifest; hashed files in assets/ never change, so cache forever."""
+    if file.name in ALWAYS_REVALIDATE or file.name.startswith("workbox-"):
+        return {"Cache-Control": "no-cache"}
+    if file.parent.name == "assets":
+        return {"Cache-Control": "public, max-age=31536000, immutable"}
+    return {}
+
+
+def _media_type(file: Path) -> str | None:
+    """Content types Windows' registry may not know (None = let Starlette guess from the extension)."""
+    return {".webmanifest": "application/manifest+json", ".js": "text/javascript", ".woff2": "font/woff2"}.get(
+        file.suffix)
+
+
 def _load_backend():
     """The shared NLLB model, loaded and warmed up; None if the model files are missing."""
     try:
@@ -556,9 +576,9 @@ def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | 
         if not (DIST / "index.html").exists():
             raise HTTPException(status_code=503, detail="Web UI not built yet: run `npm run build` in web/")
         candidate = (DIST / path).resolve()
-        if path and candidate.is_file() and candidate.is_relative_to(DIST.resolve()):
-            return FileResponse(candidate)
-        return FileResponse(DIST / "index.html")
+        if not (path and candidate.is_file() and candidate.is_relative_to(DIST.resolve())):
+            candidate = DIST / "index.html"
+        return FileResponse(candidate, media_type=_media_type(candidate), headers=_cache_headers(candidate))
 
     return app
 

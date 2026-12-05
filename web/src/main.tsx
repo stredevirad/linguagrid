@@ -15,9 +15,18 @@ import '@fontsource/noto-sans-arabic/700.css'
 
 import './index.css'
 import App from './App.tsx'
+import PhoneApp from './phone/PhoneApp.tsx'
+import ErrorBoundary from './components/ErrorBoundary.tsx'
+import { startPwa } from './lib/pwa'
+
+// The service worker: offline reload + automatic switch to a new build (see lib/pwa.ts).
+startPwa()
+
+// /m is the phone view; every other path is the desktop UI (tabs live in the URL hash).
+const isPhone = /^\/m\/?$/.test(window.location.pathname)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>{isPhone ? <PhoneApp /> : <App />}</ErrorBoundary>
   </StrictMode>,
 )
