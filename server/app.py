@@ -31,7 +31,9 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from engine import glossary as glossary_mod
@@ -44,6 +46,7 @@ from engine.tm import DEFAULT_DB, TranslationMemory
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "web" / "dist"
+SWAGGER = Path(__file__).resolve().parent / "static" / "swagger"  # Swagger UI 5.36.0, served locally
 
 Lang = Literal["en", "hi", "ml", "ta", "ar", "sw"]
 SourceLang = Literal["auto", "en", "hi", "ml", "ta", "ar", "sw"]
@@ -511,7 +514,9 @@ def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | 
     # FastAPI 0.165 has built-in OpenTelemetry hooks. Only the no-op opentelemetry-api package is installed (no SDK,
     # no exporter), so nothing could be sent anyway; switching it off explicitly means an environment variable such
     # as FASTAPI_OTEL_AUTO_CONFIGURE=true can never make the server try to export over the network.
-    app = FastAPI(title="LinguaGrid", version="0.5.0", lifespan=lifespan,
+    # docs_url/redoc_url=None: FastAPI's own /docs and /redoc pages load their JS, CSS and fonts from CDNs, which
+    # fails with the network cable pulled. /docs below uses the copy in server/static/swagger instead.
+    app = FastAPI(title="LinguaGrid", version="0.5.0", lifespan=lifespan, docs_url=None, redoc_url=None,
                   telemetry={"auto_configure": False, "tracing": False, "metrics": False, "logs": False,
                              "operation_spans": False},
                   description="Offline translation & localization engine: English, Hindi, Malayalam, Tamil, "
@@ -532,6 +537,15 @@ def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | 
         return JSONResponse({"detail": str(e)}, status_code=400)
 
     app.include_router(api)
+    app.mount("/static/swagger", StaticFiles(directory=SWAGGER), name="swagger")
+
+    @app.get("/docs", include_in_schema=False)
+    def docs() -> HTMLResponse:
+        """Interactive API docs, fully offline: local Swagger UI files, no favicon, no online validator badge."""
+        return get_swagger_ui_html(openapi_url=app.openapi_url, title="LinguaGrid API",
+                                   swagger_js_url="/static/swagger/swagger-ui-bundle.js",
+                                   swagger_css_url="/static/swagger/swagger-ui.css", swagger_favicon_url="data:,",
+                                   swagger_ui_parameters={"validatorUrl": None})
 
     # Registered LAST: it matches every path, so any route added after it would never be reached.
     @app.get("/{path:path}", include_in_schema=False)

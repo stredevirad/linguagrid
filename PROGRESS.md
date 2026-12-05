@@ -309,14 +309,14 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   often each token appears on both sides (`</md-b>` legitimately appears twice in one sentence).
   test_real_html_and_markdown now compares tags and placeholders as sets: the ml quote seed rightly puts
   <i>{{site_name}}</i> before <b>{{service_type}}</b> (validation only requires tags to nest, never their order).
-- P5a (2026-12-05): server/app.py = the API of CLAUDE.md on top of the engine; tests/test_server.py (31 tests, 1 slow).
+- P5a (2026-12-05): server/app.py = the API of CLAUDE.md on top of the engine; tests/test_server.py (32 tests, 1 slow).
   - **Seed import is insert-only and never overwrites a UI edit.** `TranslationMemory.import_csv` now calls
     `insert_human` (`INSERT ... ON CONFLICT DO NOTHING`); PUT /api/tm and inline edits still upsert (`put_human`).
     The server imports data/seed_tm.csv at every start, so this matters: tested by editing a seeded sentence via
     PUT /api/tm, restarting the app on the same database, and getting the edit back. **Consequence: changing an
     EXISTING row of data/seed_tm.csv no longer reaches a database that already has that sentence** - correct it in
-    the UI / PUT /api/tm instead (or delete data/linguagrid.db to rebuild everything from scratch). New rows are
-    still added at the next start.
+    the UI / PUT /api/tm instead. New rows are still added at the next start. (Do NOT delete data/linguagrid.db
+    for this: it also holds the localized bundles, template versions, machine TM and every UI edit.)
   - **PUT /api/tm also stores a human PATTERN entry when the source has protected tokens.** `bundles.remember_human`
     (used by PUT /api/tm and PUT /api/bundles/{lang}) stores: exact for the whole text; exact per sentence when both
     sides have the same number of sentences (as before); and now a human pattern per such sentence: the source is
@@ -340,6 +340,11 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
     offline: true. FastAPI 0.165 has built-in OpenTelemetry hooks: only the no-op opentelemetry-api is installed (no
     SDK/exporter), and the app switches telemetry off explicitly (`auto_configure: False`, so the env var
     FASTAPI_OTEL_AUTO_CONFIGURE cannot turn on an exporter). P6's offline proof should still check this.
+  - **/docs works offline.** FastAPI's default /docs and /redoc pages load Swagger UI / ReDoc / Google Fonts from
+    CDNs (measured: cdn.jsdelivr.net, fonts.googleapis.com, fastapi.tiangolo.com favicon), i.e. blank with the cable
+    pulled. Now: Swagger UI 5.36.0 (Apache-2.0, `npm pack`, integrity-checked) is committed in server/static/swagger/
+    and served at /static/swagger/; /docs uses it with no favicon and `validatorUrl: null` (no badge from
+    validator.swagger.io). /redoc is off. Tested: the /docs HTML contains no http(s):// URL.
   - Design: `create_app(backend=None, db_path=data/linguagrid.db, seed_csv=None)`; `app = create_app()` for uvicorn.
     The app keeps its own Engine (backend, TM, bundle store, template store, document jobs) and passes tm/backend
     into every adapter, so nothing falls back to another database (a test fails if the shared TM is touched).
@@ -402,7 +407,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing (P5a): 216 passed - `pytest` ~2 min; 182 fast tests `-m "not slow"` (~16 s).
+- Tests passing (P5a): 217 passed - `pytest` ~1.5 min; 183 fast tests `-m "not slow"` (~16 s).
 - Tests passing (P4): 184 passed, 0 xfail — `pytest` ~2 min; 151 fast tests without the model: `-m "not slow"` (~6 s).
   P4: rendering the weekly report in all 6 languages takes < 0.1 s after one localize (real model: ~40 s for the
   five languages on an empty TM; the quote and the form ~8 s each).
@@ -420,7 +425,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | string IDs ar/sw only, ta கம்பி->ஸ்ட்ரிங், +ar 6 / sw 5 seeds; ml [1]-[2] restored; 105 tests pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | formats + bundles; ⁇/quote/symbol/unit fixes; DC/AC dnt; 144 tests pass; next P4 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | review fixes: Word run grouping, bCs/iCs twins, unbalanced-tag split, whole-text human lookup; 149 pass |
-| 2026-12-05 | Claude Code (Opus 5.5) | P5a | API + 31 TestClient tests; insert-only seed; human pattern entries; 216 pass; next P5b |
+| 2026-12-05 | Claude Code (Opus 5.5) | P5a | API + 32 TestClient tests; insert-only seed; human pattern entries; offline /docs; 217 pass; next P5b |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review 2: 10 ml seeds, noun-only quote rules, solar system rule; 184 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review: 5 ml seeds, glossary quote -> price quotation; 183 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | ml review round 2 (24 seed rows, ZWNJ rule, TM key + post-fix version); templates + locale_fmt; 182 pass; next P5a |

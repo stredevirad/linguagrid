@@ -122,6 +122,17 @@ def test_unknown_api_paths_are_404_and_other_paths_serve_the_ui(db, fake):
         assert c.get("/docs").status_code == 200  # OpenAPI docs are not swallowed by the UI route
 
 
+def test_api_docs_load_nothing_from_the_internet(db, fake):
+    """FastAPI's default /docs page loads Swagger UI from a CDN; ours must work with the network cable pulled."""
+    with start(db, fake) as c:
+        page = c.get("/docs").text
+        assert re.findall(r"https?://", page) == [], "the /docs page refers to an online URL"
+        assert '"validatorUrl": null' in page  # no badge image from validator.swagger.io
+        for asset in ("/static/swagger/swagger-ui-bundle.js", "/static/swagger/swagger-ui.css"):
+            assert asset in page and c.get(asset).status_code == 200
+        assert c.get("/openapi.json").json()["info"]["title"] == "LinguaGrid"
+
+
 # ---- translate -----------------------------------------------------------------------------------------------------
 def test_raw_vs_no_glossary_vs_full_on_the_customer_sentence(db, fake):
     with start(db, fake) as c:
