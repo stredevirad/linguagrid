@@ -139,3 +139,26 @@ def restore(canonical_text: str, tokens: list[str]) -> str:
 def split_around_markers(masked_text: str) -> list[str]:
     """'Call [0] if it shows [1].' -> ['Call ', '[0]', ' if it shows ', '[1]', '.'] (odd items are markers)."""
     return re.split(r"(\[\d+\])", masked_text)
+
+
+def mask_like(translation: str, tokens: list[str]) -> str | None:
+    """Mask a person's translation with the SAME markers as its source: tokens[N] -> "[N]".
+
+    Used to turn a human correction into a pattern (translation memory pattern tier):
+    source "Generated [0] today." + translation "आज 412.5 kWh उत्पन्न हुआ।" -> "आज [0] उत्पन्न हुआ।".
+    Returns None when it cannot be done safely: no tokens, a token that is repeated in the source (which "</b>" is
+    which?), or a token that is missing from / repeated in the translation. Longest token first, one pass, so
+    "412.5" can never match inside "412.5 kWh".
+    """
+    if not tokens or len(set(tokens)) != len(tokens):
+        return None
+    index = {tok: n for n, tok in enumerate(tokens)}
+    found: Counter = Counter()
+
+    def to_marker(m: re.Match) -> str:
+        found[m.group(0)] += 1
+        return f"[{index[m.group(0)]}]"
+
+    pattern = re.compile("|".join(re.escape(t) for t in sorted(tokens, key=len, reverse=True)))
+    masked = pattern.sub(to_marker, translation)
+    return masked if all(found[t] == 1 for t in tokens) else None

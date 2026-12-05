@@ -175,16 +175,54 @@ class BundleStore:
         return self.get(bundle_name, lang)
 
 
-def remember_human(tm: TranslationMemory, src: str, tgt: str, source_text: str, target_text: str) -> None:
-    """Store a person's translation of a whole string, and of each sentence when both sides have the same number
-    of sentences (the pipeline looks sentences up one by one)."""
+def remember_human(tm: TranslationMemory, src: str, tgt: str, source_text: str, target_text: str,
+                   glossary=None) -> dict:
+    """Store a person's translation (PUT /api/tm and inline edits in the App UI grid). Three kinds of entry:
+
+    1. exact, for the whole string (always);
+    2. exact, for each sentence, when both sides have the same number of sentences (the pipeline looks sentences
+       up one by one);
+    3. pattern, for each such sentence that has protected tokens: "Generated 412.5 kWh today." also teaches
+       "Generated [0] today.", so "Generated 518.2 kWh today." gets the person's wording with 518.2 and no model
+       call. The pattern key is built exactly like the pipeline builds it (glossary rewrite, then mask with the
+       glossary's do-not-translate terms). It is skipped, with a note, when a token cannot be found exactly once
+       in the translation - a wrong pattern would be worse than none.
+
+    Returns {"stored": [{tier, source_text, target_text}], "notes": [str]}.
+    """
+    from engine import protect
     from engine.formats.text import pieces
-    tm.put_human(src, tgt, source_text, target_text)
+    from engine.glossary import get_glossary
+
+    stored, notes = [], []
+
+    def put(tier: str, s: str, t: str) -> None:
+        tm.put_human(src, tgt, s, t, tier=tier)
+        stored.append({"tier": tier, "source_text": s, "target_text": t})
+
+    put("exact", source_text, target_text)
     src_parts = [p for p, translate in pieces(source_text, src) if translate]
     tgt_parts = [p for p, translate in pieces(target_text, tgt) if translate]
-    if len(src_parts) > 1 and len(src_parts) == len(tgt_parts):
-        for s, t in zip(src_parts, tgt_parts):
-            tm.put_human(src, tgt, s, t)
+    pairs = list(zip(src_parts, tgt_parts)) if src_parts and len(src_parts) == len(tgt_parts) else []
+    if not pairs and len(src_parts) > 1:
+        notes.append(f"{len(src_parts)} sentences in the source but {len(tgt_parts)} in the translation: "
+                     "stored for the whole text only")
+    if len(pairs) > 1:
+        for s, t in pairs:
+            put("exact", s, t)
+
+    gloss = glossary or get_glossary()
+    for s, t in pairs:
+        masked = protect.mask(gloss.rewrite(s, src, tgt), gloss.dnt_patterns(tgt))
+        if not masked.tokens:
+            continue
+        pattern_target = protect.mask_like(t, masked.tokens)
+        if pattern_target is None:
+            notes.append(f"no pattern for {s!r}: each of {masked.tokens} must appear exactly once in the "
+                         "translation")
+            continue
+        put("pattern", masked.text, pattern_target)
+    return {"stored": stored, "notes": notes}
 
 
 _store: BundleStore | None = None

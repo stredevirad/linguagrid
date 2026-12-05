@@ -117,12 +117,31 @@ class TranslationMemory:
                 "DO UPDATE SET target_text = excluded.target_text, updated_at = excluded.updated_at",
                 (tier, src, tgt, normalize_key(source_text), target_text, gv, origin, now, now))
 
-    def put_human(self, src: str, tgt: str, source_text: str, target_text: str) -> None:
-        """A person approved or corrected this translation (PUT /api/tm, inline edits, seed file)."""
-        self.store("exact", source_text, target_text, src, tgt, origin="human")
+    def put_human(self, src: str, tgt: str, source_text: str, target_text: str, tier: str = "exact") -> None:
+        """A person approved or corrected this translation (PUT /api/tm, inline edits). Replaces an older human
+        entry for the same source. tier="pattern" stores a masked sentence ("Generated [0] today.")."""
+        self.store(tier, source_text, target_text, src, tgt, origin="human")
+
+    def insert_human(self, src: str, tgt: str, source_text: str, target_text: str) -> bool:
+        """Add a human exact entry ONLY if there is none for this source yet (the seed file). Returns True if added.
+
+        Insert-only on purpose: the seed file is loaded every time the server starts, and it must never overwrite a
+        correction a person made later in the UI (PUT /api/tm or an inline edit of the same sentence)."""
+        now = _now()
+        with self._lock, self._connect() as con:
+            cur = con.execute(
+                "INSERT INTO tm (tier, src, tgt, source_text, target_text, glossary_version, origin, created_at, "
+                "updated_at) VALUES ('exact', ?, ?, ?, ?, '', 'human', ?, ?) "
+                "ON CONFLICT (tier, src, tgt, source_text, glossary_version, origin) DO NOTHING",
+                (src, tgt, normalize_key(source_text), target_text, now, now))
+            return cur.rowcount == 1
 
     def import_csv(self, path: Path | str) -> int:
-        """Load human translations from a CSV with columns src,tgt,source_text,target_text. Returns the count."""
+        """Load human translations from a CSV with columns src,tgt,source_text,target_text (data/seed_tm.csv).
+
+        Insert-only (see insert_human): a row whose source is already in the TM as a human entry is skipped, so
+        a UI edit always wins, and changing an EXISTING row of the CSV does not reach a database that already has
+        it (correct it in the UI, or with PUT /api/tm). Returns how many rows were added."""
         path = Path(path)
         if not path.exists():
             return 0
@@ -130,8 +149,8 @@ class TranslationMemory:
         with path.open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 if row.get("source_text") and row.get("target_text"):
-                    self.put_human(row["src"].strip(), row["tgt"].strip(), row["source_text"], row["target_text"])
-                    n += 1
+                    n += self.insert_human(row["src"].strip(), row["tgt"].strip(), row["source_text"],
+                                           row["target_text"])
         return n
 
     def search(self, q: str = "", src: str | None = None, tgt: str | None = None, limit: int = 200) -> list[dict]:

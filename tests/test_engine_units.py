@@ -333,3 +333,12 @@ def test_validate_flags_unknown_character():
 def test_curly_quotes_are_folded_for_the_model_only():
     from engine.backends.nllb_ct2 import QUOTE_FOLD
     assert "Today’s “normal” «x»".translate(QUOTE_FOLD) == "Today's \"normal\" \"x\""
+
+
+def test_mask_like_turns_a_human_translation_into_a_pattern():
+    tokens = ["412.5 kWh", "412.5"]  # longest first: "412.5" must not match inside "412.5 kWh"
+    assert protect.mask_like("आज 412.5 kWh, कल 412.5", tokens) == "आज [0], कल [1]"
+    assert protect.mask_like("आज 412.5 kWh", ["412.5 kWh", "{{x}}"]) is None      # a token is missing
+    assert protect.mask_like("{{x}} {{x}}", ["{{x}}"]) is None                     # ... or repeated
+    assert protect.mask_like("<b>a</b> <b>b</b>", ["<b>", "</b>", "<b>", "</b>"]) is None  # which <b> is which?
+    assert protect.mask_like("no tokens", []) is None

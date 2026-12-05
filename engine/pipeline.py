@@ -72,10 +72,14 @@ class Attempt:
 
 
 def finish(source: str, masked: protect.Masked, output: str, style: str, rung: str, src: str, tgt: str,
-           glossary: Glossary | None) -> Attempt:
+           glossary: Glossary | None, as_written: bool = False) -> Attempt:
     """Step 5 + 6 for one model output: read markers back, fix quirks, apply glossary replace rules (while the
-    tokens are still hidden, so a rule can never change one), restore tokens, validate."""
+    tokens are still hidden, so a rule can never change one), restore tokens, validate.
+    as_written=True (a human pattern from the TM) skips the quirk fixes: only restore and validate."""
     canonical, counts = protect.canonicalize(output, style)
+    if as_written:
+        text = protect.restore(canonical, masked.tokens)
+        return Attempt(rung, canonical, text, validate.validate(source, text, counts, masked.tokens))
     canonical = postfix.fix_tag_spacing(masked.text, canonical, masked.tokens)
     canonical = postfix.fix_colons(masked.text, canonical)
     if tgt == "hi":
@@ -227,7 +231,9 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
         for text in todo:
             m = maskeds[text]
             if m.tokens and (hit := tm.lookup_pattern(m.text, src, tgt, version)):
-                a = finish(text, m, hit.target_text, "bracket", "memory_pattern", src, tgt, gloss)
+                # a person's pattern is used as written (like a human exact entry): no post-fix, no replace rules
+                a = finish(text, m, hit.target_text, "bracket", "memory_pattern", src, tgt,
+                           None if hit.origin == "human" else gloss, as_written=hit.origin == "human")
                 if not a.issues:
                     done[text] = _segment_result(text, a.text, from_memory=True, tokens=m.tokens,
                                                  rung="memory_pattern", memory_origin=hit.origin)

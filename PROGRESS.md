@@ -11,7 +11,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P2 Glossary + confidence + seed TM; compare script (raw vs no_glossary vs full); 10-min native review of ml/hi/ta
 - [x] P3 Formats: i18n JSON (+ incremental sync, bundles saved to SQLite), chat, HTML/Markdown, DOCX + tests
 - [x] P4 Templates + locale formatting (Babel)
-- [ ] P5a API exactly as in CLAUDE.md + TestClient tests
+- [x] P5a API exactly as in CLAUDE.md + TestClient tests
 - [ ] P5b Web UI: 6 tabs incl. Compare switch, inline edit -> PUT /api/tm
 - [ ] P6 Offline proof script, phone view /m as PWA with localStorage cache, hotspot + adb reverse demo, polish
 - [ ] P7 (stretch) Expo React Native app using /api/bundles/{lang}
@@ -21,6 +21,10 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Start: `run.bat` (PowerShell/cmd) or `./run.sh` (Git Bash). Serves UI + API on http://0.0.0.0:8000 and prints the
   LAN URLs. Builds web/dist first if it is missing. API docs: http://localhost:8000/docs
 - Rebuild the UI after changes: `cd web; npm run build`
+- API (P5a): everything is listed with examples at http://localhost:8000/docs. Quick checks from Git Bash:
+  `curl -s localhost:8000/api/health` (offline: true, model_calls) ·
+  `curl -s localhost:8000/api/bundles/ml` · `curl -s -X POST localhost:8000/api/templates/2/render
+  -H "content-type: application/json" -d '{"lang":"ml"}'`. API tests: `.venv\Scripts\python -m pytest tests/test_server.py`.
 - Raw model smoke test: `.venv\Scripts\python scripts\smoke_translate.py "text"` (`--bench` compares thread counts)
 - Tests: `.venv\Scripts\python -m pytest` (all, ~35 s incl. the real model) or `-m "not slow"` (no model, ~1 s).
 - Pipeline measurement: `.venv\Scripts\python scripts\measure_p1.py` (writes evidence/p1_pipeline_measure.txt).
@@ -29,7 +33,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Glossary: edit data/glossary.csv (rules in engine/glossary.py docstring). Human translations: data/seed_tm.csv
   (`src,tgt,source_text,target_text`, one sentence per row), loaded the first time the shared TM is used.
 - Use the engine from Python: `from engine.pipeline import localize_batch`;
-  `localize_batch(["Hello {{customer}}"], "en", "ml", mode="full")` (one text = one segment). For anything longer
+  `localize_batch(["Hello {{customer}}"], "en", "ml", mode="full")` (one text = one segment).
+  A test or script that needs the API without the model: `server.app.create_app(backend=FakeBackend(), db_path=tmp)`. For anything longer
   than one sentence use the P3 adapters (they split into sentences first):
   `engine.formats.text.localize_text(text, "auto", ["ml"])`, `i18n_json.localize_json(data, "en", ["ml"])`,
   `chat.localize_chat(messages)` / `chat.translate_message(msg, "auto", "en")`,
@@ -117,9 +122,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - A paragraph sent as ONE segment can lose a sentence (ml chat message 1 lost "What is the problem?"). Always split
   with engine/segment.py first; P3's formats must do this.
 - Human corrections only reach the EXACT tier: nothing writes a human PATTERN entry yet, so a human edit of
-  "Generated 412.5 kWh today" does not apply to "Generated 518.2 kWh today" (the machine pattern answers). P5a:
-  PUT /api/tm and inline edits should also store a human pattern entry when the masked source has tokens (target
-  masked with the same tokens, in canonical [N] form). `TranslationMemory.lookup` already prefers human entries.
+  "Generated 412.5 kWh today" does not apply to "Generated 518.2 kWh today" (the machine pattern answers).
+  **Fixed in P5a** (PUT /api/tm and inline edits now also store a human pattern entry; see P5a below).
 - P2 (2026-12-05):
   - engine/glossary.py loads data/glossary.csv (copied from the repo root by engine/paths.py if missing):
     dnt (step 3), rewrite (step 2, English sources only, longest first, ONE pass, never inside protected tokens,
@@ -170,8 +174,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   transliterate "string 3" (स्ट्रिंग 3, ஸ்ட்ரிங் 3); ar/sw machine output keeps Latin "string 3".
 - **For P5a (decided by the user): seed import must only INSERT rows that do not exist yet and never overwrite a UI
   edit.** Today `TranslationMemory.import_csv` -> `put_human` -> `store` upserts (ON CONFLICT DO UPDATE), so every
-  time the shared TM is created a seed line overwrites a later UI edit of the same sentence. Fix in P5a: an
-  insert-only path for the seed (e.g. `INSERT ... ON CONFLICT DO NOTHING`) while PUT /api/tm keeps upserting.
+  time the shared TM is created a seed line overwrites a later UI edit of the same sentence. **Done in P5a**
+  (`TranslationMemory.insert_human`, see P5a below).
 - data/glossary.csv and data/seed_tm.csv are the live copies; the repo-root files are only the starter kit and are
   now out of date (do not edit them).
 - P3 (2026-12-05): engine/formats/ + engine/bundles.py. 44 new tests (40 in tests/test_formats.py, 4 in
@@ -305,7 +309,74 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   often each token appears on both sides (`</md-b>` legitimately appears twice in one sentence).
   test_real_html_and_markdown now compares tags and placeholders as sets: the ml quote seed rightly puts
   <i>{{site_name}}</i> before <b>{{service_type}}</b> (validation only requires tags to nest, never their order).
-- Next: P5a API.
+- P5a (2026-12-05): server/app.py = the API of CLAUDE.md on top of the engine; tests/test_server.py (31 tests, 1 slow).
+  - **Seed import is insert-only and never overwrites a UI edit.** `TranslationMemory.import_csv` now calls
+    `insert_human` (`INSERT ... ON CONFLICT DO NOTHING`); PUT /api/tm and inline edits still upsert (`put_human`).
+    The server imports data/seed_tm.csv at every start, so this matters: tested by editing a seeded sentence via
+    PUT /api/tm, restarting the app on the same database, and getting the edit back. **Consequence: changing an
+    EXISTING row of data/seed_tm.csv no longer reaches a database that already has that sentence** - correct it in
+    the UI / PUT /api/tm instead (or delete data/linguagrid.db to rebuild everything from scratch). New rows are
+    still added at the next start.
+  - **PUT /api/tm also stores a human PATTERN entry when the source has protected tokens.** `bundles.remember_human`
+    (used by PUT /api/tm and PUT /api/bundles/{lang}) stores: exact for the whole text; exact per sentence when both
+    sides have the same number of sentences (as before); and now a human pattern per such sentence: the source is
+    masked exactly like the pipeline does (glossary rewrite + DNT terms) and the translation with the same tokens
+    (`protect.mask_like`, longest token first). "Generated 412.5 kWh today." -> human pattern "Generated [0]
+    today." -> "Generated 518.2 kWh today." comes back in the person's wording with no model call (tested; also for
+    an inline edit of `dashboard.last_sync` "Last updated {{time}}"). Skipped, with a note in the response, when a
+    token is missing from the translation, appears twice, or is repeated in the source (two `<b>`). A human pattern
+    hit is used AS WRITTEN (no post-fix, no replace rules - same as a human exact entry); it is still validated.
+    Seed rows do NOT get pattern entries (insert-only exact rows, unchanged behaviour).
+  - **Startup never runs NLLB over content.** The lifespan loads + warms the model (warm-up not counted), opens the
+    TM (insert-only seed), the bundle store and the template store (insert-only sample templates), reads the
+    glossary. Localized bundles and templates are served from SQLite as saved. /api/health has `model_calls` /
+    `model_sentences` (translate_batch calls since startup) to show it. Checked on the real server with the live
+    data/linguagrid.db: after GET /api/bundles, GET /api/bundles/ml, GET /api/templates and render of all three
+    templates in ml/ar/hi, model_calls was still 0 (₹1,25,000 in ml/hi; ar "‏125,000 ₹", dir=rtl). Also tested with a
+    counting fake model on a restarted app (bundles + template render + template versions: 0 calls).
+  - **CORS + health:** `allow_origin_regex` = localhost / 127.0.0.1 / [::1] / 10.x / 172.16-31.x / 192.168.x on any
+    port, no credentials. Real server: preflight from http://192.168.43.10:8000 -> 200 with allow-origin; from
+    https://example.com -> 400 with no allow-origin; GET /api/health over the LAN IP (192.168.1.7) -> 200,
+    offline: true. FastAPI 0.165 has built-in OpenTelemetry hooks: only the no-op opentelemetry-api is installed (no
+    SDK/exporter), and the app switches telemetry off explicitly (`auto_configure: False`, so the env var
+    FASTAPI_OTEL_AUTO_CONFIGURE cannot turn on an exporter). P6's offline proof should still check this.
+  - Design: `create_app(backend=None, db_path=data/linguagrid.db, seed_csv=None)`; `app = create_app()` for uvicorn.
+    The app keeps its own Engine (backend, TM, bundle store, template store, document jobs) and passes tm/backend
+    into every adapter, so nothing falls back to another database (a test fails if the shared TM is touched).
+    Translation endpoints are plain `def` (FastAPI's thread pool); the backend's lock serialises model calls.
+    No model files -> model_loaded false, translation endpoints 503, everything else works.
+  - Response shapes (for P5b): segments use **`target`** (CLAUDE.md) instead of the engine's `text`, and keep
+    needs_review / rung / protected_tokens / memory_origin. POST /api/translate -> {source, mode, targets: {lang:
+    {text, segments, summary}}}. POST /api/localize/json -> {bundle_name, source, targets: {lang: {json,
+    translated_keys, reused_keys, issues, summary, segments: {key: [...]}}}}. GET /api/bundles/{lang} -> the bundle
+    JSON itself. PUT /api/bundles/{lang} -> {bundle_name, lang, key, value, json, updated_at}. POST
+    /api/chat/translate {message, from, to} -> {detected, detection, text, issues, segments}. Errors: 400 bad value
+    (unknown language, invalid glossary rule/regex, bad template), 404 unknown template / bundle / key / job / rule,
+    409 render of a language that was never localized, 422 request shape (pydantic), 503 no model.
+  - Documents: POST /api/documents (multipart file + targets as "ml,ar" or repeated fields, optional source, default
+    en, "auto" allowed) -> {job_id}; .docx / .html / .htm / .md / .markdown, max 20 MB. GET /api/documents/{job_id}
+    -> {status queued|running|done|error, source_preview, results: {lang: {status, summary, preview,
+    download_url}}}. **Extra route not spelled out in CLAUDE.md:** `GET /api/documents/{job_id}/{lang}` = the
+    download URL (filename `<stem>.<lang>.<ext>`). Jobs run as background tasks, in memory (last 50 kept; lost on
+    restart).
+  - Templates: GET /api/templates (list) · GET /api/templates/{id} (+ `versions`: every stored translation, for the
+    phone view to cache) · POST (201) · PUT (partial) · DELETE · POST {id}/localize {targets?} · POST {id}/render
+    {lang, values?, arabic_digits?} -> {lang, locale, dir, kind, body, missing, body_encoding}. docx bodies travel
+    as base64 both ways. New engine class `TemplateNotFoundError` (404).
+  - Glossary: GET -> {version, rules: [{id, rule, source_term, replacement, languages, match, condition, note}]};
+    POST / PUT /api/glossary/{id} / DELETE /api/glossary/{id} return the same. id = row number in
+    data/glossary.csv. Every rule is checked (parse_rule + all rewrites compiled together) before the file is
+    written (LF line endings) and reloaded; the version hash changes, so stale machine TM is not reused. The first
+    save re-quotes 3 notes (csv module) - harmless. Tests work on a COPY of the glossary (and check the live file is
+    unchanged).
+  - TM: GET /api/tm?q=&src=&tgt=&limit= -> {entries, total}; PUT /api/tm {src, tgt, source_text, target_text} ->
+    {stored: [{tier, source_text, target_text}], notes}.
+  - /api/health also returns `engine` (model name for the header) and `language_info` (code, name, native, rtl).
+  - For P5b: "Load sample" can import sample_content/*.json|md|html straight into the Vite bundle (no sample
+    endpoint was added - CLAUDE.md's list is exact). The chat replay can call POST /api/chat/translate per message
+    (engine/formats/chat.py's localize_chat logic for who-answers-in-which-language would then live in the UI) -
+    or P5b may add a replay endpoint if that is simpler.
+- Next: P5b web UI.
 
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
@@ -331,7 +402,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing: 184 passed, 0 xfail — `pytest` ~2 min; 151 fast tests without the model: `-m "not slow"` (~6 s).
+- Tests passing (P5a): 216 passed - `pytest` ~2 min; 182 fast tests `-m "not slow"` (~16 s).
+- Tests passing (P4): 184 passed, 0 xfail — `pytest` ~2 min; 151 fast tests without the model: `-m "not slow"` (~6 s).
   P4: rendering the weekly report in all 6 languages takes < 0.1 s after one localize (real model: ~40 s for the
   five languages on an empty TM; the quote and the form ~8 s each).
   The P3 real-model tests (tests/test_formats.py, slow) take ~60 s: field_app in 5 languages + resync, chat
@@ -348,6 +420,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | string IDs ar/sw only, ta கம்பி->ஸ்ட்ரிங், +ar 6 / sw 5 seeds; ml [1]-[2] restored; 105 tests pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | formats + bundles; ⁇/quote/symbol/unit fixes; DC/AC dnt; 144 tests pass; next P4 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | review fixes: Word run grouping, bCs/iCs twins, unbalanced-tag split, whole-text human lookup; 149 pass |
+| 2026-12-05 | Claude Code (Opus 5.5) | P5a | API + 31 TestClient tests; insert-only seed; human pattern entries; 216 pass; next P5b |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review 2: 10 ml seeds, noun-only quote rules, solar system rule; 184 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review: 5 ml seeds, glossary quote -> price quotation; 183 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | ml review round 2 (24 seed rows, ZWNJ rule, TM key + post-fix version); templates + locale_fmt; 182 pass; next P5a |

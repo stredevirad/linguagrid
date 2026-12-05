@@ -73,6 +73,10 @@ class NotLocalizedError(TemplateError):
     """render() was asked for a language this template has no translation for yet."""
 
 
+class TemplateNotFoundError(TemplateError):
+    """There is no template with this id (P5a: 404)."""
+
+
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -174,7 +178,7 @@ class TemplateStore:
         with self._connect() as con:
             row = con.execute("SELECT * FROM templates WHERE id=?", (template_id,)).fetchone()
             if row is None:
-                raise TemplateError(f"no template with id {template_id}")
+                raise TemplateNotFoundError(f"no template with id {template_id}")
             return self._row_to_template(con, row)
 
     def get_by_name(self, name: str) -> Template | None:

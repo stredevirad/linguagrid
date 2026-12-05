@@ -201,3 +201,72 @@ def reload_glossary() -> Glossary:
     with _lock:
         _glossary = Glossary.from_csv(default_path())
         return _glossary
+
+
+# ---- editing the rules (GET/POST/PUT/DELETE /api/glossary) -------------------------------------------------------
+COLUMNS = ["rule", "source_term", "replacement", "languages", "match", "condition", "note"]
+
+
+def read_rows() -> list[dict]:
+    """Every row of data/glossary.csv as {column: text}, in file order. A rule's id is its position in this list."""
+    with default_path().open(encoding="utf-8-sig", newline="") as f:
+        return [{c: (row.get(c) or "") for c in COLUMNS} for row in csv.DictReader(f)]
+
+
+def clean_row(row: dict) -> dict:
+    """Keep only the known columns, trimmed; raise ValueError (with a readable message) if the rule is invalid."""
+    out = {c: str(row.get(c) or "").strip() for c in COLUMNS}
+    out["rule"], out["match"] = out["rule"].lower(), (out["match"] or "word").lower()
+    out["languages"] = out["languages"] or "all"
+    try:
+        parse_rule(out)
+    except re.error as e:
+        raise ValueError(f"glossary: bad regular expression {out['source_term']!r}: {e}") from None
+    return out
+
+
+def write_rows(rows: list[dict]) -> Glossary:
+    """Check every rule, save data/glossary.csv and reload it. Nothing is written if any rule is invalid.
+
+    The file gets a new version hash, so machine translations made with the old rules are not reused."""
+    rows = [clean_row(r) for r in rows]
+    path = default_path()
+    tmp = path.with_suffix(".csv.tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    try:
+        Glossary.from_csv(tmp)  # the rules must also work together (all rewrites are one regex)
+    except (ValueError, re.error) as e:
+        tmp.unlink()
+        raise ValueError(f"glossary: {e}") from None
+    tmp.replace(path)
+    return reload_glossary()
+
+
+_edit_lock = threading.Lock()  # two edits at once must not both read the old file and lose one change
+
+
+def add_rule(row: dict) -> Glossary:
+    with _edit_lock:
+        return write_rows(read_rows() + [row])
+
+
+def update_rule(rule_id: int, row: dict) -> Glossary:
+    """Replace rule number rule_id (its position in read_rows()). IndexError if there is no such rule."""
+    with _edit_lock:
+        rows = read_rows()
+        if not 0 <= rule_id < len(rows):
+            raise IndexError(rule_id)
+        rows[rule_id] = row
+        return write_rows(rows)
+
+
+def delete_rule(rule_id: int) -> Glossary:
+    with _edit_lock:
+        rows = read_rows()
+        if not 0 <= rule_id < len(rows):
+            raise IndexError(rule_id)
+        del rows[rule_id]
+        return write_rows(rows)
