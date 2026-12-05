@@ -6,7 +6,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P0 Setup (tonight, online): Python venv + pip, model + lid downloads, web/ scaffold with ALL npm packages
       (incl. @fontsource Noto fonts, vite-plugin-pwa, i18next), optional mobile/ Expo scaffold, run.bat/run.sh,
       smoke test, hotspot "Private" profile + phone reaches /api/health, adb reverse check
-- [ ] P1 Engine core: backends, langs, detect, segment, protect ([N] + ZZNZZ retry), postfix, validate,
+- [x] P1 Engine core: backends, langs, detect, segment, protect ([N] + ZZNZZ retry), postfix, validate,
       tm (exact + pattern), pipeline with modes full / no_glossary / raw + tests
 - [ ] P2 Glossary + confidence + seed TM; compare script (raw vs no_glossary vs full); 10-min native review of ml/hi/ta
 - [ ] P3 Formats: i18n JSON (+ incremental sync, bundles saved to SQLite), chat, HTML/Markdown, DOCX + tests
@@ -22,6 +22,11 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   LAN URLs. Builds web/dist first if it is missing. API docs: http://localhost:8000/docs
 - Rebuild the UI after changes: `cd web; npm run build`
 - Raw model smoke test: `.venv\Scripts\python scripts\smoke_translate.py "text"` (`--bench` compares thread counts)
+- Tests: `.venv\Scripts\python -m pytest` (all, ~35 s incl. the real model) or `-m "not slow"` (no model, ~1 s).
+- Pipeline measurement: `.venv\Scripts\python scripts\measure_p1.py` (writes evidence/p1_pipeline_measure.txt).
+- Use the engine from Python: `from engine.pipeline import localize_batch`;
+  `localize_batch(["Hello {{customer}}"], "en", "ml", mode="full")` (one text = one segment; split paragraphs with
+  `engine.segment.split` first and re-join with `engine.segment.join`).
 - Models (already downloaded; re-running is a no-op): `.venv\Scripts\python scripts\setup_models.py`
 - Phone over USB: adb is at `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe` (NOT on PATH):
   `adb reverse tcp:8000 tcp:8000`, then open http://localhost:8000/ on the phone.
@@ -40,6 +45,25 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - S24 (SM-S921E) over USB: `adb reverse tcp:8000 tcp:8000` works; the phone fetched /api/health and rendered the UI
   with every script correct (screenshot: evidence/phone_p0_usb.png).
 - Node is v26.13.0 (not 20); everything builds fine with it.
+- P1 (2026-12-05): engine/ package, no web code. langs, backends/base + backends/nllb_ct2 (intra_threads=4 default,
+  beam 2, max_decoding_length 256, warm-up, thread lock, texts with no letters never reach the model), detect
+  (script first; Latin = Swahili stop-words FIRST, then English stop-words, fastText `m.f.predict` only as tie-break),
+  segment (lossless: separators kept, `"".join(chunks) == text` tested), protect ([N] + ZZNZZ, localized digits,
+  forgiving marker reading), postfix (word-final ः/ഃ/ஃ -> ':' only when the source had ':'; spaces around tags and
+  glued punctuation), validate, tm (SQLite exact + pattern tiers, human wins), pipeline (modes full / no_glossary /
+  raw, retry ladder). 50 tests pass, 1 xfail on purpose (see below).
+- Decisions in P1 that are not spelled out in CLAUDE.md:
+  - Segment result = `{source, text, issues, from_memory, fallback_split, needs_review, protected_tokens, rung}`.
+    `rung` says where the answer came from: memory_exact, memory_pattern, primary, zz_retry, split, needs_review,
+    unchanged, raw. `issues` items are `{type, message, token}`.
+  - protect.py also masks money (₹1,250), ID/error codes (INV-02, E-21, SY-1042), times (11:40 AM) and ISO dates,
+    and text that already looks like a marker ("[3]"). Touching tokens merge into one marker ("<b>{{name}}</b>").
+  - needs_review keeps the attempt with the fewest missing tokens and appends any missing token at the end (the
+    issue says so), so a token is never dropped. In practice the split rung always keeps tokens.
+  - Pattern-tier targets are stored in canonical [N] form even when the ZZ retry produced them. fallback_split and
+    needs_review results are never stored. Identical texts in one batch are translated once.
+  - Glossary hooks are stubs in pipeline.py (`glossary_rewrite`, `glossary_dnt_patterns`, `glossary_replace`,
+    `GLOSSARY_VERSION = "none"`); P2 replaces them with engine/glossary.py.
 - mobile/ (stretch, for P7): Expo SDK 58.1.1 blank-typescript (React Native 0.88.1) + i18next, react-i18next,
   @react-native-async-storage/async-storage, all pinned. `npx tsc --noEmit` passes, `npx expo-doctor` 20/20,
   `npx expo start --offline` runs Metro and builds the Android bundle (743 modules, 22 s cold).
@@ -74,18 +98,43 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   browser. Left alone on purpose (`npm audit fix --force` would change pinned versions).
 - Unused scaffold files the user may delete: web/src/App.css, web/src/assets/{hero.png,react.svg,vite.svg},
   web/public/icons.svg, web/README.md.
-- Next: P1 engine core.
+- Expected P1 gaps that P2 fixes (glossary): ml still transliterates SolYield/Sungrow ("സോളി യില് ഡ്"); ar still
+  says محول (transformer) for inverter; jargon (plant yield, soiling, generation, AMC) is still wrong in full mode.
+  tests/test_pipeline.py::test_full_fixes_solar_jargon is `xfail` until then; the `test_raw_*` tests prove each
+  problem exists in the bare model.
+- A paragraph sent as ONE segment can lose a sentence (ml chat message 1 lost "What is the problem?"). Always split
+  with engine/segment.py first; P3's formats must do this.
+- Next: P2 glossary + confidence + seed TM + native review.
 
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
   intra_threads 4 = **0.24-0.25 s** (best) · 3 = 0.27 · 5 = 0.29 · 8 = 0.31-0.52 · 10 = 0.45 · 14 = 0.49.
   More threads are slower because they land on the 125H's E-cores, so use intra_threads=4.
   Single sentence, unbatched: ~0.5 s. Model load: 0.8 s.
-- Token survival with full pipeline (tests/test_pipeline.py):
-- Tests passing:
+- Token survival with the full pipeline (scripts/measure_p1.py, evidence/p1_pipeline_measure.txt; the 10 probe
+  sentences of evidence/probe_markers.py with real tokens, 17 tokens per language, mode=no_glossary):
+
+  | lang | [N] primary only | after retry ladder | ZZ retry used | split | needs_review | s/sentence (batched) |
+  |---|---|---|---|---|---|---|
+  | hi | 16/17 | 17/17 | 1 ("You saved ₹1,250…") | 0 | 0 | 0.12 |
+  | ml | 16/17 | 17/17 | 1 ("Call {{support_phone}}…E-21") | 0 | 0 | 0.16 |
+  | ta | 16/17 | 17/17 | 1 ("You saved ₹1,250…") | 0 | 0 | 0.14 |
+  | ar | 17/17 | 17/17 | 0 | 0 | 0 | 0.16 |
+  | sw | 17/17 | 17/17 | 0 | 0 | 0 | 0.19 |
+  | all | **82/85** (same as evidence) | **85/85** | 3 | 0 | 0 | **0.15** |
+
+  The ZZNZZ retry failed over on exactly the three segments evidence/retry_ladder_output.txt predicted and rescued
+  all three, so the split fallback was never needed. Times include masking, validation and the retries.
+- Raw vs full on "Hello {{customer}}, SolYield … %s.": raw loses `{{customer}}` in all 5 languages
+  ({{ग्राहक}}, {{ഉപഭോക്താവ്}}, {{வாடிக்கையாளர்}}, {{عميل}}, {{mteja}}); full keeps it in all 5.
+- Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
+  ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
+  cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
+- Tests passing: 50 passed, 1 xfailed (P2 glossary) — `pytest` ~35 s; 31 fast tests without the model.
 
 ## Agent / quota log
 | Time | Agent | Phase | Note |
 |---|---|---|---|
 | 2026-12-05 13:05 | Claude Code (Opus 5.5) | P0 | setup done and tested; Expo scaffold next |
 | 2026-12-05 13:15 | Claude Code (Opus 5.5) | P0 | Expo scaffold done; P0 complete (Wi-Fi path waits on manual steps) |
+| 2026-12-05 | Claude Code (Opus 5.5) | P1 | engine core done; 50 tests pass + 1 xfail (glossary, P2); next P2 |

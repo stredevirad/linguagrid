@@ -1,0 +1,12 @@
+P1 pipeline measurement: 10 probe sentences x 5 languages, 17 tokens per language, intra_threads=4, beam 2
+
+lang  primary [N]  after ladder  primary  zz_retry  split  review  s/sentence
+hi         16/17         17/17         9         1      0       0       0.12s
+     zz_retry: You saved ₹1,250 on electricity this week.  ->  आप इस सप्ताह बिजली पर ₹1,250 बचाया।
+ml         16/17         17/17         9         1      0       0       0.16s
+     zz_retry: Call {{support_phone}} if the inverter shows error E-21.  ->  ഇൻവെർട്ടറിൽ E-21 പിശക് കാണിച്ചാൽ {{support_phone}} എന്ന് വിളിക്കുക.
+ta         16/17         17/17         9         1      0       0       0.14s
+     zz_retry: You saved ₹1,250 on electricity this week.  ->  நீங்கள் ₹1,250 மின்சாரம் இந்த வாரம் சேமித்து.
+ar         17/17         17/17        10         0      0       0       0.16s
+sw         17/17         17/17        10         0      0       0       0.19s
+all        82/85         85/85        47         3      0       0       0.15s

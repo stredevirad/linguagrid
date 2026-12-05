@@ -1,0 +1,206 @@
+"""Fast unit tests for the engine (no model). Run: .venv\\Scripts\\python -m pytest -m "not slow" """
+from __future__ import annotations
+
+from collections import Counter
+
+import pytest
+
+from engine import langs, postfix, protect, segment, validate
+from engine.pipeline import localize_batch
+from tests.conftest import FakeBackend
+
+
+# ---- langs ---------------------------------------------------------------------------------------------------
+def test_langs():
+    assert langs.to_flores("ml") == "mal_Mlym" and langs.to_flores("sw") == "swh_Latn"
+    assert langs.is_rtl("ar") and not langs.is_rtl("hi")
+    with pytest.raises(ValueError):
+        langs.get("fr")
+
+
+# ---- segment -------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("lang,text", [
+    ("en", "Your site generated 412.5 kWh today. Visit https://solyield.com/x.y now!\n\n  - Is it Dr. Rao?  Yes.\n"),
+    ("ml", "എന്റെ സോളാർ പാനലിൽ നിന്ന് ഇന്ന് വൈദ്യുതി കുറവാണ്. എന്താണ് പ്രശ്നം?\nഡിസ്പ്ലേയിൽ E-21 എന്ന് കാണിക്കുന്നു."),
+    ("hi", "शुक्रिया, क्या मुझे कुछ भुगतान करना होगा? हाँ।   ठीक है"),
+    ("ar", "مرحبا. كيف حالك؟\r\n\tأنا بخير."),
+    ("sw", "Asante sana. Je, paneli zinahitaji kusafishwa pia?"),
+    ("en", ""),
+    ("en", "   \n  "),
+])
+def test_segment_is_lossless(lang, text):
+    chunks = segment.split(text, lang)
+    assert "".join(c.text for c in chunks) == text
+    assert segment.join(chunks, [c.text for c in chunks if c.is_sentence]) == text
+
+
+def test_segment_splits_sentences():
+    chunks = segment.split("Hello there. A technician will visit.\nThanks!", "en")
+    assert [c.text for c in chunks if c.is_sentence] == ["Hello there.", "A technician will visit.", "Thanks!"]
+    ml = segment.split("ഇന്ന് വൈദ്യുതി കുറവാണ്. എന്താണ് പ്രശ്നം?", "ml")
+    assert sum(c.is_sentence for c in ml) == 2
+
+
+# ---- protect -------------------------------------------------------------------------------------------------
+def test_mask_finds_every_kind_of_token():
+    text = ("Hello {{customer}}, site {site_name} made 412.5 kWh (8% low) at 11:40 AM. Error E-21 on INV-02. "
+            "Pay ₹1,250 via https://solyield.com/pay or ops@solyield.com. Ref [3], %s.")
+    m = protect.mask(text)
+    assert m.tokens == ["{{customer}}", "{site_name}", "412.5 kWh", "8%", "11:40 AM", "E-21", "INV-02", "₹1,250",
+                        "https://solyield.com/pay", "ops@solyield.com", "[3]", "%s"]
+    assert m.text.startswith("Hello [0], site [1] made [2] ([3] low) at [4]. Error [5] on [6].")
+    assert protect.restore(m.text, m.tokens) == text
+
+
+def test_mask_merges_touching_tokens_and_keeps_tags():
+    m = protect.mask("<b>{{name}}</b> is <i>offline</i>.")
+    assert m.tokens == ["<b>{{name}}</b>", "<i>", "</i>"]
+    assert m.text == "[0] is [1]offline[2]."
+
+
+def test_mask_accepts_extra_dnt_patterns():
+    import re
+    m = protect.mask("SolYield found a fault.", [re.compile(r"\bSolYield\b")])
+    assert m.text == "[0] found a fault." and m.tokens == ["SolYield"]
+
+
+def test_canonicalize_is_forgiving():
+    text, counts = protect.canonicalize("A [ 0 ] B [൧] C [٢] D", "bracket")
+    assert text == "A [0] B [1] C [2] D" and counts == Counter({0: 1, 1: 1, 2: 1})
+    text, counts = protect.canonicalize("x zz0zz y ZZ 1 ZZ", "zz")
+    assert text == "x [0] y [1]" and counts == Counter({0: 1, 1: 1})
+    assert protect.with_style("a [0] b [1]", "zz") == "a ZZ0ZZ b ZZ1ZZ"
+
+
+def test_restore_drops_duplicates_and_keeps_unknown_markers():
+    assert protect.restore("[0] and [0] and [7]", ["{{x}}"]) == "{{x}} and  and [7]"
+
+
+# ---- postfix -------------------------------------------------------------------------------------------------
+def test_colon_lookalikes_become_colons():
+    assert postfix.fix_colons("[0]Warning:[1] Clean.", "[0]चेतावनीः[1] साफ करें।") == "[0]चेतावनी:[1] साफ करें।"
+    assert postfix.fix_colons("Warning: clean", "മുന്നറിയിപ്പ്ഃ വൃത്തിയാക്കുക") == "മുന്നറിയിപ്പ്: വൃത്തിയാക്കുക"
+    assert postfix.fix_colons("Warning: clean", "எச்சரிக்கைஃ") == "எச்சரிக்கை:"
+
+
+def test_real_words_with_visarga_or_aytham_survive():
+    assert postfix.fix_colons("Note: sorrow", "नोटः दुःख") == "नोट: दुःख"       # mid-word visarga kept
+    assert postfix.fix_colons("Note: steel", "குறிப்புஃ எஃகு") == "குறிப்பு: எஃகு"  # mid-word aytham kept
+    assert postfix.fix_colons("No colon here", "अतः ठीक") == "अतः ठीक"           # no colon in source: no change
+
+
+def test_tag_spacing():
+    src = "[0]Warning:[1] Clean the panels."
+    assert postfix.fix_tag_spacing(src, "[0] മുന്നറിയിപ്പ്: [1] വൃത്തിയാക്കുക.", ["<b>", "</b>"]) == \
+        "[0]മുന്നറിയിപ്പ്:[1] വൃത്തിയാക്കുക."
+    # non-tag tokens are left alone
+    assert postfix.fix_tag_spacing("([0])", "( [0] )", ["8%"]) == "( [0] )"
+
+
+# ---- validate ------------------------------------------------------------------------------------------------
+def test_validate_reports_each_problem():
+    tokens = ["{{a}}", "{{b}}"]
+    kinds = lambda issues: sorted(i["type"] for i in issues)  # noqa: E731
+    assert validate.validate("x", "y", Counter({0: 1, 1: 1}), tokens) == []
+    assert kinds(validate.validate("x", "y", Counter({0: 1}), tokens)) == ["missing_token"]
+    assert kinds(validate.validate("x", "y", Counter({0: 2, 1: 1, 5: 1}), tokens)) == ["duplicate_token",
+                                                                                       "unknown_marker"]
+    assert kinds(validate.validate("<b>x</b>", "</b>x<b>", Counter(), [])) == ["tags_out_of_order"]
+    assert kinds(validate.validate("x", " ", Counter(), [])) == ["empty_output"]
+
+
+# ---- translation memory --------------------------------------------------------------------------------------
+def test_tm_human_entry_wins_and_glossary_version_matters(tm):
+    tm.store("exact", "Site online", "machine-v1", "en", "hi", glossary_version="v1")
+    assert tm.lookup_exact("Site online", "en", "hi", "v1").target_text == "machine-v1"
+    assert tm.lookup_exact("Site online", "en", "hi", "v2") is None  # glossary changed -> stale
+    tm.put_human("en", "hi", "  Site   online ", "human")
+    assert tm.lookup_exact("Site online", "en", "hi", "v2").target_text == "human"
+    assert tm.lookup_exact("Site online", "en", "hi", "v1").origin == "human"
+
+
+# ---- pipeline with a scripted fake model ---------------------------------------------------------------------
+def _drop(*markers):
+    """A fake 'translation' that upper-cases the text and loses the given markers."""
+    def rule(text, call):
+        for m in markers:
+            text = text.replace(m, "")
+        return text.upper()
+    return rule
+
+
+def test_ladder_primary_ok(tm):
+    r = localize_batch(["Call {{phone}} now."], "en", "hi", backend=FakeBackend(_drop()), tm=tm)[0]
+    assert r["rung"] == "primary" and r["text"] == "CALL {{phone}} NOW." and not r["issues"]
+
+
+def test_ladder_zz_retry_rescues_a_dropped_marker(tm):
+    fb = FakeBackend(_drop("[0]"))  # drops [0] but keeps ZZ0ZZ
+    r = localize_batch(["Call {{phone}} now."], "en", "hi", backend=fb, tm=tm)[0]
+    assert r["rung"] == "zz_retry" and r["text"].count("{{phone}}") == 1 and not r["fallback_split"]
+    assert fb.calls == 2
+
+
+def test_ladder_split_is_last_resort_and_flagged(tm):
+    fb = FakeBackend(_drop("[0]", "ZZ0ZZ"))
+    r = localize_batch(["Call {{phone}} now."], "en", "hi", backend=fb, tm=tm)[0]
+    assert r["rung"] == "split" and r["fallback_split"] and not r["needs_review"]
+    assert r["text"] == "CALL {{phone}} NOW."
+    assert [i["type"] for i in r["issues"]] == ["fallback_split"]
+    assert tm.count() == 0  # split results are not remembered
+
+
+def test_ladder_needs_review_never_drops_a_token(tm):
+    fb = FakeBackend(lambda t, call: "garbage [9]")  # every rung is broken
+    r = localize_batch(["Call {{phone}} at 11:40 now."], "en", "hi", backend=fb, tm=tm)[0]
+    assert r["needs_review"] and r["rung"] == "needs_review"
+    assert "{{phone}}" in r["text"] and "11:40" in r["text"]
+    assert r["issues"]
+    assert tm.count() == 0
+
+
+def test_pattern_tier_reuses_translation_without_model_call(tm):
+    fb = FakeBackend(lambda t, call: f"आज {t}")
+    first = localize_batch(["Generated 412.5 kWh today"], "en", "hi", backend=fb, tm=tm)[0]
+    assert first["rung"] == "primary" and fb.calls == 1
+    second = localize_batch(["Generated 518.2 kWh today"], "en", "hi", backend=fb, tm=tm)[0]
+    assert fb.calls == 1, "pattern tier must answer without the model"
+    assert second["from_memory"] and second["rung"] == "memory_pattern"
+    assert second["text"] == "आज Generated 518.2 kWh today"
+
+
+def test_exact_tier_and_human_entries(tm):
+    fb = FakeBackend()
+    localize_batch(["Site online."], "en", "ml", backend=fb, tm=tm)
+    r = localize_batch(["Site online."], "en", "ml", backend=fb, tm=tm)[0]
+    assert fb.calls == 1 and r["from_memory"] and r["rung"] == "memory_exact"
+    tm.put_human("en", "ml", "Site online.", "സൈറ്റ് ഓൺലൈനാണ്.")
+    assert localize_batch(["Site online."], "en", "ml", backend=fb, tm=tm)[0]["text"] == "സൈറ്റ് ഓൺലൈനാണ്."
+
+
+def test_raw_and_no_glossary_never_touch_the_tm(tm):
+    tm.put_human("en", "hi", "Hello {{customer}}", "HUMAN")
+    fb = FakeBackend(lambda t, call: "हैलो {{ग्राहक}}")
+    raw = localize_batch(["Hello {{customer}}"], "en", "hi", mode="raw", backend=fb, tm=tm)[0]
+    assert raw["text"] == "हैलो {{ग्राहक}}" and fb.inputs[-1] == ["Hello {{customer}}"]  # untouched, unmasked
+    fb2 = FakeBackend(lambda t, call: t)
+    ng = localize_batch(["Hello {{customer}}"], "en", "hi", mode="no_glossary", backend=fb2, tm=tm)[0]
+    assert ng["text"] == "Hello {{customer}}" and not ng["from_memory"] and fb2.calls == 1
+    assert tm.count() == 1  # only the human entry
+
+
+def test_batching_dedup_and_untranslatable_segments(tm):
+    fb = FakeBackend()
+    out = localize_batch(["A.", "412.5 kWh", "A.", "", "B."], "en", "ta", backend=fb, tm=tm)
+    assert [r["text"] for r in out] == ["T(A.)", "412.5 kWh", "T(A.)", "", "T(B.)"]
+    assert fb.calls == 1 and fb.inputs[0] == ["A.", "B."]
+
+
+def test_same_language_is_unchanged(tm):
+    fb = FakeBackend()
+    assert localize_batch(["Hi."], "en", "en", backend=fb, tm=tm)[0]["text"] == "Hi." and fb.calls == 0
+
+
+def test_punctuation_glued_to_a_token_stays_glued():
+    assert postfix.fix_tag_spacing("Hello [0], hi", "مرحبا [0] ، أهلا", ["{{customer}}"]) == "مرحبا [0]، أهلا"
+    assert postfix.fix_tag_spacing("Hello [0] , hi", "मरहबा [0] , हाय", ["{{c}}"]) == "मरहबा [0] , हाय"

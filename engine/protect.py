@@ -1,0 +1,126 @@
+"""Hide things the model must not touch behind numbered markers, and put them back afterwards.
+
+Why: the bare model translates placeholder NAMES ({{customer}} -> {{ग्राहक}}), drops {site_name}, and rewrites
+"412.5 kWh" (measured, evidence/probe_output.txt). So before translation we replace every placeholder, HTML tag,
+number+unit, URL, e-mail, ID code and (from P2) glossary do-not-translate term with a marker:
+
+    "Hello {{customer}}, your site made 412.5 kWh."  ->  "Hello [0], your site made [1]."   tokens = [..., ...]
+
+Marker style: "[0]" survived NLLB best (82/85 tokens across hi/ml/ta/ar/sw, best of 7 styles tested,
+evidence/marker_survival.txt). "ZZ0ZZ" is the alternate used once for a retry (it rescued 3 of 3 failures).
+
+Reading markers back is forgiving: "[ 0 ]", localized digits ("[൦]", "[٠]") and "zz0zz" are all accepted.
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter
+from dataclasses import dataclass, field
+
+# Each pattern finds one kind of thing to protect. Order does not matter: overlaps are resolved by position/length.
+PROTECT_PATTERNS: dict[str, re.Pattern] = {
+    "html_tag": re.compile(r"</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>|<!--.*?-->", re.S),
+    "placeholder": re.compile(
+        r"\{\{\s*[^{}\s][^{}]*?\s*\}\}"          # {{customer}}  {{ site.name }}
+        r"|\{[A-Za-z_][\w.]*\}"                  # {site_name}
+        r"|\$\{[A-Za-z_][\w.]*\}"                # ${count}
+        r"|\$t\([^()]*\)"                         # i18next nesting $t(key)
+        r"|%(?:\(\w+\))?\d*\$?[sdif]"            # %s  %d  %(name)s  %1$s
+        r"|\[\d+\]|ZZ\d+ZZ"),                    # text that already looks like one of our markers
+    "url": re.compile(r"\b(?:https?://|www\.)[^\s<>\"']*[^\s<>\"'.,;:!?)\]]"),
+    "email": re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b"),
+    "money": re.compile(r"[₹$€£]\s?\d[\d,]*(?:\.\d+)?|\b(?:Rs\.?|INR|KSh|Ksh|AED|USD)\s?\d[\d,]*(?:\.\d+)?"),
+    "number_unit": re.compile(
+        r"(?<![\w.])\d+(?:[.,]\d+)*\s?(?:kWh|MWh|GWh|kWp|MWp|kVA|kW|MW|Wp|W|V|A|Hz|°C|%)(?![\w])"),
+    "code": re.compile(r"\b[A-Z]{1,5}-\d+[A-Z]?\b"),             # INV-02, E-21, SY-1042
+    "time": re.compile(r"\b\d{1,2}:\d{2}(?:\s?[AaPp][Mm]\b)?"),  # 11:40, 11:40 AM
+    "date": re.compile(r"\b\d{4}-\d{2}-\d{2}\b"),                # 2026-12-05
+}
+
+# Digits the model sometimes writes inside markers, mapped back to 0-9 (Devanagari, Arabic-Indic, Persian,
+# Malayalam, Tamil). Cheap defence; it was not needed in testing.
+_LOCAL_DIGITS = "०१२३४५६७८९" "٠١٢٣٤٥٦٧٨٩" "۰۱۲۳۴۵۶۷۸۹" "൦൧൨൩൪൫൬൭൮൯" "௦௧௨௩௪௫௬௭௮௯"
+DIGIT_MAP = str.maketrans(_LOCAL_DIGITS, "0123456789" * 5)
+_D = "0-9" + _LOCAL_DIGITS
+
+STYLES = {"bracket": "[{}]", "zz": "ZZ{}ZZ"}
+_READ = {
+    "bracket": re.compile(rf"\[\s*([{_D}]+)\s*\]"),
+    "zz": re.compile(rf"[Zz]{{2}}\s*([{_D}]+)\s*[Zz]{{2}}"),
+}
+_CANONICAL = re.compile(r"\[(\d+)\]")
+
+
+@dataclass
+class Masked:
+    text: str                                       # source with markers in canonical "[N]" form
+    tokens: list[str] = field(default_factory=list)  # tokens[N] is what marker [N] stands for
+
+
+def mask(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = ()) -> Masked:
+    """Replace protected spans with [0], [1], ... from left to right.
+
+    dnt_patterns: extra regexes for do-not-translate terms (glossary, from P2). Where two matches overlap, the one
+    that starts first wins, then the longer one. Tokens that touch ("<b>{{name}}</b>") are merged into one marker,
+    because every extra marker is another chance for the model to drop one.
+    """
+    spans: list[tuple[int, int]] = []
+    for pattern in [*PROTECT_PATTERNS.values(), *dnt_patterns]:
+        spans.extend(m.span() for m in pattern.finditer(text) if m.end() > m.start())
+    spans.sort(key=lambda s: (s[0], -(s[1] - s[0])))
+    chosen: list[list[int]] = []
+    for start, end in spans:
+        if chosen and start < chosen[-1][1]:
+            continue  # overlaps an earlier, longer match
+        if chosen and start == chosen[-1][1]:
+            chosen[-1][1] = end  # touching: merge
+        else:
+            chosen.append([start, end])
+    out, tokens, cursor = [], [], 0
+    for start, end in chosen:
+        out.append(text[cursor:start])
+        out.append(f"[{len(tokens)}]")
+        tokens.append(text[start:end])
+        cursor = end
+    out.append(text[cursor:])
+    return Masked("".join(out), tokens)
+
+
+def with_style(masked_text: str, style: str) -> str:
+    """Rewrite canonical [N] markers in another style, e.g. "ZZ0ZZ" for the retry."""
+    template = STYLES[style]
+    return _CANONICAL.sub(lambda m: template.format(m.group(1)), masked_text)
+
+
+def canonicalize(model_output: str, style: str) -> tuple[str, Counter]:
+    """Find the markers the model wrote (any spacing, local digits), rewrite them as "[N]", and count each N."""
+    counts: Counter = Counter()
+
+    def fix(m: re.Match) -> str:
+        n = int(m.group(1).translate(DIGIT_MAP))
+        counts[n] += 1
+        return f"[{n}]"
+
+    return _READ[style].sub(fix, model_output), counts
+
+
+def restore(canonical_text: str, tokens: list[str]) -> str:
+    """Put the original tokens back in one pass. A marker that appears twice is restored only once (validation
+    reports the duplicate). A marker number we never issued is left visible so validation can flag it."""
+    seen: set[int] = set()
+
+    def put_back(m: re.Match) -> str:
+        n = int(m.group(1))
+        if n >= len(tokens):
+            return m.group(0)
+        if n in seen:
+            return ""
+        seen.add(n)
+        return tokens[n]
+
+    return _CANONICAL.sub(put_back, canonical_text)
+
+
+def split_around_markers(masked_text: str) -> list[str]:
+    """'Call [0] if it shows [1].' -> ['Call ', '[0]', ' if it shows ', '[1]', '.'] (odd items are markers)."""
+    return re.split(r"(\[\d+\])", masked_text)
