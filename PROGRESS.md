@@ -3,7 +3,7 @@
 Status legend: [ ] not started · [~] in progress · [x] done and tested
 
 ## Phases (prompts in PROMPTS.md)
-- [ ] P0 Setup (tonight, online): Python venv + pip, model + lid downloads, web/ scaffold with ALL npm packages
+- [~] P0 Setup (tonight, online): Python venv + pip, model + lid downloads, web/ scaffold with ALL npm packages
       (incl. @fontsource Noto fonts, vite-plugin-pwa, i18next), optional mobile/ Expo scaffold, run.bat/run.sh,
       smoke test, hotspot "Private" profile + phone reaches /api/health, adb reverse check
 - [ ] P1 Engine core: backends, langs, detect, segment, protect ([N] + ZZNZZ retry), postfix, validate,
@@ -18,19 +18,60 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [ ] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## How to run (keep this current)
-(fill in)
+- Start: `run.bat` (PowerShell/cmd) or `./run.sh` (Git Bash). Serves UI + API on http://0.0.0.0:8000 and prints the
+  LAN URLs. Builds web/dist first if it is missing. API docs: http://localhost:8000/docs
+- Rebuild the UI after changes: `cd web; npm run build`
+- Raw model smoke test: `.venv\Scripts\python scripts\smoke_translate.py "text"` (`--bench` compares thread counts)
+- Models (already downloaded; re-running is a no-op): `.venv\Scripts\python scripts\setup_models.py`
+- Phone over USB: adb is at `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe` (NOT on PATH):
+  `adb reverse tcp:8000 tcp:8000`, then open http://localhost:8000/ on the phone.
 
 ## What works right now
-(fill in)
+- P0 (2026-12-05): .venv = Python 3.11.16 (uv-managed interpreter; `py -3.11` is NOT installed on this laptop, only
+  3.12/3.13 are). All packages in requirements.txt installed and pinned; full lock in requirements-lock.txt.
+  fasttext-wheel installed in 1 s, so no install fallback is needed (but see the Swahili note below).
+- models/nllb-200-distilled-600M-int8/ (model.bin, sentencepiece.model, shared_vocabulary.txt; zip SHA-256 verified)
+  and models/lid.176.ftz.
+- web/: Vite 8 + React 19 + TS + Tailwind 4 (@tailwindcss/vite) + vite-plugin-pwa 2 + react-router-dom + i18next +
+  react-i18next + 5 @fontsource Noto fonts, all pinned exactly. `npm run build` passes; the service worker precaches
+  JS/CSS/fonts. The placeholder page renders നമസ്കാരം · नमस्ते · வணக்கம் · مرحبا · Habari and the /api/health status.
+- server/app.py: GET /api/health + serves web/dist (unknown paths -> index.html so /m works; path traversal blocked).
+- run.bat and run.sh both start the server (tested).
+- S24 (SM-S921E) over USB: `adb reverse tcp:8000 tcp:8000` works; the phone fetched /api/health and rendered the UI
+  with every script correct (screenshot: evidence/phone_p0_usb.png).
+- Node is v26.13.0 (not 20); everything builds fine with it.
 
 ## Known issues / next step
-(fill in)
+- **Swahili detection (input for P1 detect.py):** fastText lid.176.ftz misreads short Swahili. On the chat sample,
+  "Asante sana. Je, paneli zinahitaji kusafishwa pia?" -> `it` (0.21); restricted to {en, sw} it still says en 0.058
+  vs sw 0.033. "Asante sana, fundi atakuja kesho?" -> en. The ml/hi/en messages are fine. So for Latin script, use
+  the Swahili stop-word heuristic as the primary en/sw check and fastText only as a secondary signal.
+- The raw smoke test reproduces the evidence: hi `{{ग्राहक}}`; ml/ta/ar drop `{{customer}}`; sw `mteja}}`; ar `محول`
+  (transformer) for inverter; ml transliterates SolYield/Sungrow into Malayalam script. P1 masking fixes these.
+- Wi-Fi/hotspot path NOT tested yet: the laptop's current Wi-Fi ("Airtel_joshua") is Public and there is no firewall
+  rule for the venv's Python (the real exe is
+  C:\Users\LENOVO\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\python.exe). Manual steps are listed in
+  the P0 summary.
+- The phone's default browser is Samsung Internet (not Chrome), and its dark mode recolours pages. For the P6 PWA
+  demo, open Chrome explicitly (`adb shell am start -n com.android.chrome/com.google.android.apps.chrome.Main -d URL`)
+  or also test the service worker in Samsung Internet.
+- In Git Bash, stopping `./run.sh` can leave the Python server running on port 8000; stop it with
+  `Get-NetTCPConnection -LocalPort 8000 | % { Stop-Process -Id $_.OwningProcess }` in PowerShell.
+- `npm audit`: 4 moderate advisories in build-time tooling (glob/minimatch under workbox); nothing shipped to the
+  browser. Left alone on purpose (`npm audit fix --force` would change pinned versions).
+- Unused scaffold files the user may delete: web/src/App.css, web/src/assets/{hero.png,react.svg,vite.svg},
+  web/public/icons.svg, web/README.md.
+- Next: P1 engine core.
 
 ## Measurements worth quoting (fill in from tests)
-- Seconds per sentence on this laptop:
+- Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
+  intra_threads 4 = **0.24-0.25 s** (best) · 3 = 0.27 · 5 = 0.29 · 8 = 0.31-0.52 · 10 = 0.45 · 14 = 0.49.
+  More threads are slower because they land on the 125H's E-cores, so use intra_threads=4.
+  Single sentence, unbatched: ~0.5 s. Model load: 0.8 s.
 - Token survival with full pipeline (tests/test_pipeline.py):
 - Tests passing:
 
 ## Agent / quota log
 | Time | Agent | Phase | Note |
 |---|---|---|---|
+| 2026-12-05 13:05 | Claude Code (Opus 5.5) | P0 | setup done and tested; Expo scaffold next |
