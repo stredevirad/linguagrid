@@ -20,3 +20,27 @@ en,ta,Clean the solar panels to recover lost generation.,இழந்த மி�
 en,ta,SolYield detected a fault on your inverter.,உங்கள் இன்வெர்ட்டரில் SolYield ஒரு கோளாறைக் கண்டறிந்துள்ளது.
 en,ar,A technician will visit on %s.,سيزوركم فني في %s.
 en,sw,"Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.","Habari {{customer}}, SolYield imegundua hitilafu kwenye inverter yako ya Sungrow."
+en,ml,You are offline.,നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്.
+en,ml,Changes will sync when you reconnect.,വീണ്ടും കണക്റ്റ് ചെയ്യുമ്പോൾ മാറ്റങ്ങൾ സിങ്ക് ആകും.
+en,ml,You are offline. Changes will sync when you reconnect.,നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. വീണ്ടും കണക്റ്റ് ചെയ്യുമ്പോൾ മാറ്റങ്ങൾ സിങ്ക് ആകും.
+en,ml,Mark as resolved,പരിഹരിച്ചതായി അടയാളപ്പെടുത്തുക
+en,hi,Mark as resolved,हल किया गया चिह्नित करें
+en,ta,Mark as resolved,தீர்க்கப்பட்டதாகக் குறிக்கவும்
+en,ar,Mark as resolved,تحديد كمحلول
+en,sw,Mark as resolved,Weka alama kuwa imetatuliwa
+en,ml,Inverter {{inverter_id}} offline for {{downtime_hours}} hours,ഇൻവെർട്ടർ {{inverter_id}} {{downtime_hours}} മണിക്കൂർ ഓഫ്‌ലൈനായിരുന്നു
+en,ml,{{percent}}% below expected energy output,പ്രതീക്ഷിച്ച ഊർജ്ജ ഉത്പാദനത്തേക്കാൾ {{percent}}% കുറവ്
+en,ml,{{count}} open service request,{{count}} തീർപ്പാക്കാത്ത സേവന അഭ്യർത്ഥന
+en,ml,{{count}} open service requests,{{count}} തീർപ്പാക്കാത്ത സേവന അഭ്യർത്ഥനകൾ
+en,ml,Last updated {{time}},അവസാനം അപ്ഡേറ്റ് ചെയ്തത്: {{time}}
+en,ml,Inverter {{inverter_id}} at {{site_name}} is offline since {{time}}.,{{site_name}}-ലെ ഇൻവെർട്ടർ {{inverter_id}} {{time}} മുതൽ ഓഫ്‌ലൈനാണ്.
+en,ml,Dust on the panels is reducing output by an estimated {{kwh}} kWh per day.,പാനലുകളിലെ പൊടി കാരണം ഉത്പാദനം പ്രതിദിനം ഏകദേശം {{kwh}} kWh കുറയുന്നു.
+en,ml,<b>Safety alert:</b> insulation fault detected. Do not touch the DC cables.,<b>സുരക്ഷാ മുന്നറിയിപ്പ്:</b> ഇൻസുലേഷൻ തകരാർ കണ്ടെത്തി. DC കേബിളുകളിൽ തൊടരുത്.
+en,ml,<b>Safety alert:</b> insulation fault detected.,<b>സുരക്ഷാ മുന്നറിയിപ്പ്:</b> ഇൻസുലേഷൻ തകരാർ കണ്ടെത്തി.
+en,ml,Do not touch the DC cables.,DC കേബിളുകളിൽ തൊടരുത്.
+en,ml,Assign to technician,ടെക്നീഷ്യനെ ഏൽപ്പിക്കുക
+en,ml,Add at least one photo before closing this request.,ഈ അഭ്യർത്ഥന ക്ലോസ് ചെയ്യുന്നതിന് മുമ്പ് കുറഞ്ഞത് ഒരു ഫോട്ടോ ചേർക്കുക.
+en,ml,Weekly Solar Health Report,പ്രതിവാര സോളാർ ഹെൽത്ത് റിപ്പോർട്ട്
+en,ml,You saved ₹{{amount}} on electricity this week.,ഈ ആഴ്ച നിങ്ങൾ വൈദ്യുതി ചെലവിൽ ₹{{amount}} ലാഭിച്ചു.
+en,ml,{{tonnes}} tonnes of CO₂ avoided,{{tonnes}} ടൺ CO₂ പുറന്തള്ളൽ ഒഴിവാക്കി
+en,ml,Download language pack ({{size}} MB) to use offline,ഓഫ്‌ലൈനായി ഉപയോഗിക്കാൻ ഭാഷാ പായ്ക്ക് ({{size}} MB) ഡൗൺലോഡ് ചെയ്യുക

@@ -334,6 +334,14 @@ def test_markdown_keeps_structure(tm, batch_calls):
     assert "- RUN `reboot` AND READ [THE GUIDE](https://solyield.com/g)." in out
 
 
+def test_markdown_table_cell_from_human_memory_keeps_cell_spacing(tm):
+    """A human entry for a whole cell must not eat the spaces around it ("| x |", not "|x|")."""
+    tm.put_human("en", "ml", "Inverter {{id}} offline for {{h}} hours", "ഇൻവെർട്ടർ {{id}} {{h}} മണിക്കൂർ ഓഫ്‌ലൈനായിരുന്നു")
+    md = "| Issue | Status |\n|---|---|\n| Inverter {{id}} offline for {{h}} hours | Resolved |"
+    out = html_md.localize_markdown(md, "en", ["ml"], backend=upper(), tm=tm)["ml"]["markdown"]
+    assert out.split("\n")[2] == "| ഇൻവെർട്ടർ {{id}} {{h}} മണിക്കൂർ ഓഫ്‌ലൈനായിരുന്നു | RESOLVED |"
+
+
 def test_markdown_inline_conversion_round_trips():
     for s in ["**Week:** {{a}}", "Clean *now* or __soon__ ~~never~~", "Run `x` and see [link](http://a.b)"]:
         tagged, keeps = html_md.md_to_tags(s)

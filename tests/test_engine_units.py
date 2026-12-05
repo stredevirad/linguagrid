@@ -270,6 +270,38 @@ def test_malayalam_fix_runs_only_for_malayalam(tm):
     assert ta["text"] == out
 
 
+ZWNJ = "‌"
+
+
+@pytest.mark.parametrize("raw,fixed", [
+    ("ഓഫ്ലൈൻ", f"ഓഫ്{ZWNJ}ലൈൻ"),
+    ("നിങ്ങൾ ഓഫ്ലൈനിലാണ്.", f"നിങ്ങൾ ഓഫ്{ZWNJ}ലൈനിലാണ്."),
+    ("[0] ഓഫ് ലൈനിൽ ആണ്", f"[0] ഓഫ്{ZWNJ}ലൈനിൽ ആണ്"),          # the model's split spelling is joined too
+    (f"ഓഫ്{ZWNJ}ലൈനാണ്", f"ഓഫ്{ZWNJ}ലൈനാണ്"),                 # already right: unchanged, no double ZWNJ
+    ("ഓഫീസ് ലൈറ്റ്", "ഓഫീസ് ലൈറ്റ്"),                        # other words are left alone
+])
+def test_malayalam_offline_gets_zwnj(raw, fixed):
+    assert postfix.fix_malayalam_offline(raw) == fixed
+
+
+def test_malayalam_offline_fix_runs_in_the_pipeline_for_ml_only(tm):
+    out = "[0] ഓഫ്ലൈൻ"
+    ml = localize_batch(["{{id}} offline"], "en", "ml", backend=FakeBackend(lambda t, c: out), tm=tm)[0]
+    assert ml["text"] == f"{{{{id}}}} ഓഫ്{ZWNJ}ലൈൻ" and not ml["issues"]
+    ta = localize_batch(["{{id}} offline"], "en", "ta", backend=FakeBackend(lambda t, c: out), tm=tm)[0]
+    assert ZWNJ not in ta["text"]
+
+
+def test_new_postfix_rules_invalidate_cached_machine_translations(tm, monkeypatch):
+    fb = FakeBackend()
+    localize_batch(["Site online."], "en", "ml", backend=fb, tm=tm)
+    localize_batch(["Site online."], "en", "ml", backend=fb, tm=tm)
+    assert fb.calls == 1  # cached
+    monkeypatch.setattr(postfix, "RULES_VERSION", postfix.RULES_VERSION + "-next")
+    localize_batch(["Site online."], "en", "ml", backend=fb, tm=tm)
+    assert fb.calls == 2  # cached with the old rules: translated again
+
+
 def test_memory_hits_still_report_protected_tokens(tm):
     fb = FakeBackend()
     localize_batch(["Hello {{customer}}"], "en", "hi", backend=fb, tm=tm)

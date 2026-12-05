@@ -92,7 +92,8 @@ def localize_texts(texts: list[str], src: str, tgt: str, mode: str = "full", *, 
         for i, text in enumerate(texts):
             if any(ch.isalpha() for ch in text) and (hit := memory.lookup_human(text, src, tgt)):
                 tokens = protect.mask(text, gloss.dnt_patterns(tgt)).tokens
-                results[i] = {"text": hit.target_text, "segments": [_memory_segment(text.strip(), hit.target_text,
+                lead, trail = text[: len(text) - len(text.lstrip())], text[len(text.rstrip()):]  # e.g. "| cell |"
+                results[i] = {"text": lead + hit.target_text.strip() + trail, "segments":[_memory_segment(text.strip(), hit.target_text,
                                                                                     tokens, confidence)]}
 
     sentences = [p for i, parts in enumerate(split) if results[i] is None for p, tr in parts if tr]

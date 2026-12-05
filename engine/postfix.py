@@ -19,10 +19,18 @@
       correct) unless the next "word" is a broken-off fragment (rule b), which proves the word was split.
    b) chillu + one space + a fragment that cannot start a Malayalam word (റ്റ ത്ത ട്ട ക്ക പ്പ ന്ന ണ്ട ന്ത മ്പ):
       remove the space to join the word again.
+5. Malayalam "offline" (ml only). The model writes ഓഫ്ലൈൻ with no break between ഫ് and ല, so the two letters can
+   render as one conjunct ഫ്ല. Malayalam spells the English loan word with a zero-width non-joiner (U+200C)
+   after the virama: ഓഫ്‌ലൈൻ, ഓഫ്‌ലൈനാണ്. We insert it (and remove a space the model sometimes puts there,
+   "ഓഫ് ലൈനിൽ"). Native review, P3/P4.
 """
 from __future__ import annotations
 
 import re
+
+# Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
+# translations cached with the old rules are not reused.
+RULES_VERSION = "5"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -107,3 +115,13 @@ def fix_malayalam_chillu(masked_output: str) -> str:
     text = _WORD_FINAL_RLL.sub(lambda m: _CHILLU[m.group(1)], masked_output)
     text = _SPLIT_NA.sub(_CHILLU["ന"], text)
     return _CHILLU_SPACE_FRAGMENT.sub(lambda m: m.group(1), text)
+
+
+# ---- 5. Malayalam: "offline" needs a ZWNJ ----------------------------------------------------------------------
+ZWNJ = "‌"
+_OFFLINE_NO_ZWNJ = re.compile(rf"ഓഫ{VIRAMA} ?(?=ലൈ)")  # ഓഫ് + optional space, right before ലൈ
+
+
+def fix_malayalam_offline(masked_output: str) -> str:
+    """Malayalam output: ഓഫ്ലൈ / ഓഫ് ലൈ -> ഓഫ്‌ലൈ (zero-width non-joiner after the virama)."""
+    return _OFFLINE_NO_ZWNJ.sub(f"ഓഫ{VIRAMA}{ZWNJ}", masked_output)

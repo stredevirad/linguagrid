@@ -238,3 +238,58 @@ def localize_docx(data: bytes, source: str, targets: list[str], mode: str = "ful
         segments = [s for res in translated for s in res["segments"]]
         results[tgt] = {"docx": out.getvalue(), "segments": segments, "summary": summarize(segments)}
     return results
+
+
+# ---- templates (engine/templates.py): read and fill {{placeholders}} without the model -------------------------
+def _own_texts(p) -> list:
+    """The w:t elements of paragraph p itself (not of a paragraph nested inside it, e.g. in a text box)."""
+    return [t for t in p.iter(W_T) if next(t.iterancestors(W_P), None) is p]
+
+
+def paragraph_texts(data: bytes) -> list[str]:
+    """The plain text of every paragraph (body, tables, headers, footers) - used to list a template's variables."""
+    doc = Document(io.BytesIO(data))
+    return ["".join(t.text or "" for t in _own_texts(p)) for root in _containers(doc) for p in root.iter(W_P)]
+
+
+def fill_placeholders(data: bytes, pattern: re.Pattern, replace) -> bytes:
+    """Replace every match of `pattern` (e.g. {{name}}) in the document's text with replace(match) -> str | None
+    (None = leave it). Word often splits "{{site_name}}" over several runs; the value goes into the run where the
+    placeholder starts (so it gets that run's formatting) and the rest of the placeholder is removed."""
+    doc = Document(io.BytesIO(data))
+    for root in _containers(doc):
+        for p in root.iter(W_P):
+            nodes = _own_texts(p)
+            texts = [t.text or "" for t in nodes]
+            spans, pos = [], 0  # (start, end) of each node in the paragraph text, before any change
+            for text in texts:
+                spans.append((pos, pos + len(text)))
+                pos += len(text)
+
+            def node_at(offset: int, is_end: bool) -> tuple[int, int]:
+                """(node index, offset inside it) of a match's first character, or just after its last one."""
+                for i, (a, b) in enumerate(spans):
+                    if (a < offset <= b) if is_end else (a <= offset < b):
+                        return i, offset - a
+                raise ValueError("offset outside the paragraph")
+
+            for m in reversed(list(pattern.finditer("".join(texts)))):  # right to left: earlier offsets stay valid
+                value = replace(m)
+                if value is None:
+                    continue
+                i, a = node_at(m.start(), False)
+                j, b = node_at(m.end(), True)
+                if i == j:
+                    texts[i] = texts[i][:a] + value + texts[i][b:]
+                else:
+                    texts[i] = texts[i][:a] + value
+                    for k in range(i + 1, j):
+                        texts[k] = ""
+                    texts[j] = texts[j][b:]
+            for node, text in zip(nodes, texts):
+                if node.text != text:
+                    node.text = text
+                    node.set(qn("xml:space"), "preserve")
+    out = io.BytesIO()
+    doc.save(out)
+    return out.getvalue()

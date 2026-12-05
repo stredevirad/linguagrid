@@ -2,12 +2,14 @@
 data/glossary.csv never breaks them (except the last few, which check the real file's promises)."""
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
 import pytest
 
-from engine import quality
+from engine import protect, quality
 from engine.glossary import Glossary, get_glossary
+from engine.paths import data_file
 from engine.pipeline import localize_batch
 from tests.conftest import FakeBackend
 
@@ -172,6 +174,24 @@ def test_seed_csv_loads_as_human_entries(tm, tmp_path):
                     encoding="utf-8")
     assert tm.import_csv(seed) == 1
     assert tm.lookup_exact("Site online.", "en", "ml", "any-version").origin == "human"
+
+
+def test_every_live_seed_row_keeps_its_protected_tokens():
+    """data/seed_tm.csv is typed by people: every placeholder/tag/unit/DNT term of the English must appear exactly
+    once in the translation, tags must still nest, and Malayalam "offline" must carry its ZWNJ."""
+    from engine import postfix
+    from engine.validate import tags_well_formed
+    gloss = get_glossary()
+    with data_file("seed_tm.csv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert rows
+    for r in rows:
+        source, target = r["source_text"], r["target_text"]
+        tokens = protect.mask(gloss.rewrite(source, r["src"], r["tgt"]), gloss.dnt_patterns(r["tgt"])).tokens
+        assert all(target.count(t) == 1 for t in tokens), (r["tgt"], source)
+        assert tags_well_formed(target) or not tags_well_formed(source), (r["tgt"], source)
+        if r["tgt"] == "ml":
+            assert postfix.fix_malayalam_offline(target) == target, source
 
 
 # ---- confidence ----------------------------------------------------------------------------------------------

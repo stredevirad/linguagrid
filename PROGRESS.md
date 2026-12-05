@@ -10,7 +10,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
       tm (exact + pattern), pipeline with modes full / no_glossary / raw + tests
 - [x] P2 Glossary + confidence + seed TM; compare script (raw vs no_glossary vs full); 10-min native review of ml/hi/ta
 - [x] P3 Formats: i18n JSON (+ incremental sync, bundles saved to SQLite), chat, HTML/Markdown, DOCX + tests
-- [ ] P4 Templates + locale formatting (Babel)
+- [x] P4 Templates + locale formatting (Babel)
 - [ ] P5a API exactly as in CLAUDE.md + TestClient tests
 - [ ] P5b Web UI: 6 tabs incl. Compare switch, inline edit -> PUT /api/tm
 - [ ] P6 Offline proof script, phone view /m as PWA with localStorage cache, hotspot + adb reverse demo, polish
@@ -34,6 +34,11 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   `engine.formats.text.localize_text(text, "auto", ["ml"])`, `i18n_json.localize_json(data, "en", ["ml"])`,
   `chat.localize_chat(messages)` / `chat.translate_message(msg, "auto", "en")`,
   `html_md.localize_html(html, "en", ["ar"])` / `localize_markdown(md, ...)`, `docx.localize_docx(bytes, ...)`.
+- Templates: `.venv\Scripts\python scripts\demo_templates.py` localizes the three sample templates once (shared
+  TM/glossary; `--relocalize` to redo) and fills them in all 6 languages with the Kochi example values ->
+  evidence/p4_templates/ (+ timings.txt). From Python: `from engine.templates import get_template_store`;
+  `s = get_template_store(); t = s.get_by_name("Maintenance quote"); s.localize(t.id); s.render(t.id, "ml")`.
+  Formatting alone: `from engine.locale_fmt import format_money, format_number, format_date`.
 - Rebuild the DOCX test fixture: `.venv\Scripts\python scripts\make_docx_fixture.py`
   (writes tests/fixtures/sample_report.docx; also a good "Load sample" file for the Documents tab).
 - Models (already downloaded; re-running is a no-op): `.venv\Scripts\python scripts\setup_models.py`
@@ -235,7 +240,55 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
     Short UI button strings are NLLB's weakest spot: seed them (data/seed_tm.csv) or edit them in the App UI grid.
   - Ideas not done: generating Arabic plural forms (_zero/_two/_few/_many) for i18next; translating docx hyperlink
     text; Markdown front matter.
-- Next: P4 templates + locale formatting.
+- P3 native review, round 2 (user, 2026-12-05, before P4):
+  - data/seed_tm.csv now 45 rows. Added: ml offline banner (both sentences + the whole string), "Mark as resolved"
+    in all five languages, ml weekly-report cell "Inverter {{inverter_id}} offline for {{downtime_hours}} hours"
+    (the cell that came out "online"; there is no standalone "Offline" cell - Status says Resolved), and the user's
+    corrections of field_app ml lines 5-12, 14-17, 19 (item 11 `<b>Safety alert:</b> ...` stored as the whole
+    string with real tags + one row per sentence, like an inline edit does). field_app ml re-synced (forced): 15 of
+    19 keys come from human memory, 0 issues. tests/test_glossary.py checks EVERY seed row keeps each protected
+    token of its source exactly once, tags nest, and ml "offline" has its ZWNJ.
+  - postfix rule 5 (ml): ഓഫ്ലൈ / ഓഫ് ലൈ -> ഓഫ്‌ലൈ (U+200C after the virama; also joins the model's spaced spelling).
+  - **The machine TM key is now `<glossary_version>+pf<postfix.RULES_VERSION>`. Bump `postfix.RULES_VERSION` whenever
+    a post-fix rule changes**, else cached machine translations keep the old spelling (6 cached ml entries without
+    the ZWNJ were found this way). The first run after this commit translates everything once more.
+    /api/health still reports only the glossary hash.
+  - Fix in text.py: a whole-text human memory hit kept the text but dropped the spaces around it, so a Markdown
+    cell came back as `|ഇൻവെർട്ടർ ...|`; the original leading/trailing spaces are now kept (test added).
+  - evidence/sample_report.ml.docx and .ar.docx: translated copies of tests/fixtures/sample_report.docx to open in
+    Word (bold via w:bCs, Arabic w:bidi/w:rtl/w:bidiVisual). Not yet checked in Word.
+- P4 (2026-12-05): engine/locale_fmt.py + engine/templates.py, 24 tests in tests/test_templates.py (1 slow).
+  - locale_fmt: en/hi/ml/ta -> en_IN/hi_IN/ml_IN/ta_IN, ar -> ar_AE, sw -> sw_KE. **Indian grouping is our own code**
+    (`indian_group`) for numbers AND money in all four Indian locales, because Babel's currency pattern is not lakh
+    for ml_IN/ta_IN: ₹1,25,000 · ₹1,25,000.50 · -₹1,25,000.50 · ₹12,34,56,789, identical in en/hi/ml/ta (tested);
+    plain numbers match Babel's format_decimal exactly (tested over 14 values x 4 locales). Money: rounded to 2
+    places, ".00" dropped for whole amounts (also for ar/sw), never "-₹0". Strings like "1,25,000.50" are accepted.
+    sw: KES is written "KSh" (Babel says "Ksh"). Money always stays in the TEMPLATE's currency (a Kochi quote in
+    Swahili is still ₹ - there is no exchange rate offline). Arabic: Latin digits by default; `arabic_digits=True`
+    switches numbers, money AND dates to ٠-٩ (Babel's "arab" numbering changes only the separators, and dates
+    ignore it, so we switch the digits ourselves). Dates: Babel "long" (5 December 2026, 2026 ഡിസംബർ 5,
+    5 Desemba 2026). kwh/percent are written as numbers: the unit is template text ("{{energy_kwh}} kWh" is one
+    protected token).
+  - templates: SQLite tables `templates` + `template_versions` in data/linguagrid.db; kinds markdown / html / form
+    (HTML) / docx (body stored as base64). Variable types text/number/money/date/kwh/percent; a {{variable}} with
+    no declared type is text. `localize(id, targets)` goes through the P3 adapters (localize_markdown /
+    localize_html / localize_docx: sentence splitting, protected tokens, live glossary + TM, human seeds), then
+    checks each version has exactly the source's {{variables}} (issue `placeholder_mismatch`) and stores it.
+    `render(id, lang, values, arabic_digits=False)` -> {lang, locale, dir, kind, body, missing}: no model call
+    (tested by making any model call fail), HTML values escaped, a missing value stays "{{name}}" and is listed,
+    values=None uses the template's example values. A new body/kind/source language deletes the versions
+    (render then raises NotLocalizedError -> P5a 409); a rename does not. docx: `docx.fill_placeholders` fills a
+    {{placeholder}} split over several Word runs (value takes the formatting of the run where it starts).
+  - Samples (insert-only, `seed_samples`, never overwrites an edit): "Weekly solar health report" (markdown),
+    "Maintenance quote" (html; 460 panels x ₹210 = ₹96,600 + inspection ₹28,400 = **₹1,25,000**), "Service
+    request form" (form, no variables) for "Kakkanad Rooftop, Kochi" (250 kWp). Real model: all three localized
+    into 5 languages with 0 issues; render of 6 languages 16-96 ms per template (evidence/p4_templates/).
+  - For P5a: TemplateError -> 400/404, NotLocalizedError -> 409; `Template.to_dict()` gives the docx body as base64.
+  - **For the native review (ml model quality in the templates, not fixed):** "Prepared for:" -> ഉപയോഗിക്കുന്നവ
+    ("those using"); "Maintenance Quote" / "quote" -> ഉദ്ധരണി (a citation, not a price quotation); "Item" ->
+    വകുപ്പ് (department); "Reply to this message to accept." -> "...മറുപടി നൽ കുക." (lost "to accept" and a broken
+    word: chillu + space + കുക is not in postfix rule 4b's fragment list). Seed them or fix in the UI.
+- Next: P5a API.
 
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
@@ -261,7 +314,9 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing: 149 passed, 0 xfail — `pytest` ~2 min; 117 fast tests without the model: `-m "not slow"` (~3 s).
+- Tests passing: 182 passed, 0 xfail — `pytest` ~2 min; 149 fast tests without the model: `-m "not slow"` (~6 s).
+  P4: rendering the weekly report in all 6 languages takes < 0.1 s after one localize (real model: ~40 s for the
+  five languages on an empty TM; the quote and the form ~8 s each).
   The P3 real-model tests (tests/test_formats.py, slow) take ~60 s: field_app in 5 languages + resync, chat
   replay, both HTML samples + the weekly report in ml and ar, the DOCX fixture in ml and ar.
 
@@ -276,3 +331,4 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | string IDs ar/sw only, ta கம்பி->ஸ்ட்ரிங், +ar 6 / sw 5 seeds; ml [1]-[2] restored; 105 tests pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | formats + bundles; ⁇/quote/symbol/unit fixes; DC/AC dnt; 144 tests pass; next P4 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | review fixes: Word run grouping, bCs/iCs twins, unbalanced-tag split, whole-text human lookup; 149 pass |
+| 2026-12-05 | Claude Code (Opus 5.5) | P4 | ml review round 2 (24 seed rows, ZWNJ rule, TM key + post-fix version); templates + locale_fmt; 182 pass; next P5a |

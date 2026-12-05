@@ -82,6 +82,7 @@ def finish(source: str, masked: protect.Masked, output: str, style: str, rung: s
         canonical = postfix.fix_hindi_full_stop(masked.text, canonical)
     if tgt == "ml":
         canonical = postfix.fix_malayalam_chillu(canonical)
+        canonical = postfix.fix_malayalam_offline(canonical)
     if glossary is not None:
         canonical = glossary.replace(canonical, source, src, tgt)
     text = protect.restore(canonical, masked.tokens)
@@ -198,7 +199,8 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
     full = mode == "full"  # only full mode uses the glossary and the TM
     gloss = (glossary or get_glossary()) if full else None
     tm = (tm or get_tm()) if full else None
-    version = gloss.version if gloss else ""
+    # machine TM key: a new glossary.csv or new post-fix rules both mean old machine answers are not reused
+    version = f"{gloss.version}+pf{postfix.RULES_VERSION}" if gloss else ""
     dnt = gloss.dnt_patterns(tgt) if gloss else ()
 
     unique = list(dict.fromkeys(texts))  # identical segments are translated once
