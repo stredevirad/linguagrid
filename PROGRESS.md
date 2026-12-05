@@ -55,10 +55,15 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   the Swahili stop-word heuristic as the primary en/sw check and fastText only as a secondary signal.
 - The raw smoke test reproduces the evidence: hi `{{ग्राहक}}`; ml/ta/ar drop `{{customer}}`; sw `mteja}}`; ar `محول`
   (transformer) for inverter; ml transliterates SolYield/Sungrow into Malayalam script. P1 masking fixes these.
-- Wi-Fi/hotspot path NOT tested yet: the laptop's current Wi-Fi ("Airtel_joshua") is Public and there is no firewall
-  rule for the venv's Python (the real exe is
-  C:\Users\LENOVO\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\python.exe). Manual steps are listed in
-  the P0 summary.
+- Wi-Fi/hotspot path NOT tested yet. The laptop's current Wi-Fi ("Airtel_joshua") is Public. The process that listens
+  is the uv interpreter C:\Users\LENOVO\AppData\Roaming\uv\python\cpython-3.11.16-windows-x86_64-none\python.exe
+  (.venv\Scripts\python.exe is only a launcher). Windows created inbound Allow rules (TCP+UDP) for that exe on the
+  **Public profile only** when uvicorn first bound 0.0.0.0. After the hotspot is set to Private, an Allow rule for the
+  Private profile is also needed. Manual steps are in the P0 summary.
+- **Babel (input for P4 locale_fmt.py):** format_decimal gives lakh grouping in en_IN/hi_IN/ml_IN/ta_IN
+  (12,50,000.5), and format_currency does for en_IN/hi_IN (₹1,25,000.00), but NOT for ml_IN (₹125,000.00) or ta_IN
+  (₹ 125,000.00). P4 needs an explicit `#,##,##0.00` currency pattern for ml/ta. sw_KE gives "Ksh 125,000.00".
+  indic-nlp sentence_split (ml/hi/ta) and pysbd work offline with no extra resource files.
 - The phone's default browser is Samsung Internet (not Chrome), and its dark mode recolours pages. For the P6 PWA
   demo, open Chrome explicitly (`adb shell am start -n com.android.chrome/com.google.android.apps.chrome.Main -d URL`)
   or also test the service worker in Samsung Internet.
