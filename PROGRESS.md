@@ -15,7 +15,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P5b Web UI: 6 tabs incl. Compare switch, inline edit -> PUT /api/tm
 - [x] P6 Offline proof script, phone view /m as PWA with localStorage cache, hotspot + adb reverse demo, polish
 - [ ] P7 (stretch) Expo React Native app using /api/bundles/{lang}
-- [ ] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
+- [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## How to run (keep this current)
 - Start: `run.bat` (PowerShell/cmd) or `./run.sh` (Git Bash). Serves UI + API on http://0.0.0.0:8000 and prints the
@@ -507,6 +507,28 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   - Known, not fixed: HEAD requests to UI
     paths answer 405 (route is GET only; browsers never send HEAD for these).
 
+- P8 (2026-12-05): docs for the judges. No code changed.
+  - README.md rewritten (was the starter-kit text): pitch, 5-command setup, **first-run prep on a fresh clone**
+    (data/*.db is git-ignored: App UI strings "Load sample" + "Translate / sync", Templates "Localize into all
+    languages" x3, before opening /m on the phone), demo commands, Mermaid architecture, pipeline table with the three
+    modes, reused components with licences (read from package metadata; incl. the vendored Swagger UI, Apache-2.0),
+    what we built, limitations, roadmap.
+  - docs/HOW_IT_WORKS.md: the playbook's "Judges' explainer" draft corrected to what was built - phone over USB or
+    hotspot (offline reload only over USB), language detection = script + Swahili stop-words (fastText only a
+    tie-break), 43 glossary rules (21 dnt / 20 rewrite / 2 replace; dnt rules are brands/units/IDs, not measured
+    failures), pattern memory, raw NLLB drops {{customer}} in ml/ta/ar (not "a Hindi word" everywhere), 0.15 s per
+    sentence batched (not "about a second"), 85/85 qualified (17 tokens x 5 languages, 82 before the retry),
+    offline_check 16/16, 221 tests. Not built, said plainly: Expo app (P7), phone-side filling (phone shows example
+    values; no Word templates on the phone), native review of Arabic and Swahili (incl. the inverter rule), NLLB is
+    CC-BY-NC.
+  - DEMO.md synced with the real UI labels ("Sample sentence" + "Load sample", "Compare (Raw · Glossary off ·
+    LinguaGrid)", "Translate / sync", "Add key", "Load sample · replay", "Localize into all languages", "Arabic-Indic
+    digits (٠-٩)"). Fixed: a cell edit goes through PUT /api/bundles/{lang}; ₹1,25,000 is the maintenance-quote total
+    (not the weekly report); the LinguaGrid column DOES use memory (only Glossary off never does); raw {{customer}}
+    per language taken from evidence/compare_modes.txt [5].
+  - Note: evidence/compare_modes.txt's header (glossary e81df0d451, 21 seeds) predates P3/P4; its raw column is still
+    valid (bare model), its full column is not current. Re-run scripts/compare_modes.py to refresh it.
+
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
   intra_threads 4 = **0.24-0.25 s** (best) · 3 = 0.27 · 5 = 0.29 · 8 = 0.31-0.52 · 10 = 0.45 · 14 = 0.49.
@@ -531,6 +553,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
+- Tests passing (P8, re-run): 221 passed in 3 min 34 s.
 - Tests passing (P6 + Arabic bidi fix): 221 passed - `pytest` ~3.5 min; 187 fast tests `-m "not slow"`.
 - Tests passing (P5b): 184 fast tests `-m "not slow"` (~16 s; +1 tests/test_samples.py).
 - Tests passing (P5a): 217 passed - `pytest` ~1.5 min; 183 fast tests `-m "not slow"` (~16 s).
@@ -543,6 +566,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 ## Agent / quota log
 | Time | Agent | Phase | Note |
 |---|---|---|---|
+| 2026-12-05 | Claude Code (Opus 5.5) | P8 | README, docs/HOW_IT_WORKS.md, DEMO.md synced with the UI; 221 pass; P7 not built |
 | 2026-12-05 | Claude Code (Opus 5.5) | P6 | offline_check 16/16, /m phone view + cache, SW update fix (measured on S24), build stamp; 219 pass |
 | 2026-12-05 13:05 | Claude Code (Opus 5.5) | P0 | setup done and tested; Expo scaffold next |
 | 2026-12-05 13:15 | Claude Code (Opus 5.5) | P0 | Expo scaffold done; P0 complete (Wi-Fi path waits on manual steps) |
