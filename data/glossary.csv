@@ -17,7 +17,7 @@ dnt,MW,,all,word_cs,,unit
 dnt,\bINV-\d+\b,,all,regex,,inverter IDs like INV-02
 dnt,\bSY-\d+\b,,all,regex,,site IDs like SY-1042
 dnt,"\bE-\d{1,4}\b",,all,regex,,inverter error codes like E-21
-dnt,(?i:\bstring \d+\b),,all,regex,,"solar string IDs like 'string 3' stay intact (ta said 'wire', native review P2)"
+dnt,(?i:\bstring \d+\b),,"ar,sw",regex,,"solar string IDs like 'string 3' stay intact; ar/sw only: they said 'rope'/'wire'. Not hi/ml (fine without it; ml moved the masked ID after the verb). Native review P2"
 rewrite,solar power plant,solar site,all,word,,ar/sw read 'plant' as a botanical plant (measured)
 rewrite,solar plant,solar site,all,word,,same
 rewrite,plant yield,solar site energy output,all,word,,'yield' read as crop harvest in ml/ar/sw (measured)
@@ -33,4 +33,5 @@ rewrite,power generation,electricity production,all,word,,
 rewrite,solar generation,solar electricity production,all,word,,
 rewrite,AMC,annual maintenance contract,all,word_cs,,raw 'AMC' was mistranslated in ar; full form translated correctly in all 5 (measured)
 rewrite,raise a ticket,raise a service request,all,word,,
+replace,கம்பி,ஸ்ட்ரிங்,ta,word,string,"ta wrote கம்பி (wire) for a solar string; match the style of the reviewed lines (ஸ்ட்ரிங் 3). Whole word only: inflected forms such as கம்பியில் are not covered. Native review P2"
 replace,مت?حوّ?ل,عاكس,ar,regex,inverter !transformer,"inverter came out as محول/المتحول/محولك (transformer, measured); the stem is replaced so المحول->العاكس and محولك->عاكسك; only when the English says 'inverter' and NOT 'transformer' (sites also have real transformers); confirm with a native speaker"

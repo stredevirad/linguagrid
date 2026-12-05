@@ -205,11 +205,21 @@ def test_real_glossary_never_rewrites_bare_generation_plant_or_yield():
 def test_real_glossary_keeps_solar_string_ids():
     import engine.protect as protect
     g = get_glossary()
-    for lang in ["hi", "ml", "ta", "ar", "sw"]:
-        m = protect.mask(g.rewrite("Your plant yield dropped because of soiling on String 12.", "en", lang),
-                         g.dnt_patterns(lang))
-        assert m.tokens == ["String 12"], (lang, m)
-    assert protect.mask("A stringent check on 3 sites.", g.dnt_patterns("hi")).tokens == []
+    sentence = "Your plant yield dropped because of soiling on String 12."
+    for lang in ["ar", "sw"]:  # they translated "string" as rope / wire: keep the ID as it is
+        assert protect.mask(g.rewrite(sentence, "en", lang), g.dnt_patterns(lang)).tokens == ["String 12"], lang
+    for lang in ["hi", "ml", "ta"]:  # fine without it (and ml moved a masked ID after the verb)
+        assert protect.mask(g.rewrite(sentence, "en", lang), g.dnt_patterns(lang)).tokens == [], lang
+    assert protect.mask("A stringent check on 3 sites.", g.dnt_patterns("ar")).tokens == []
+
+
+def test_real_glossary_tamil_string_replace_needs_string_in_the_source():
+    g = get_glossary()
+    out = "3 வது கம்பி மீது பேனல்கள் மீது தூசி"  # measured ta output for "... soiling on string 3."
+    assert g.replace(out, "Dust on the panels on string 3.", "en", "ta") == "3 வது ஸ்ட்ரிங் மீது பேனல்கள் மீது தூசி"
+    assert g.replace(out, "Check the wire on panel 3.", "en", "ta") == out       # no "string": a real wire
+    assert g.replace(out, "Dust on the panels on string 3.", "en", "hi") == out  # Tamil rule only
+    assert g.replace("கம்பியில்", "string 3", "en", "ta") == "கம்பியில்"            # whole word only
 
 
 def test_real_glossary_files_exist_in_data():

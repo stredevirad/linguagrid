@@ -144,21 +144,24 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
     only before a broken-off fragment; chillu + space + fragment (റ്റ ത്ത ട്ട ക്ക പ്പ ന്ന ണ്ട ന്ത മ്പ) is re-joined.
     ണ് and word-final ന് are never touched (ആണ്, കരാറിന്, ജനറേഷന്; also എന്ന്, കല്ല്), unit-tested. Visible in the
     ml no_glossary column: ഉയര് ത്തുക -> ഉയർത്തുക, കീഴില് -> കീഴിൽ, ഇൻവെര് റ്ററിലെ -> ഇൻവെർറ്ററിലെ.
-  - Rule 3, glossary dnt `(?i:\bstring \d+\b)`: solar string IDs stay "string 3" in every language.
-  - data/seed_tm.csv: 19 human sentences (ml 3 4 5 6 8, hi 1-8, ta 1 2 5 6 7 8). Left unseeded on purpose so the
-    glossary proves itself live: ml 1, ml 2, ta 3, ta 4, and line [9] (the control) in every language.
+  - Rule 3, glossary dnt `(?i:\bstring \d+\b)` for **ar and sw only**: solar string IDs stay "string 3" there
+    (they said "rope"/"wire"). First tried for all languages; that broke ml [2] (the model moved the masked ID
+    after the verb: "...പൊടി കാരണം കുറഞ്ഞു string 3.") and hi/ml were fine without it, so it was narrowed.
+    ml [1]-[2] are back to the exact pre-rule wording ("മൂന്നാം സ്ട്രിങ്ങിലെ", "പാനൽ സ്ട്രിംഗ് 3 ന്റെ").
+  - Tamil replace rule கம்பி (wire) -> ஸ்ட்ரிங், only when the English source contains the word "string", so
+    machine Tamil matches the reviewed lines (ஸ்ட்ரிங் 3). Whole word only: an inflected form such as கம்பியில்
+    is not changed. Unit-tested (ta [1]-[2] are seeded, so compare_modes.py cannot show it).
+  - data/seed_tm.csv: 21 human sentences (ml 3 4 5 6 8, hi 1-8, ta 1 2 5 6 7 8, ar 6, sw 5). Left unseeded on
+    purpose so the glossary proves itself live: ml 1, ml 2, ta 3, ta 4, and line [9] (the control) in every
+    language. ar 6 fixes "a technician will visit ME"; sw 5 fixes the infinitive "SolYield kugundua".
   - Line [9] "Weekly report generation is scheduled for Monday." is identical in raw / no_glossary / full in all
     five languages and unchanged by the review: "generation" is not over-rewritten.
-- Open after the review (user to decide; nothing changed for these):
-  - Rule 3 side effect on NON-seeded lines: the masked "string 3" becomes Latin text inside ml/ar/sw sentences, and
-    in ml [2] full the model moved it to the very end, after the verb: "...പൊടി കാരണം കുറഞ്ഞു string 3." (word order
-    broken; before the rule it was "പാനൽ സ്ട്രിംഗ് 3 ന്റെ ..."). ml [1] reads "string 3 ലെ" (was "മൂന്നാം
-    സ്ട്രിങ്ങിലെ", "in the third string"). ar/sw were "rope"/"wire" before, now "string 3". The human seeds for
-    hi/ta 1-2 transliterate instead (स्ट्रिंग 3, ஸ்ட்ரிங் 3), so human and machine lines differ in style.
-  - ar [6] "سيزورني فني في %s." = "a technician will visit ME". sw [5] full: "SolYield kugundua" (infinitive) where
-    no_glossary had "aligundua". Arabic inverter rule still needs a native speaker.
-- For P5a: `import_csv` upserts the seed file every time the shared TM is created, so a seed line overwrites a later
-  UI edit of the same sentence. Either import only new rows or let UI edits also update data/seed_tm.csv.
+- Still open: the Arabic inverter rule (مت?حوّ?ل -> عاكس) needs a native speaker. Human seeds for hi/ta 1-2
+  transliterate "string 3" (स्ट्रिंग 3, ஸ்ட்ரிங் 3); ar/sw machine output keeps Latin "string 3".
+- **For P5a (decided by the user): seed import must only INSERT rows that do not exist yet and never overwrite a UI
+  edit.** Today `TranslationMemory.import_csv` -> `put_human` -> `store` upserts (ON CONFLICT DO UPDATE), so every
+  time the shared TM is created a seed line overwrites a later UI edit of the same sentence. Fix in P5a: an
+  insert-only path for the seed (e.g. `INSERT ... ON CONFLICT DO NOTHING`) while PUT /api/tm keeps upserting.
 - data/glossary.csv and data/seed_tm.csv are the live copies; the repo-root files are only the starter kit and are
   now out of date (do not edit them).
 - Next: P3 formats.
@@ -187,7 +190,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing: 104 passed, 0 xfail — `pytest` ~85 s; 78 fast tests without the model (~2 s).
+- Tests passing: 105 passed, 0 xfail — `pytest` ~45-85 s; 79 fast tests without the model (~2 s).
 
 ## Agent / quota log
 | Time | Agent | Phase | Note |
@@ -197,3 +200,4 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P1 | engine core done; 51 tests pass + 1 xfail (glossary, P2); next P2 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | glossary + confidence + seed TM + compare script; 82 tests pass; waiting for native review |
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | native review applied (hi danda, ml chillu, string IDs, 19 seed lines); 104 tests pass; next P3 |
+| 2026-12-05 | Claude Code (Opus 5.5) | P2 | string IDs ar/sw only, ta கம்பி->ஸ்ட்ரிங், +ar 6 / sw 5 seeds; ml [1]-[2] restored; 105 tests pass |

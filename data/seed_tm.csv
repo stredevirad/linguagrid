@@ -18,3 +18,5 @@ en,ta,"Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.",
 en,ta,A technician will visit on %s.,ஒரு தொழில்நுட்ப வல்லுநர் %s அன்று வருகை தருவார்.
 en,ta,Clean the solar panels to recover lost generation.,இழந்த மின் உற்பத்தியை மீட்டெடுக்க சூரிய பேனல்களை சுத்தம் செய்யுங்கள்.
 en,ta,SolYield detected a fault on your inverter.,உங்கள் இன்வெர்ட்டரில் SolYield ஒரு கோளாறைக் கண்டறிந்துள்ளது.
+en,ar,A technician will visit on %s.,سيزوركم فني في %s.
+en,sw,"Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.","Habari {{customer}}, SolYield imegundua hitilafu kwenye inverter yako ya Sungrow."

@@ -1,4 +1,4 @@
-Raw NLLB vs no_glossary vs full LinguaGrid. Model: NLLB-200 distilled 600M · int8 · CTranslate2 (CPU). Glossary ce001b2e9d (35 rules). Seed TM: 19 human entries.
+Raw NLLB vs no_glossary vs full LinguaGrid. Model: NLLB-200 distilled 600M · int8 · CTranslate2 (CPU). Glossary e81df0d451 (36 rules). Seed TM: 21 human entries.
 
 == hi (Hindi) ================================================================================
 [1] Your plant yield dropped because of soiling on string 3.
@@ -50,12 +50,12 @@ Raw NLLB vs no_glossary vs full LinguaGrid. Model: NLLB-200 distilled 600M · in
 [1] Your plant yield dropped because of soiling on string 3.
     raw          മൂന്നാം സ്ട്രിങ്ങിലെ മലിനീകരണം കാരണം നിങ്ങളുടെ സസ്യങ്ങളുടെ വിളവ് കുറഞ്ഞു.
     no_glossary  മൂന്നാം സ്ട്രിങ്ങിലെ മലിനീകരണം കാരണം നിങ്ങളുടെ സസ്യങ്ങളുടെ വിളവ് കുറഞ്ഞു.
-    full         നിങ്ങളുടെ സോളാർ സൈറ്റിന്റെ ഊർജ്ജ ഉത്പാദനം string 3 ലെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു.   [conf 56]
+    full         നിങ്ങളുടെ സോളാർ സൈറ്റിന്റെ ഊർജ്ജ ഉത്പാദനം മൂന്നാം സ്ട്രിങ്ങിലെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു.   [conf 44]
 
 [2] Your plant energy output dropped because of dust on the panels of panel string 3.
     raw          നിങ്ങളുടെ പ്ലാന്റ് എനർജി ഔട്ട്പുട്ട് പാനൽ സ്ട്രിംഗ് 3 ന്റെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു.
     no_glossary  നിങ്ങളുടെ പ്ലാന്റ് എനർജി ഔട്ട്പുട്ട് പാനൽ സ്ട്രിംഗ് 3 ന്റെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു.
-    full         നിങ്ങളുടെ സോളാർ സൈറ്റിന്റെ ഊർജ്ജ ഉത്പാദനം പാനലിന്റെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു string 3.   [conf 59]
+    full         നിങ്ങളുടെ സോളാർ സൈറ്റിന്റെ ഊർജ്ജ ഉത്പാദനം പാനൽ സ്ട്രിംഗ് 3 ന്റെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു.   [conf 50]
 
 [3] Raise a ticket under your AMC.
     raw          നിങ്ങളുടെ എ. എം. സി. യുടെ കീഴില് ഒരു ടിക്കറ്റ് ഉയര് ത്തുക.
@@ -167,7 +167,7 @@ Raw NLLB vs no_glossary vs full LinguaGrid. Model: NLLB-200 distilled 600M · in
 [6] A technician will visit on %s.
     raw          سيتم زيارة فني على %s.
     no_glossary  سيزورني فني في %s.
-    full         سيزورني فني في %s.   [conf 21]
+    full         سيزوركم فني في %s.   [memory_exact, human, conf 100]
 
 [7] Clean the solar panels to recover lost generation.
     raw          تنظيف ألواح الطاقة الشمسية لاسترداد الجيل المفقود.
@@ -208,7 +208,7 @@ Raw NLLB vs no_glossary vs full LinguaGrid. Model: NLLB-200 distilled 600M · in
 [5] Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.
     raw          Hello mteja}}, SolYield aligundua kasoro kwenye yako Sungrow inverter.
     no_glossary  Hello {{customer}}, SolYield aligundua kasoro katika yako Sungrow inverter.
-    full         Hello {{customer}}, SolYield kugundua kasoro kwenye yako Sungrow inverter.   [conf 71]
+    full         Habari {{customer}}, SolYield imegundua hitilafu kwenye inverter yako ya Sungrow.   [memory_exact, human, conf 100]
 
 [6] A technician will visit on %s.
     raw          Mtaalamu atakuja kutembelea kwenye %s.
