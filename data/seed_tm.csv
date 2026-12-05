@@ -1,1 +1,20 @@
 src,tgt,source_text,target_text
+en,ml,Raise a ticket under your AMC.,നിങ്ങളുടെ വാർഷിക അറ്റകുറ്റപ്പണി കരാർ പ്രകാരം ഒരു സേവന അഭ്യർത്ഥന സമർപ്പിക്കുക.
+en,ml,Raise a service request under your annual maintenance contract.,നിങ്ങളുടെ വാർഷിക അറ്റകുറ്റപ്പണി കരാർ പ്രകാരം ഒരു സേവന അഭ്യർത്ഥന സമർപ്പിക്കുക.
+en,ml,"Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.","നമസ്കാരം {{customer}}, നിങ്ങളുടെ Sungrow ഇൻവെർട്ടറിൽ SolYield ഒരു തകരാർ കണ്ടെത്തി."
+en,ml,A technician will visit on %s.,ഒരു ടെക്നീഷ്യൻ %s-ന് എത്തും.
+en,ml,SolYield detected a fault on your inverter.,നിങ്ങളുടെ ഇൻവെർട്ടറിൽ SolYield ഒരു തകരാർ കണ്ടെത്തി.
+en,hi,Your plant yield dropped because of soiling on string 3.,स्ट्रिंग 3 के पैनलों पर धूल जमने से आपकी सौर साइट का ऊर्जा उत्पादन घट गया है।
+en,hi,Your plant energy output dropped because of dust on the panels of panel string 3.,पैनल स्ट्रिंग 3 के पैनलों पर धूल जमने से आपकी सौर साइट का ऊर्जा उत्पादन घट गया है।
+en,hi,Raise a ticket under your AMC.,अपने वार्षिक रखरखाव अनुबंध के तहत सेवा अनुरोध दर्ज करें।
+en,hi,Raise a service request under your annual maintenance contract.,अपने वार्षिक रखरखाव अनुबंध के तहत सेवा अनुरोध दर्ज करें।
+en,hi,"Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.","नमस्ते {{customer}}, SolYield ने आपके Sungrow इन्वर्टर में एक खराबी का पता लगाया है।"
+en,hi,A technician will visit on %s.,एक तकनीशियन %s को आएंगे।
+en,hi,Clean the solar panels to recover lost generation.,खोया हुआ बिजली उत्पादन वापस पाने के लिए सौर पैनलों को साफ करें।
+en,hi,SolYield detected a fault on your inverter.,SolYield ने आपके इन्वर्टर में एक खराबी का पता लगाया है।
+en,ta,Your plant yield dropped because of soiling on string 3.,ஸ்ட்ரிங் 3-இல் உள்ள பேனல்களில் தூசி படிந்ததால் உங்கள் சூரிய மின் தளத்தின் மின் உற்பத்தி குறைந்துள்ளது.
+en,ta,Your plant energy output dropped because of dust on the panels of panel string 3.,பேனல் ஸ்ட்ரிங் 3-இல் உள்ள பேனல்களில் தூசி படிந்ததால் உங்கள் சூரிய மின் தளத்தின் மின் உற்பத்தி குறைந்துள்ளது.
+en,ta,"Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.","வணக்கம் {{customer}}, உங்கள் Sungrow இன்வெர்ட்டரில் SolYield ஒரு கோளாறைக் கண்டறிந்துள்ளது."
+en,ta,A technician will visit on %s.,ஒரு தொழில்நுட்ப வல்லுநர் %s அன்று வருகை தருவார்.
+en,ta,Clean the solar panels to recover lost generation.,இழந்த மின் உற்பத்தியை மீட்டெடுக்க சூரிய பேனல்களை சுத்தம் செய்யுங்கள்.
+en,ta,SolYield detected a fault on your inverter.,உங்கள் இன்வெர்ட்டரில் SolYield ஒரு கோளாறைக் கண்டறிந்துள்ளது.

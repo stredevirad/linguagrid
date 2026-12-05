@@ -8,8 +8,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
       smoke test, hotspot "Private" profile + phone reaches /api/health, adb reverse check
 - [x] P1 Engine core: backends, langs, detect, segment, protect ([N] + ZZNZZ retry), postfix, validate,
       tm (exact + pattern), pipeline with modes full / no_glossary / raw + tests
-- [~] P2 Glossary + confidence + seed TM; compare script (raw vs no_glossary vs full); 10-min native review of ml/hi/ta
-      (code + tests done; native review of ml/hi/ta pending)
+- [x] P2 Glossary + confidence + seed TM; compare script (raw vs no_glossary vs full); 10-min native review of ml/hi/ta
 - [ ] P3 Formats: i18n JSON (+ incremental sync, bundles saved to SQLite), chat, HTML/Markdown, DOCX + tests
 - [ ] P4 Templates + locale formatting (Babel)
 - [ ] P5a API exactly as in CLAUDE.md + TestClient tests
@@ -111,12 +110,11 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   "Generated 412.5 kWh today" does not apply to "Generated 518.2 kWh today" (the machine pattern answers). P5a:
   PUT /api/tm and inline edits should also store a human pattern entry when the masked source has tokens (target
   masked with the same tokens, in canonical [N] form). `TranslationMemory.lookup` already prefers human entries.
-- For the P2 native review: in full mode Hindi often ends sentences with ASCII '.' where raw used '।'.
-- P2 (2026-12-05), before the native review:
+- P2 (2026-12-05):
   - engine/glossary.py loads data/glossary.csv (copied from the repo root by engine/paths.py if missing):
     dnt (step 3), rewrite (step 2, English sources only, longest first, ONE pass, never inside protected tokens,
     keeps a leading capital), replace (step 5, applied to the masked text so it can never touch a token).
-    Whole-word matching uses our own boundary (Python's  breaks inside Hindi/Malayalam/Tamil words: कम matches
+    Whole-word matching uses our own boundary (Python's \b breaks inside Hindi/Malayalam/Tamil words: \bकम\b matches
     inside कमी). `condition` = space-separated English words; "!word" must NOT appear (new).
     glossary_version = first 10 hex of SHA-256 of the file; used in every machine TM key; /api/health reports it.
     `reload_glossary()` exists for P5a's glossary editor.
@@ -138,16 +136,32 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   - Cleanup at the start of P2: no dead code found (no `if False`, no unreachable lines, no unused imports, no temp
     files). protect.split_around_markers (split rung) and tests' _drop helper are both used. Removed the unused
     `fake` fixture.
-- Findings from evidence/compare_modes.txt for the review (not fixed yet):
-  - hi [7] full is WRONG: "बिजली उत्पादन खोने के लिए सौर पैनलों को साफ करें" = "clean the panels to LOSE production".
-  - Hindi '.' instead of '।': full 3/19, no_glossary 5/19, raw 2/19. In full mode every case ends with a protected
-    token at the end of the sentence (`{{visit_date}}.`, `11:40 AM.`, `E-21.`); one also leaves "at" untranslated
-    ("INV-02 at {site_name} से ऑफ़लाइन है"). No post-fix rule added: user decides.
-  - ar [6] "سيزورني فني في %s." = "a technician will visit ME" (no_glossary and full). sw [5]: masking SolYield made
-    "SolYield kugundua" (infinitive) where no_glossary had "aligundua". ta [1] renders string 3 as "3 வது கம்பி" (wire).
+- P2 native review (user, 2026-12-05). Decisions now in the code:
+  - Rule 1, postfix.fix_hindi_full_stop (hi only, no_glossary + full; raw stays the bare model): a final '.'
+    becomes '।' when the source ended with '.', after Devanagari, a marker or a digit only (412.5, "Ltd." and
+    "..." untouched). Hindi '.' endings over 19 sentences: full 3 -> 0, no_glossary 5 -> 0 (raw still 2).
+  - Rule 2, postfix.fix_malayalam_chillu (ml only): ര്/ല്/ള് + space/end -> ർ/ൽ/ൾ unless after a virama; ന് -> ൻ
+    only before a broken-off fragment; chillu + space + fragment (റ്റ ത്ത ട്ട ക്ക പ്പ ന്ന ണ്ട ന്ത മ്പ) is re-joined.
+    ണ് and word-final ന് are never touched (ആണ്, കരാറിന്, ജനറേഷന്; also എന്ന്, കല്ല്), unit-tested. Visible in the
+    ml no_glossary column: ഉയര് ത്തുക -> ഉയർത്തുക, കീഴില് -> കീഴിൽ, ഇൻവെര് റ്ററിലെ -> ഇൻവെർറ്ററിലെ.
+  - Rule 3, glossary dnt `(?i:\bstring \d+\b)`: solar string IDs stay "string 3" in every language.
+  - data/seed_tm.csv: 19 human sentences (ml 3 4 5 6 8, hi 1-8, ta 1 2 5 6 7 8). Left unseeded on purpose so the
+    glossary proves itself live: ml 1, ml 2, ta 3, ta 4, and line [9] (the control) in every language.
+  - Line [9] "Weekly report generation is scheduled for Monday." is identical in raw / no_glossary / full in all
+    five languages and unchanged by the review: "generation" is not over-rewritten.
+- Open after the review (user to decide; nothing changed for these):
+  - Rule 3 side effect on NON-seeded lines: the masked "string 3" becomes Latin text inside ml/ar/sw sentences, and
+    in ml [2] full the model moved it to the very end, after the verb: "...പൊടി കാരണം കുറഞ്ഞു string 3." (word order
+    broken; before the rule it was "പാനൽ സ്ട്രിംഗ് 3 ന്റെ ..."). ml [1] reads "string 3 ലെ" (was "മൂന്നാം
+    സ്ട്രിങ്ങിലെ", "in the third string"). ar/sw were "rope"/"wire" before, now "string 3". The human seeds for
+    hi/ta 1-2 transliterate instead (स्ट्रिंग 3, ஸ்ட்ரிங் 3), so human and machine lines differ in style.
+  - ar [6] "سيزورني فني في %s." = "a technician will visit ME". sw [5] full: "SolYield kugundua" (infinitive) where
+    no_glossary had "aligundua". Arabic inverter rule still needs a native speaker.
 - For P5a: `import_csv` upserts the seed file every time the shared TM is created, so a seed line overwrites a later
   UI edit of the same sentence. Either import only new rows or let UI edits also update data/seed_tm.csv.
-- Next: native review of the ml/hi/ta rows, then P2 is done.
+- data/glossary.csv and data/seed_tm.csv are the live copies; the repo-root files are only the starter kit and are
+  now out of date (do not edit them).
+- Next: P3 formats.
 
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
@@ -173,7 +187,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing: 82 passed, 0 xfail — `pytest` ~66 s; 57 fast tests without the model (~2 s).
+- Tests passing: 104 passed, 0 xfail — `pytest` ~85 s; 78 fast tests without the model (~2 s).
 
 ## Agent / quota log
 | Time | Agent | Phase | Note |
@@ -182,3 +196,4 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 13:15 | Claude Code (Opus 5.5) | P0 | Expo scaffold done; P0 complete (Wi-Fi path waits on manual steps) |
 | 2026-12-05 | Claude Code (Opus 5.5) | P1 | engine core done; 51 tests pass + 1 xfail (glossary, P2); next P2 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | glossary + confidence + seed TM + compare script; 82 tests pass; waiting for native review |
+| 2026-12-05 | Claude Code (Opus 5.5) | P2 | native review applied (hi danda, ml chillu, string IDs, 19 seed lines); 104 tests pass; next P3 |

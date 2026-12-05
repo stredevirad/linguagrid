@@ -214,6 +214,62 @@ def test_space_between_a_token_and_the_full_stop_is_removed():
     assert postfix.fix_tag_spacing("See [0] .", "देखें [0] .", ["{{x}}"]) == "देखें [0] ."
 
 
+# ---- Hindi full stop (native review, P2) ---------------------------------------------------------------------
+@pytest.mark.parametrize("source,output,expected", [
+    ("Raise a ticket under your AMC.", "अपने एएमसी के तहत एक टिकट उठाओ.", "अपने एएमसी के तहत एक टिकट उठाओ।"),
+    # protected token right before the full stop ({{visit_date}}. / E-21.)
+    ("Hello [0], a technician will visit on [1].", "नमस्ते [0], एक तकनीशियन पर दौरा करेगा [1].",
+     "नमस्ते [0], एक तकनीशियन पर दौरा करेगा [1]।"),
+    ("Call [0] if the inverter shows error [1].", "यदि इन्वर्टर त्रुटि दिखाता है तो [0] को कॉल करें [1]. ",
+     "यदि इन्वर्टर त्रुटि दिखाता है तो [0] को कॉल करें [1]। "),
+    ("Output was 412.5 today.", "आज उत्पादन 412.5 था।", "आज उत्पादन 412.5 था।"),  # decimal untouched
+    ("Output was 412.5 today.", "आज उत्पादन 412.5", "आज उत्पादन 412.5"),            # no final dot: no change
+    ("Contact Acme Pvt. Ltd.", "संपर्क करें Acme Pvt. Ltd.", "संपर्क करें Acme Pvt. Ltd."),  # abbreviation stays
+    ("Is it online?", "क्या यह ऑनलाइन है.", "क्या यह ऑनलाइन है."),  # source did not end in '.'
+    ("Wait...", "रुको...", "रुको..."),                                # ellipsis stays
+])
+def test_hindi_final_dot_becomes_danda(source, output, expected):
+    assert postfix.fix_hindi_full_stop(source, output) == expected
+
+
+def test_hindi_dot_fix_runs_only_for_hindi(tm):
+    fb = FakeBackend(lambda t, call: "दौरा करेगा [0].")
+    hi = localize_batch(["A technician will visit on {{visit_date}}."], "en", "hi", backend=fb, tm=tm)[0]
+    assert hi["text"] == "दौरा करेगा {{visit_date}}।"
+    fb = FakeBackend(lambda t, call: "ziara [0].")
+    sw = localize_batch(["A technician will visit on {{visit_date}}."], "en", "sw", backend=fb, tm=tm)[0]
+    assert sw["text"] == "ziara {{visit_date}}."
+    raw = localize_batch(["Visit."], "en", "hi", "raw", backend=FakeBackend(lambda t, c: "दौरा."), tm=tm)[0]
+    assert raw["text"] == "दौरा."  # raw mode shows the bare model, untouched
+
+
+# ---- Malayalam broken chillu (native review, P2) -------------------------------------------------------------
+@pytest.mark.parametrize("broken,fixed", [
+    ("ഉയര് ത്തുക", "ഉയർത്തുക"),
+    ("കീഴില് ഒരു", "കീഴിൽ ഒരു"),
+    ("ഇൻവെര് റ്ററിലെ", "ഇൻവെർറ്ററിലെ"),
+    ("അവള്", "അവൾ"),                                   # ള് at the end of the text
+    ("നിങ്ങളുടെ എ. എം. സി. യുടെ കീഴില് ഒരു ടിക്കറ്റ് ഉയര് ത്തുക.",
+     "നിങ്ങളുടെ എ. എം. സി. യുടെ കീഴിൽ ഒരു ടിക്കറ്റ് ഉയർത്തുക."),
+])
+def test_malayalam_chillu_is_repaired(broken, fixed):
+    assert postfix.fix_malayalam_chillu(broken) == fixed
+
+
+@pytest.mark.parametrize("correct", ["ആണ്", "കരാറിന്", "ജനറേഷന്", "എന്ന്", "കല്ല്",
+                                     "പ്രതിവാര റിപ്പോർട്ട് ജനറേഷന് തിങ്കളാഴ്ചയാണു ഷെഡ്യൂൾ ചെയ്തിരിക്കുന്നത്."])
+def test_malayalam_correct_words_are_left_alone(correct):
+    assert postfix.fix_malayalam_chillu(correct) == correct
+
+
+def test_malayalam_fix_runs_only_for_malayalam(tm):
+    out = "കീഴില് ഒരു"
+    ml = localize_batch(["Under one."], "en", "ml", backend=FakeBackend(lambda t, c: out), tm=tm)[0]
+    assert ml["text"] == "കീഴിൽ ഒരു"
+    ta = localize_batch(["Under one."], "en", "ta", backend=FakeBackend(lambda t, c: out), tm=tm)[0]
+    assert ta["text"] == out
+
+
 def test_memory_hits_still_report_protected_tokens(tm):
     fb = FakeBackend()
     localize_batch(["Hello {{customer}}"], "en", "hi", backend=fb, tm=tm)

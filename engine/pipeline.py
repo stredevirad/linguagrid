@@ -78,6 +78,10 @@ def finish(source: str, masked: protect.Masked, output: str, style: str, rung: s
     canonical, counts = protect.canonicalize(output, style)
     canonical = postfix.fix_tag_spacing(masked.text, canonical, masked.tokens)
     canonical = postfix.fix_colons(masked.text, canonical)
+    if tgt == "hi":
+        canonical = postfix.fix_hindi_full_stop(masked.text, canonical)
+    if tgt == "ml":
+        canonical = postfix.fix_malayalam_chillu(canonical)
     if glossary is not None:
         canonical = glossary.replace(canonical, source, src, tgt)
     text = protect.restore(canonical, masked.tokens)

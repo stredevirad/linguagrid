@@ -8,6 +8,17 @@
    had no space between a tag and its neighbour, we remove the space the model added. Same for punctuation glued
    to a token in the source ("{{customer}}," must not become "{{customer}} ،" in Arabic), and for a space the
    model puts between a token and the full stop ("عاكسك Sungrow ." -> "عاكسك Sungrow.").
+3. Hindi full stop (hi only). The model often ends a Hindi sentence with an ASCII '.' instead of the danda '।',
+   nearly always when a protected token ends the sentence ("... [2]." -> "... {{visit_date}}."), measured in P2
+   (evidence/compare_modes.txt). If the source ended with '.', the final '.' becomes '।'. Only the LAST character
+   is touched (412.5 is safe), and not after a Latin letter (an abbreviation such as "Ltd." stays).
+4. Malayalam broken chillu (ml only). The model writes consonant + virama + space where one chillu letter belongs:
+   "ഉയര് ത്തുക" (should be ഉയർത്തുക), "കീഴില് ഒരു" (കീഴിൽ), "ഇൻവെര് റ്ററിലെ". Rules from the native review (P2):
+   a) ര്/ല്/ള് at the end of a word -> ർ/ൽ/ൾ, unless the consonant is itself after a virama (കല്ല് stays).
+      ണ് is never touched (ആണ് must not become ആൺ), and word-final ന് is left alone (കരാറിന്, ജനറേഷന് are
+      correct) unless the next "word" is a broken-off fragment (rule b), which proves the word was split.
+   b) chillu + one space + a fragment that cannot start a Malayalam word (റ്റ ത്ത ട്ട ക്ക പ്പ ന്ന ണ്ട ന്ത മ്പ):
+      remove the space to join the word again.
 """
 from __future__ import annotations
 
@@ -64,3 +75,35 @@ def tidy_spaces(text: str) -> str:
     """Collapse double spaces and remove a space before closing punctuation (used after re-joining split pieces)."""
     text = re.sub(r"[ \t]{2,}", " ", text)
     return re.sub(r"[ \t]+([.,;:!?।؟،)])", r"\1", text).strip()
+
+
+# ---- 3. Hindi: '.' -> '।' -------------------------------------------------------------------------------------
+_HINDI_FINAL_DOT = re.compile(r"(?<=[\u0900-\u097F\]0-9])\.(?=\s*$)")  # after Devanagari, a marker or a digit
+
+
+def fix_hindi_full_stop(masked_source: str, masked_output: str) -> str:
+    """Hindi output: a final '.' becomes the danda '।' when the source sentence ended with '.'."""
+    if not masked_source.rstrip().endswith(".") or masked_source.rstrip().endswith(".."):
+        return masked_output
+    return _HINDI_FINAL_DOT.sub("।", masked_output)
+
+
+# ---- 4. Malayalam: broken chillu ----------------------------------------------------------------------------
+VIRAMA = "\u0d4d"  # Malayalam virama (്)
+_CHILLU = {"ര": "ർ", "ല": "ൽ", "ള": "ൾ", "ന": "ൻ"}
+_NO_WORD_START = "|".join(["റ്റ", "ത്ത", "ട്ട", "ക്ക", "പ്പ", "ന്ന", "ണ്ട", "ന്ത", "മ്പ"])
+_BROKEN_FRAGMENT = rf" (?={_NO_WORD_START})"
+# a) ര്/ല്/ള് + whitespace or end of text, not part of a conjunct
+_WORD_FINAL_RLL = re.compile(rf"(?<!{VIRAMA})([രലള]){VIRAMA}(?=\s|$)")
+# a) ന് only when a broken-off fragment follows
+_SPLIT_NA = re.compile(rf"(?<!{VIRAMA})ന{VIRAMA}(?={_BROKEN_FRAGMENT})")
+# b) chillu + one space + broken-off fragment
+_CHILLU_SPACE_FRAGMENT = re.compile(rf"([ർൽൾൺൻ]){_BROKEN_FRAGMENT}")
+
+
+def fix_malayalam_chillu(masked_output: str) -> str:
+    """Malayalam output: write the chillu letters the model split into consonant + virama, and re-join words it
+    broke apart. See rule 4 in the module docstring for what is deliberately left alone."""
+    text = _WORD_FINAL_RLL.sub(lambda m: _CHILLU[m.group(1)], masked_output)
+    text = _SPLIT_NA.sub(_CHILLU["ന"], text)
+    return _CHILLU_SPACE_FRAGMENT.sub(lambda m: m.group(1), text)

@@ -202,6 +202,16 @@ def test_real_glossary_never_rewrites_bare_generation_plant_or_yield():
     assert g.rewrite("Recover lost generation.", "en", "hi") == "Recover lost electricity production."
 
 
+def test_real_glossary_keeps_solar_string_ids():
+    import engine.protect as protect
+    g = get_glossary()
+    for lang in ["hi", "ml", "ta", "ar", "sw"]:
+        m = protect.mask(g.rewrite("Your plant yield dropped because of soiling on String 12.", "en", lang),
+                         g.dnt_patterns(lang))
+        assert m.tokens == ["String 12"], (lang, m)
+    assert protect.mask("A stringent check on 3 sites.", g.dnt_patterns("hi")).tokens == []
+
+
 def test_real_glossary_files_exist_in_data():
     root = Path(__file__).resolve().parent.parent
     assert (root / "data" / "glossary.csv").exists() and (root / "data" / "seed_tm.csv").exists()
