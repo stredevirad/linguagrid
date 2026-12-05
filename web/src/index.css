@@ -52,3 +52,17 @@ mark.token {
   margin-top: 0.75rem; align-self: flex-start; background: #f59e0b; border-radius: 0.5rem; padding: 0.45rem 1rem;
   font-weight: 700;
 }
+
+/* Filled-in values in right-to-left text (<bdi> from the server's Arabic template render, the Markdown preview and
+   the phone mock). <bdi> already isolates the value's direction; inline-block also keeps it in one piece, so an
+   English site name never breaks across lines in an Arabic sentence ("Kakkanad Rooftop," / "Kochi" read as if the
+   comma and dash were misplaced). max-width lets a value longer than the line still wrap inside its own box. */
+bdi {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* Phone view (/m): report headings a little smaller than on the laptop, so a heading such as
+   "تقرير صحة الشمس الأسبوعي — Kakkanad Rooftop, Kochi" wraps as "title" / "— site name" on a phone. */
+.phone-doc .doc-preview h1 { font-size: 1.3rem; }
+.phone-doc .doc-preview h2 { font-size: 1.15rem; }

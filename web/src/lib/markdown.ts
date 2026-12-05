@@ -16,6 +16,9 @@ function inline(escaped: string): string {
     return `\u0000${codes.length - 1}\u0000`
   })
   s = s
+    // A filled-in value that the server isolated with FSI (U+2068) ... PDI (U+2069) (right-to-left templates)
+    // becomes a <bdi> element, so the CSS in index.css can keep it together on one line.
+    .replace(/\u2068([^\u2068\u2069]*)\u2069/g, '<bdi>$1</bdi>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/__(.+?)__/g, '<strong>$1</strong>')
     .replace(/~~(.+?)~~/g, '<del>$1</del>')

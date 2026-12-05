@@ -202,7 +202,7 @@ export default function PhoneApp() {
                 ))}
               </div>
               {rendered ? (
-                <div dir={rendered.dir}>
+                <div dir={rendered.dir} className="phone-doc">
                   <DocPreview kind={template.kind} body={rendered.body} lang={lang} />
                 </div>
               ) : (

@@ -11,6 +11,11 @@ and example values ("Fill" in the UI starts from them).
 - render(id, lang, values) fills the stored version with no model call: the values are written for that language by
   engine/locale_fmt.py (₹1,25,000 in en/hi/ml/ta, Arabic digits if asked, local dates) and returned with dir=rtl
   for Arabic. HTML values are escaped. A variable with no value stays visible as {{name}} and is listed in `missing`.
+  Right-to-left (Arabic): every filled-in value is a bidi ISOLATE, so an English name or a number keeps its own
+  direction and cannot pull the Arabic punctuation around it out of place ("Kakkanad Rooftop, Kochi" next to "—").
+  HTML text -> <bdi>value</bdi>; inside a tag (an attribute) or a text-only element (<title>, <textarea>, <option>,
+  <script>, <style>) a <bdi> tag would be wrong, so there and in Markdown the value is wrapped in the invisible
+  Unicode marks FSI (U+2068) ... PDI (U+2069) instead. See isolate_values().
 - Changing a template's body, kind or source language deletes its versions (they would no longer match).
 
 Tables (in data/linguagrid.db): templates, template_versions. A docx body is stored as base64 text.
@@ -38,6 +43,37 @@ from engine.tm import DEFAULT_DB
 
 KINDS = ("markdown", "html", "form", "docx")
 PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
+
+# Bidi isolation of filled-in values in right-to-left output (see the module docstring).
+FSI, PDI = "\u2068", "\u2069"  # FIRST STRONG ISOLATE ... POP DIRECTIONAL ISOLATE
+TEXT_ONLY_ELEMENTS = ("title", "textarea", "option", "script", "style")  # their content is never parsed as tags
+_TEXT_ONLY_OPEN = re.compile(r"<(%s)\b" % "|".join(TEXT_ONLY_ELEMENTS), re.I)
+
+
+def _html_markup_allowed(body: str, pos: int) -> bool:
+    """True when position `pos` of an HTML body is ordinary text where a <bdi> element may be inserted: not inside a
+    tag (attribute values, comments) and not inside a text-only element such as <title> or <textarea>."""
+    before = body[:pos]
+    if before.rfind("<") > before.rfind(">"):
+        return False  # inside <tag ...> or <!-- ... -->
+    for m in _TEXT_ONLY_OPEN.finditer(before):
+        if not re.search(r"</%s\s*>" % m.group(1), before[m.end():], re.I):
+            return False  # an unclosed <title>/<textarea>/... is still open here
+    return True
+
+
+def isolate_values(body: str, kind: str, fill) -> str:
+    """Replace each {{variable}} with fill(match) wrapped as a bidi isolate: <bdi>…</bdi> in HTML text, FSI…PDI
+    inside HTML tags / text-only elements and in Markdown. fill returns None for a missing value, which stays
+    visible as {{name}}. The value must already be HTML-escaped for html/form."""
+    def wrap(m: re.Match) -> str:
+        value = fill(m)
+        if value is None:
+            return m.group(0)
+        if kind in ("html", "form") and _html_markup_allowed(body, m.start()):
+            return f"<bdi>{value}</bdi>"
+        return f"{FSI}{value}{PDI}"
+    return PLACEHOLDER.sub(wrap, body)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS templates (
@@ -325,6 +361,8 @@ class TemplateStore:
 
         if t.kind == "docx":
             filled = docx_fmt.fill_placeholders(body, PLACEHOLDER, fill)
+        elif locale_fmt.direction(lang) == "rtl":
+            filled = isolate_values(body, t.kind, fill)
         else:
             filled = PLACEHOLDER.sub(lambda m: (v if (v := fill(m)) is not None else m.group(0)), body)
         return {"lang": lang, "locale": locale_fmt.locale_of(lang), "dir": locale_fmt.direction(lang),

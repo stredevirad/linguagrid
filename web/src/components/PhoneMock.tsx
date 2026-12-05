@@ -1,7 +1,7 @@
 // The field-app phone mock: one screen of the SolYield-style field app drawn from a localized i18next bundle.
 // Used by the App UI strings tab (desktop preview) and the phone view at /m. Strings are HTML-escaped; only bare
 // <b>/<i> come back as formatting, and {{values}} are filled with example values for a Kochi rooftop site.
-import { langAttrs, type Lang } from '../api'
+import { isRtl, langAttrs, type Lang } from '../api'
 import { escapeHtml } from '../lib/markdown'
 
 type Json = Record<string, unknown>
@@ -30,17 +30,24 @@ const MOCK_VALUES: Record<string, string> = {
   size: '48',
 }
 
-/** A string ready for the phone mock: escaped, {{values}} filled, only <b>/<i> kept as formatting. */
-function mockHtml(text: string | undefined): string {
+/** A string ready for the phone mock: escaped, {{values}} filled, only <b>/<i> kept as formatting.
+ * Right-to-left (Arabic): each filled-in value is wrapped in <bdi>, so "Kakkanad Rooftop" or "412.5" keeps its own
+ * direction and cannot move the Arabic punctuation next to it (same rule as the server's template render). The
+ * value is escaped first, and the whole string is text (no attributes), so a <bdi> tag is always safe here. */
+function mockHtml(text: string | undefined, rtl = false): string {
   if (!text) return ''
   return escapeHtml(text)
     .replace(/&lt;(\/?)(b|i)&gt;/g, '<$1$2>')
-    .replace(/\{\{\s*(\w+)\s*\}\}/g, (m, name: string) => (name in MOCK_VALUES ? escapeHtml(MOCK_VALUES[name]) : m))
+    .replace(/\{\{\s*(\w+)\s*\}\}/g, (m, name: string) => {
+      if (!(name in MOCK_VALUES)) return m
+      const value = escapeHtml(MOCK_VALUES[name])
+      return rtl ? `<bdi>${value}</bdi>` : value
+    })
 }
 
 /** One line of the phone mock (nothing when the bundle has no such key). */
-function MockLine({ text, className = '' }: { text: string | undefined; className?: string }) {
-  return text ? <p className={className} dangerouslySetInnerHTML={{ __html: mockHtml(text) }} /> : null
+function MockLine({ text, rtl, className = '' }: { text: string | undefined; rtl: boolean; className?: string }) {
+  return text ? <p className={className} dangerouslySetInnerHTML={{ __html: mockHtml(text, rtl) }} /> : null
 }
 
 export function PhoneMock({
@@ -53,6 +60,7 @@ export function PhoneMock({
   emptyText?: string
 }) {
   const t = (key: string) => getPath(bundle, key)
+  const rtl = isRtl(lang)
   const count = Number(MOCK_VALUES.count)
   // Plural: our sample has _one / _other only. Picked here rather than by i18next, which would look for Arabic
   // _few / _many forms the bundle does not have.
@@ -62,32 +70,32 @@ export function PhoneMock({
     <div className="mx-auto w-full max-w-[22rem] rounded-[2rem] border-8 border-slate-800 bg-slate-800 shadow-lg">
       <div className="overflow-hidden rounded-[1.4rem] bg-slate-50" {...langAttrs(lang)}>
         <div className="bg-amber-500 px-4 py-3 text-slate-950">
-          <MockLine text={t('app.title')} className="text-lg font-bold" />
+          <MockLine rtl={rtl} text={t('app.title')} className="text-lg font-bold" />
         </div>
-        <MockLine text={t('app.offline_banner')} className="bg-slate-700 px-4 py-2 text-xs text-white" />
+        <MockLine rtl={rtl} text={t('app.offline_banner')} className="bg-slate-700 px-4 py-2 text-xs text-white" />
         <div className="flex flex-col gap-3 p-4 text-sm">
-          <MockLine text={t('dashboard.greeting')} className="text-xl font-bold" />
+          <MockLine rtl={rtl} text={t('dashboard.greeting')} className="text-xl font-bold" />
           <div className="rounded-xl bg-white p-3 shadow-sm">
-            <MockLine text={t('dashboard.today_generation')} className="font-semibold" />
-            <MockLine text={t('dashboard.expected_vs_actual')} className="text-amber-700" />
-            <MockLine text={t('dashboard.last_sync')} className="text-xs text-slate-500" />
+            <MockLine rtl={rtl} text={t('dashboard.today_generation')} className="font-semibold" />
+            <MockLine rtl={rtl} text={t('dashboard.expected_vs_actual')} className="text-amber-700" />
+            <MockLine rtl={rtl} text={t('dashboard.last_sync')} className="text-xs text-slate-500" />
           </div>
-          {openIssues && <p className="font-semibold" dangerouslySetInnerHTML={{ __html: mockHtml(openIssues) }} />}
+          {openIssues && <p className="font-semibold" dangerouslySetInnerHTML={{ __html: mockHtml(openIssues, rtl) }} />}
           <div className="rounded-xl border-s-4 border-red-500 bg-white p-3 shadow-sm">
-            <MockLine text={t('issues.inverter_offline')} />
-            <MockLine text={t('issues.insulation_fault')} className="mt-2 text-red-800" />
+            <MockLine rtl={rtl} text={t('issues.inverter_offline')} />
+            <MockLine rtl={rtl} text={t('issues.insulation_fault')} className="mt-2 text-red-800" />
             <div className="mt-3 flex flex-wrap gap-2">
               <span className="rounded-lg bg-amber-500 px-3 py-1.5 font-semibold">{t('issues.assign_button')}</span>
               <span className="rounded-lg border border-slate-300 px-3 py-1.5">{t('issues.close_issue')}</span>
             </div>
           </div>
           <div className="rounded-xl bg-white p-3 shadow-sm">
-            <MockLine text={t('report.weekly_title')} className="font-bold" />
-            <MockLine text={t('report.savings')} />
-            <MockLine text={t('report.co2')} className="text-green-700" />
+            <MockLine rtl={rtl} text={t('report.weekly_title')} className="font-bold" />
+            <MockLine rtl={rtl} text={t('report.savings')} />
+            <MockLine rtl={rtl} text={t('report.co2')} className="text-green-700" />
           </div>
           <div className="text-xs text-slate-500">
-            {t('settings.language')} · {t('settings.download_language_pack') && <span dangerouslySetInnerHTML={{ __html: mockHtml(t('settings.download_language_pack')) }} />}
+            {t('settings.language')} · {t('settings.download_language_pack') && <span dangerouslySetInnerHTML={{ __html: mockHtml(t('settings.download_language_pack'), rtl) }} />}
           </div>
         </div>
       </div>

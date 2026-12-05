@@ -493,8 +493,18 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
     from the service worker (no dinosaur), status turned amber "Laptop not reachable · saved copy", Arabic
     flipped right-to-left, Malayalam and Tamil drew in the Noto fonts (no boxes), the Malayalam maintenance quote
     showed ₹1,25,000, footer still "Build 2026-12-05 21:17". After re-plugging, `adb reverse` must be run again.
-  - Known, not fixed: the Arabic weekly-report heading shows "Kakkanad Rooftop, — Kochi" (bidi ordering of the
-    Latin site name next to the dash in RTL; template content from P4, also on the laptop). HEAD requests to UI
+  - **Arabic bidi fix (after P6, user's request):** the weekly-report heading showed "Kakkanad Rooftop, —" / "Kochi"
+    on the S24. Now every filled-in value in a RIGHT-TO-LEFT render is a bidi isolate (engine/templates.py
+    `isolate_values`): HTML text -> `<bdi>value</bdi>` (value HTML-escaped first); a value inside a tag (attribute,
+    comment) or a text-only element (<title>, <textarea>, <option>, <script>, <style>) and every Markdown value ->
+    FSI U+2068 ... PDI U+2069 (no tag ever lands in an attribute). Left-to-right languages and docx are unchanged.
+    The web side: lib/markdown.ts turns FSI...PDI into <bdi>; the phone mock (App UI preview and /m) wraps its
+    example values in <bdi> for Arabic; CSS `bdi { display: inline-block; max-width: 100% }` keeps a value in one
+    piece (the comma glitch was a line wrap INSIDE the site name - isolation alone renders the same order), and /m
+    report headings are a bit smaller (h1 1.3rem) so "— Kakkanad Rooftop, Kochi" fits. Checked on the S24:
+    evidence/phone_ar_heading.png ("تقرير صحة الشمس الأسبوعي —" / "Kakkanad Rooftop, Kochi"). Tests:
+    test_arabic_weekly_report_isolates_the_site_name_in_the_heading, test_arabic_html_values_use_bdi_in_text_and_marks_in_attributes.
+  - Known, not fixed: HEAD requests to UI
     paths answer 405 (route is GET only; browsers never send HEAD for these).
 
 ## Measurements worth quoting (fill in from tests)
@@ -521,7 +531,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing (P6): 219 passed - `pytest` ~2.7 min (+1 test: UI cache headers).
+- Tests passing (P6 + Arabic bidi fix): 221 passed - `pytest` ~3.5 min; 187 fast tests `-m "not slow"`.
 - Tests passing (P5b): 184 fast tests `-m "not slow"` (~16 s; +1 tests/test_samples.py).
 - Tests passing (P5a): 217 passed - `pytest` ~1.5 min; 183 fast tests `-m "not slow"` (~16 s).
 - Tests passing (P4): 184 passed, 0 xfail — `pytest` ~2 min; 151 fast tests without the model: `-m "not slow"` (~6 s).

@@ -16,7 +16,8 @@ from engine.formats import docx as docx_fmt
 from engine.formats import html_md
 from engine.locale_fmt import format_date, format_money, format_number, format_value, indian_group
 from engine.paths import ROOT, data_file
-from engine.templates import NotLocalizedError, TemplateError, TemplateStore, placeholders, seed_samples
+from engine.templates import (FSI, PDI, NotLocalizedError, TemplateError, TemplateStore, placeholders,
+                              seed_samples)
 from tests.conftest import FakeBackend
 
 SAMPLES = ROOT / "sample_content"
@@ -179,6 +180,49 @@ def test_quote_html_lakh_total_escaping_and_rtl(store, tm, forbid_model):
     soup = BeautifulSoup(ar["body"], "html.parser")
     assert all(el.get("dir") == "rtl" for el in soup.find_all(recursive=False))
     assert "<script>" not in ar["body"] and "&lt;script&gt;x&lt;/script&gt; &amp; Co" in ar["body"]
+
+
+def test_arabic_weekly_report_isolates_the_site_name_in_the_heading(store, tm, forbid_model):
+    """The Arabic heading "... — {{site_name}}" showed as "Kakkanad Rooftop, — Kochi" on the S24: the Latin value
+    was not isolated from the Arabic text and the dash. In RTL output every value is wrapped FSI ... PDI (Markdown
+    has no tags); left-to-right languages are unchanged."""
+    t = _weekly(store)
+    store.localize(t.id, ["ar", "ml"], backend=upper(), tm=tm)
+    forbid_model()
+    ar = store.render(t.id, "ar")["body"]
+    heading = ar.splitlines()[0]
+    assert heading.startswith("# ") and heading.endswith(f"{FSI}Kakkanad Rooftop, Kochi{PDI}"), heading
+    types = t.types()
+    for name, raw in t.sample_values.items():  # every value is isolated, exactly as Babel/locale_fmt wrote it
+        value = format_value(raw, types.get(name, "text"), "ar", currency=t.currency)
+        assert f"{FSI}{value}{PDI}" in ar, name
+    assert f"**{FSI}7,184.6{PDI} kWh**" in ar  # Markdown bold still wraps the isolated value (unit is template text)
+    assert ar.count(FSI) == ar.count(PDI) == len(placeholders(t.kind, t.body))
+    ml = store.render(t.id, "ml")["body"]
+    assert FSI not in ml and PDI not in ml and "<bdi>" not in ml
+
+
+def test_arabic_html_values_use_bdi_in_text_and_marks_in_attributes(store, tm, forbid_model):
+    """HTML: <bdi> only in text; a value inside a tag (attribute) or a text-only element such as <textarea> gets the
+    invisible FSI/PDI marks instead, so no tag is ever written into an attribute. Values are escaped first."""
+    body = ('<p title="Site {{site_name}}">Report for {{site_name}}.</p>'
+            '<input placeholder="{{customer}}"><textarea>{{customer}}</textarea><title>{{site_name}}</title>')
+    t = store.create("attrs", "html", body)
+    store.localize(t.id, ["ar"], backend=upper(), tm=tm)
+    forbid_model()
+    value = 'Meera "M" <b>Nair</b> & Co'
+    r = store.render(t.id, "ar", {"site_name": value, "customer": value})
+    soup = BeautifulSoup(r["body"], "html.parser")
+    p = soup.find("p")
+    assert p["title"].endswith(f"{FSI}{value}{PDI}")  # attribute: marks, value intact after unescaping
+    assert p.find("bdi").get_text() == value and p.find("bdi").find("b") is None  # text: <bdi>, escaped value
+    assert soup.find("input")["placeholder"] == f"{FSI}{value}{PDI}"
+    for name in ("textarea", "title"):
+        el = soup.find(name)
+        assert el.find("bdi") is None and el.get_text() == f"{FSI}{value}{PDI}", name
+    for tag in re.findall(r"<[^>]*>", r["body"]):  # no <bdi> written inside another tag
+        assert tag.count("<") == 1 and "bdi" not in tag.lower().replace("<bdi>", "").replace("</bdi>", ""), tag
+    assert "<b>Nair</b>" not in r["body"]
 
 
 def test_form_template_has_no_variables_and_is_rtl_in_arabic(store, tm, forbid_model):
