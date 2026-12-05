@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* One font stack for every language: the browser picks the Noto face that has the glyphs. */
+/* One font stack for every language: the browser picks the Noto face that has the glyphs.
+   The fonts are the @fontsource packages imported in main.tsx and bundled into web/dist by Vite (no CDN). */
 @theme {
   --font-sans: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Malayalam", "Noto Sans Tamil", "Noto Sans Arabic",
     system-ui, sans-serif;
@@ -9,4 +10,45 @@
 
 html {
   font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+/* Protected tokens ({{customer}}, <b>, 412.5 kWh, SolYield...) */
+mark.token {
+  background: #e0f2fe;
+  color: #075985;
+  border-radius: 0.25rem;
+  padding: 0 0.15rem;
+  unicode-bidi: isolate; /* keeps "{{customer}}" readable inside Arabic text */
+}
+
+/* Template and document previews. Tailwind's reset removes heading sizes, list bullets and table borders;
+   these rules put them back, only inside a preview. */
+.doc-preview {
+  line-height: 1.7;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.doc-preview h1 { font-size: 1.5rem; font-weight: 700; margin: 0.5rem 0 0.75rem; }
+.doc-preview h2 { font-size: 1.25rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+.doc-preview h3 { font-size: 1.1rem; font-weight: 700; margin: 0.75rem 0 0.5rem; }
+.doc-preview p { margin: 0.5rem 0; }
+.doc-preview strong, .doc-preview b { font-weight: 700; }
+.doc-preview em, .doc-preview i { font-style: italic; }
+.doc-preview ul { list-style: disc; padding-inline-start: 1.5rem; margin: 0.5rem 0; }
+.doc-preview ol { list-style: decimal; padding-inline-start: 1.5rem; margin: 0.5rem 0; }
+.doc-preview table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; display: block; overflow-x: auto; }
+.doc-preview th, .doc-preview td { border: 1px solid #cbd5e1; padding: 0.35rem 0.6rem; text-align: start; vertical-align: top; }
+.doc-preview th { background: #fef3c7; font-weight: 700; }
+.doc-preview hr { margin: 1rem 0; border-color: #e2e8f0; }
+.doc-preview blockquote { border-inline-start: 4px solid #fcd34d; padding-inline-start: 0.75rem; color: #475569; }
+.doc-preview code { background: #f1f5f9; border-radius: 0.25rem; padding: 0 0.25rem; }
+.doc-preview form { display: flex; flex-direction: column; gap: 0.35rem; max-width: 28rem; }
+.doc-preview label { font-weight: 600; margin-top: 0.4rem; }
+.doc-preview input, .doc-preview select, .doc-preview textarea {
+  border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 0.4rem 0.6rem; font: inherit; background: #fff;
+}
+.doc-preview button {
+  margin-top: 0.75rem; align-self: flex-start; background: #f59e0b; border-radius: 0.5rem; padding: 0.45rem 1rem;
+  font-weight: 700;
 }

@@ -12,7 +12,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P3 Formats: i18n JSON (+ incremental sync, bundles saved to SQLite), chat, HTML/Markdown, DOCX + tests
 - [x] P4 Templates + locale formatting (Babel)
 - [x] P5a API exactly as in CLAUDE.md + TestClient tests
-- [ ] P5b Web UI: 6 tabs incl. Compare switch, inline edit -> PUT /api/tm
+- [x] P5b Web UI: 6 tabs incl. Compare switch, inline edit -> PUT /api/tm
 - [ ] P6 Offline proof script, phone view /m as PWA with localStorage cache, hotspot + adb reverse demo, polish
 - [ ] P7 (stretch) Expo React Native app using /api/bundles/{lang}
 - [ ] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
@@ -20,7 +20,10 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 ## How to run (keep this current)
 - Start: `run.bat` (PowerShell/cmd) or `./run.sh` (Git Bash). Serves UI + API on http://0.0.0.0:8000 and prints the
   LAN URLs. Builds web/dist first if it is missing. API docs: http://localhost:8000/docs
-- Rebuild the UI after changes: `cd web; npm run build`
+- Rebuild the UI after changes: `cd web; npm run build`. The service worker (PWA) keeps serving the OLD build in a
+  browser that already opened the app: hard-reload, or DevTools > Application > Service workers > Unregister.
+- Web UI (P5b): http://localhost:8000/ - tabs Translate · App UI strings · Chat · Documents · Templates · Glossary &
+  Memory (URL hash #translate, #app-strings, #chat, #documents, #templates, #glossary). Every tab has "Load sample".
 - API (P5a): everything is listed with examples at http://localhost:8000/docs. Quick checks from Git Bash:
   `curl -s localhost:8000/api/health` (offline: true, model_calls) ·
   `curl -s localhost:8000/api/bundles/ml` · `curl -s -X POST localhost:8000/api/templates/2/render
@@ -381,7 +384,60 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
     endpoint was added - CLAUDE.md's list is exact). The chat replay can call POST /api/chat/translate per message
     (engine/formats/chat.py's localize_chat logic for who-answers-in-which-language would then live in the UI) -
     or P5b may add a replay endpoint if that is simpler.
-- Next: P5b web UI.
+- P5b (2026-12-05): React web UI in web/src (no new npm packages). Files: api.ts (typed calls, all RELATIVE
+  /api/... URLs, so laptop / hotspot / adb reverse all work; no host name anywhere), components/ui.tsx (buttons,
+  language picker, segment colouring, token highlight, previews), lib/markdown.ts (small Markdown renderer that
+  HTML-escapes everything first), lib/sanitize.ts (DOMParser: drops script/style/iframe/object/embed, on* attributes,
+  javascript:/data: URLs and form actions before a preview is shown), lib/samples.ts, tabs/*.tsx, App.tsx.
+  - **Load sample = the exact bytes of sample_content/** (Vite `?raw` imports, so the 60 human seeds hit). New file
+    **sample_content/translate_demo.txt** = scripts/compare_modes.py SENTENCES one per line (the DEMO.md sentences);
+    tests/test_samples.py keeps the two identical. The Documents tab's Word sample is tests/fixtures/sample_report.docx
+    (there is no .docx in sample_content/); its other samples are the .md/.html files of sample_content/.
+  - Fonts: the @fontsource Noto packages imported in main.tsx, bundled into web/dist by Vite (there is no
+    web/public/fonts/ folder). `grep` of web/dist and web/src for localhost:8000 / googleapis / jsdelivr / gstatic:
+    nothing; the only URLs in the bundle are SVG/MathML namespaces, React's error-page text and a workbox comment.
+  - Translate: sample picker (each demo sentence or all 9), source auto-detect, target chips, Compare = three POSTs
+    (raw, no_glossary, full) shown as three columns per language, optional confidence (full mode only). Protected
+    tokens highlighted (React nodes, no innerHTML); amber = fallback_split, red = needs_review; badges for human
+    memory / memory / pattern / retried / confidence. Checked: {{customer}} sentence -> raw hi {{ग्राहक}}, glossary off
+    keeps the token, LinguaGrid = the human seed.
+  - App UI strings: on open, GET /api/bundles/{lang} for all six (0 model calls); grid keys x languages (sticky key
+    column, scrolls sideways); English cells editable + "Add key"; "Translate / sync" sends only the English bundle
+    (the server uses the saved bundle + hashes). Checked: added `issues.panel_cleaned` -> "1 translated / 19 reused"
+    in every language. Click a cell -> PUT /api/bundles/{lang}; checked it stores a human exact AND a human pattern
+    entry ("Panels cleaned at [0]."). Phone mock (any language, Arabic RTL) fills {{values}} and picks _one/_other
+    itself (i18next would look for Arabic _few/_many); strings are escaped and only bare <b>/<i> are allowed back.
+    Export = one JSON file per language.
+  - Chat: two panes (technician reads English, owner reads their language), original under every translation.
+    Replay plays sample_content/chat_session.json one message at a time through POST /api/chat/translate (no new
+    endpoint): owner from=auto to=en; technician from=en to=the owner's last detected language. Checked: detected
+    ml, ml, hi, sw; replies follow.
+  - Templates: list (localized languages shown), "Load sample" = weekly report with its example values; Fill form
+    (numbers sent as numbers, "1,25,000" accepted); preview re-renders on every change (16-25 ms, no model call);
+    Arabic-Indic digits toggle; Markdown via lib/markdown.ts, HTML/form via the sanitizer; docx -> download. Checked:
+    ml quote ₹96,600 / ₹28,400 / ₹1,25,000 in a bordered table; Arabic report right-to-left; a customer name
+    `Meera <b>Nair</b> & Co` shows as literal text; the form's submit button does not reload the page;
+    "Localize" on the form: 0.4 s, all 14 sentences from memory in all 5 languages.
+  - Documents: 4 sample buttons + file picker, source/targets, upload, poll every second, per-language status +
+    summary + download link; before/after preview: HTML/Markdown rendered (source from the file, result fetched from
+    download_url), Word as paragraph lines. Checked: weekly_report.md -> ml + ar (19/21 from memory), sample_report.docx
+    -> ml + ar.
+  - Glossary & Memory: rule table with filter, add / edit / remove (two-step "Remove -> Delete", no browser dialog),
+    list always re-read from the response (ids are row numbers); TM search (text, from, to), "Load sample" =
+    "Mark as resolved" (seeded in all five), click an exact entry -> PUT /api/tm ("Save as human"); pattern entries are
+    read-only.
+  - Header: green OFFLINE badge, engine name from /api/health, model status, glossary version, model_calls (polled
+    every 5 s). Checked: after a restart, opening App UI strings + Templates and rendering left model_calls at 0.
+    Plain-English errors only (FastAPI's detail; 409 render -> "not localized yet: press Localize"; network failure
+    -> "Cannot reach the LinguaGrid server").
+  - Tested in Chrome against a COPY of data/linguagrid.db on port 8001 (so no test edit touched the reviewed data):
+    every tab, no console errors, every request same-origin; 375 px wide (iframe) - tabs scroll sideways, controls
+    wrap. `npm run build` passes (tsc + vite); oxlint: 6 warnings left (fast-refresh hints, setState in effects).
+  - **Gotcha found while testing:** a glossary save from the UI rewrites data/glossary.csv (live file, also when the
+    server runs on a copied database). `git checkout data/glossary.csv` on this laptop writes CRLF (core.autocrlf=true),
+    which changes glossary_version (945873c5aa instead of e2534729af) and so invalidates the whole machine TM. Convert
+    the file back to LF after a checkout. A `.gitattributes` line `data/*.csv text eol=lf` would prevent it (not added).
+- Next: P6 (offline proof script, phone view /m as PWA with localStorage cache, polish).
 
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
@@ -407,6 +463,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
+- Tests passing (P5b): 184 fast tests `-m "not slow"` (~16 s; +1 tests/test_samples.py).
 - Tests passing (P5a): 217 passed - `pytest` ~1.5 min; 183 fast tests `-m "not slow"` (~16 s).
 - Tests passing (P4): 184 passed, 0 xfail — `pytest` ~2 min; 151 fast tests without the model: `-m "not slow"` (~6 s).
   P4: rendering the weekly report in all 6 languages takes < 0.1 s after one localize (real model: ~40 s for the
@@ -425,6 +482,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | string IDs ar/sw only, ta கம்பி->ஸ்ட்ரிங், +ar 6 / sw 5 seeds; ml [1]-[2] restored; 105 tests pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | formats + bundles; ⁇/quote/symbol/unit fixes; DC/AC dnt; 144 tests pass; next P4 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | review fixes: Word run grouping, bCs/iCs twins, unbalanced-tag split, whole-text human lookup; 149 pass |
+| 2026-12-05 | Claude Code (Opus 5.5) | P5b | web UI, 6 tabs, tested in Chrome on a DB copy; CLAUDE.md API synced; next P6 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P5a | API + 32 TestClient tests; insert-only seed; human pattern entries; offline /docs; 217 pass; next P5b |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review 2: 10 ml seeds, noun-only quote rules, solar system rule; 184 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review: 5 ml seeds, glossary quote -> price quotation; 183 pass |

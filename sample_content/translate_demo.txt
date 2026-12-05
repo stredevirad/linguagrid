@@ -1,0 +1,9 @@
+Your plant yield dropped because of soiling on string 3.
+Your plant energy output dropped because of dust on the panels of panel string 3.
+Raise a ticket under your AMC.
+Raise a service request under your annual maintenance contract.
+Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.
+A technician will visit on %s.
+Clean the solar panels to recover lost generation.
+SolYield detected a fault on your inverter.
+Weekly report generation is scheduled for Monday.
