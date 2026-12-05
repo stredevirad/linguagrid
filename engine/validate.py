@@ -4,7 +4,8 @@ Rules:
 - every protected token appears exactly once (no missing, no duplicate markers);
 - no invented markers (e.g. "[3]" when only [0]-[2] were issued);
 - HTML tags still nest properly if they did in the source;
-- the output is not empty when the source was not.
+- the output is not empty when the source was not;
+- no " ⁇ " in the output (the model's mark for a character it cannot write) unless the source had one.
 Any issue sends the segment down the retry ladder in pipeline.py.
 """
 from __future__ import annotations
@@ -13,12 +14,13 @@ import re
 from collections import Counter
 
 _TAG = re.compile(r"<(/?)([A-Za-z][A-Za-z0-9-]*)[^<>]*?(/?)>")
+UNKNOWN = "⁇"  # what SentencePiece decodes an unknown piece to
 VOID_TAGS = {"br", "img", "hr", "input", "meta", "link", "wbr", "source", "area", "col", "embed", "track"}
 
 
 def issue(kind: str, message: str, token: str | None = None) -> dict:
     """One problem found in a segment. kind: missing_token, duplicate_token, unknown_marker, tags_out_of_order,
-    empty_output, fallback_split."""
+    empty_output, unknown_character, fallback_split."""
     return {"type": kind, "message": message, "token": token}
 
 
@@ -51,4 +53,6 @@ def validate(source: str, output: str, marker_counts: Counter, tokens: list[str]
         issues.append(issue("tags_out_of_order", "HTML tags are no longer properly nested"))
     if source.strip() and not output.strip():
         issues.append(issue("empty_output", "The model returned nothing"))
+    if UNKNOWN in output and UNKNOWN not in source:
+        issues.append(issue("unknown_character", "The model could not write a character (shown as ⁇)"))
     return issues

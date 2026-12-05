@@ -10,6 +10,8 @@ dnt,SMA,,all,word_cs,,inverter brand; case-sensitive so it never matches inside 
 dnt,GoodWe,,all,word_cs,,inverter brand
 dnt,Sofar,,all,word_cs,,inverter brand
 dnt,MPPT,,all,word_cs,,technical acronym
+dnt,DC,,all,word_cs,,"direct current; hi wrote सीडी (CD) and ar 'transport cables' for 'DC cables' (measured P3)"
+dnt,AC,,all,word_cs,,alternating current; same family as DC
 dnt,kWh,,all,word_cs,,unit (numbers+units are also masked by protect.py)
 dnt,kWp,,all,word_cs,,unit
 dnt,kW,,all,word_cs,,unit

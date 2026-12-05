@@ -1,0 +1,198 @@
+"""Word documents (.docx, python-docx): translate paragraphs and table cells, keep the run formatting.
+
+Every paragraph (body, tables - also nested ones - headers and footers) is one unit of text:
+- If all its text has the same formatting, the whole translated paragraph goes into the first run (one run with
+  that formatting; Word often splits text into many identical runs).
+- If parts are formatted differently ("Your site made **412.5 kWh** this week"), each formatting group that differs
+  from the paragraph's main formatting is wrapped in a temporary tag: "Your site made <f1>412.5 kWh</f1> this week".
+  The pipeline protects the tags like HTML and checks they come back in order, so after translation we know which
+  words get which formatting, even when the target language puts them in a different place.
+- Things that are not text - tabs, line breaks, pictures, fields, hyperlinks - are kept in place as <xN/> markers
+  and never sent to the model. (Hyperlink text therefore stays in the original language.)
+Arabic: paragraphs get <w:bidi/>, runs <w:rtl/> and tables <w:bidiVisual/>, so Word lays them out right to left.
+"""
+from __future__ import annotations
+
+import copy
+import io
+import re
+
+from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from lxml import etree
+
+from engine import langs
+from engine.formats.text import localize_texts, summarize
+
+W_P, W_R, W_T, W_RPR, W_PPR = qn("w:p"), qn("w:r"), qn("w:t"), qn("w:rPr"), qn("w:pPr")
+ITEM_TAGS = {W_R, qn("w:hyperlink"), qn("w:ins"), qn("w:smartTag"), qn("w:fldSimple"), qn("w:sdt"),
+             qn("w:customXml"), qn("w:dir"), qn("w:bdo")}
+DROP_IN_RUN = {qn("w:lastRenderedPageBreak")}  # Word recomputes it; it only adds a needless marker
+_TOKEN = re.compile(r"(<f\d+>|</f\d+>|<x\d+/>)")
+
+# Elements that must come AFTER the one we insert, in the order the OOXML schema requires.
+_AFTER_BIDI = {qn(f"w:{t}") for t in ("adjustRightInd", "snapToGrid", "spacing", "ind", "contextualSpacing",
+               "mirrorIndents", "suppressOverlap", "jc", "textDirection", "textAlignment", "textboxTightWrap",
+               "outlineLvl", "divId", "cnfStyle", "rPr", "sectPr", "pPrChange")}
+_AFTER_RTL = {qn(f"w:{t}") for t in ("cs", "em", "lang", "eastAsianLayout", "specVanish", "oMath", "rPrChange")}
+_AFTER_BIDI_VISUAL = {qn(f"w:{t}") for t in ("tblStyleRowBandSize", "tblStyleColBandSize", "tblW", "jc",
+                      "tblCellSpacing", "tblInd", "tblBorders", "shd", "tblLayout", "tblCellMar", "tblLook",
+                      "tblCaption", "tblDescription", "tblPrChange")}
+
+
+def _key(rpr) -> bytes:
+    return etree.tostring(rpr) if rpr is not None else b""
+
+
+class _Para:
+    """One w:p: its pieces in order - ("text", format key, text) or ("keep", rPr, element) - and how to rebuild."""
+
+    def __init__(self, p) -> None:
+        self.p = p
+        self.items = [c for c in p if c.tag in ITEM_TAGS]
+        self.formats: dict[bytes, object] = {}
+        self.pieces: list[tuple] = []
+        for item in self.items:
+            if item.tag != W_R:
+                self.pieces.append(("keep", None, item))
+                continue
+            rpr = item.find(W_RPR)
+            key = _key(rpr)
+            for child in item:
+                if child.tag in (W_RPR, *DROP_IN_RUN):
+                    continue
+                if child.tag == W_T:
+                    self.formats.setdefault(key, rpr)
+                    if self.pieces and self.pieces[-1][0] == "text" and self.pieces[-1][1] == key:
+                        self.pieces[-1] = ("text", key, self.pieces[-1][2] + (child.text or ""))
+                    else:
+                        self.pieces.append(("text", key, child.text or ""))
+                else:
+                    self.pieces.append(("keep", rpr, child))
+        chars: dict[bytes, int] = {}
+        for kind, key, text in self.pieces:
+            if kind == "text":
+                chars[key] = chars.get(key, 0) + len(text)
+        self.base = max(chars, key=chars.get) if chars else b""
+        self.order = list(self.formats)  # format index used in <fN> tags
+
+    def has_text(self) -> bool:
+        return any(kind == "text" and any(ch.isalpha() for ch in text) for kind, _, text in self.pieces)
+
+    def source(self) -> str:
+        """The paragraph as one string, with <fN>..</fN> for differently formatted words and <xN/> for kept items."""
+        out = []
+        for j, (kind, key, value) in enumerate(self.pieces):
+            if kind == "keep":
+                out.append(f"<x{j}/>")
+            elif key == self.base:
+                out.append(value)
+            else:
+                n = self.order.index(key)
+                out.append(f"<f{n}>{value}</f{n}>")
+        return "".join(out)
+
+    def _text_run(self, key: bytes, text: str):
+        r = OxmlElement("w:r")
+        rpr = self.formats.get(key)
+        if rpr is not None:
+            r.append(copy.deepcopy(rpr))
+        t = OxmlElement("w:t")
+        t.text = text
+        t.set(qn("xml:space"), "preserve")
+        r.append(t)
+        return r
+
+    def _keep(self, j: int):
+        _, rpr, element = self.pieces[j]
+        if rpr is None:  # a hyperlink, field, ... : moved as it is
+            return element
+        r = OxmlElement("w:r")  # a tab, picture, break... from inside a run: give it its run formatting back
+        r.append(copy.deepcopy(rpr))
+        r.append(element)
+        return r
+
+    def rebuild(self, translated: str) -> None:
+        """Replace the paragraph's runs with the translation, formatting groups and kept items in their new places."""
+        new, current = [], self.base
+        for part in _TOKEN.split(translated):
+            if not part:
+                continue
+            if m := re.fullmatch(r"<f(\d+)>", part):
+                current = self.order[int(m.group(1))] if int(m.group(1)) < len(self.order) else self.base
+            elif re.fullmatch(r"</f\d+>", part):
+                current = self.base
+            elif m := re.fullmatch(r"<x(\d+)/>", part):
+                j = int(m.group(1))
+                if j < len(self.pieces) and self.pieces[j][0] == "keep":
+                    new.append(self._keep(j))
+            else:
+                new.append(self._text_run(current, part))
+        position = list(self.p).index(self.items[0])
+        for item in self.items:
+            self.p.remove(item)
+        for offset, element in enumerate(new):
+            self.p.insert(position + offset, element)
+
+
+def _insert_in_order(parent, child, after: set) -> None:
+    """Insert child before the first existing element the schema wants after it (Word rejects a wrong order)."""
+    for i, existing in enumerate(parent):
+        if existing.tag in after:
+            parent.insert(i, child)
+            return
+    parent.append(child)
+
+
+def _make_rtl(p) -> None:
+    ppr = p.find(W_PPR)
+    if ppr is None:
+        ppr = OxmlElement("w:pPr")
+        p.insert(0, ppr)
+    if ppr.find(qn("w:bidi")) is None:
+        _insert_in_order(ppr, OxmlElement("w:bidi"), _AFTER_BIDI)
+    for r in p.iter(W_R):
+        rpr = r.find(W_RPR)
+        if rpr is None:
+            rpr = OxmlElement("w:rPr")
+            r.insert(0, rpr)
+        if rpr.find(qn("w:rtl")) is None:
+            _insert_in_order(rpr, OxmlElement("w:rtl"), _AFTER_RTL)
+
+
+def _containers(doc) -> list:
+    """The body plus every header/footer that has its own content (linked ones are skipped, never created)."""
+    roots, seen = [doc.element.body], set()
+    for section in doc.sections:
+        for hf in (section.header, section.footer, section.first_page_header, section.first_page_footer,
+                   section.even_page_header, section.even_page_footer):
+            if not hf.is_linked_to_previous and id(hf.part) not in seen:
+                seen.add(id(hf.part))
+                roots.append(hf._element)
+    return roots
+
+
+def localize_docx(data: bytes, source: str, targets: list[str], mode: str = "full", **engine) -> dict:
+    """Translate a .docx file. Returns {lang: {"docx": bytes, "segments", "summary"}}."""
+    results = {}
+    for tgt in targets:
+        doc = Document(io.BytesIO(data))
+        roots = _containers(doc)
+        paragraphs = [_Para(p) for root in roots for p in root.iter(W_P)]
+        units = [para for para in paragraphs if para.has_text()]
+        translated = localize_texts([u.source() for u in units], source, tgt, mode, **engine) if units else []
+        for unit, res in zip(units, translated):
+            unit.rebuild(res["text"])
+        if langs.is_rtl(tgt):
+            for root in roots:
+                for p in root.iter(W_P):
+                    _make_rtl(p)
+                for tbl_pr in root.iter(qn("w:tblPr")):
+                    if tbl_pr.find(qn("w:bidiVisual")) is None:
+                        _insert_in_order(tbl_pr, OxmlElement("w:bidiVisual"), _AFTER_BIDI_VISUAL)
+        out = io.BytesIO()
+        doc.save(out)
+        segments = [s for res in translated for s in res["segments"]]
+        results[tgt] = {"docx": out.getvalue(), "segments": segments, "summary": summarize(segments)}
+    return results

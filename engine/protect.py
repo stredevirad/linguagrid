@@ -2,7 +2,8 @@
 
 Why: the bare model translates placeholder NAMES ({{customer}} -> {{ग्राहक}}), drops {site_name}, and rewrites
 "412.5 kWh" (measured, evidence/probe_output.txt). So before translation we replace every placeholder, HTML tag,
-number+unit, URL, e-mail, ID code and (from P2) glossary do-not-translate term with a marker:
+number+unit (also "{{percent}}%"), URL, e-mail, ID code, symbol the model cannot write (— ⚠ CO₂, P3) and (from P2)
+glossary do-not-translate term with a marker:
 
     "Hello {{customer}}, your site made 412.5 kWh."  ->  "Hello [0], your site made [1]."   tokens = [..., ...]
 
@@ -29,9 +30,16 @@ PROTECT_PATTERNS: dict[str, re.Pattern] = {
         r"|\[\d+\]|ZZ\d+ZZ"),                    # text that already looks like one of our markers
     "url": re.compile(r"\b(?:https?://|www\.)[^\s<>\"']*[^\s<>\"'.,;:!?)\]]"),
     "email": re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b"),
-    "money": re.compile(r"[₹$€£]\s?\d[\d,]*(?:\.\d+)?|\b(?:Rs\.?|INR|KSh|Ksh|AED|USD)\s?\d[\d,]*(?:\.\d+)?"),
+    "money": re.compile(r"[₹$€£]\s?(?:\d[\d,]*(?:\.\d+)?|\{\{[^{}]+\}\})"           # ₹1,250  ₹{{amount}}
+                        r"|\b(?:Rs\.?|INR|KSh|Ksh|AED|USD)\s?\d[\d,]*(?:\.\d+)?"),
+    # a number OR a placeholder together with its unit: 412.5 kWh, 8%, {{percent}}%, {{size}} MB
+    # (P3: with only the placeholder hidden, ml wrote the word "percent" instead of "%")
     "number_unit": re.compile(
-        r"(?<![\w.])\d+(?:[.,]\d+)*\s?(?:kWh|MWh|GWh|kWp|MWp|kVA|kW|MW|Wp|W|V|A|Hz|°C|%)(?![\w])"),
+        r"(?:(?<![\w.])\d+(?:[.,]\d+)*|\{\{[^{}]+\}\}|\{[A-Za-z_][\w.]*\})"
+        r"\s?(?:kWh|MWh|GWh|kWp|MWp|kVA|kW|MW|Wp|W|V|A|Hz|°C|%|KB|MB|GB)(?![\w])"),
+    # characters the model cannot write (it outputs " ⁇ ": — – ⚠ ...) or silently changes (CO₂ -> CO2), P3
+    "symbol": re.compile(r"[A-Za-z]*[⁰-₟²³¹]+[A-Za-z0-9]*"   # CO₂  m²
+                         r"|[—–™☀-➿\U0001F300-\U0001FAFF]"),
     "code": re.compile(r"\b[A-Z]{1,5}-\d+[A-Z]?\b"),             # INV-02, E-21, SY-1042
     "time": re.compile(r"\b\d{1,2}:\d{2}(?:\s?[AaPp][Mm]\b)?"),  # 11:40, 11:40 AM
     "date": re.compile(r"\b\d{4}-\d{2}-\d{2}\b"),                # 2026-12-05

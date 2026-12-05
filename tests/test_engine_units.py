@@ -275,3 +275,29 @@ def test_memory_hits_still_report_protected_tokens(tm):
     localize_batch(["Hello {{customer}}"], "en", "hi", backend=fb, tm=tm)
     r = localize_batch(["Hello {{customer}}"], "en", "hi", backend=fb, tm=tm)[0]
     assert r["rung"] == "memory_exact" and r["protected_tokens"] == ["{{customer}}"]
+
+
+# ---- P3: things found while testing the format adapters --------------------------------------------------------
+def test_placeholder_and_its_unit_or_currency_are_one_token():
+    # ml wrote the word "percent" when only {{percent}} was hidden (P3)
+    for text, token in [("{{percent}}% below expected", "{{percent}}%"), ("pack ({{size}} MB) now", "{{size}} MB"),
+                        ("You saved ₹{{amount}} this week", "₹{{amount}}"), ("Output: {{kwh}} kWh", "{{kwh}} kWh")]:
+        assert protect.mask(text).tokens == [token], text
+
+
+def test_symbols_the_model_cannot_write_are_protected():
+    # NLLB writes " ⁇ " for — – ⚠ and turns CO₂ into CO2 (P3, scratch probe of the SentencePiece vocabulary)
+    m = protect.mask("Report — {{site}}: 3 tonnes of CO₂ avoided ⚠ area of 20 m²")
+    assert m.tokens == ["—", "{{site}}", "CO₂", "⚠", "m²"]
+    assert protect.mask("well-known 10-12 items").tokens == []  # an ASCII hyphen is ordinary text
+
+
+def test_validate_flags_unknown_character():
+    issues = validate.validate("Report — X", "रिपोर्ट ⁇ X", Counter(), [])
+    assert [i["type"] for i in issues] == ["unknown_character"]
+    assert validate.validate("a ⁇ b", "a ⁇ b", Counter(), []) == []  # it was in the source already
+
+
+def test_curly_quotes_are_folded_for_the_model_only():
+    from engine.backends.nllb_ct2 import QUOTE_FOLD
+    assert "Today’s “normal” «x»".translate(QUOTE_FOLD) == "Today's \"normal\" \"x\""

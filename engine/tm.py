@@ -98,6 +98,11 @@ class TranslationMemory:
     def lookup_pattern(self, masked_text: str, src: str, tgt: str, glossary_version: str) -> TmEntry | None:
         return self.lookup("pattern", masked_text, src, tgt, glossary_version)
 
+    def lookup_human(self, source_text: str, src: str, tgt: str) -> TmEntry | None:
+        """Exact human entry only (used for whole multi-sentence strings a person edited, engine/formats/text.py)."""
+        hit = self.lookup("exact", source_text, src, tgt, glossary_version="\x00human-only")
+        return hit if hit and hit.origin == "human" else None
+
     # ---- writes --------------------------------------------------------------------------------------------
     def store(self, tier: str, source_text: str, target_text: str, src: str, tgt: str, *,
               origin: str = "machine", glossary_version: str = "") -> None:

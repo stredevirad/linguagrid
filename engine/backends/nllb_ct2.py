@@ -25,6 +25,10 @@ DEFAULT_INTRA_THREADS = 4  # measured best on this laptop (P0 benchmark)
 BEAM_SIZE = 2
 MAX_DECODING_LENGTH = 256
 MAX_BATCH_SIZE = 16
+# Characters NLLB's SentencePiece vocabulary does not have: the model would write " ⁇ " for them (measured in P3:
+# ‘ ’ “ ” « » — – and pictographs such as ⚠). Quotes are folded to ASCII here, just for the model input ("Today’s"
+# is common in Word files); dashes and pictographs are protected as tokens by engine/protect.py instead.
+QUOTE_FOLD = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "«": '"', "»": '"'})
 
 
 def _has_words(text: str) -> bool:
@@ -61,7 +65,7 @@ class NllbCt2Backend:
         if not todo:
             return outputs
         src_code, tgt_code = langs.to_flores(src), langs.to_flores(tgt)
-        tokens = [[src_code] + self.sp.encode(texts[i].strip(), out_type=str) + ["</s>"] for i in todo]
+        tokens = [[src_code] + self.sp.encode(texts[i].strip().translate(QUOTE_FOLD), out_type=str) + ["</s>"] for i in todo]
         with self._lock:
             results = self.translator.translate_batch(
                 tokens, target_prefix=[[tgt_code]] * len(tokens), beam_size=BEAM_SIZE,

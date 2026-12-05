@@ -9,7 +9,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P1 Engine core: backends, langs, detect, segment, protect ([N] + ZZNZZ retry), postfix, validate,
       tm (exact + pattern), pipeline with modes full / no_glossary / raw + tests
 - [x] P2 Glossary + confidence + seed TM; compare script (raw vs no_glossary vs full); 10-min native review of ml/hi/ta
-- [ ] P3 Formats: i18n JSON (+ incremental sync, bundles saved to SQLite), chat, HTML/Markdown, DOCX + tests
+- [x] P3 Formats: i18n JSON (+ incremental sync, bundles saved to SQLite), chat, HTML/Markdown, DOCX + tests
 - [ ] P4 Templates + locale formatting (Babel)
 - [ ] P5a API exactly as in CLAUDE.md + TestClient tests
 - [ ] P5b Web UI: 6 tabs incl. Compare switch, inline edit -> PUT /api/tm
@@ -29,8 +29,13 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Glossary: edit data/glossary.csv (rules in engine/glossary.py docstring). Human translations: data/seed_tm.csv
   (`src,tgt,source_text,target_text`, one sentence per row), loaded the first time the shared TM is used.
 - Use the engine from Python: `from engine.pipeline import localize_batch`;
-  `localize_batch(["Hello {{customer}}"], "en", "ml", mode="full")` (one text = one segment; split paragraphs with
-  `engine.segment.split` first and re-join with `engine.segment.join`).
+  `localize_batch(["Hello {{customer}}"], "en", "ml", mode="full")` (one text = one segment). For anything longer
+  than one sentence use the P3 adapters (they split into sentences first):
+  `engine.formats.text.localize_text(text, "auto", ["ml"])`, `i18n_json.localize_json(data, "en", ["ml"])`,
+  `chat.localize_chat(messages)` / `chat.translate_message(msg, "auto", "en")`,
+  `html_md.localize_html(html, "en", ["ar"])` / `localize_markdown(md, ...)`, `docx.localize_docx(bytes, ...)`.
+- Rebuild the DOCX test fixture: `.venv\Scripts\python scripts\make_docx_fixture.py`
+  (writes tests/fixtures/sample_report.docx; also a good "Load sample" file for the Documents tab).
 - Models (already downloaded; re-running is a no-op): `.venv\Scripts\python scripts\setup_models.py`
 - Phone over USB: adb is at `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe` (NOT on PATH):
   `adb reverse tcp:8000 tcp:8000`, then open http://localhost:8000/ on the phone.
@@ -164,7 +169,65 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   insert-only path for the seed (e.g. `INSERT ... ON CONFLICT DO NOTHING`) while PUT /api/tm keeps upserting.
 - data/glossary.csv and data/seed_tm.csv are the live copies; the repo-root files are only the starter kit and are
   now out of date (do not edit them).
-- Next: P3 formats.
+- P3 (2026-12-05): engine/formats/ + engine/bundles.py. 39 new tests (35 in tests/test_formats.py, 4 in
+  test_engine_units.py); real-model tests run every sample_content file.
+  - **Shared core** engine/formats/text.py `localize_texts(texts, src, tgt, mode)`: every adapter goes through it.
+    Splits each text with engine/segment.py, sends ALL sentences of a document/bundle to ONE localize_batch call per
+    target language (tested by counting calls), re-joins with the original spacing. Tag pairs are never cut in
+    two: a tag that wraps the whole text is peeled off first (`<i>One. Two.</i>` -> two sentences), and sentences
+    that split a pair (`<a>Link. More</a>`) are merged. A human TM entry for a WHOLE multi-sentence text wins
+    (`TranslationMemory.lookup_human`, new), so an edited two-sentence app string comes back as edited.
+  - Live data: adapters never take a path; they use get_glossary() (data/glossary.csv) and get_tm()
+    (data/linguagrid.db + data/seed_tm.csv). Tested: the ar/sw "string N" rule, which only exists in
+    data/glossary.csv, is applied; the shared TM loads exactly the rows of data/seed_tm.csv.
+  - i18n_json: keys never translated (plural _one/_other kept), lists and non-string values kept. Incremental sync:
+    existing = existing_targets[lang] if sent, else the saved bundle; a key is reused when its English hash matches
+    the hash stored with the bundle (a caller-supplied translation with no stored hash is trusted);
+    `existing_targets={lang: {}}` forces a full re-translation. Saves the target AND the English source bundle.
+    no_glossary/raw never read or save bundles (like the TM). Result per lang: json, translated_keys, reused_keys,
+    issues (with key), segments {key: [...]}, summary.
+  - bundles.py: SQLite table `bundles` in data/linguagrid.db (bundle_name, lang, src, data, source_hashes).
+    `edit_key(name, lang, "dashboard.greeting", value)` updates the bundle, keeps the hash (the edit survives the
+    next sync) and writes a human TM entry for the English text (also one per sentence when both sides have the
+    same number of sentences). Unknown bundle/key -> KeyError (P5a: 404).
+  - chat: detection is engine/detect.py only (test monkeypatches it). participants default
+    {"technician": "en", "owner": "auto"}; a message goes to the other side's language = its fixed language, or the
+    language of the owner's most recent message (no look-ahead); before the owner writes, `default_lang` (None =
+    untranslated). Sample replay: owner ml/ml/hi/sw -> en, technician -> ml, ml, hi, sw. One localize_batch per
+    (source, target) pair. `translate_message` matches POST /api/chat/translate ({detected, text, issues}).
+  - html: a block's inside (with its inline tags) is ONE text, so the model sees "Quote for [0] at [1] ([2])."
+    instead of fragments; alt/title/placeholder are hidden as "lg-attr-N" during translation so an <img alt>
+    inside a translated paragraph is not lost; code/pre/kbd/samp/var/script/style and comments untouched; lang on
+    the root (html, or each top-level element of a fragment), dir="rtl" for Arabic. BeautifulSoup writes void tags
+    as `<input .../>`.
+  - markdown: line by line; #/>/-/1./task prefixes and table pipes kept, separator rows and code fences copied,
+    `**x**`/`*x*`/`__x__`/`~~x~~` become temporary tags (protected and validated like HTML), inline code and link
+    targets kept verbatim, trailing double-space line breaks kept.
+  - docx: every paragraph (body, tables, nested tables, headers/footers). One formatting -> whole translation in one
+    run; mixed formatting -> `<fN>` tags so bold/italic follow the words the model moves (tested with a fake model
+    that reorders). Tabs, breaks, pictures, fields, hyperlinks kept as `<xN/>`. Arabic: w:bidi / w:rtl /
+    w:bidiVisual inserted in schema order. Known limit: hyperlink TEXT stays in the original language.
+  - Engine fixes found while testing the adapters on the real model (all measured, all with unit tests):
+    - NLLB's SentencePiece has no `‘ ’ “ ” « » — –` or pictographs (⚠ ⚡ 🔋 ✉ ...): the model wrote " ⁇ "
+      (the weekly report heading "Report — {{site_name}}" came out "... ⁇ {{site_name}}"). Curly quotes are now
+      folded to ASCII for the model input only (backends/nllb_ct2.py QUOTE_FOLD - Word files are full of ’);
+      dashes, pictographs and sub/superscript words (CO₂ -> was "CO2", m²) are protected tokens (protect.py
+      "symbol"). Safety net: validate.py flags any new " ⁇ " as `unknown_character`, so it goes down the retry
+      ladder and ends red (needs_review) instead of passing silently.
+    - `{{percent}}%`, `{{size}} MB`, `{{kwh}} kWh`, `₹{{amount}}` are now ONE token (ml wrote the word
+      "percent" and dropped "%"). Units gained KB/MB/GB.
+    - data/glossary.csv: dnt `DC` and `AC` (hi wrote सीडी = "CD", ar "transport cables" for "DC cables").
+      glossary_version is now 7efc70b988. evidence/compare_modes.txt is still valid (its sentences have none of
+      these characters or words).
+  - **For the native review / seed TM (model quality, not fixed by code):** ml "You are offline." -> "നീ ഓഫ് ലൈനിൽ
+    അല്ല" (= "you are NOT offline"); ml markdown table "Inverter X offline for N hours" -> "ഓൺലൈനിൽ" (online);
+    "Mark as resolved" is wrong in all five (hi "तय किया गया अंक", ml "നിശ്ചയിച്ചിട്ടുള്ള അടയാളം"); "Assign to
+    technician" reads as a noun ("assignment to technician"); hi leaves "at" untranslated in "Inverter X at Y is
+    offline since Z"; ar "inverter inspection" -> "تفتيش المعاكس" (the replace rule only catches مت?حوّ?ل).
+    Short UI button strings are NLLB's weakest spot: seed them (data/seed_tm.csv) or edit them in the App UI grid.
+  - Ideas not done: generating Arabic plural forms (_zero/_two/_few/_many) for i18next; translating docx hyperlink
+    text; Markdown front matter.
+- Next: P4 templates + locale formatting.
 
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
@@ -190,7 +253,9 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing: 105 passed, 0 xfail — `pytest` ~45-85 s; 79 fast tests without the model (~2 s).
+- Tests passing: 144 passed, 0 xfail — `pytest` ~2 min; 112 fast tests without the model: `-m "not slow"` (~3 s).
+  The P3 real-model tests (tests/test_formats.py, slow) take ~60 s: field_app in 5 languages + resync, chat
+  replay, both HTML samples + the weekly report in ml and ar, the DOCX fixture in ml and ar.
 
 ## Agent / quota log
 | Time | Agent | Phase | Note |
@@ -201,3 +266,4 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | glossary + confidence + seed TM + compare script; 82 tests pass; waiting for native review |
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | native review applied (hi danda, ml chillu, string IDs, 19 seed lines); 104 tests pass; next P3 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | string IDs ar/sw only, ta கம்பி->ஸ்ட்ரிங், +ar 6 / sw 5 seeds; ml [1]-[2] restored; 105 tests pass |
+| 2026-12-05 | Claude Code (Opus 5.5) | P3 | formats + bundles; ⁇/quote/symbol/unit fixes; DC/AC dnt; 144 tests pass; next P4 |
