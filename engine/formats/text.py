@@ -50,26 +50,21 @@ def peel_wrapper(text: str) -> tuple[str, str, str]:
 def pieces(text: str, lang: str) -> list[tuple[str, bool]]:
     """Split text into (piece, translate?) pairs; ''.join of the pieces is the original text.
 
-    Sentence pieces never cut a tag pair in two (adjacent sentences are merged until their tags balance)."""
+    Sentence pieces never cut a tag pair in two (adjacent sentences are merged until their tags balance). If the
+    tags never balance ("Mail <support@solyield.com> today." looks like an unclosed tag), the sentences are sent
+    one by one after all: one long segment can lose a sentence (P1), and nesting is not checked for such text."""
     before, core, after = peel_wrapper(text)
     out: list[tuple[str, bool]] = [(before, False)] if before else []
-    group, pending_sep = "", ""
+    group: list[segment.Chunk] = []  # sentences (and the separators between them) waiting for their tags to balance
     for chunk in segment.split(core, lang):
-        if not chunk.is_sentence:
-            if group:
-                pending_sep += chunk.text
-            else:
-                out.append((chunk.text, False))
+        if not chunk.is_sentence and not group:
+            out.append((chunk.text, False))
             continue
-        group = group + pending_sep + chunk.text if group else chunk.text
-        pending_sep = ""
-        if tags_well_formed(group):
-            out.append((group, True))
-            group = ""
-    if group:  # the text itself is unbalanced: keep what we have as one segment
-        out.append((group, True))
-    if pending_sep:
-        out.append((pending_sep, False))
+        group.append(chunk)
+        if chunk.is_sentence and tags_well_formed("".join(c.text for c in group)):
+            out.append(("".join(c.text for c in group), True))
+            group = []
+    out.extend((c.text, c.is_sentence) for c in group)  # never balanced: one sentence per segment
     if after:
         out.append((after, False))
     return out
@@ -91,11 +86,11 @@ def localize_texts(texts: list[str], src: str, tgt: str, mode: str = "full", *, 
     split = [pieces(t, src) for t in texts]
     results: list[dict | None] = [None] * len(texts)
 
-    if mode == "full" and src != tgt:  # a person's translation of the whole text wins (multi-sentence texts only)
+    if mode == "full" and src != tgt:  # a person's translation of the WHOLE text wins (e.g. an edited app string)
         memory = tm or pipeline.get_tm()
         gloss = glossary or get_glossary()
-        for i, (text, parts) in enumerate(zip(texts, split)):
-            if sum(tr for _, tr in parts) > 1 and (hit := memory.lookup_human(text, src, tgt)):
+        for i, text in enumerate(texts):
+            if any(ch.isalpha() for ch in text) and (hit := memory.lookup_human(text, src, tgt)):
                 tokens = protect.mask(text, gloss.dnt_patterns(tgt)).tokens
                 results[i] = {"text": hit.target_text, "segments": [_memory_segment(text.strip(), hit.target_text,
                                                                                     tokens, confidence)]}

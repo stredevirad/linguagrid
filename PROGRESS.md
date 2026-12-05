@@ -169,14 +169,16 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   insert-only path for the seed (e.g. `INSERT ... ON CONFLICT DO NOTHING`) while PUT /api/tm keeps upserting.
 - data/glossary.csv and data/seed_tm.csv are the live copies; the repo-root files are only the starter kit and are
   now out of date (do not edit them).
-- P3 (2026-12-05): engine/formats/ + engine/bundles.py. 39 new tests (35 in tests/test_formats.py, 4 in
+- P3 (2026-12-05): engine/formats/ + engine/bundles.py. 44 new tests (40 in tests/test_formats.py, 4 in
   test_engine_units.py); real-model tests run every sample_content file.
   - **Shared core** engine/formats/text.py `localize_texts(texts, src, tgt, mode)`: every adapter goes through it.
     Splits each text with engine/segment.py, sends ALL sentences of a document/bundle to ONE localize_batch call per
     target language (tested by counting calls), re-joins with the original spacing. Tag pairs are never cut in
     two: a tag that wraps the whole text is peeled off first (`<i>One. Two.</i>` -> two sentences), and sentences
-    that split a pair (`<a>Link. More</a>`) are merged. A human TM entry for a WHOLE multi-sentence text wins
-    (`TranslationMemory.lookup_human`, new), so an edited two-sentence app string comes back as edited.
+    that split a pair (`<a>Link. More</a>`) are merged; if they never balance ("Mail <support@x.com> today." looks
+    like an unclosed tag) the sentences are sent one by one after all. A human TM entry for the WHOLE text wins
+    (`TranslationMemory.lookup_human`, new), so an edited two-sentence app string or a peeled `<b>Total</b>` cell
+    comes back as edited.
   - Live data: adapters never take a path; they use get_glossary() (data/glossary.csv) and get_tm()
     (data/linguagrid.db + data/seed_tm.csv). Tested: the ar/sw "string N" rule, which only exists in
     data/glossary.csv, is applied; the shared TM loads exactly the rows of data/seed_tm.csv.
@@ -206,7 +208,12 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   - docx: every paragraph (body, tables, nested tables, headers/footers). One formatting -> whole translation in one
     run; mixed formatting -> `<fN>` tags so bold/italic follow the words the model moves (tested with a fake model
     that reorders). Tabs, breaks, pictures, fields, hyperlinks kept as `<xN/>`. Arabic: w:bidi / w:rtl /
-    w:bidiVisual inserted in schema order. Known limit: hyperlink TEXT stays in the original language.
+    w:bidiVisual inserted in schema order. Runs that differ only in invisible properties (w:lang, w:noProof, a
+    w:rFonts hint - how Word really saves "Today’s") are grouped as one formatting, so no tag lands mid-word
+    (fixture paragraph 7). Every non-English copy gets w:bCs / w:iCs / w:szCs next to w:b / w:i / w:sz: Word draws
+    Arabic and Indic text with these, so without them bold would not show. Not yet opened in real Word (no Word on
+    this laptop was used) - worth a look at one ml and one ar copy. Known limit: hyperlink TEXT stays in the
+    original language.
   - Engine fixes found while testing the adapters on the real model (all measured, all with unit tests):
     - NLLB's SentencePiece has no `‘ ’ “ ” « » — –` or pictographs (⚠ ⚡ 🔋 ✉ ...): the model wrote " ⁇ "
       (the weekly report heading "Report — {{site_name}}" came out "... ⁇ {{site_name}}"). Curly quotes are now
@@ -217,8 +224,9 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
     - `{{percent}}%`, `{{size}} MB`, `{{kwh}} kWh`, `₹{{amount}}` are now ONE token (ml wrote the word
       "percent" and dropped "%"). Units gained KB/MB/GB.
     - data/glossary.csv: dnt `DC` and `AC` (hi wrote सीडी = "CD", ar "transport cables" for "DC cables").
-      glossary_version is now 7efc70b988. evidence/compare_modes.txt is still valid (its sentences have none of
-      these characters or words).
+      glossary_version is now 7efc70b988. evidence/ stays valid: none of the inputs of compare_modes.py,
+      measure_p1.py or evidence/probe_*.py contain a placeholder+unit, currency+placeholder, sub/superscript,
+      dash, pictograph, curly quote, DC or AC (checked with a regex), so the 82/85 table still holds.
   - **For the native review / seed TM (model quality, not fixed by code):** ml "You are offline." -> "നീ ഓഫ് ലൈനിൽ
     അല്ല" (= "you are NOT offline"); ml markdown table "Inverter X offline for N hours" -> "ഓൺലൈനിൽ" (online);
     "Mark as resolved" is wrong in all five (hi "तय किया गया अंक", ml "നിശ്ചയിച്ചിട്ടുള്ള അടയാളം"); "Assign to
@@ -253,7 +261,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing: 144 passed, 0 xfail — `pytest` ~2 min; 112 fast tests without the model: `-m "not slow"` (~3 s).
+- Tests passing: 149 passed, 0 xfail — `pytest` ~2 min; 117 fast tests without the model: `-m "not slow"` (~3 s).
   The P3 real-model tests (tests/test_formats.py, slow) take ~60 s: field_app in 5 languages + resync, chat
   replay, both HTML samples + the weekly report in ml and ar, the DOCX fixture in ml and ar.
 
@@ -267,3 +275,4 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | native review applied (hi danda, ml chillu, string IDs, 19 seed lines); 104 tests pass; next P3 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | string IDs ar/sw only, ta கம்பி->ஸ்ட்ரிங், +ar 6 / sw 5 seeds; ml [1]-[2] restored; 105 tests pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | formats + bundles; ⁇/quote/symbol/unit fixes; DC/AC dnt; 144 tests pass; next P4 |
+| 2026-12-05 | Claude Code (Opus 5.5) | P3 | review fixes: Word run grouping, bCs/iCs twins, unbalanced-tag split, whole-text human lookup; 149 pass |

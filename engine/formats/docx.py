@@ -9,7 +9,10 @@ Every paragraph (body, tables - also nested ones - headers and footers) is one u
   words get which formatting, even when the target language puts them in a different place.
 - Things that are not text - tabs, line breaks, pictures, fields, hyperlinks - are kept in place as <xN/> markers
   and never sent to the model. (Hyperlink text therefore stays in the original language.)
+Runs that differ only in things you cannot see (spell-check language, font hints) count as the same formatting.
 Arabic: paragraphs get <w:bidi/>, runs <w:rtl/> and tables <w:bidiVisual/>, so Word lays them out right to left.
+Every non-English copy gets the complex-script twins of bold/italic/size (<w:bCs/> ...), which Word uses for
+Arabic and Indic scripts.
 """
 from __future__ import annotations
 
@@ -41,8 +44,43 @@ _AFTER_BIDI_VISUAL = {qn(f"w:{t}") for t in ("tblStyleRowBandSize", "tblStyleCol
                       "tblCaption", "tblDescription", "tblPrChange")}
 
 
+# Run properties that do not change how the text LOOKS. Word splits runs on them all the time (a spell-check
+# language, "do not proof", a font hint on the ’ of "Today’s"), so runs are grouped while ignoring them.
+_INVISIBLE = {qn("w:lang"), qn("w:noProof"), qn("w:rtl"), qn("w:cs")}
+_HINT = qn("w:hint")
+
+
 def _key(rpr) -> bytes:
-    return etree.tostring(rpr) if rpr is not None else b""
+    """What a run's formatting looks like, as bytes: equal keys = same visible formatting."""
+    if rpr is None:
+        return b""
+    rpr = copy.deepcopy(rpr)
+    for child in list(rpr):
+        if child.tag in _INVISIBLE:
+            rpr.remove(child)
+        elif child.tag == qn("w:rFonts"):
+            child.attrib.pop(_HINT, None)
+            if not child.attrib:
+                rpr.remove(child)
+    return etree.tostring(rpr) if len(rpr) else b""
+
+
+# Word draws Arabic, Devanagari, Malayalam and Tamil with the "complex script" twin of each property: a run with
+# only <w:b/> shows such text NOT bold. Word itself writes both when you press Bold, so we add the missing twin.
+_CS_TWINS = [(qn("w:b"), "w:bCs"), (qn("w:i"), "w:iCs"), (qn("w:sz"), "w:szCs")]
+
+
+def _add_complex_script_twins(r) -> None:
+    rpr = r.find(W_RPR)
+    if rpr is None:
+        return
+    for tag, twin in _CS_TWINS:
+        prop = rpr.find(tag)
+        if prop is not None and rpr.find(qn(twin)) is None:
+            twin_el = OxmlElement(twin)
+            if prop.get(qn("w:val")) is not None:
+                twin_el.set(qn("w:val"), prop.get(qn("w:val")))
+            prop.addnext(twin_el)  # the schema puts each twin right after its partner
 
 
 class _Para:
@@ -184,6 +222,10 @@ def localize_docx(data: bytes, source: str, targets: list[str], mode: str = "ful
         translated = localize_texts([u.source() for u in units], source, tgt, mode, **engine) if units else []
         for unit, res in zip(units, translated):
             unit.rebuild(res["text"])
+        if tgt != "en":
+            for root in roots:
+                for r in root.iter(W_R):
+                    _add_complex_script_twins(r)
         if langs.is_rtl(tgt):
             for root in roots:
                 for p in root.iter(W_P):

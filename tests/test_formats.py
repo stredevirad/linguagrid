@@ -103,6 +103,14 @@ def test_peel_wrapper_lets_wrapped_sentences_be_translated_one_by_one():
     assert [p for p, tr in text.pieces("<i>One. Two.</i>", "en") if tr] == ["One.", "Two."]
 
 
+def test_text_that_never_balances_is_still_sent_sentence_by_sentence():
+    source = "Contact <support@solyield.com> today. We reply within a day. Thanks."
+    parts = text.pieces(source, "en")
+    assert "".join(p for p, _ in parts) == source
+    assert [p for p, tr in parts if tr] == ["Contact <support@solyield.com> today.", "We reply within a day.",
+                                            "Thanks."]
+
+
 def test_paragraphs_are_split_into_sentences_with_one_batch_per_language(tm, batch_calls):
     fake = upper()
     texts = ["Hello! Our system shows inverter INV-02 stopped.\n\nIs the display showing an error code?",
@@ -128,6 +136,14 @@ def test_a_person_s_translation_of_a_whole_paragraph_wins(tm):
     out = text.localize_texts(["You are offline. Changes will sync later."], "en", "ml", "no_glossary",
                               backend=fake, tm=tm)
     assert out[0]["text"] == "YOU ARE OFFLINE. CHANGES WILL SYNC LATER."
+
+
+def test_a_person_s_translation_of_a_wrapped_single_sentence_wins(tm):
+    # "<b>Total</b>" is peeled to "Total" before the pipeline, so only the whole-text lookup can find the edit
+    tm.put_human("en", "ml", "<b>Total</b>", "<b>ആകെ</b>")
+    fake = upper()
+    out = text.localize_texts(["<b>Total</b>"], "en", "ml", backend=fake, tm=tm)
+    assert out[0]["text"] == "<b>ആകെ</b>" and fake.calls == 0
 
 
 def test_localize_text_detects_the_source(tm):
@@ -350,6 +366,28 @@ def test_docx_fixture_round_trip(tm, batch_calls):
     assert [c.text for c in table.rows[2].cells] == ["INVERTER INV-02 OFFLINE FOR 6 HOURS", "21 kWh", "RESOLVED"]
     assert doc.sections[0].footer.paragraphs[0].text == "THIS REPORT WAS GENERATED AUTOMATICALLY."
     assert res["summary"]["needs_review"] == 0 and res["summary"]["issues"] == []
+
+
+def test_docx_runs_split_by_word_on_invisible_properties_are_one_text(tm):
+    fake = upper()
+    out = localize_docx(DOCX_FIXTURE.read_bytes(), "en", ["ml"], backend=fake, tm=tm)["ml"]
+    assert "Today’s output is normal." in fake.inputs[0]  # one clean sentence, no <fN> tags inside the word
+    p = Document(io.BytesIO(out["docx"])).paragraphs[7]
+    assert runs(p) == [("TODAY’S OUTPUT IS NORMAL.", False, False)]
+
+
+@pytest.mark.parametrize("lang", ["ml", "ar"])
+def test_docx_bold_and_italic_also_set_for_complex_scripts(tm, lang):
+    out = localize_docx(DOCX_FIXTURE.read_bytes(), "en", [lang], backend=upper(), tm=tm)[lang]["docx"]
+    doc = Document(io.BytesIO(out))
+    all_runs = [r for p in doc.paragraphs for r in p.runs] +                [r for row in doc.tables[0].rows for c in row.cells for p in c.paragraphs for r in p.runs]
+    for r in all_runs:
+        rpr = r._r.rPr
+        for prop, twin in (("w:b", "w:bCs"), ("w:i", "w:iCs")):
+            if rpr is not None and rpr.find(qn(prop)) is not None:
+                names = [c.tag.split("}")[1] for c in rpr]
+                assert names.index(twin[2:]) == names.index(prop[2:]) + 1, (r.text, names)
+    assert any(r.bold for r in all_runs)
 
 
 def test_docx_formatting_follows_words_the_model_moves(tm):

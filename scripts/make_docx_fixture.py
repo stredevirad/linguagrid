@@ -1,7 +1,8 @@
 """Build tests/fixtures/sample_report.docx: a small SolYield-style weekly report used by the DOCX tests and as a
 "Load sample" file for the Documents tab.
 
-It has: a heading, mixed bold/italic runs, a paragraph Word-style split into identical runs, a tab inside a run,
+It has: a heading, mixed bold/italic runs, a paragraph split into identical runs, one split the way Word does it
+(runs differing only in invisible properties), a tab inside a run,
 a table with a bold header row, a placeholder, and a footer.
 Run: .venv\\Scripts\\python scripts\\make_docx_fixture.py
 """
@@ -10,8 +11,17 @@ from __future__ import annotations
 from pathlib import Path
 
 from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 
 OUT = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "sample_report.docx"
+
+
+def _el(tag: str, attrs: dict[str, str]):
+    el = OxmlElement(tag)
+    for name, value in attrs.items():
+        el.set(qn(name), value)
+    return el
 
 
 def build(path: Path = OUT) -> Path:
@@ -37,6 +47,15 @@ def build(path: Path = OUT) -> Path:
 
     doc.add_paragraph("Dear {{customer_name}}, thank you for choosing SolYield.")
     doc.add_paragraph("2026-12-05")
+
+    # How Word really saves "Today’s output is normal.": three runs that LOOK the same but differ in invisible
+    # properties (a font hint on the apostrophe, a spell-check language).
+    p = doc.add_paragraph()
+    p.add_run("Today")
+    hinted = p.add_run("’")
+    hinted._r.get_or_add_rPr().append(_el("w:rFonts", {"w:hint": "eastAsia"}))
+    tagged = p.add_run("s output is normal.")
+    tagged._r.get_or_add_rPr().append(_el("w:lang", {"w:val": "en-GB"}))
 
     table = doc.add_table(rows=3, cols=3)
     rows = [("Issue", "Estimated loss", "Status"),
