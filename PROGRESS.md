@@ -294,11 +294,17 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   rewrite `quote -> price quotation` (word, all languages): glossary_version 7efc70b988 -> 54c040c754, and the
   re-localize of all three templates had 0 cached machine hits in every language (the new hash invalidates the
   cache) and 0 issues. hi now मूल्य उद्धरण, ta விலை மேற்கோள் / விலைக் குறிப்பு, sw "nukuu ya bei"; ar not reviewed.
-  Caveat: the rule is a bare word, so the VERB ("please quote your site ID") would also be rewritten; no sample
-  text uses the verb. `TemplateStore.localize` now also returns each language's segments.
-  Still machine (not reviewed): ml "Below is the quote for..." -> വില സൂചിക ("price index"); form heading
-  "Report a problem with your solar system" -> സൌരയൂഥത്തിൽ (the astronomical solar system!); "Your name" ->
-  പേർ (old spelling); "Physical damage to panels" -> ശാരീരിക ക്ഷതം (bodily injury).
+  `TemplateStore.localize` now also returns each language's segments.
+- P4 native review, round 2 (user): 10 more ml template seeds (quote line 4, report 5/6/12/16 - Markdown bold
+  keyed in the <md-b> form the engine sends -, form 1/2/6/7/8); seed file now 60 rows. Glossary: the bare
+  `quote` rewrite became four noun phrases (maintenance quote / this quote / the quote / a quote -> "... price
+  quotation"), so the verb is never touched ("please quote your site ID", "Please quote the error code." unchanged,
+  tested); new rewrite `solar system -> solar power system` (ml read സൌരയൂഥം, the planets). glossary_version
+  e2534729af; re-localize of all three templates: 0 cached machine hits, 0 issues, every seeded ml segment served
+  from human memory (weekly report 6/21 segments human, quote 5/16, form 5/14). The seed-row test now compares how
+  often each token appears on both sides (`</md-b>` legitimately appears twice in one sentence).
+  test_real_html_and_markdown now compares tags and placeholders as sets: the ml quote seed rightly puts
+  <i>{{site_name}}</i> before <b>{{service_type}}</b> (validation only requires tags to nest, never their order).
 - Next: P5a API.
 
 ## Measurements worth quoting (fill in from tests)
@@ -325,7 +331,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing: 182 passed, 0 xfail — `pytest` ~2 min; 149 fast tests without the model: `-m "not slow"` (~6 s).
+- Tests passing: 184 passed, 0 xfail — `pytest` ~2 min; 151 fast tests without the model: `-m "not slow"` (~6 s).
   P4: rendering the weekly report in all 6 languages takes < 0.1 s after one localize (real model: ~40 s for the
   five languages on an empty TM; the quote and the form ~8 s each).
   The P3 real-model tests (tests/test_formats.py, slow) take ~60 s: field_app in 5 languages + resync, chat
@@ -342,5 +348,6 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | string IDs ar/sw only, ta கம்பி->ஸ்ட்ரிங், +ar 6 / sw 5 seeds; ml [1]-[2] restored; 105 tests pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | formats + bundles; ⁇/quote/symbol/unit fixes; DC/AC dnt; 144 tests pass; next P4 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | review fixes: Word run grouping, bCs/iCs twins, unbalanced-tag split, whole-text human lookup; 149 pass |
+| 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review 2: 10 ml seeds, noun-only quote rules, solar system rule; 184 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review: 5 ml seeds, glossary quote -> price quotation; 183 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | ml review round 2 (24 seed rows, ZWNJ rule, TM key + post-fix version); templates + locale_fmt; 182 pass; next P5a |

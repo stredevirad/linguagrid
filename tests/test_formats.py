@@ -461,8 +461,10 @@ def test_real_html_and_markdown(nllb, seeded_tm, lang):
     for name in ("service_request_form.html", "maintenance_quote.template.html"):
         html = (SAMPLES / name).read_text(encoding="utf-8")
         res = html_md.localize_html(html, "en", [lang], backend=nllb, tm=seeded_tm)[lang]
-        assert tag_structure(res["html"]) == tag_structure(html)
-        assert PLACEHOLDER.findall(res["html"]) == PLACEHOLDER.findall(html)
+        # same tags and attributes; inline tags may change order (ml human seed: <i>{{site_name}}</i>-ലെ
+        # <b>{{service_type}}</b>-നുള്ള ... - Malayalam puts the site first)
+        assert sorted(tag_structure(res["html"])) == sorted(tag_structure(html))
+        assert sorted(PLACEHOLDER.findall(res["html"])) == sorted(PLACEHOLDER.findall(html))
         assert "⁇" not in res["html"] and res["summary"]["needs_review"] == 0
     md = (SAMPLES / "weekly_report.template.md").read_text(encoding="utf-8")
     res = html_md.localize_markdown(md, "en", [lang], backend=nllb, tm=seeded_tm)[lang]

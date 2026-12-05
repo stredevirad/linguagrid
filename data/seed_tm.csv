@@ -49,3 +49,13 @@ en,ml,<md-b>Prepared for:</md-b> {{customer_name}},<md-b>ഉപഭോക്ത�
 en,ml,Item,ഇനം
 en,ml,Reply to this message to accept.,അംഗീകരിക്കാൻ ഈ സന്ദേശത്തിന് മറുപടി നൽകുക.
 en,ml,This quote is valid until {{valid_until}}.,ഈ ക്വട്ടേഷൻ {{valid_until}} വരെ സാധുവാണ്.
+en,ml,Below is the quote for <b>{{service_type}}</b> at <i>{{site_name}}</i> ({{capacity_kwp}} kWp).,<i>{{site_name}}</i>-ലെ <b>{{service_type}}</b>-നുള്ള ക്വട്ടേഷൻ താഴെ നൽകുന്നു ({{capacity_kwp}} kWp).
+en,ml,"Your solar site produced <md-b>{{energy_kwh}} kWh</md-b> this week, which is <md-b>{{performance_pct}}%</md-b> of the expected energy output.","ഈ ആഴ്ച നിങ്ങളുടെ സോളാർ സൈറ്റ് <md-b>{{energy_kwh}} kWh</md-b> ഉത്പാദിപ്പിച്ചു, ഇത് പ്രതീക്ഷിച്ച ഊർജ്ജ ഉത്പാദനത്തിന്റെ <md-b>{{performance_pct}}%</md-b> ആണ്."
+en,ml,You saved <md-b>{{savings}}</md-b> on electricity and avoided <md-b>{{co2_tonnes}} tonnes</md-b> of CO₂.,നിങ്ങൾ വൈദ്യുതി ചെലവിൽ <md-b>{{savings}}</md-b> ലാഭിക്കുകയും <md-b>{{co2_tonnes}} ടൺ</md-b> CO₂ പുറന്തള്ളൽ ഒഴിവാക്കുകയും ചെയ്തു.
+en,ml,Cleaning scheduled,വൃത്തിയാക്കൽ ഷെഡ്യൂൾ ചെയ്തു
+en,ml,Clean the panels before {{cleaning_date}} to recover lost energy output.,നഷ്ടപ്പെട്ട ഊർജ്ജ ഉത്പാദനം വീണ്ടെടുക്കാൻ {{cleaning_date}}-ന് മുമ്പ് പാനലുകൾ വൃത്തിയാക്കുക.
+en,ml,Report a problem with your solar system,നിങ്ങളുടെ സോളാർ സിസ്റ്റത്തിലെ ഒരു പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക
+en,ml,Your name,നിങ്ങളുടെ പേര്
+en,ml,Inverter shows an error,ഇൻവെർട്ടർ ഒരു പിശക് കാണിക്കുന്നു
+en,ml,Physical damage to panels,പാനലുകൾക്ക് കേടുപാട്
+en,ml,Other,മറ്റുള്ളവ

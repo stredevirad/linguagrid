@@ -177,8 +177,8 @@ def test_seed_csv_loads_as_human_entries(tm, tmp_path):
 
 
 def test_every_live_seed_row_keeps_its_protected_tokens():
-    """data/seed_tm.csv is typed by people: every placeholder/tag/unit/DNT term of the English must appear exactly
-    once in the translation, tags must still nest, and Malayalam "offline" must carry its ZWNJ."""
+    """data/seed_tm.csv is typed by people: every placeholder/tag/unit/DNT term of the English must appear in the
+    translation as often as in the English, tags must still nest, and Malayalam "offline" must carry its ZWNJ."""
     from engine import postfix
     from engine.validate import tags_well_formed
     gloss = get_glossary()
@@ -187,8 +187,9 @@ def test_every_live_seed_row_keeps_its_protected_tokens():
     assert rows
     for r in rows:
         source, target = r["source_text"], r["target_text"]
-        tokens = protect.mask(gloss.rewrite(source, r["src"], r["tgt"]), gloss.dnt_patterns(r["tgt"])).tokens
-        assert all(target.count(t) == 1 for t in tokens), (r["tgt"], source)
+        english = gloss.rewrite(source, r["src"], r["tgt"])
+        tokens = set(protect.mask(english, gloss.dnt_patterns(r["tgt"])).tokens)
+        assert all(target.count(t) == english.count(t) for t in tokens), (r["tgt"], source)  # "</b>" may repeat
         assert tags_well_formed(target) or not tags_well_formed(source), (r["tgt"], source)
         if r["tgt"] == "ml":
             assert postfix.fix_malayalam_offline(target) == target, source
@@ -247,10 +248,17 @@ def test_real_glossary_files_exist_in_data():
     assert (root / "data" / "glossary.csv").exists() and (root / "data" / "seed_tm.csv").exists()
 
 
-def test_live_glossary_reads_quote_as_a_price_quotation():
-    """Native review P4: ml (and hi/ta/sw) read "quote" as a citation; the live glossary rewrites it first."""
+def test_live_glossary_reads_quote_as_a_price_quotation_but_never_touches_the_verb():
+    """Native review P4: ml (and hi/ta/sw) read "quote" as a citation. Only noun phrases are rewritten."""
     gloss = get_glossary()
-    assert gloss.rewrite("This quote is valid until {{valid_until}}.", "en", "ta") == \
-        "This price quotation is valid until {{valid_until}}."
-    assert gloss.rewrite("Maintenance Quote", "en", "sw") == "Maintenance Price quotation"
+    assert gloss.rewrite("This quote is valid until {{valid_until}}.", "en", "ta") ==         "This price quotation is valid until {{valid_until}}."
+    assert gloss.rewrite("Maintenance Quote", "en", "sw") == "Maintenance price quotation"
+    assert gloss.rewrite("Below is the quote for X. Get a quote.", "en", "ml") ==         "Below is the price quotation for X. Get a price quotation."
+    for verb in ["please quote your site ID", "Please quote the error code.", "Quote your site ID when you call."]:
+        assert gloss.rewrite(verb, "en", "hi") == verb
     assert gloss.rewrite("Open {{quote_link}} or quoted text.", "en", "hi") == "Open {{quote_link}} or quoted text."
+
+
+def test_live_glossary_solar_system_is_a_power_system():
+    """Native review P4: ml read "solar system" as the planets (സൌരയൂഥം)."""
+    assert get_glossary().rewrite("Report a problem with your solar system", "en", "ml") ==         "Report a problem with your solar power system"
