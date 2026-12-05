@@ -187,7 +187,8 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
     """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
-    langs.get(src), langs.get(tgt)
+    langs.get(src)  # raises a clear error for an unsupported language code
+    langs.get(tgt)
     backend = backend or get_backend()
 
     if mode == "raw":  # what the bare model does - untouched

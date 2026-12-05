@@ -42,11 +42,6 @@ class CountingBackend:
 
 
 @pytest.fixture
-def fake():
-    return FakeBackend()
-
-
-@pytest.fixture
 def tm(tmp_path):
     from engine.tm import TranslationMemory
     return TranslationMemory(tmp_path / "tm.db")  # never the real data/linguagrid.db
