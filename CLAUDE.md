@@ -153,19 +153,37 @@ Every tab has "Load sample". Protected tokens highlighted; amber = fallback_spli
   templates. Be honest in the pitch: translation itself runs on the laptop; the phone works offline with
   pre-localized content.
 
-## API (single source of truth — the UI, phone page and Expo app use exactly this)
-- `GET  /api/health` -> {model_loaded, languages, glossary_version, offline: true}
+## API (single source of truth — the UI, phone page and Expo app use exactly this; matches server/app.py, P5a)
+Segments everywhere use `target` for the translation (the engine's `text`) and also carry `needs_review`, `rung`,
+`protected_tokens`, `memory_origin` (human/machine). Errors: 400 bad value · 404 unknown id/key · 409 render of a
+language never localized · 422 request shape · 503 model not loaded.
+- `GET  /api/health` -> {model_loaded, engine, languages, language_info: [{code, name, native, rtl}],
+  glossary_version, model_calls, model_sentences, offline: true} (model_calls = translate_batch calls since startup)
 - `POST /api/translate` {text, source: "auto"|code, targets: [codes], mode?: "full"|"no_glossary"|"raw",
-  confidence?: bool} -> per target: {text, segments[{source, target, issues, from_memory, fallback_split, confidence}]}
+  confidence?: bool} -> {source, mode, targets: {lang: {text, summary, segments[{source, target, issues,
+  from_memory, fallback_split, needs_review, confidence, ...}]}}}
 - `POST /api/localize/json` {data, source, targets, bundle_name?: "field_app", existing_targets?: {lang: json}}
-  -> per target: {json, translated_keys, reused_keys, issues}. Saves the result as the latest bundle in SQLite.
-- `GET  /api/bundles` -> list of {bundle_name, lang, updated_at} ; `GET /api/bundles/{lang}?name=field_app` -> JSON
-- `PUT  /api/bundles/{lang}?name=field_app` {key, value} -> edits one string in a stored bundle (and writes a human TM entry)
-- `POST /api/chat/translate` {message, from: "auto"|code, to} -> {detected, text, issues}
-- `POST /api/documents` (multipart: file, targets) -> {job_id} ; `GET /api/documents/{job_id}` -> status + download URLs
-- `GET/POST/PUT/DELETE /api/templates` ; `POST /api/templates/{id}/localize` ; `POST /api/templates/{id}/render` {lang, values}
-- `GET/POST/PUT/DELETE /api/glossary`
-- `GET  /api/tm?q=&src=&tgt=` ; `PUT /api/tm` {src, tgt, source_text, target_text} -> human entry
+  -> {bundle_name, source, targets: {lang: {json, translated_keys, reused_keys, issues, summary, segments: {key:
+  [...]}}}}. Saves the result as the latest bundle in SQLite.
+- `GET  /api/bundles` -> list of {bundle_name, lang, src, updated_at} ; `GET /api/bundles/{lang}?name=field_app` -> the
+  bundle JSON itself
+- `PUT  /api/bundles/{lang}?name=field_app` {key, value} -> {bundle_name, lang, key, value, json, updated_at}; edits
+  one string in a stored bundle (and writes a human TM entry)
+- `POST /api/chat/translate` {message, from: "auto"|code, to} -> {detected, detection, text, issues, segments}
+- `POST /api/documents` (multipart: file, targets as "ml,ar" or repeated fields, source? default "en", "auto" ok;
+  .docx/.html/.htm/.md/.markdown, max 20 MB) -> {job_id} ; `GET /api/documents/{job_id}` -> {status
+  queued|running|done|error, source_preview, results: {lang: {status, summary, preview, download_url}}} ;
+  `GET /api/documents/{job_id}/{lang}` -> the translated file (`<stem>.<lang>.<ext>`). Jobs are in memory.
+- `GET/POST/PUT/DELETE /api/templates` (`GET /api/templates/{id}` adds `versions`: every stored translation) ;
+  `POST /api/templates/{id}/localize` {targets?} ; `POST /api/templates/{id}/render` {lang, values?, arabic_digits?}
+  -> {lang, locale, dir, kind, body, missing, body_encoding: "text"|"base64"} (no model call; docx bodies are base64)
+- `GET/POST /api/glossary`, `PUT/DELETE /api/glossary/{id}` -> {version, rules: [{id, rule, source_term, replacement,
+  languages, match, condition, note}]} (id = row number in data/glossary.csv)
+- `GET  /api/tm?q=&src=&tgt=&limit=` -> {entries, total} ; `PUT /api/tm` {src, tgt, source_text, target_text} ->
+  {stored: [{tier, source_text, target_text}], notes} (human exact entry, plus a human pattern entry per sentence
+  with protected tokens)
+- Seed import: data/seed_tm.csv is imported at every start, INSERT-ONLY - it never overwrites a UI / PUT /api/tm edit
+  (fix an existing seeded sentence through the UI, not by editing the CSV).
 
 ## Working rules for the coding agent
 - Small steps. After each phase: run tests, run the app, update PROGRESS.md (what works, what's next, how to run),
