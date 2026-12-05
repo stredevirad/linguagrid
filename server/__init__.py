@@ -1,0 +1,1 @@
+"""LinguaGrid FastAPI server package."""

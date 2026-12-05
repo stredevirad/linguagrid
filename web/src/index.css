@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* One font stack for every language: the browser picks the Noto face that has the glyphs. */
+@theme {
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Malayalam", "Noto Sans Tamil", "Noto Sans Arabic",
+    system-ui, sans-serif;
+  --color-solar: #f59e0b;
+}
+
+html {
+  font-family: var(--font-sans);
+}
