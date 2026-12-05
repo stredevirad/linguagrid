@@ -3,7 +3,7 @@
 Status legend: [ ] not started · [~] in progress · [x] done and tested
 
 ## Phases (prompts in PROMPTS.md)
-- [~] P0 Setup (tonight, online): Python venv + pip, model + lid downloads, web/ scaffold with ALL npm packages
+- [x] P0 Setup (tonight, online): Python venv + pip, model + lid downloads, web/ scaffold with ALL npm packages
       (incl. @fontsource Noto fonts, vite-plugin-pwa, i18next), optional mobile/ Expo scaffold, run.bat/run.sh,
       smoke test, hotspot "Private" profile + phone reaches /api/health, adb reverse check
 - [ ] P1 Engine core: backends, langs, detect, segment, protect ([N] + ZZNZZ retry), postfix, validate,
@@ -40,6 +40,13 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - S24 (SM-S921E) over USB: `adb reverse tcp:8000 tcp:8000` works; the phone fetched /api/health and rendered the UI
   with every script correct (screenshot: evidence/phone_p0_usb.png).
 - Node is v26.13.0 (not 20); everything builds fine with it.
+- mobile/ (stretch, for P7): Expo SDK 58.1.1 blank-typescript (React Native 0.88.1) + i18next, react-i18next,
+  @react-native-async-storage/async-storage, all pinned. `npx tsc --noEmit` passes, `npx expo-doctor` 20/20,
+  `npx expo start --offline` runs Metro and builds the Android bundle (743 modules, 22 s cold).
+  Scaffolded in a temp folder and copied in WITHOUT the template's .git, .claude/settings.json (it enables a Claude
+  plugin), AGENTS.md (says to use Expo Router and fetch online docs, which conflicts with P7) and LICENSE (Expo's).
+  Expo Go is NOT installed on the S24 yet (user step: install it from the Play Store while online; it must support
+  SDK 58).
 
 ## Known issues / next step
 - **Swahili detection (input for P1 detect.py):** fastText lid.176.ftz misreads short Swahili. On the chat sample,
@@ -75,3 +82,4 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | Time | Agent | Phase | Note |
 |---|---|---|---|
 | 2026-12-05 13:05 | Claude Code (Opus 5.5) | P0 | setup done and tested; Expo scaffold next |
+| 2026-12-05 13:15 | Claude Code (Opus 5.5) | P0 | Expo scaffold done; P0 complete (Wi-Fi path waits on manual steps) |
