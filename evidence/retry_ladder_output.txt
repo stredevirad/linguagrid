@@ -1,0 +1,8 @@
+FAIL [0] hi | You saved {0} on electricity this week. -> आपने इस सप्ताह बिजली पर बचत की है।
+   retry ZZ0ZZ OK -> आप इस सप्ताह बिजली पर ZZ0ZZ बचाया।
+FAIL [0] ml | Call {0} if the inverter shows error {1}. -> ഇൻവെർട്ടറിൽ പിശക് കാണിച്ചാൽ [0] എന്ന് വിളിക്കുക.
+   retry ZZ0ZZ OK -> ഇൻവെർട്ടറിൽ ZZ1ZZ പിശക് കാണിച്ചാൽ ZZ0ZZ എന്ന് വിളിക്കുക.
+FAIL [0] ta | You saved {0} on electricity this week. -> இந்த வாரம் நீங்கள் மின்சாரத்தை சேமித்தீர்கள்.
+   retry ZZ0ZZ OK -> நீங்கள் ZZ0ZZ மின்சாரம் இந்த வாரம் சேமித்து.
+
+[0] failed on 3 segments; rescued by an alternative marker: 3

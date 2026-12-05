@@ -1,0 +1,40 @@
+
+=== hi (2.2s for 3 sentences)
+  RAW  lost=[]: आपकी साइट {site_name} ने आज 412.5 kWh उत्पन्न किया, अपेक्षित उपज से 8% नीचे।
+  MASK lost=[]: आपकी साइट {site_name} ने आज 412.5 kWh उत्पन्न किया, 8% अपेक्षित उपज से नीचे।
+  RAW  lost=['{{customer}}']: हैलो {{ग्राहक}}, SolYield आपके Sungrow इन्वर्टर पर एक खराबी का पता लगाया। एक तकनीशियन %s पर दौरा करेगा।
+  MASK lost=[]: नमस्ते {{customer}}, SolYield आपके Sungrow इन्वर्टर पर एक खराबी का पता चला। एक तकनीशियन %s पर दौरा करेगा।
+  RAW  lost=[]: <b>चेतावनीः</b> खोई हुई पीढ़ी को पुनर्प्राप्त करने के लिए सौर पैनलों को साफ करें।
+  MASK lost=[]: <b>चेतावनीः</b> खोई हुई पीढ़ी को पुनर्प्राप्त करने के लिए सौर पैनलों को साफ करें।
+
+=== ml (3.2s for 3 sentences)
+  RAW  lost=['{site_name}', '412.5 kWh']: നിങ്ങളുടെ സൈറ്റിന് ഇന്ന് 412.5 കിലോവാട്ട് വൈറ്റ് നേടി. പ്രതീക്ഷിച്ചതിന്റെ 8% താഴെ.
+  MASK lost=['8%']: നിങ്ങളുടെ സൈറ്റ് {site_name} ഇന്ന് പ്രതീക്ഷിച്ച ഉത്പാദനത്തിന് താഴെയായി 412.5 kWh സൃഷ്ടിച്ചു.
+  RAW  lost=['{{customer}}', 'SolYield', 'Sungrow']: ഹലോ {{ഉപഭോക്താവ്}}, സോൾ യില് ഡ് നിങ്ങളുടെ സുങ് റോവ് ഇൻവെര് റ്ററിൽ ഒരു തകരാറിനെ കണ്ടെത്തി. ഒരു ടെക്നീഷ്യൻ %s സന്ദർശിക്കും.
+  MASK lost=[]: ഹലോ {{customer}}, SolYield നിങ്ങളുടെ Sungrow ഇൻവെർട്ടറിൽ ഒരു പിശക് കണ്ടെത്തി. ഒരു സാങ്കേതിക വിദഗ്ദ്ധൻ %s സന്ദർശിക്കും.
+  RAW  lost=[]: <b>ശ്രദ്ധഃ</b> നഷ്ടപ്പെട്ട ജനറേഷൻ വീണ്ടെടുക്കാൻ സോളാർ പാനലുകൾ വൃത്തിയാക്കുക.
+  MASK lost=[]: <b> മുന്നറിയിപ്പ്ഃ </b> നഷ്ടപ്പെട്ട ജനറേഷൻ വീണ്ടെടുക്കാൻ സോളാർ പാനലുകൾ വൃത്തിയാക്കുക.
+
+=== ta (2.2s for 3 sentences)
+  RAW  lost=[]: உங்கள் தளம் {site_name} இன்று 412.5 kWh உற்பத்தி செய்தது, எதிர்பார்த்ததை விட 8% குறைவாக.
+  MASK lost=[]: உங்கள் தளம் {site_name} இன்று 412.5 kWh உற்பத்தி செய்தது, 8% எதிர்பார்த்ததை விட குறைவாக.
+  RAW  lost=['{{customer}}']: வணக்கம் {{வாடிக்கையாளர்}}, SolYield உங்கள் Sungrow இன்வெர்ட்டர் ஒரு பிழை கண்டறிந்தது. ஒரு தொழில்நுட்ப வருகை %s.
+  MASK lost=[]: வணக்கம் {{customer}}, SolYield உங்கள் Sungrow இன்வெர்ட்டரில் ஒரு பிழை கண்டறியப்பட்டது. ஒரு தொழில்நுட்ப வல்லுநர் %s.
+  RAW  lost=[]: <b>எச்சரிக்கைஃ</b> இழந்த உற்பத்தியை மீட்டெடுக்க சூரியசக்தி பேனல்களை சுத்தம் செய்யவும்.
+  MASK lost=[]: <b>எச்சரிக்கைஃ </b> இழந்த தலைமுறையை மீட்டெடுக்க சூரியசக்தி பேனல்களை சுத்தம் செய்யுங்கள்.
+
+=== ar (2.2s for 3 sentences)
+  RAW  lost=['{site_name}', '412.5 kWh']: موقعك {موقع_اسم} تولى 412.5 كيلوواط ساعة اليوم، 8% أقل من العائد المتوقع.
+  MASK lost=[]: موقعك {site_name} تولى 412.5 kWh اليوم، 8% أقل من العائد المتوقع.
+  RAW  lost=['{{customer}}']: مرحباً {{عميل}}, اكتشفت SolYield خطأً في محول Sungrow الخاص بك. سيتم زيارة فني على %s.
+  MASK lost=[]: مرحبا {{customer}} ، SolYield اكتشفت خطأ في محولك Sungrow سوف يزور فني على %s.
+  RAW  lost=[]: <b>تحذير:</b> تنظيف ألواح الطاقة الشمسية لاسترداد الطاقة المفقودة.
+  MASK lost=[]: <b>تحذير: </b> تنظيف ألواح الطاقة الشمسية لاسترداد الجيل المفقود.
+
+=== sw (1.7s for 3 sentences)
+  RAW  lost=['{site_name}']: Tovuti yako imezalisha 412.5 kWh leo, 8% chini ya pato linalotarajiwa.
+  MASK lost=[]: Tovuti yako {site_name} ilizalisha 412.5 kWh leo, 8% chini ya pato linalotarajiwa.
+  RAW  lost=['{{customer}}']: Hello {{mteja}}, SolYield aligundua kasoro kwenye yako Sungrow inverter. mtaalamu kutembelea juu ya %s.
+  MASK lost=[]: Hello {{customer}}, SolYield kugundua kasoro kwenye yako Sungrow inverter. fundi kutembelea juu ya %s.
+  RAW  lost=[]: <b>Kujulishwa:</b> Safisha paneli za jua ili kupata uzalishaji uliopotea.
+  MASK lost=['<b>']: </b> Safisha paneli za jua kupata uzalishaji uliopotea.

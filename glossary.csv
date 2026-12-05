@@ -1,0 +1,34 @@
+rule,source_term,replacement,languages,match,condition,note
+dnt,SolYield,,all,word_cs,,brand name
+dnt,Enphase,,all,word_cs,,inverter brand
+dnt,SolarEdge,,all,word_cs,,inverter brand
+dnt,Fronius,,all,word_cs,,inverter brand
+dnt,Sungrow,,all,word_cs,,inverter brand
+dnt,Solis,,all,word_cs,,inverter brand
+dnt,Growatt,,all,word_cs,,inverter brand
+dnt,SMA,,all,word_cs,,inverter brand; case-sensitive so it never matches inside other words
+dnt,GoodWe,,all,word_cs,,inverter brand
+dnt,Sofar,,all,word_cs,,inverter brand
+dnt,MPPT,,all,word_cs,,technical acronym
+dnt,kWh,,all,word_cs,,unit (numbers+units are also masked by protect.py)
+dnt,kWp,,all,word_cs,,unit
+dnt,kW,,all,word_cs,,unit
+dnt,MW,,all,word_cs,,unit
+dnt,\bINV-\d+\b,,all,regex,,inverter IDs like INV-02
+dnt,\bSY-\d+\b,,all,regex,,site IDs like SY-1042
+dnt,"\bE-\d{1,4}\b",,all,regex,,inverter error codes like E-21
+rewrite,solar power plant,solar site,all,word,,ar/sw read 'plant' as a botanical plant (measured)
+rewrite,solar plant,solar site,all,word,,same
+rewrite,plant yield,solar site energy output,all,word,,'yield' read as crop harvest in ml/ar/sw (measured)
+rewrite,energy yield,energy output,all,word,,
+rewrite,yield loss,energy output loss,all,word,,
+rewrite,soiling loss,energy lost to dust on the panels,all,word,,
+rewrite,soiling,dust on the panels,all,word,,ta output was nonsense (measured); 'soiling' has no other meaning in this product
+rewrite,lost generation,lost electricity production,all,word,,hi rendered 'generation' as a human generation (measured)
+rewrite,generation loss,loss of electricity production,all,word,,
+rewrite,energy generation,electricity production,all,word,,
+rewrite,power generation,electricity production,all,word,,
+rewrite,solar generation,solar electricity production,all,word,,
+rewrite,AMC,annual maintenance contract,all,word_cs,,raw 'AMC' was mistranslated in ar; full form translated correctly in all 5 (measured)
+rewrite,raise a ticket,raise a service request,all,word,,
+replace,محول,العاكس,ar,word,inverter,only when the English source says 'inverter' (sites also have real transformers); confirm with a native speaker

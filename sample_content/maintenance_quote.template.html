@@ -1,0 +1,10 @@
+<h1>Maintenance Quote</h1>
+<p>Dear {{customer_name}},</p>
+<p>Thank you for choosing us. Below is the quote for <b>{{service_type}}</b> at <i>{{site_name}}</i> ({{capacity_kwp}} kWp).</p>
+<table>
+  <tr><th>Item</th><th>Quantity</th><th>Price</th></tr>
+  <tr><td>Panel cleaning</td><td>{{panel_count}} panels</td><td>{{cleaning_price}}</td></tr>
+  <tr><td>Inverter inspection</td><td>1</td><td>{{inspection_price}}</td></tr>
+  <tr><td><b>Total</b></td><td></td><td><b>{{total_price}}</b></td></tr>
+</table>
+<p>This quote is valid until {{valid_until}}. Reply to this message to accept.</p>

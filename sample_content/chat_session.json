@@ -1,0 +1,14 @@
+{
+  "title": "Site owner reports low generation (replay for the Chat tab)",
+  "participants": {"technician": "en", "owner": "auto"},
+  "messages": [
+    {"role": "owner", "text": "എന്റെ സോളാർ പാനലിൽ നിന്ന് ഇന്ന് വൈദ്യുതി കുറവാണ്. എന്താണ് പ്രശ്നം?"},
+    {"role": "technician", "text": "Hello! Our system shows inverter INV-02 stopped at 11:40 AM. Is the inverter display showing an error code?"},
+    {"role": "owner", "text": "ഡിസ്പ്ലേയിൽ E-21 എന്ന് കാണിക്കുന്നു."},
+    {"role": "technician", "text": "Thank you. E-21 is a grid voltage fault. Please do not restart it yourself. A technician will visit tomorrow between 10 AM and 12 PM."},
+    {"role": "owner", "text": "शुक्रिया, क्या मुझे कुछ भुगतान करना होगा?"},
+    {"role": "technician", "text": "No, this visit is covered by your annual maintenance contract."},
+    {"role": "owner", "text": "Asante sana. Je, paneli zinahitaji kusafishwa pia?"},
+    {"role": "technician", "text": "Yes, our data shows dust on the panels. We will clean them during the same visit."}
+  ]
+}

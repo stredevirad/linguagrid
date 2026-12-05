@@ -1,0 +1,31 @@
+{
+  "app": {
+    "title": "Solar Field Assistant",
+    "offline_banner": "You are offline. Changes will sync when you reconnect."
+  },
+  "dashboard": {
+    "greeting": "Good morning, {{name}}",
+    "today_generation": "Today's energy output: {{kwh}} kWh",
+    "expected_vs_actual": "{{percent}}% below expected energy output",
+    "open_issues_one": "{{count}} open service request",
+    "open_issues_other": "{{count}} open service requests",
+    "last_sync": "Last updated {{time}}"
+  },
+  "issues": {
+    "inverter_offline": "Inverter {{inverter_id}} at {{site_name}} is offline since {{time}}.",
+    "soiling_loss": "Dust on the panels is reducing output by an estimated {{kwh}} kWh per day.",
+    "insulation_fault": "<b>Safety alert:</b> insulation fault detected. Do not touch the DC cables.",
+    "assign_button": "Assign to technician",
+    "close_issue": "Mark as resolved",
+    "photo_required": "Add at least one photo before closing this request."
+  },
+  "report": {
+    "weekly_title": "Weekly Solar Health Report",
+    "savings": "You saved ₹{{amount}} on electricity this week.",
+    "co2": "{{tonnes}} tonnes of CO₂ avoided"
+  },
+  "settings": {
+    "language": "Language",
+    "download_language_pack": "Download language pack ({{size}} MB) to use offline"
+  }
+}

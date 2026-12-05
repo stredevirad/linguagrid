@@ -1,0 +1,8 @@
+models/
+.venv/
+node_modules/
+web/dist/
+data/*.db
+__pycache__/
+*.pyc
+.env
