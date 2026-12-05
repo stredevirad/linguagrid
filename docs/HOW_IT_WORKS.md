@@ -40,7 +40,8 @@ a USB cable or over the phone's hotspot, and it keeps working after I unplug it.
    - 2 rules fix a word after translation. One turns Arabic "transformer" into "inverter", but only when the English
      said "inverter".
 
-   Each rewrite and fix comes from a mistake we measured, or from a native speaker's review.
+   Most rewrites and both fixes come from a mistake we measured, or from a native speaker's review. The rest
+   cover other wordings of the same terms ("energy yield", "power generation").
 6. **A memory.** When a person corrects a translation, LinguaGrid uses the corrected version every time after that.
    It even reuses it when only the numbers change: a correction of "Generated 412.5 kWh today" also covers
    "Generated 518.2 kWh today". Human corrections always beat machine answers.
@@ -59,7 +60,7 @@ LinguaGrid is the editor standing next to them. For every sentence:
    the panels", "plant yield" becomes "solar site energy output", and "AMC" becomes "annual maintenance contract".
 3. **Hide what must not change.** Replace things like `{{customer}}`, `412.5 kWh`, `₹1,250`, `<b>`, web addresses
    and brand names with numbered stickers (`[0]`, `[1]`…), so the translator can't touch them. If we have already
-   translated the same sentence with different stickers, such as other numbers, reuse that answer now.
+   translated the same sentence with only the hidden numbers or names changed, reuse that answer now.
 4. **Translate.** The AI model is Meta's NLLB-200, the 600-million-parameter version, shrunk to 582 MB so it runs
    on a normal laptop processor. It translates all the sentences of a screen or document together, because that is
    faster.
@@ -124,8 +125,9 @@ on Android phones.
 
 **Built for this hackathon:**
 - The seven-step safety pipeline with its retry ladder.
-- The solar glossary and the 60 human-approved translations in the memory (40 Malayalam, 9 Hindi, 7 Tamil,
-  2 Arabic, 2 Swahili).
+- The solar glossary and 60 human-approved translations in the memory: 56 from the native review of Malayalam
+  (40), Hindi (9) and Tamil (7), plus 2 Arabic and 2 Swahili fixes of obvious model mistakes (such as "a
+  technician will visit me") that no native speaker has checked yet.
 - The format handling for app files, chat, web pages, Markdown, Word documents and templates.
 - Local number, money and date formatting, including our own Indian 1,25,000 grouping.
 - The translation memory.

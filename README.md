@@ -146,9 +146,11 @@ The exact versions are pinned in `requirements.txt` (full lock: `requirements-lo
 **Built for this hackathon:**
 - The pipeline (`engine/pipeline.py`, `protect.py`, `validate.py`, `postfix.py`) with the retry ladder.
 - The solar glossary: 43 rules in `data/glossary.csv` (21 never-translate, 20 English rewrites, 2 target-side
-  fixes). Rewrites and fixes come from measured failures or the native review.
+  fixes). Most rewrites and both fixes come from measured failures or the native review; the other rewrites
+  cover variants of the same terms.
 - The translation memory (exact + pattern tiers, human entries win) with 60 human-approved sentences in
-  `data/seed_tm.csv`.
+  `data/seed_tm.csv` (56 from the ml/hi/ta native review; 2 ar + 2 sw fixes of obvious errors, not
+  native-checked).
 - Format adapters for i18next JSON with incremental sync, chat, HTML, Markdown and DOCX.
 - Templates with Indian lakh grouping, Arabic-Indic digits and bidi-safe Arabic values.
 - The API, the six-tab web UI, the offline phone page, `scripts/offline_check.py` and the tests.
