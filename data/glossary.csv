@@ -35,5 +35,6 @@ rewrite,power generation,electricity production,all,word,,
 rewrite,solar generation,solar electricity production,all,word,,
 rewrite,AMC,annual maintenance contract,all,word_cs,,raw 'AMC' was mistranslated in ar; full form translated correctly in all 5 (measured)
 rewrite,raise a ticket,raise a service request,all,word,,
+rewrite,quote,price quotation,all,word,,ml read 'quote' as a citation (ഉദ്ധരണി); native review P4
 replace,கம்பி,ஸ்ட்ரிங்,ta,word,string,"ta wrote கம்பி (wire) for a solar string; match the style of the reviewed lines (ஸ்ட்ரிங் 3). Whole word only: inflected forms such as கம்பியில் are not covered. Native review P2"
 replace,مت?حوّ?ل,عاكس,ar,regex,inverter !transformer,"inverter came out as محول/المتحول/محولك (transformer, measured); the stem is replaced so المحول->العاكس and محولك->عاكسك; only when the English says 'inverter' and NOT 'transformer' (sites also have real transformers); confirm with a native speaker"

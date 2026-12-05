@@ -241,7 +241,8 @@ class TemplateStore:
     # -- translate once (POST /api/templates/{id}/localize) --
     def localize(self, template_id: int, targets: list[str] | None = None, **engine) -> dict:
         """Translate the body into each target (default: every other language) through the format adapter for
-        its kind, check the {{variables}} survived, and store each version. Returns {lang: {issues, summary}}.
+        its kind, check the {{variables}} survived, and store each version. Returns {lang: {issues, summary,
+        segments}} (segments = the pipeline results, for showing each sentence's translation).
         engine: backend / tm / glossary for the pipeline (tests pass fakes)."""
         t = self.get(template_id)
         targets = [lang for lang in (targets or langs.CODES) if lang != t.src]
@@ -270,7 +271,7 @@ class TemplateStore:
                     issues.append({"type": "placeholder_mismatch", "token": "{{%s}}" % name,
                                    "message": f"{{{{{name}}}}} appears {got[name]} time(s), "
                                               f"the source has {expected[name]}"})
-            results[lang] = {"issues": issues, "summary": out[lang]["summary"]}
+            results[lang] = {"issues": issues, "summary": out[lang]["summary"], "segments": out[lang]["segments"]}
             with self._lock, self._connect() as con:
                 con.execute(
                     "INSERT INTO template_versions (template_id, lang, body, source_hash, issues, summary, "

@@ -1,3 +1,3 @@
-Weekly solar health report: localized ['hi', 'ml', 'ta', 'ar', 'sw'] in 39.6 s, issues {'hi': 0, 'ml': 0, 'ta': 0, 'ar': 0, 'sw': 0}; rendered 6 languages in 96 ms; missing values: []
-Maintenance quote: localized ['hi', 'ml', 'ta', 'ar', 'sw'] in 8.5 s, issues {'hi': 0, 'ml': 0, 'ta': 0, 'ar': 0, 'sw': 0}; rendered 6 languages in 20 ms; missing values: []
-Service request form: localized ['hi', 'ml', 'ta', 'ar', 'sw'] in 7.4 s, issues {'hi': 0, 'ml': 0, 'ta': 0, 'ar': 0, 'sw': 0}; rendered 6 languages in 16 ms; missing values: []
+Weekly solar health report: localized nothing (already done) in 0.0 s, issues {}; rendered 6 languages in 46 ms; missing values: []
+Maintenance quote: localized nothing (already done) in 0.0 s, issues {}; rendered 6 languages in 12 ms; missing values: []
+Service request form: localized nothing (already done) in 0.0 s, issues {}; rendered 6 languages in 11 ms; missing values: []

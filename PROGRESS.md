@@ -288,6 +288,17 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
     ("those using"); "Maintenance Quote" / "quote" -> ഉദ്ധരണി (a citation, not a price quotation); "Item" ->
     വകുപ്പ് (department); "Reply to this message to accept." -> "...മറുപടി നൽ കുക." (lost "to accept" and a broken
     word: chillu + space + കുക is not in postfix rule 4b's fragment list). Seed them or fix in the UI.
+- P4 native review (user, 2026-12-05): 5 ml template seeds ("Maintenance Quote" -> മെയിന്റനൻസ് ക്വട്ടേഷൻ,
+  `<md-b>Prepared for:</md-b> {{customer_name}}` - the exact Markdown segment, ** becomes <md-b> - "Item", "This
+  quote is valid until {{valid_until}}.", "Reply to this message to accept."); seed file now 50 rows. Glossary
+  rewrite `quote -> price quotation` (word, all languages): glossary_version 7efc70b988 -> 54c040c754, and the
+  re-localize of all three templates had 0 cached machine hits in every language (the new hash invalidates the
+  cache) and 0 issues. hi now मूल्य उद्धरण, ta விலை மேற்கோள் / விலைக் குறிப்பு, sw "nukuu ya bei"; ar not reviewed.
+  Caveat: the rule is a bare word, so the VERB ("please quote your site ID") would also be rewritten; no sample
+  text uses the verb. `TemplateStore.localize` now also returns each language's segments.
+  Still machine (not reviewed): ml "Below is the quote for..." -> വില സൂചിക ("price index"); form heading
+  "Report a problem with your solar system" -> സൌരയൂഥത്തിൽ (the astronomical solar system!); "Your name" ->
+  പേർ (old spelling); "Physical damage to panels" -> ശാരീരിക ക്ഷതം (bodily injury).
 - Next: P5a API.
 
 ## Measurements worth quoting (fill in from tests)
@@ -331,4 +342,5 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P2 | string IDs ar/sw only, ta கம்பி->ஸ்ட்ரிங், +ar 6 / sw 5 seeds; ml [1]-[2] restored; 105 tests pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | formats + bundles; ⁇/quote/symbol/unit fixes; DC/AC dnt; 144 tests pass; next P4 |
 | 2026-12-05 | Claude Code (Opus 5.5) | P3 | review fixes: Word run grouping, bCs/iCs twins, unbalanced-tag split, whole-text human lookup; 149 pass |
+| 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review: 5 ml seeds, glossary quote -> price quotation; 183 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | ml review round 2 (24 seed rows, ZWNJ rule, TM key + post-fix version); templates + locale_fmt; 182 pass; next P5a |

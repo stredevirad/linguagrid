@@ -245,3 +245,12 @@ def test_real_glossary_tamil_string_replace_needs_string_in_the_source():
 def test_real_glossary_files_exist_in_data():
     root = Path(__file__).resolve().parent.parent
     assert (root / "data" / "glossary.csv").exists() and (root / "data" / "seed_tm.csv").exists()
+
+
+def test_live_glossary_reads_quote_as_a_price_quotation():
+    """Native review P4: ml (and hi/ta/sw) read "quote" as a citation; the live glossary rewrites it first."""
+    gloss = get_glossary()
+    assert gloss.rewrite("This quote is valid until {{valid_until}}.", "en", "ta") == \
+        "This price quotation is valid until {{valid_until}}."
+    assert gloss.rewrite("Maintenance Quote", "en", "sw") == "Maintenance Price quotation"
+    assert gloss.rewrite("Open {{quote_link}} or quoted text.", "en", "hi") == "Open {{quote_link}} or quoted text."

@@ -293,7 +293,8 @@ def test_html_inline_tags_and_placeholders_are_kept(tm):
     out = html_md.localize_html(html, "en", ["ta"], backend=upper(), tm=tm)["ta"]["html"]
     assert tag_structure(out) == tag_structure(html)
     assert PLACEHOLDER.findall(out) == PLACEHOLDER.findall(html)
-    assert "QUOTE FOR <b>{{service_type}}</b> AT <i>{{site_name}}</i> ({{capacity_kwp}} kWp)." in out
+    # the live glossary rewrites "quote" -> "price quotation" before the (fake) model sees it
+    assert "PRICE QUOTATION FOR <b>{{service_type}}</b> AT <i>{{site_name}}</i> ({{capacity_kwp}} kWp)." in out
 
 
 def test_html_never_translates_code_script_style_or_comments(tm):

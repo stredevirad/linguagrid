@@ -44,3 +44,8 @@ en,ml,Weekly Solar Health Report,പ്രതിവാര സോളാർ ഹെ
 en,ml,You saved ₹{{amount}} on electricity this week.,ഈ ആഴ്ച നിങ്ങൾ വൈദ്യുതി ചെലവിൽ ₹{{amount}} ലാഭിച്ചു.
 en,ml,{{tonnes}} tonnes of CO₂ avoided,{{tonnes}} ടൺ CO₂ പുറന്തള്ളൽ ഒഴിവാക്കി
 en,ml,Download language pack ({{size}} MB) to use offline,ഓഫ്‌ലൈനായി ഉപയോഗിക്കാൻ ഭാഷാ പായ്ക്ക് ({{size}} MB) ഡൗൺലോഡ് ചെയ്യുക
+en,ml,Maintenance Quote,മെയിന്റനൻസ് ക്വട്ടേഷൻ
+en,ml,<md-b>Prepared for:</md-b> {{customer_name}},<md-b>ഉപഭോക്താവ്:</md-b> {{customer_name}}
+en,ml,Item,ഇനം
+en,ml,Reply to this message to accept.,അംഗീകരിക്കാൻ ഈ സന്ദേശത്തിന് മറുപടി നൽകുക.
+en,ml,This quote is valid until {{valid_until}}.,ഈ ക്വട്ടേഷൻ {{valid_until}} വരെ സാധുവാണ്.
