@@ -118,8 +118,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   `Get-NetTCPConnection -LocalPort 8000 | % { Stop-Process -Id $_.OwningProcess }` in PowerShell.
 - `npm audit`: 4 moderate advisories in build-time tooling (glob/minimatch under workbox); nothing shipped to the
   browser. Left alone on purpose (`npm audit fix --force` would change pinned versions).
-- Unused scaffold files the user may delete: web/src/App.css, web/src/assets/{hero.png,react.svg,vite.svg},
-  web/public/icons.svg, web/README.md.
+- Unused Vite scaffold files (App.css, assets/, public/icons.svg, web/README.md) were deleted after P5b (user's OK).
 - P1 jargon gaps are fixed in full mode (brand names kept, Arabic inverter, plant yield / soiling / generation /
   AMC): tests/test_pipeline.py::test_full_fixes_solar_jargon and test_full_mode_has_no_crop_or_botanical_words.
 - A paragraph sent as ONE segment can lose a sentence (ml chat message 1 lost "What is the problem?"). Always split
@@ -436,7 +435,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   - **Gotcha found while testing:** a glossary save from the UI rewrites data/glossary.csv (live file, also when the
     server runs on a copied database). `git checkout data/glossary.csv` on this laptop writes CRLF (core.autocrlf=true),
     which changes glossary_version (945873c5aa instead of e2534729af) and so invalidates the whole machine TM. Convert
-    the file back to LF after a checkout. A `.gitattributes` line `data/*.csv text eol=lf` would prevent it (not added).
+    the file back to LF after a checkout. **Fixed:** .gitattributes now has `data/*.csv text eol=lf` (checked: delete +
+    `git checkout` of data/glossary.csv gives LF and e2534729af).
 - Next: P6 (offline proof script, phone view /m as PWA with localStorage cache, polish).
 
 ## Measurements worth quoting (fill in from tests)
