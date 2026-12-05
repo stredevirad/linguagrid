@@ -1,0 +1,240 @@
+Raw NLLB vs no_glossary vs full LinguaGrid. Model: NLLB-200 distilled 600M · int8 · CTranslate2 (CPU). Glossary e81df0d451 (36 rules). Seed TM: 21 human entries.
+
+== hi (Hindi) ================================================================================
+[1] Your plant yield dropped because of soiling on string 3.
+    raw          आपके पौधों की उपज में गिरावट 3 स्ट्रिंग पर गंदगी के कारण आई है।
+    no_glossary  आपके पौधों की उपज में गिरावट 3 स्ट्रिंग पर गंदगी के कारण आई है।
+    full         स्ट्रिंग 3 के पैनलों पर धूल जमने से आपकी सौर साइट का ऊर्जा उत्पादन घट गया है।   [memory_exact, human, conf 100]
+
+[2] Your plant energy output dropped because of dust on the panels of panel string 3.
+    raw          पैनल स्ट्रिंग 3 के पैनलों पर धूल के कारण आपके संयंत्र ऊर्जा उत्पादन में गिरावट आई है।
+    no_glossary  पैनल स्ट्रिंग 3 के पैनलों पर धूल के कारण आपके संयंत्र ऊर्जा उत्पादन में गिरावट आई है।
+    full         पैनल स्ट्रिंग 3 के पैनलों पर धूल जमने से आपकी सौर साइट का ऊर्जा उत्पादन घट गया है।   [memory_exact, human, conf 100]
+
+[3] Raise a ticket under your AMC.
+    raw          अपने एएमसी के तहत एक टिकट उठाओ.
+    no_glossary  अपने एएमसी के तहत एक टिकट उठाओ।
+    full         अपने वार्षिक रखरखाव अनुबंध के तहत सेवा अनुरोध दर्ज करें।   [memory_exact, human, conf 100]
+
+[4] Raise a service request under your annual maintenance contract.
+    raw          अपने वार्षिक रखरखाव अनुबंध के तहत सेवा अनुरोध उठाएं।
+    no_glossary  अपने वार्षिक रखरखाव अनुबंध के तहत सेवा अनुरोध उठाएं।
+    full         अपने वार्षिक रखरखाव अनुबंध के तहत सेवा अनुरोध दर्ज करें।   [memory_exact, human, conf 100]
+
+[5] Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.
+    raw          हैलो {{ग्राहक}}, SolYield आपके Sungrow इन्वर्टर पर एक खराबी का पता लगाया।
+    no_glossary  हैलो {{customer}}, SolYield आपके Sungrow इन्वर्टर पर एक खराबी का पता लगाया।
+    full         नमस्ते {{customer}}, SolYield ने आपके Sungrow इन्वर्टर में एक खराबी का पता लगाया है।   [memory_exact, human, conf 100]
+
+[6] A technician will visit on %s.
+    raw          एक तकनीशियन %s पर जाएँगे।
+    no_glossary  %s पर एक तकनीशियन का दौरा होगा।
+    full         एक तकनीशियन %s को आएंगे।   [memory_exact, human, conf 100]
+
+[7] Clean the solar panels to recover lost generation.
+    raw          खोई हुई पीढ़ी को पुनर्प्राप्त करने के लिए सौर पैनलों को साफ करें।
+    no_glossary  खोई हुई पीढ़ी को पुनर्प्राप्त करने के लिए सौर पैनलों को साफ करें।
+    full         खोया हुआ बिजली उत्पादन वापस पाने के लिए सौर पैनलों को साफ करें।   [memory_exact, human, conf 100]
+
+[8] SolYield detected a fault on your inverter.
+    raw          SolYield आपके इन्वर्टर पर एक खराबी का पता लगाया.
+    no_glossary  SolYield आपके इन्वर्टर पर एक खराबी का पता लगाया।
+    full         SolYield ने आपके इन्वर्टर में एक खराबी का पता लगाया है।   [memory_exact, human, conf 100]
+
+[9] Weekly report generation is scheduled for Monday.
+    raw          साप्ताहिक रिपोर्ट उत्पादन सोमवार के लिए निर्धारित है।
+    no_glossary  साप्ताहिक रिपोर्ट उत्पादन सोमवार के लिए निर्धारित है।
+    full         साप्ताहिक रिपोर्ट उत्पादन सोमवार के लिए निर्धारित है।   [conf 79]
+
+== ml (Malayalam) ================================================================================
+[1] Your plant yield dropped because of soiling on string 3.
+    raw          മൂന്നാം സ്ട്രിങ്ങിലെ മലിനീകരണം കാരണം നിങ്ങളുടെ സസ്യങ്ങളുടെ വിളവ് കുറഞ്ഞു.
+    no_glossary  മൂന്നാം സ്ട്രിങ്ങിലെ മലിനീകരണം കാരണം നിങ്ങളുടെ സസ്യങ്ങളുടെ വിളവ് കുറഞ്ഞു.
+    full         നിങ്ങളുടെ സോളാർ സൈറ്റിന്റെ ഊർജ്ജ ഉത്പാദനം മൂന്നാം സ്ട്രിങ്ങിലെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു.   [conf 44]
+
+[2] Your plant energy output dropped because of dust on the panels of panel string 3.
+    raw          നിങ്ങളുടെ പ്ലാന്റ് എനർജി ഔട്ട്പുട്ട് പാനൽ സ്ട്രിംഗ് 3 ന്റെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു.
+    no_glossary  നിങ്ങളുടെ പ്ലാന്റ് എനർജി ഔട്ട്പുട്ട് പാനൽ സ്ട്രിംഗ് 3 ന്റെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു.
+    full         നിങ്ങളുടെ സോളാർ സൈറ്റിന്റെ ഊർജ്ജ ഉത്പാദനം പാനൽ സ്ട്രിംഗ് 3 ന്റെ പാനലുകളിലെ പൊടി കാരണം കുറഞ്ഞു.   [conf 50]
+
+[3] Raise a ticket under your AMC.
+    raw          നിങ്ങളുടെ എ. എം. സി. യുടെ കീഴില് ഒരു ടിക്കറ്റ് ഉയര് ത്തുക.
+    no_glossary  നിങ്ങളുടെ എ. എം. സി. യുടെ കീഴിൽ ഒരു ടിക്കറ്റ് ഉയർത്തുക.
+    full         നിങ്ങളുടെ വാർഷിക അറ്റകുറ്റപ്പണി കരാർ പ്രകാരം ഒരു സേവന അഭ്യർത്ഥന സമർപ്പിക്കുക.   [memory_exact, human, conf 100]
+
+[4] Raise a service request under your annual maintenance contract.
+    raw          നിങ്ങളുടെ വാർഷിക അറ്റകുറ്റപ്പണി കരാറിന് കീഴില് ഒരു സേവന അഭ്യർത്ഥന ഉയര് ത്തുക.
+    no_glossary  നിങ്ങളുടെ വാർഷിക അറ്റകുറ്റപ്പണി കരാറിന് കീഴിൽ ഒരു സേവന അഭ്യർത്ഥന ഉയർത്തുക.
+    full         നിങ്ങളുടെ വാർഷിക അറ്റകുറ്റപ്പണി കരാർ പ്രകാരം ഒരു സേവന അഭ്യർത്ഥന സമർപ്പിക്കുക.   [memory_exact, human, conf 100]
+
+[5] Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.
+    raw          ഹലോ, സോളി യില് ഡ് നിങ്ങളുടെ സുങ് റോവ് ഇൻവെര് റ്ററിലെ ഒരു തകരാറിനെ കണ്ടെത്തി.
+    no_glossary  ഹലോ {{customer}}, സോളിഇൽ ഡ് നിങ്ങളുടെ സുന് ഗ്രോ ഇൻവെർറ്ററിലെ ഒരു തകരാറിനെ കണ്ടെത്തി.
+    full         നമസ്കാരം {{customer}}, നിങ്ങളുടെ Sungrow ഇൻവെർട്ടറിൽ SolYield ഒരു തകരാർ കണ്ടെത്തി.   [memory_exact, human, conf 100]
+
+[6] A technician will visit on %s.
+    raw          %s ൽ ഒരു ടെക്നീഷ്യൻ സന്ദർശിക്കും.
+    no_glossary  ഒരു സാങ്കേതിക വിദഗ്ദ്ധൻ %s സന്ദർശിക്കും.
+    full         ഒരു ടെക്നീഷ്യൻ %s-ന് എത്തും.   [memory_exact, human, conf 100]
+
+[7] Clean the solar panels to recover lost generation.
+    raw          നഷ്ടപ്പെട്ട തലമുറ വീണ്ടെടുക്കാനായി സോളാർ പാനലുകൾ വൃത്തിയാക്കുക.
+    no_glossary  നഷ്ടപ്പെട്ട തലമുറ വീണ്ടെടുക്കാനായി സോളാർ പാനലുകൾ വൃത്തിയാക്കുക.
+    full         നഷ്ടപ്പെട്ട വൈദ്യുതി ഉത്പാദനം വീണ്ടെടുക്കാൻ സോളാർ പാനലുകൾ വൃത്തിയാക്കുക.   [conf 55]
+
+[8] SolYield detected a fault on your inverter.
+    raw          സോളിഇല് ഡ് നിങ്ങളുടെ ഇൻവെര് റ്ററിലെ ഒരു തകരാറിനെ കണ്ടെത്തി.
+    no_glossary  സോളിഇൽ ഡ് നിങ്ങളുടെ ഇൻവെർറ്ററിലെ ഒരു തകരാറിനെ കണ്ടെത്തി.
+    full         നിങ്ങളുടെ ഇൻവെർട്ടറിൽ SolYield ഒരു തകരാർ കണ്ടെത്തി.   [memory_exact, human, conf 100]
+
+[9] Weekly report generation is scheduled for Monday.
+    raw          പ്രതിവാര റിപ്പോർട്ട് ജനറേഷന് തിങ്കളാഴ്ചയാണു ഷെഡ്യൂൾ ചെയ്തിരിക്കുന്നത്.
+    no_glossary  പ്രതിവാര റിപ്പോർട്ട് ജനറേഷന് തിങ്കളാഴ്ചയാണു ഷെഡ്യൂൾ ചെയ്തിരിക്കുന്നത്.
+    full         പ്രതിവാര റിപ്പോർട്ട് ജനറേഷന് തിങ്കളാഴ്ചയാണു ഷെഡ്യൂൾ ചെയ്തിരിക്കുന്നത്.   [conf 86]
+
+== ta (Tamil) ================================================================================
+[1] Your plant yield dropped because of soiling on string 3.
+    raw          உங்கள் ஆலை உற்பத்தி குறைந்தது ஏனெனில் கழுத்து 3.
+    no_glossary  உங்கள் ஆலை உற்பத்தி குறைந்தது ஏனெனில் கழுத்து 3.
+    full         ஸ்ட்ரிங் 3-இல் உள்ள பேனல்களில் தூசி படிந்ததால் உங்கள் சூரிய மின் தளத்தின் மின் உற்பத்தி குறைந்துள்ளது.   [memory_exact, human, conf 100]
+
+[2] Your plant energy output dropped because of dust on the panels of panel string 3.
+    raw          உங்கள் ஆலை ஆற்றல் வெளியீடு 3 பேனல் கம்பி பேனல்கள் மீது தூசி காரணமாக குறைந்தது.
+    no_glossary  உங்கள் ஆலை ஆற்றல் வெளியீடு 3 பேனல் கம்பி பேனல்கள் மீது தூசி காரணமாக குறைந்தது.
+    full         பேனல் ஸ்ட்ரிங் 3-இல் உள்ள பேனல்களில் தூசி படிந்ததால் உங்கள் சூரிய மின் தளத்தின் மின் உற்பத்தி குறைந்துள்ளது.   [memory_exact, human, conf 100]
+
+[3] Raise a ticket under your AMC.
+    raw          உங்கள் AMC கீழ் ஒரு டிக்கெட் உயர்த்தவும்.
+    no_glossary  உங்கள் AMC கீழ் ஒரு டிக்கெட் உயர்த்தவும்.
+    full         உங்கள் வருடாந்திர பராமரிப்பு ஒப்பந்தத்தின் கீழ் ஒரு சேவை கோரிக்கையை எழுப்புங்கள்.   [conf 90]
+
+[4] Raise a service request under your annual maintenance contract.
+    raw          உங்கள் வருடாந்திர பராமரிப்பு ஒப்பந்தத்தின் கீழ் ஒரு சேவை கோரிக்கையை எழுப்புங்கள்.
+    no_glossary  உங்கள் வருடாந்திர பராமரிப்பு ஒப்பந்தத்தின் கீழ் ஒரு சேவை கோரிக்கையை எழுப்புங்கள்.
+    full         உங்கள் வருடாந்திர பராமரிப்பு ஒப்பந்தத்தின் கீழ் ஒரு சேவை கோரிக்கையை எழுப்புங்கள்.   [conf 90]
+
+[5] Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.
+    raw          வணக்கம், SolYield உங்கள் Sungrow இன்வெர்ட்டர் ஒரு குறைபாடு கண்டறிந்தது.
+    no_glossary  வணக்கம் {{customer}}, SolYield உங்கள் Sungrow இன்வெர்ட்டர் ஒரு குறைபாடு கண்டறிந்தது.
+    full         வணக்கம் {{customer}}, உங்கள் Sungrow இன்வெர்ட்டரில் SolYield ஒரு கோளாறைக் கண்டறிந்துள்ளது.   [memory_exact, human, conf 100]
+
+[6] A technician will visit on %s.
+    raw          %s இல் ஒரு தொழில்நுட்ப வல்லுநர் வருகை தருவார்.
+    no_glossary  ஒரு தொழில்நுட்ப வல்லுநர் %s இல் வருகை தருவார்.
+    full         ஒரு தொழில்நுட்ப வல்லுநர் %s அன்று வருகை தருவார்.   [memory_exact, human, conf 100]
+
+[7] Clean the solar panels to recover lost generation.
+    raw          இழந்த தலைமுறையை மீட்டெடுக்க சூரியசக்தி பேனல்களை சுத்தம் செய்யுங்கள்.
+    no_glossary  இழந்த தலைமுறையை மீட்டெடுக்க சூரியசக்தி பேனல்களை சுத்தம் செய்யுங்கள்.
+    full         இழந்த மின் உற்பத்தியை மீட்டெடுக்க சூரிய பேனல்களை சுத்தம் செய்யுங்கள்.   [memory_exact, human, conf 100]
+
+[8] SolYield detected a fault on your inverter.
+    raw          SolYield உங்கள் இன்வெர்ட்டர் ஒரு குறைபாடு கண்டறிந்தது.
+    no_glossary  SolYield உங்கள் இன்வெர்ட்டர் ஒரு குறைபாடு கண்டறிந்தது.
+    full         உங்கள் இன்வெர்ட்டரில் SolYield ஒரு கோளாறைக் கண்டறிந்துள்ளது.   [memory_exact, human, conf 100]
+
+[9] Weekly report generation is scheduled for Monday.
+    raw          வாராந்திர அறிக்கைகளை உருவாக்குவது திங்கள்கிழமை திட்டமிடப்பட்டுள்ளது.
+    no_glossary  வாராந்திர அறிக்கைகளை உருவாக்குவது திங்கள்கிழமை திட்டமிடப்பட்டுள்ளது.
+    full         வாராந்திர அறிக்கைகளை உருவாக்குவது திங்கள்கிழமை திட்டமிடப்பட்டுள்ளது.   [conf 70]
+
+== ar (Arabic) ================================================================================
+[1] Your plant yield dropped because of soiling on string 3.
+    raw          إنتاج النباتات قد انخفضت بسبب التلوث في الخط الثالث
+    no_glossary  إنتاج النباتات قد انخفضت بسبب التلوث في الخط الثالث
+    full         إنتاج طاقة موقعكم الشمسي انخفض بسبب الغبار على لوحات string 3.   [conf 47]
+
+[2] Your plant energy output dropped because of dust on the panels of panel string 3.
+    raw          إنتاج الطاقة النباتي انخفض بسبب الغبار على لوحات سلسلة 3
+    no_glossary  إنتاج الطاقة النباتي انخفض بسبب الغبار على لوحات سلسلة 3
+    full         إنتاج طاقة موقعكم الشمسي انخفض بسبب الغبار على لوحات اللوحة string 3.   [conf 58]
+
+[3] Raise a ticket under your AMC.
+    raw          ارفع التذكرة تحت جهازك
+    no_glossary  ارفع التذكرة تحت جهازك
+    full         رفع طلب خدمة بموجب عقد الصيانة السنوي.   [conf 79]
+
+[4] Raise a service request under your annual maintenance contract.
+    raw          رفع طلب خدمة بموجب عقد الصيانة السنوي.
+    no_glossary  رفع طلب خدمة بموجب عقد الصيانة السنوي.
+    full         رفع طلب خدمة بموجب عقد الصيانة السنوي.   [conf 79]
+
+[5] Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.
+    raw          مرحباً، (سول ييلد) اكتشفت خطأً في محول (سونغرو) الخاص بك
+    no_glossary  مرحبا {{customer}}، SolYield اكتشفت خطأ في محولك Sungrow.
+    full         مرحبا {{customer}}، SolYield اكتشفت خطأ في عاكسك Sungrow.   [conf 33]
+
+[6] A technician will visit on %s.
+    raw          سيتم زيارة فني على %s.
+    no_glossary  سيزورني فني في %s.
+    full         سيزوركم فني في %s.   [memory_exact, human, conf 100]
+
+[7] Clean the solar panels to recover lost generation.
+    raw          تنظيف ألواح الطاقة الشمسية لاسترداد الجيل المفقود.
+    no_glossary  تنظيف ألواح الطاقة الشمسية لاسترداد الجيل المفقود.
+    full         نظف لوحات الطاقة الشمسية لاستعادة إنتاج الكهرباء المفقود.   [conf 67]
+
+[8] SolYield detected a fault on your inverter.
+    raw          (سول ييلد) اكتشفت خطأً في محولك
+    no_glossary  (سول ييلد) اكتشفت خطأً في محولك
+    full         SolYield اكتشفت خطأ في عاكسك.   [conf 26]
+
+[9] Weekly report generation is scheduled for Monday.
+    raw          تم تعيين توليد التقرير الأسبوعي يوم الاثنين.
+    no_glossary  تم تعيين توليد التقرير الأسبوعي يوم الاثنين.
+    full         تم تعيين توليد التقرير الأسبوعي يوم الاثنين.   [conf 70]
+
+== sw (Swahili) ================================================================================
+[1] Your plant yield dropped because of soiling on string 3.
+    raw          Mazao yako ya mimea yalipungua kwa sababu ya uchafu kwenye kamba ya 3.
+    no_glossary  Mazao yako ya mimea yalipungua kwa sababu ya uchafu kwenye kamba ya 3.
+    full         Nguvu yako ya nishati ya tovuti ya jua imeshuka kwa sababu ya vumbi kwenye paneli kwenye string 3.   [conf 51]
+
+[2] Your plant energy output dropped because of dust on the panels of panel string 3.
+    raw          Nguvu yako ya uzalishaji wa mmea imeshuka kwa sababu ya vumbi kwenye paneli za kamba ya paneli 3.
+    no_glossary  Nguvu yako ya uzalishaji wa mmea imeshuka kwa sababu ya vumbi kwenye paneli za kamba ya paneli 3.
+    full         Nguvu yako ya nishati ya jua ilipungua kwa sababu ya vumbi kwenye paneli za paneli string 3.   [conf 46]
+
+[3] Raise a ticket under your AMC.
+    raw          Kuinua tiketi chini ya AMC yako.
+    no_glossary  Kuinua tiketi chini ya AMC yako.
+    full         Toa ombi la huduma chini ya mkataba wako wa matengenezo wa kila mwaka.   [conf 93]
+
+[4] Raise a service request under your annual maintenance contract.
+    raw          Toa ombi la huduma chini ya mkataba wako wa matengenezo wa kila mwaka.
+    no_glossary  Toa ombi la huduma chini ya mkataba wako wa matengenezo wa kila mwaka.
+    full         Toa ombi la huduma chini ya mkataba wako wa matengenezo wa kila mwaka.   [conf 93]
+
+[5] Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.
+    raw          Hello mteja}}, SolYield aligundua kasoro kwenye yako Sungrow inverter.
+    no_glossary  Hello {{customer}}, SolYield aligundua kasoro katika yako Sungrow inverter.
+    full         Habari {{customer}}, SolYield imegundua hitilafu kwenye inverter yako ya Sungrow.   [memory_exact, human, conf 100]
+
+[6] A technician will visit on %s.
+    raw          Mtaalamu atakuja kutembelea kwenye %s.
+    no_glossary  Mtaalamu atakuja kutembelea %s.
+    full         Mtaalamu atakuja kutembelea %s.   [conf 41]
+
+[7] Clean the solar panels to recover lost generation.
+    raw          Safisha paneli za jua ili upate kizazi kilichopotea.
+    no_glossary  Safisha paneli za jua ili upate kizazi kilichopotea.
+    full         Safisha paneli za jua ili upate tena umeme uliopotea.   [conf 68]
+
+[8] SolYield detected a fault on your inverter.
+    raw          SolYield aligundua kasoro katika inverter yako.
+    no_glossary  SolYield aligundua kasoro katika inverter yako.
+    full         SolYield kugundua kasoro kwenye inverter yako.   [conf 66]
+
+[9] Weekly report generation is scheduled for Monday.
+    raw          Uzalishaji wa ripoti ya kila juma umepangwa kufanyika Jumatatu.
+    no_glossary  Uzalishaji wa ripoti ya kila juma umepangwa kufanyika Jumatatu.
+    full         Uzalishaji wa ripoti ya kila juma umepangwa kufanyika Jumatatu.   [conf 70]
+
+== Hindi lines ending in ASCII '.' instead of the danda '।' ==================================================
+-- raw: 2 of 19 end in '.', 17 in '।', 0 in something else
+    अपने एएमसी के तहत एक टिकट उठाओ.
+        <- Raise a ticket under your AMC.
+    SolYield आपके इन्वर्टर पर एक खराबी का पता लगाया.
+        <- SolYield detected a fault on your inverter.
+-- no_glossary: 0 of 19 end in '.', 19 in '।', 0 in something else
+-- full: 0 of 19 end in '.', 19 in '।', 0 in something else

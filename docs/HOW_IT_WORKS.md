@@ -99,7 +99,7 @@ Judges can see exactly what each layer adds.
 | Raw model on `Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.` | broke `{{customer}}` in all 5 languages: Hindi `{{ग्राहक}}`, Swahili `mteja}}`, and dropped it in Malayalam, Tamil and Arabic. LinguaGrid keeps it in all 5. |
 | Offline proof (`scripts/offline_check.py`) | **16 of 16 checks passed, 0 network attempts.** Every internet connection is blocked inside the program, then the whole demo runs: all three translate modes, app strings, chat, templates, Word and HTML documents, the web page and the phone page. It also checks that the built web app has no internet links and that all 44 font files are saved for offline use. |
 | Filling a template | under 0.1 s for all six languages (measured 9–96 ms per template), no AI model call |
-| Automated tests | **221 tests** (187 of them run in about 15 s without the AI model) |
+| Automated tests | **224 tests** (190 of them run in about 30 s without the AI model) |
 | Phone unplug test | passed on a Samsung S24. With the cable pulled, the page reloaded, Arabic flipped right-to-left, and Malayalam and Tamil drew correctly. |
 
 ## Why offline matters to SolYield

@@ -24,6 +24,10 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   open page switches to the new build by itself (the new service worker skips waiting, claims the page, and every
   open tab reloads once). Check the **build stamp** in the footer of / and /m ("Build 2026-12-05 21:17 · d2b9eb9";
   the time identifies the build, the hash is the last commit).
+- **Fresh clone / demo prep: `.venv\Scripts\python scripts\prepare_demo.py`** (offline, no server; stop the server first)
+  -> seeds (insert-only) + field_app bundle in hi/ml/ta/ar/sw + all three templates localized. Idempotent: a second
+  run ends "model calls: 0" and never overwrites a human edit. `--db <file>` for another database, `--from-sample`
+  to resync the bundle to sample_content/field_app.en.json (default: the saved English bundle, so UI-added keys stay).
 - Offline proof: `.venv\Scripts\python scripts\offline_check.py` (~40 s, real model, on a temporary COPY of
   data/linguagrid.db) -> pass/fail table, exit code 0 = "OFFLINE OK". Last run: evidence/offline_check.txt.
 - Phone view: http://localhost:8000/m (laptop) · over USB: `adb reverse tcp:8000 tcp:8000`, then open it IN CHROME:
@@ -526,8 +530,23 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
     digits (٠-٩)"). Fixed: a cell edit goes through PUT /api/bundles/{lang}; ₹1,25,000 is the maintenance-quote total
     (not the weekly report); the LinguaGrid column DOES use memory (only Glossary off never does); raw {{customer}}
     per language taken from evidence/compare_modes.txt [5].
-  - Note: evidence/compare_modes.txt's header (glossary e81df0d451, 21 seeds) predates P3/P4; its raw column is still
-    valid (bare model), its full column is not current. Re-run scripts/compare_modes.py to refresh it.
+  - (Corrected in the wrap-up below: the old compare_modes.txt only had a stale HEADER; its rows were current.)
+- Wrap-up after P8 (2026-12-05):
+  - evidence/compare_modes.txt regenerated with the current pipeline (glossary e2534729af, 43 rules, 60 seed rows;
+    the script always uses a temporary TM, never data/linguagrid.db). The P2-era file is kept as
+    evidence/compare_modes_p2.txt. Result: **only the header line differs** - every raw / no_glossary / full row is
+    byte-identical, so the DEMO.md and explainer quotes still hold.
+  - **scripts/prepare_demo.py** (new): makes a fresh clone demo-ready straight through engine/ with no server -
+    `TranslationMemory.import_csv` (insert-only), `i18n_json.localize_json` for field_app into the five targets
+    (incremental: hash-matched keys and human cell edits are reused), `seed_samples` + `TemplateStore.localize` only
+    for languages a template is missing. The model is loaded lazily (LazyBackend), so a run with nothing to do never
+    loads it. Source for the bundle: the saved English bundle if there is one, else the sample file (`--from-sample`
+    forces the file). Real-model run on an empty temp database: 60 seeds, 19 keys x 5 languages, 3 templates x 5
+    languages, 0 issues, 23 model calls, 28 s; second run 0.8 s, 0 model calls, everything reused; data/linguagrid.db
+    untouched (same size and time). tests/test_prepare_demo.py (3 fast tests, fake model, temp database): fresh DB
+    becomes demo-ready; a second run keeps a cell edit, a UI correction of a seeded sentence, a key added in the UI
+    and the template versions, with 0 model calls; `--from-sample` drops a UI-only key. README.md and DEMO.md point to it.
+  - The background server on port 8000 was stopped at the end of the session (start it again with run.bat).
 
 ## Measurements worth quoting (fill in from tests)
 - Seconds per sentence on this laptop (raw NLLB, CTranslate2 int8, beam 2, batches of 4, 5 target languages):
@@ -553,6 +572,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
+- Tests passing (wrap-up): 224 collected; 190 fast tests `-m "not slow"` passed (~31 s, +3 test_prepare_demo.py). The 34
+  slow tests are unchanged and passed in the P8 full run.
 - Tests passing (P8, re-run): 221 passed in 3 min 34 s.
 - Tests passing (P6 + Arabic bidi fix): 221 passed - `pytest` ~3.5 min; 187 fast tests `-m "not slow"`.
 - Tests passing (P5b): 184 fast tests `-m "not slow"` (~16 s; +1 tests/test_samples.py).
@@ -566,6 +587,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 ## Agent / quota log
 | Time | Agent | Phase | Note |
 |---|---|---|---|
+| 2026-12-05 | Claude Code (Opus 5.5) | wrap-up | compare_modes refreshed (rows unchanged), scripts/prepare_demo.py + 3 tests; 190 fast pass; server stopped |
 | 2026-12-05 | Claude Code (Opus 5.5) | P8 | README, docs/HOW_IT_WORKS.md, DEMO.md synced with the UI; 221 pass; P7 not built |
 | 2026-12-05 | Claude Code (Opus 5.5) | P6 | offline_check 16/16, /m phone view + cache, SW update fix (measured on S24), build stamp; 219 pass |
 | 2026-12-05 13:05 | Claude Code (Opus 5.5) | P0 | setup done and tested; Expo scaffold next |

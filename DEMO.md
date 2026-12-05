@@ -4,9 +4,10 @@
 
 1. Start the server with `run.bat` and wait for the model to warm up. Open http://localhost:8000/ on the **Translate**
    tab. The header should show the green **● OFFLINE** badge, the model name and "model calls".
-2. Do the one-time prep, unless it was already done on this database (it is saved in `data/linguagrid.db`):
-   - **App UI strings:** "Load sample", then "Translate / sync".
-   - **Templates:** "Localize into all languages" for each of the three templates.
+2. Make sure the database is demo-ready. Stop the server first, run `.venv\Scripts\python scripts\prepare_demo.py`,
+   then start it again. On a database that is already ready, it ends "model calls: 0" and changes nothing, and it
+   never overwrites a human edit. By hand, the same is: **App UI strings** "Load sample" + "Translate / sync", and
+   **Templates** "Localize into all languages" for each of the three templates.
 
    Do this **before** opening `/m` on the phone, so the phone saves the translated content.
 3. Plug in the S24 and run `adb reverse tcp:8000 tcp:8000` (adb is

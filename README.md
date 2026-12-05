@@ -32,13 +32,25 @@ After setup, nothing is downloaded at runtime: the model, the Python and npm pac
 local. `run.bat` serves the web UI and the API on `http://0.0.0.0:8000`, prints the LAN addresses, and builds
 `web/dist` first if it is missing. The API docs (a local Swagger UI) are at http://localhost:8000/docs.
 
-**First run on a fresh clone.** The database (`data/linguagrid.db`) is not in git. The human translations
-(`data/seed_tm.csv`) and the three sample templates load by themselves at startup, but the translated app bundle and
-templates have to be made once (about 1–2 minutes):
+**First run on a fresh clone.** The database (`data/linguagrid.db`) is not in git, so a new clone has no translated
+app bundle or templates yet. Make it demo-ready with one command (offline, no server needed, about 30 s):
 
-1. In **App UI strings**, press "Load sample", then "Translate / sync".
-2. In **Templates**, press "Localize into all languages" for each of the three templates.
+```powershell
+.venv\Scripts\python scripts\prepare_demo.py
+```
 
+It does three things:
+- It imports the human translations from `data/seed_tm.csv`.
+- It syncs the field_app bundle into hi, ml, ta, ar and sw.
+- It localizes the three sample templates into every language.
+
+It is safe to run again:
+- It never overwrites a correction made in the UI.
+- Keys added in the App UI strings tab are kept (`--from-sample` resyncs to the sample file instead).
+- It only translates what is missing. When nothing is missing, it doesn't even load the model.
+
+Use `--db <file>` to prepare another database. The same can be done by hand in the UI: in **App UI strings** press
+"Load sample", then "Translate / sync", and in **Templates** press "Localize into all languages" for each template.
 After that, everything is served from SQLite and starting the server makes no model calls.
 
 ## Running the demo
@@ -55,8 +67,8 @@ After that, everything is served from SQLite and starting the server makes no mo
 - Offline proof: `.venv\Scripts\python scripts\offline_check.py` blocks all non-local network access inside the
   process and runs the whole demo flow. The last run gave **16/16 passed, 0 network attempts**
   ([evidence/offline_check.txt](evidence/offline_check.txt)).
-- Tests: `.venv\Scripts\python -m pytest` runs **221 tests** (~3.5 min with the real model). Add `-m "not slow"` to
-  run the 187 tests that need no model (~15 s).
+- Tests: `.venv\Scripts\python -m pytest` runs **224 tests** (~3.5 min with the real model). Add `-m "not slow"` to
+  run the 190 tests that need no model (~30 s).
 
 ## Architecture
 

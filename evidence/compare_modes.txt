@@ -1,4 +1,4 @@
-Raw NLLB vs no_glossary vs full LinguaGrid. Model: NLLB-200 distilled 600M · int8 · CTranslate2 (CPU). Glossary e81df0d451 (36 rules). Seed TM: 21 human entries.
+Raw NLLB vs no_glossary vs full LinguaGrid. Model: NLLB-200 distilled 600M · int8 · CTranslate2 (CPU). Glossary e2534729af (43 rules). Seed TM: 60 human entries.
 
 == hi (Hindi) ================================================================================
 [1] Your plant yield dropped because of soiling on string 3.
