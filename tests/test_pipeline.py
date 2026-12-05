@@ -83,7 +83,7 @@ def test_full_keeps_every_token(nllb, tm, lang):
 def test_raw_model_drops_site_name_and_kwh_in_ml_and_ar(nllb):
     for lang in ["ml", "ar"]:
         raw = localize_batch([SITE], "en", lang, "raw", backend=nllb)[0]["text"]
-        assert "{site_name}" not in raw or "412.5 kWh" not in raw, raw
+        assert "{site_name}" not in raw and "412.5 kWh" not in raw, raw
 
 
 # ---- HTML tags and the colon quirk ----------------------------------------------------------------------------

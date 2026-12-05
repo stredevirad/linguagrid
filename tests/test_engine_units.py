@@ -204,3 +204,10 @@ def test_same_language_is_unchanged(tm):
 def test_punctuation_glued_to_a_token_stays_glued():
     assert postfix.fix_tag_spacing("Hello [0], hi", "مرحبا [0] ، أهلا", ["{{customer}}"]) == "مرحبا [0]، أهلا"
     assert postfix.fix_tag_spacing("Hello [0] , hi", "मरहबा [0] , हाय", ["{{c}}"]) == "मरहबा [0] , हाय"
+
+
+def test_memory_hits_still_report_protected_tokens(tm):
+    fb = FakeBackend()
+    localize_batch(["Hello {{customer}}"], "en", "hi", backend=fb, tm=tm)
+    r = localize_batch(["Hello {{customer}}"], "en", "hi", backend=fb, tm=tm)[0]
+    assert r["rung"] == "memory_exact" and r["protected_tokens"] == ["{{customer}}"]

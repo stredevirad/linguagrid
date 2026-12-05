@@ -205,7 +205,9 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
             done[text] = _segment_result(text, text, rung="unchanged")
             continue
         if use_tm and (hit := tm.lookup_exact(text, src, tgt, GLOSSARY_VERSION)):  # step 1
-            done[text] = _segment_result(text, hit.target_text, from_memory=True, rung="memory_exact")
+            tokens = protect.mask(glossary_rewrite(text, src, tgt), glossary_dnt_patterns(mode)).tokens  # for the UI
+            done[text] = _segment_result(text, hit.target_text, from_memory=True, tokens=tokens,
+                                         rung="memory_exact")
 
     todo = [t for t in unique if t not in done]
     maskeds = {}

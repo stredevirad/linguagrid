@@ -51,7 +51,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   segment (lossless: separators kept, `"".join(chunks) == text` tested), protect ([N] + ZZNZZ, localized digits,
   forgiving marker reading), postfix (word-final ः/ഃ/ஃ -> ':' only when the source had ':'; spaces around tags and
   glued punctuation), validate, tm (SQLite exact + pattern tiers, human wins), pipeline (modes full / no_glossary /
-  raw, retry ladder). 50 tests pass, 1 xfail on purpose (see below).
+  raw, retry ladder). 51 tests pass, 1 xfail on purpose (see below).
 - Decisions in P1 that are not spelled out in CLAUDE.md:
   - Segment result = `{source, text, issues, from_memory, fallback_split, needs_review, protected_tokens, rung}`.
     `rung` says where the answer came from: memory_exact, memory_pattern, primary, zz_retry, split, needs_review,
@@ -104,6 +104,11 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   problem exists in the bare model.
 - A paragraph sent as ONE segment can lose a sentence (ml chat message 1 lost "What is the problem?"). Always split
   with engine/segment.py first; P3's formats must do this.
+- Human corrections only reach the EXACT tier: nothing writes a human PATTERN entry yet, so a human edit of
+  "Generated 412.5 kWh today" does not apply to "Generated 518.2 kWh today" (the machine pattern answers). P5a:
+  PUT /api/tm and inline edits should also store a human pattern entry when the masked source has tokens (target
+  masked with the same tokens, in canonical [N] form). `TranslationMemory.lookup` already prefers human entries.
+- For the P2 native review: in full mode Hindi often ends sentences with ASCII '.' where raw used '।'.
 - Next: P2 glossary + confidence + seed TM + native review.
 
 ## Measurements worth quoting (fill in from tests)
@@ -130,11 +135,11 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - Reverse direction (full mode, sentence-split): ml "My solar panel's running low today. What's the matter?",
   ml "Display shows E-21.", hi "Thank you, do I have to pay anything?", sw "Thank you very much. Do the panels need
   cleaning too?". Detection on the chat sample: ml, ml, hi, sw (Swahili via stop-words); technicians all en.
-- Tests passing: 50 passed, 1 xfailed (P2 glossary) — `pytest` ~35 s; 31 fast tests without the model.
+- Tests passing: 51 passed, 1 xfailed (P2 glossary) — `pytest` ~35 s; 32 fast tests without the model.
 
 ## Agent / quota log
 | Time | Agent | Phase | Note |
 |---|---|---|---|
 | 2026-12-05 13:05 | Claude Code (Opus 5.5) | P0 | setup done and tested; Expo scaffold next |
 | 2026-12-05 13:15 | Claude Code (Opus 5.5) | P0 | Expo scaffold done; P0 complete (Wi-Fi path waits on manual steps) |
-| 2026-12-05 | Claude Code (Opus 5.5) | P1 | engine core done; 50 tests pass + 1 xfail (glossary, P2); next P2 |
+| 2026-12-05 | Claude Code (Opus 5.5) | P1 | engine core done; 51 tests pass + 1 xfail (glossary, P2); next P2 |
