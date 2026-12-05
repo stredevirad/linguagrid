@@ -13,7 +13,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P4 Templates + locale formatting (Babel)
 - [x] P5a API exactly as in CLAUDE.md + TestClient tests
 - [x] P5b Web UI: 6 tabs incl. Compare switch, inline edit -> PUT /api/tm
-- [~] P6 Offline proof script, phone view /m as PWA with localStorage cache, hotspot + adb reverse demo, polish
+- [x] P6 Offline proof script, phone view /m as PWA with localStorage cache, hotspot + adb reverse demo, polish
 - [ ] P7 (stretch) Expo React Native app using /api/bundles/{lang}
 - [ ] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
@@ -489,6 +489,10 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   - Phone (S24 over USB, Chrome): evidence/phone.png = /m in Malayalam with "Live from laptop" + "✓ Ready offline".
     Arabic: right-to-left, Arabic dates, ₹53,884.50. Tip for testing without touching the phone: `adb forward tcp:9222
     localabstract:chrome_devtools_remote` exposes Chrome DevTools; reload/evaluate only the localhost:8000 tabs.
+  - **Unplug test passed (user, on the S24):** USB cable pulled, Chrome pull-to-reload of /m: the page loaded
+    from the service worker (no dinosaur), status turned amber "Laptop not reachable · saved copy", Arabic
+    flipped right-to-left, Malayalam and Tamil drew in the Noto fonts (no boxes), the Malayalam maintenance quote
+    showed ₹1,25,000, footer still "Build 2026-12-05 21:17". After re-plugging, `adb reverse` must be run again.
   - Known, not fixed: the Arabic weekly-report heading shows "Kakkanad Rooftop, — Kochi" (bidi ordering of the
     Latin site name next to the dash in RTL; template content from P4, also on the laptop). HEAD requests to UI
     paths answer 405 (route is GET only; browsers never send HEAD for these).
