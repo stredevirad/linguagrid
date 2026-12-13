@@ -162,3 +162,43 @@ def _metrics(t_start: float, timed, n_segments: int, retries: int, backend) -> d
             "retries": retries, "modelCalls": timed.calls if timed else 0,
             "model": backend.name if backend else None, "cached": False,
             "coldStart": bool(timed and timed.cold_start)}
+
+
+def translate_texts(texts: list[str], src: str, tgt: str, ctx: dict | None = None, *, backend=None,
+                    packs=None) -> dict:
+    """Translate many short texts in ONE batched model call (Phase 1: every block, heading and label of a proposal).
+
+    Same steps as translate() for each sentence (context, protection incl. {{placeholders}}, post-fix, retry ladder,
+    safeguards, uncached). Returns {"items": [{text, warnings}], "metrics": {...}}; raises PackError if the language
+    pack is missing (the caller turns it into a visible message).
+    """
+    t_start = time.perf_counter()
+    packs = packs or manager()
+    packs.require(regional_side(src, tgt))
+    timed = _TimedBackend(backend or pipeline.get_backend())
+    plan = context_mod.build(ctx or {}, src, tgt, packs)
+    layouts, flat = [], []
+    for text in texts:
+        chunks = segment.split(text, src)
+        layouts.append(chunks)
+        flat += [c.text for c in chunks if c.is_sentence]
+    prepared = [plan.prepare_source(s) for s in flat]
+    results = (pipeline.localize_batch(prepared, src, tgt, mode="no_glossary", backend=timed, memory=False,
+                                       extra_protect=plan.protect_patterns if src == "en" else (),
+                                       mask_values=src == "en") if prepared else [])
+    outs, warns = [], []
+    for original, r in zip(flat, results):
+        out = plan.finish_target(r["text"], original)
+        w = [_issue_warning(i) for i in r["issues"] if i["type"] != "fallback_split"]
+        if r["fallback_split"]:
+            w.append({"type": "fallback_split", "severity": "warning",
+                      "message": "Translated in pieces around protected values; check the word order."})
+        outs.append(out)
+        warns.append(w + safeguards.check(original, out, src, tgt, plan))
+    items, k = [], 0
+    for chunks in layouts:
+        n = sum(c.is_sentence for c in chunks)
+        items.append({"text": segment.join(chunks, outs[k:k + n]), "warnings": [x for ws in warns[k:k + n] for x in ws]})
+        k += n
+    retries = sum(r["rung"] in ("zz_retry", "split", "needs_review") for r in results)
+    return {"items": items, "metrics": _metrics(t_start, timed, len(flat), retries, timed)}

@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from server import event_routes  # noqa: E402  (Challenge 1 routes: /api/v2/translate, /api/packs, /api/model)
+from server import proposal_routes  # noqa: E402  (Challenge 1 Phase 1: /api/proposals/...)
 from fastapi import APIRouter, BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.docs import get_swagger_ui_html
@@ -517,7 +518,8 @@ def _load_backend():
         return None
 
 
-def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | None = None, packs=None) -> FastAPI:
+def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | None = None, packs=None,
+               proposals=None) -> FastAPI:
     """Build the app. Tests pass a fake backend and a temporary database; app_desktop.py and dev_server.bat use the defaults
     (the IndicTrans2 models, data/linguagrid.db, data/seed_tm.csv)."""
 
@@ -531,6 +533,7 @@ def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | 
         app.state.engine = Engine(backend=backend if backend is not None else _load_backend(), tm=tm,
                                   bundles=BundleStore(db_path), templates=templates)
         app.state.packs = packs  # None = the shared PackManager (engine/packs.py); tests pass their own
+        app.state.proposals = proposals  # None = data/proposals (engine/proposals.py); tests pass their own
         yield
 
     # FastAPI 0.165 has built-in OpenTelemetry hooks. Only the no-op opentelemetry-api package is installed (no SDK,
@@ -560,6 +563,7 @@ def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | 
 
     app.include_router(api)
     app.include_router(event_routes.router)
+    app.include_router(proposal_routes.router)
     app.mount("/static/swagger", StaticFiles(directory=SWAGGER), name="swagger")
 
     @app.get("/docs", include_in_schema=False)

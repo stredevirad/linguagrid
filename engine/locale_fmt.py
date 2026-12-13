@@ -121,15 +121,16 @@ def format_number(value, lang: str, *, decimals: int | None = None, arabic_digit
     return _digits(text, lang, arabic_digits)  # Babel's "arab" system changes the separators, not the digits
 
 
-def format_money(value, lang: str, currency: str | None = None, *, arabic_digits: bool = False) -> str:
+def format_money(value, lang: str, currency: str | None = None, *, arabic_digits: bool = False,
+                 always_cents: bool = False) -> str:
     """125000 -> '₹1,25,000' and 125000.5 -> '₹1,25,000.50' in en/hi/ml/ta; 'KSh 125,000' in sw with KES.
 
     currency is the template's currency (a Kochi quote stays in rupees in every language - we never convert);
-    None = the language's own (INR / AED / KES).
+    None = the language's own (INR / AED / KES). always_cents=True always writes 2 decimals (proposal tables).
     """
     currency = (currency or DEFAULT_CURRENCY[lang]).upper()
     d = _round(to_decimal(value), 2)
-    places = 0 if d == d.to_integral_value() else 2
+    places = 0 if (d == d.to_integral_value() and not always_cents) else 2
     locale_code = locale_of(lang)
     symbol = SYMBOL_OVERRIDES.get(currency) or get_currency_symbol(currency, locale_code)
     if lang in INDIAN:

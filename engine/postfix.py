@@ -34,6 +34,8 @@
 8. Question mark (all languages). IndicTrans2 often ends the translation of a question without "?" (measured:
    "...കുറഞ്ഞു" for "Why did generation decrease...?"). If the source ends with "?" and the output does not, a final
    "." / "।" is replaced by "?" (or "?" is added).
+9. Hyphens (all languages). The model writes every hyphen with spaces ("उप - कुल", "{{customerName}} - നായി",
+   "ग्राउंड - माउंटेड"). If the source has no spaced dash, " - " between two non-spaces becomes "-".
 """
 from __future__ import annotations
 
@@ -41,7 +43,7 @@ import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
-RULES_VERSION = "8"
+RULES_VERSION = "9"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -176,3 +178,14 @@ def fix_question_mark(masked_source: str, masked_output: str) -> str:
     if not masked_source.rstrip().endswith("?") or masked_output.rstrip().endswith("?"):
         return masked_output
     return masked_output.rstrip().rstrip(".।").rstrip() + "?"
+
+
+# ---- 9. Hyphens --------------------------------------------------------------------------------------------------
+_SPACED_HYPHEN = re.compile(r"(?<=\S) - (?=\S)")
+
+
+def fix_hyphens(masked_source: str, masked_output: str) -> str:
+    """'उप - कुल' -> 'उप-कुल' unless the source itself uses a spaced dash (rule 9)."""
+    if " - " in masked_source or " – " in masked_source:
+        return masked_output
+    return _SPACED_HYPHEN.sub("-", masked_output)

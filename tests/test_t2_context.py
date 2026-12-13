@@ -188,3 +188,12 @@ def test_t2_routes_samples_pack_files_and_install(packs, tmp_path):
         base = c.post("/api/v2/translate", json={"text": "The meter showed -2.5 kW.", "sourceLanguage": "en",
                                                  "targetLanguage": "hi", "baseline": True}).json()
         assert base["baseline"] is True and base["separators"] == ["", ""]
+
+
+def test_postfix_hyphen_and_question_mark():
+    from engine import postfix
+    assert postfix.fix_hyphens("Subtotal", "उप - कुल") == "उप-कुल"
+    assert postfix.fix_hyphens("Prepared for [0].", "[0] - നായി തയ്യാറാക്കി.") == "[0]-നായി തയ്യാറാക്കി."
+    assert postfix.fix_hyphens("Phase 1 - proposals", "चरण 1 - प्रस्ताव") == "चरण 1 - प्रस्ताव"
+    assert postfix.fix_question_mark("Why did it stop?", "അത് എന്തുകൊണ്ട് നിന്നു.") == "അത് എന്തുകൊണ്ട് നിന്നു?"
+    assert postfix.fix_question_mark("It stopped.", "അത് നിന്നു.") == "അത് നിന്നു."
