@@ -187,6 +187,33 @@ def contrast(langs: list[str], backend, packs) -> dict:
     return {"passed": passed, "total": total, "rows": rows}
 
 
+REPAIR_INPUTS = [  # sentences the safeguards flag on the first translation (measured 13 Dec): the repair path runs
+    ("en", "ml", "Do not export power to the grid unless the battery is above 20%.", {"domain": "solar"}),
+    ("ml", "en", "ബ്രേക്കർ ട്രിപ്പ് ആയാൽ ഉടൻ ഞങ്ങളെ വിളിക്കുക.", {"domain": "solar"}),
+]
+
+
+def repair_path(backend, packs, repeats: int) -> dict:
+    """Auto-repair (n-best at beam 4, rewrites, split) on sentences that need it: count, latency, final warnings."""
+    rows = []
+    for src, tgt, text, ctx in REPAIR_INPUTS:
+        lat, rep_ms, repaired, out = [], [], 0, None
+        for _ in range(repeats):
+            r = api.translate({"text": text, "sourceLanguage": src, "targetLanguage": tgt, "context": ctx},
+                              backend=backend, packs=packs)
+            m = r["metrics"]
+            lat.append(m["latencyMs"])
+            rep_ms.append(m.get("repairMs", 0))
+            repaired += m.get("autoRepaired", 0)
+            out = r
+        rows.append({"direction": f"{src}-{tgt}", "text": text, "output": out["text"], "runs": repeats,
+                     "autoRepaired": repaired, "medianMs": round(statistics.median(lat), 1),
+                     "repairMedianMs": round(statistics.median(rep_ms), 1),
+                     "method": [s["repair"]["method"] for s in out["segments"] if s.get("repair")],
+                     "finalWarnings": [w["type"] for w in out["warnings"] if w["severity"] != "info"]})
+    return {"rows": rows}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repeats", type=int, default=3)
@@ -223,6 +250,7 @@ def main() -> int:
                   f"{d['short:customized']['errors'] + d['passage:customized']['errors']} "
                   f"({time.perf_counter() - t0:.0f} s)", flush=True)
     report["contextContrast"] = contrast(args.langs, backend, packs)
+    report["repairPath"] = repair_path(backend, packs, args.repeats)
     report["memory"] = {"peakRssMB": round(peak_rss_mb(), 0), "peakIncrementalMB": round(peak_rss_mb() - rss0, 0)}
     (ROOT / "evidence" / f"{args.out}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                                                         encoding="utf-8")
@@ -290,6 +318,16 @@ def to_markdown(r: dict) -> str:
     for row in cc["rows"]:
         checks = ", ".join(f"{x['check']} {'✓' if x['ok'] else '✗'}" for x in row["checks"])
         L.append(f"| {row['text']} | {row['lang']} | {row['context']} | {row['output']} | {checks} |")
+    if r.get("repairPath"):
+        L += ["", "## Auto-repair path (sentences the safeguards flag on the first translation)", "",
+              "Runs n-best at beam 4 (then rewrites, then a clause split) only for flagged sentences; the peak memory "
+              "above includes these runs.", "",
+              "| direction | input | repaired / runs | method | median ms (whole call) | median ms in repair | "
+              "warnings left | output |", "|---|---|---|---|---|---|---|---|"]
+        for row in r["repairPath"]["rows"]:
+            L.append(f"| {row['direction']} | {row['text']} | {row['autoRepaired']} / {row['runs']} | "
+                     f"{', '.join(row['method']) or '-'} | {row['medianMs']} | {row['repairMedianMs']} | "
+                     f"{', '.join(row['finalWarnings']) or 'none'} | {row['output']} |")
     L += ["", "## Safeguard findings (first run, baseline vs customized)", ""]
     for d, v in r["directions"].items():
         for kind in ("passage",):

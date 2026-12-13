@@ -89,6 +89,14 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Encoding root cause (13 Dec, Kirito asked): the stray "Â"/"®" are NOT our I/O - IndicTrans2's target vocabularies
+  contain mojibake pieces (indic-en model.TGT 27959 "®", 28024 "Â", 28099 "Ã"; en-indic 121983 "Â", 121995 "®"),
+  learnt from badly decoded training text; raw translate_batch already ends with "Â". Every read/write in engine/,
+  server/, app_desktop.py names UTF-8 (audited by grep). Rule 14 narrowed to "Â" before NBSP / at the end, logged.
+  tests/test_encoding_roundtrip.py: ₹ — ° – NBSP “” ’ + ml + hi through translate, TM, proposal export/import,
+  desktop bridge, phone pack (7 fast + 2 real-model).
+- A benchmark dry run taken while tests ran in parallel showed ~2x latency for baseline AND customized (CPU
+  contention, not a regression); its files went to _to_delete/. The final benchmark runs on an idle machine.
 - I5: chunk mode feeds fragments back to back and REPORTS when each sentence would be ready with the kit's 400 ms
   gaps (readyAtMs) instead of sleeping - honest numbers without slowing tests; both are shown.
 - I4: large amounts and discount+tax raise no issue (nothing is wrong); they are checked for exact, deterministic

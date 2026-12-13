@@ -451,3 +451,5 @@ def test_drop_stray_latin1():
     assert postfix.drop_stray_latin1("[0] ചതുരശ്ര മീറ്റർ", "Panels on a roof of [0] square meters.Â") == \
         "Panels on a roof of [0] square meters."
     assert postfix.drop_stray_latin1("Ângela", "Ângela said hi") == "Ângela said hi"
+    assert postfix.drop_stray_latin1("x", "Âme and Ãna stay") == "Âme and Ãna stay"  # only a lone Â at the end / NBSP
+    assert postfix.drop_stray_latin1("x", "Cost: 5\u00a0kW Â\u00a0") == "Cost: 5\u00a0kW\u00a0"

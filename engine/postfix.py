@@ -39,10 +39,12 @@
 """
 from __future__ import annotations
 
+import logging
 import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
+log = logging.getLogger(__name__)
 RULES_VERSION = "14"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
@@ -114,12 +116,16 @@ def drop_marker_fragments(masked_source: str, masked_output: str) -> str:
 
 
 def drop_stray_latin1(masked_source: str, masked_output: str) -> str:
-    """Rule 14: IndicTrans2 sometimes ends an English sentence with a lone "Â" ("... 50 square meters.Â", ml -> en,
-    13 Dec) - a byte-level vocabulary artefact. A lone Â or Ã (not inside a word) is removed unless the source has it."""
-    out = masked_output
-    for ch in "ÂÃ":
-        if ch not in masked_source:
-            out = re.sub(r"\s?(?<![A-Za-zÀ-ÿ])" + ch + r"(?![A-Za-zÀ-ÿ])", "", out)
+    """Rule 14: IndicTrans2's own target vocabulary contains mojibake pieces ("Â", "Ã", "®": pieces 28024, 28099, 27959
+    of the indic-en model.TGT - learnt from badly decoded web text), and the decoder sometimes ends a sentence with a
+    lone "Â" ("... 50 square meters.Â", ml -> en, 13 Dec). Our own files, database and bridge are UTF-8 throughout
+    (checked 13 Dec), so this is model output, not our I/O. Narrow on purpose: only "Â" before a no-break space or at
+    the very end, never when the source has "Â". Every removal is logged."""
+    if "Â" in masked_source:
+        return masked_output
+    out = re.sub(r"\s?Â(?=\u00a0|$)", "", masked_output)
+    if out != masked_output:
+        log.warning("postfix rule 14 removed a stray 'Â' from the model output: %r", masked_output[-40:])
     return out
 
 
