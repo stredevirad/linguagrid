@@ -1,4 +1,4 @@
-# HANDOFF - 13 Dec 2026 ~10:00 IST (EVENT_PLAN.md is the task list; OVERNIGHT_PLAN.md is obsolete)
+# HANDOFF - 13 Dec 2026 ~10:15 IST (EVENT_PLAN.md is the task list; OVERNIGHT_PLAN.md is obsolete)
 
 Done (all committed + pushed):
 - T1 IndicTrans2 200M backend, packs + manifests, engine/api.translate(); T2 context engine (domains.json),
@@ -13,9 +13,14 @@ Done (all committed + pushed):
   docs/WRITTEN_TEST_PREP.md (25 Q&A), THIRD_PARTY_LICENSES (IndicTrans2 rows), verify_offline.py for Challenge 1
   (evidence/verify_offline.txt: OFFLINE OK).
 Tests: fast 295 passed; slow 20 passed + 17 skipped (legacy).
-In progress: T7 freeze.
-Next (T7): move strategy files (OVERNIGHT_PLAN.md, playbook PDF, PROMPTS.md) to git-ignored notes/ (default - the user
-  has not answered); build Source_Code.zip (git archive of HEAD, no personal files); record the final SHA.
+- T7 freeze: OVERNIGHT_PLAN.md, PROMPTS.md and the playbook PDF moved to git-ignored notes/ (the default; the user
+  has not answered). They are still in the pushed git HISTORY - purging needs a history rewrite + force push, which only
+  the user should decide. Source_Code.zip = `git archive --format=zip -o exports/Source_Code.zip HEAD` of the commit
+  that contains this file (the final SHA is `git log -1`). Checked: the zip has sample_content, packs, examples, lock
+  files; it has no EVENT_PLAN/notes/_to_delete/event_docs/models/db and no email; the fast tests pass inside the
+  extracted zip (295). Any later commit -> rebuild the zip and take the new SHA.
+In progress: nothing.
+Next (optional, before 18:30): the user clicks through LinguaGrid.bat and records DEMO.md; native review of the drafts.
 Broken/known: glossary/label drafts need native review (evidence/glossary_review_pending.md); T01 ml "decrease by 20%"
   -> "to 20%" is not caught by any safeguard; the desktop window itself has not been clicked through by a person
   today (app_desktop.py --check passes) - run LinguaGrid.bat once before recording.
