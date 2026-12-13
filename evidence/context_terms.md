@@ -1,6 +1,6 @@
 # Context contrast per term (I3)
 
-`scripts/context_terms.py` on `eval/context_terms.json`: 70/70 cases pass. Real IndicTrans2 200M, uncached. Each sentence is translated with its domain and with domain `general`.
+`scripts/context_terms.py` on `eval/context_terms.json`: 64/64 cases pass. Real IndicTrans2 200M, uncached. Each sentence is translated with its domain and with domain `general`.
 Checks: the domain output has the expected stem; general has no context change and keeps the everyday word; the two outputs differ (except cases marked already right: the bare model already reads them in the domain sense, the rule only guards other wordings).
 
 | case | domain | source | with domain | general | applied | result |
@@ -17,8 +17,6 @@ Checks: the domain output has the expected stem; general has no context change a
 | en-hi-array | solar | The array is offline. | सौर पैनल सरणी ऑफ़लाइन है। | सरणी ऑफ़लाइन है। | array -> solar panel array | pass |
 | en-ml-string | solar | The string is damaged. | പി. വി. സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട്. | സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട്. | string -> PV string | pass |
 | en-hi-string | solar | The string is damaged. | पी. वी. स्ट्रिंग क्षतिग्रस्त हो गई है। | डोरी क्षतिग्रस्त हो गई है। | string -> PV string | pass |
-| en-ml-meter | solar | Read the meter. | വൈദ്യുതി മീറ്റർ വായിക്കുക. | മീറ്റർ വായിക്കുക. | meter -> electricity meter | pass |
-| en-hi-meter | solar | Read the meter. | बिजली का मीटर पढ़ें। | मीटर पढ़ें। | meter -> electricity meter | pass |
 | en-ml-net metering | billing | Net metering is active. | കയറ്റുമതി ചെയ്യുന്ന വൈദ്യുതിക്കുള്ള നെറ്റ് മീറ്ററിംഗ് സജീവമാണ്. | നെറ്റ് മീറ്ററിംഗ് സജീവമാണ്. | Net metering -> Net metering for exported electricity | pass |
 | en-hi-net metering | billing | Net metering is active. | निर्यातित बिजली के लिए नेट मीटरिंग सक्रिय है। | नेट मीटरिंग सक्रिय है। | Net metering -> Net metering for exported electricity | pass |
 | en-ml-breaker | solar | The breaker is off. | സർക്യൂട്ട് ബ്രേക്കർ ഓഫ് ആണ്. | ബ്രേക്കർ ഓഫ് ആണ്. | breaker -> circuit breaker | pass |
@@ -33,28 +31,24 @@ Checks: the domain output has the expected stem; general has no context change a
 | en-hi-capacity | solar | Check the capacity. | स्थापित क्षमता की जाँच करें। | क्षमता की जाँच करें। | capacity -> installed capacity | pass |
 | en-ml-charge | battery_management | The charge is too high. | ബാറ്ററി ചാർജ് ലെവൽ വളരെ ഉയർന്നതാണ്. | ചാർജ് വളരെ കൂടുതലാണ്. | The charge -> The battery charge level | pass |
 | en-hi-charge | battery_management | The charge is too high. | बैटरी चार्ज का स्तर बहुत अधिक है। | शुल्क बहुत अधिक है। | The charge -> The battery charge level | pass |
-| en-ml-bill | billing | The bill is ready. | വൈദ്യുതി ബിൽ തയ്യാറായി. | ബിൽ തയ്യാറായി. | bill -> electricity bill | pass |
-| en-hi-bill | billing | The bill is ready. | बिजली का बिल तैयार है। | बिल तैयार है। | bill -> electricity bill | pass |
-| en-ml-credit | billing | The credit was applied. | ഈ ക്രെഡിറ്റ് വൈദ്യുതി ബില്ലിലേക്ക് ചേർത്തു. | ക്രെഡിറ്റ് അപേക്ഷിച്ചു. | credit was applied -> credit was added to the bill; bill -> electricity bill | pass |
-| en-hi-credit | billing | The credit was applied. | क्रेडिट को बिजली के बिल में जोड़ा गया था। | क्रेडिट का आवेदन किया गया था। | credit was applied -> credit was added to the bill; bill -> electricity bill | pass |
-| en-ml-service | solar | The service starts tomorrow. | മെയിന്റനൻസ് സർവീസ് നാളെ ആരംഭിക്കും. | സർവീസ് നാളെ തുടങ്ങും. | service -> maintenance service | pass |
-| en-hi-service | solar | The service starts tomorrow. | रखरखाव सेवा कल से शुरू हो जाएगी। | कल से सेवा शुरू हो जाएगी। | service -> maintenance service | pass |
+| en-ml-credit | billing | The credit was applied. | ക്രെഡിറ്റ് ബില്ലിൽ ചേർത്തു. | ക്രെഡിറ്റ് അപേക്ഷിച്ചു. | credit was applied -> credit was added to the bill | pass |
+| en-hi-credit | billing | The credit was applied. | बिल में क्रेडिट जोड़ा गया था। | क्रेडिट का आवेदन किया गया था। | credit was applied -> credit was added to the bill | pass |
+| en-ml-service | solar | The service is due tomorrow. | മെയിന്റനൻസ് സർവീസ് നാളെ വേണം. | സർവീസ് നാളെ വേണം. | service -> maintenance service | pass |
+| en-hi-service | solar | The service is due tomorrow. | रखरखाव सेवा कल होने वाली है। | कल सेवा होनी है। | service -> maintenance service | pass |
 | en-ml-ticket | service | Close the ticket. | സർവീസ് ടിക്കറ്റ് സ്റ്റാറ്റസ് ക്ലോസ്ഡ് ആക്കി മാറ്റുക. | ടിക്കറ്റ് അടയ്ക്കുക. | Close the ticket -> Change the service ticket status to closed | pass |
 | en-hi-ticket | service | Close the ticket. | सेवा टिकट को बंद के रूप में चिह्नित करें। | टिकट बंद कर दें। | Close the ticket -> Mark the service ticket as closed | pass |
 | ml-en-load | solar | ഭാരം വളരെ കൂടുതലാണ്. | The load is too much. | The weight is too much. | weight -> load | pass |
 | hi-en-load | solar | भार बहुत अधिक है। | The load is too much. | The weight is too much. | weight -> load | pass |
-| ml-en-trip | solar | ഇൻവെർട്ടറിന്റെ ട്രിപ്പ് പരിശോധിക്കുക. | Check the protective trip of the inverter. | Check the trip of the inverter. | trip -> protective trip | pass |
-| hi-en-trip | solar | इन्वर्टर की ट्रिप की जाँच करें। | Check the protective trip of the inverter. | Check the trip to the inverter. | trip to the -> trip of the; trip -> protective trip | pass |
+| ml-en-trip | solar | ഇൻവെർട്ടറിന്റെ ട്രിപ്പ് പരിശോധിക്കുക. | Check the protective trip of the inverter. | Check the trip of the inverter. | trip of the  -> protective trip of the  | pass |
+| hi-en-trip | solar | इन्वर्टर की ट्रिप की जाँच करें। | Check the protective trip of the inverter. | Check the trip to the inverter. | trip to the  -> protective trip of the  | pass |
 | ml-en-fault | solar | കേബിളിൽ തകരാർ ഉണ്ട്. | There is a fault in the cable. | There is a break in the cable. | break -> fault | pass |
 | hi-en-fault | solar | केबल में त्रुटि है। | There is a fault with the cable. | There is an error with the cable. | error -> fault | pass |
 | ml-en-panel | solar | പാനൽ വൃത്തിയാക്കുക. | Clean up the solar panel. | Clean up the panel. | panel -> solar panel | pass |
 | hi-en-panel | solar | पैनल को साफ करें। | Let's clear out the solar panel. | Let's clear out the panel. | panel -> solar panel | pass |
 | ml-en-array | solar | ഈ നിര ഓഫ്‌ലൈനാണ്. | This array is offline. | This column is offline. | column -> array | pass |
 | hi-en-array | solar | सौर पैनलों की श्रृंखला ऑफ़लाइन है। | The array of solar panels is offline. | The range of solar panels is offline. | range -> array | pass |
-| ml-en-string | solar | സ്ട്രിങ് കേടായി. | The PV string has been damaged. | The string has been corrupted. | string -> PV string; corrupted -> damaged | pass |
-| hi-en-string | solar | स्ट्रिंग खराब हो गई है। | The PV string has been damaged. | The string has been corrupted. | string -> PV string; corrupted -> damaged | pass |
-| ml-en-meter | solar | മീറ്റർ റീഡിംഗ് എടുക്കുക. | Take the electricity meter reading. | Take the meter reading. | meter -> electricity meter | pass |
-| hi-en-meter | solar | मीटर रीडिंग लें। | Take the electricity meter reading. | Take the meter reading. | meter -> electricity meter | pass |
+| ml-en-string | solar | സ്ട്രിങ് കേടായി. | The PV string damaged. | The string has been corrupted. | string -> PV string; has been corrupted -> damaged | pass |
+| hi-en-string | solar | स्ट्रिंग खराब हो गई है। | The PV string damaged. | The string has been corrupted. | string -> PV string; has been corrupted -> damaged | pass |
 | ml-en-net metering | billing | നെറ്റ് മീറ്ററിംഗ് സജീവമാണ്. | Net metering is active. | The net metering is active. | The net metering -> Net metering | pass |
 | hi-en-net metering | billing | नेट मीटरिंग सक्रिय है। | Net metering is active. | The net metering is active. | The net metering -> Net metering | pass |
 | ml-en-breaker | solar | ബ്രേക്കർ ഓഫ് ചെയ്യുക. | Turn off the circuit breaker. | Turn off the breaker. | breaker -> circuit breaker | pass |
@@ -72,6 +66,6 @@ Checks: the domain output has the expected stem; general has no context change a
 | ml-en-bill | billing | ക്രെഡിറ്റ് ബില്ലിൽ ചേർത്തു. | Add it to the bill as a credit. | Add it to the bill of credit. | bill of credit -> bill as a credit | pass |
 | hi-en-bill | billing | क्रेडिट बिल में जोड़ा गया। | Added to the bill as a credit. | Added to the bill of credit. | bill of credit -> bill as a credit | pass |
 | ml-en-service | solar | സർവീസ് നാളെ തുടങ്ങും. | The maintenance service is scheduled to begin tomorrow. | The service is scheduled to begin tomorrow. | service -> maintenance service | pass |
-| hi-en-service | solar | सेवा कल से शुरू होगी। | The maintenance service will start from tomorrow. | The service will start from tomorrow. | service -> maintenance service | pass |
+| hi-en-service | solar | सर्विस कल होनी है। | The maintenance service is due to take place tomorrow. | The service is due to take place tomorrow. | service -> maintenance service | pass |
 | ml-en-ticket | service | ടിക്കറ്റ് അടയ്ക്കുക. | Close the service ticket. | Pay the ticket. | Pay -> Close; ticket -> service ticket | pass |
 | hi-en-ticket | service | टिकट बंद कर दें। | Close the service ticket and you will be sent back to your destination. | Close the ticket and you will be sent back to your destination. | ticket -> service ticket | pass |

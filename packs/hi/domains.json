@@ -8,25 +8,25 @@
       "senses": [
         {
           "term": "string",
-          "pattern": "(?<!PV )(?<!solar )(?<!panel )\\bstrings\\b",
+          "pattern": "(?<!guitar )(?<!violin )(?<!kite )(?<!apron )(?<!tea )(?<!puppet )(?<!shoe )(?<!text )(?<!search )(?<!query )(?<!PV )(?<!solar )(?<!panel )\\bstrings\\b(?!\\s+(?:lights?|lamps?|bulbs?|instruments?)\\b)(?!\\s+of\\s+(?:lights?|beads?|pearls?|flags?|words?|characters?|lamps?|bulbs?|text|numbers?|letters?|pearls|lies|wins|losses|events|questions))",
           "rewrite": "PV strings",
           "sense": "series-connected PV modules"
         },
         {
           "term": "string",
-          "pattern": "(?<!PV )(?<!solar )(?<!panel )\\bstring\\b",
+          "pattern": "(?<!guitar )(?<!violin )(?<!kite )(?<!apron )(?<!tea )(?<!puppet )(?<!shoe )(?<!text )(?<!search )(?<!query )(?<!PV )(?<!solar )(?<!panel )\\bstring\\b(?!\\s+(?:lights?|lamps?|bulbs?|instruments?)\\b)(?!\\s+of\\s+(?:lights?|beads?|pearls?|flags?|words?|characters?|lamps?|bulbs?|text|numbers?|letters?|pearls|lies|wins|losses|events|questions))",
           "rewrite": "PV string",
           "sense": "series-connected PV modules"
         },
         {
           "term": "plant",
-          "pattern": "(?<!power )(?<!solar )\\bplants?\\b",
+          "pattern": "(?<!power )(?<!solar )(?<!garden )(?<!potted )(?<!house )(?<!tea )(?<!water )(?<!treatment )(?<!manufacturing )(?<!my )(?<!your )(?<!her )(?<!his )(?<!rubber )(?<!coffee )(?<!money )(?<!indoor )\\bplants?\\b(?!\\s+(?:pots?|leaves|seeds?|grows?|needs water|in (?:my|the|your) garden)\\b)(?!\\s+(?:a|the) (?:tree|seed|flower|garden)s?\\b)",
           "rewrite": "solar power plant",
           "sense": "power generation installation"
         },
         {
           "term": "generation",
-          "pattern": "(?<!electricity )(?<!power )(?<!energy )\\bgeneration\\b",
+          "pattern": "(?<!electricity )(?<!power )(?<!energy )(?<!next )(?<!young )(?<!younger )(?<!older )(?<!future )(?<!my )(?<!our )(?<!his )(?<!her )(?<!their )(?<!every )(?<!new )(?<!previous )\\bgeneration\\b(?!\\s+gap\\b)(?! of (?:farmers|people|children|students|users|leaders|engineers|workers)\\b)",
           "rewrite": "electricity generation",
           "sense": "electrical energy production"
         },
@@ -44,7 +44,7 @@
         },
         {
           "term": "trip",
-          "pattern": "\\btripped\\b",
+          "pattern": "\\btripped\\b(?!\\s+(?:over|on|up)\\b)",
           "rewrite": "switched off automatically for protection",
           "sense": "protective electrical interruption"
         },
@@ -56,7 +56,7 @@
         },
         {
           "term": "operation",
-          "pattern": "(?<!further )\\boperation\\b(?! of\\b)",
+          "pattern": "(?<!further )(?<!surgical )(?<!military )(?<!rescue )(?<!police )(?<!heart )(?<!eye )(?<!knee )(?<!the doctor's )\\boperation\\b(?! of\\b)",
           "rewrite": "operation of the equipment",
           "sense": "running the equipment, not a surgery"
         },
@@ -74,72 +74,65 @@
         },
         {
           "term": "trip",
-          "pattern": "\\btrips\\b(?!\\s+to\\b)",
+          "pattern": "\\btrips\\b(?!\\s+(?:to|over|on|up)\\b)",
           "rewrite": "switches off automatically for protection",
           "sense": "protective electrical interruption",
           "i3": true
         },
         {
           "term": "trip",
-          "pattern": "(?:(?<=\\bwill )|(?<=\\bmay )|(?<=\\bcan )|(?<=\\bmight )|(?<=\\bcould )|(?<=\\bnot )|(?<=\\bto ))trip\\b(?!\\s+to\\b)",
+          "pattern": "(?:(?<=\\bwill )|(?<=\\bmay )|(?<=\\bcan )|(?<=\\bmight )|(?<=\\bcould )|(?<=\\bnot ))trip\\b(?!\\s+(?:to|over|on|up)\\b)",
           "rewrite": "switch off automatically for protection",
           "sense": "protective electrical interruption",
           "i3": true
         },
         {
           "term": "trip",
-          "pattern": "(?:\\bprotective )?(?:\\bbreaker )?\\btrip\\b(?!\\s+(?:to|from)\\b)",
+          "pattern": "(?<!the )(?<!my )(?<!our )(?<!your )(?<!his )(?<!her )(?<!their )(?<!school )(?<!business )(?<!road )(?<!field )(?<!day )(?<!site )(?<!round )(?<!return )(?<!fishing )(?<!shopping )(?:\\bprotective )?(?:\\bbreaker )?\\btrip\\b(?=\\s+(?:at|on|in|occurred|happened|event|alarm|signal|log|count|reset|indicator|today|yesterday)\\b)",
           "rewrite": "breaker trip",
           "sense": "protective electrical interruption",
           "i3": true
         },
         {
           "term": "load",
-          "pattern": "(?<!electrical )(?<!not )(?<!to )(?<!will )(?<!can )(?<!must )(?<!should )(?<!n't )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on|more|less)\\b)",
+          "pattern": "(?<!electrical )(?<!not )(?<!to )(?<!will )(?<!can )(?<!must )(?<!should )(?<!n't )(?<!truck )(?<!work )(?<!washing )(?<!laundry )(?<!heavy )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on|more|less|into|onto)\\b)(?! of (?!\\d))",
           "rewrite": "electrical load\\1",
           "sense": "electrical demand, not weight",
           "i3": true
         },
         {
           "term": "fault",
-          "pattern": "\\ba fault\\b(?!\\s+code)",
+          "pattern": "\\ba fault\\b(?!\\s+(?:code|of)\\b)",
           "rewrite": "an electrical fault",
           "sense": "electrical fault, not blame or software error",
           "i3": true
         },
         {
           "term": "fault",
-          "pattern": "\\b(the|any|no) fault(s?)\\b(?!\\s+code)",
+          "pattern": "\\b(the|any) fault(s?)\\b(?!\\s+(?:code|of)\\b)(?!\\s+(?:was|is|lies|lay)\\s+(?:mine|yours|his|hers|ours|theirs|with|entirely|not)\\b)",
           "rewrite": "\\1 electrical fault\\2",
           "sense": "electrical fault, not blame or software error",
           "i3": true
         },
         {
           "term": "array",
-          "pattern": "\\ban (?:(?:PV|solar) )?array\\b",
+          "pattern": "\\ban (?:(?:PV|solar) )?array\\b(?! of (?!(?:the )?(?:\\d+ )?(?:solar |PV )?(?:panels|modules|cells)\\b))",
           "rewrite": "a solar panel array",
           "sense": "group of solar panels",
           "i3": true
         },
         {
           "term": "array",
-          "pattern": "(?<!panel )\\b(?:(?:PV|solar) )?array(s?)\\b",
+          "pattern": "(?<!panel )\\b(?:(?:PV|solar) )?array(s?)\\b(?! of (?!(?:the )?(?:\\d+ )?(?:solar |PV )?(?:panels|modules|cells)\\b))",
           "rewrite": "solar panel array\\1",
           "sense": "group of solar panels",
           "i3": true
         },
         {
           "term": "panel",
-          "pattern": "(?<!solar )(?<!PV )(?<!control )(?<!distribution )(?<!display )(?<!LT )(?<!HT )(?<!DB )(?<!MCB )(?<!electrical )(?<!main )(?<!box )(?<!switch )(?<!breaker )(?<!fuse )(?<!meter )(?<!combiner )(?<!inverter )(?<!front )(?<!side )(?<!door )(?<!access )(?<!wall )\\bpanel(s?)\\b(?!\\s+(?:discussion|member|meeting|soiling|meter|board|door)s?\\b)",
+          "pattern": "(?<!solar )(?<!PV )(?<!control )(?<!distribution )(?<!display )(?<!LT )(?<!HT )(?<!DB )(?<!MCB )(?<!electrical )(?<!main )(?<!box )(?<!switch )(?<!breaker )(?<!fuse )(?<!meter )(?<!combiner )(?<!inverter )(?<!front )(?<!side )(?<!door )(?<!access )(?<!wall )(?<!instrument )(?<!dashboard )(?<!glass )(?<!wooden )(?<!expert )\\bpanel(s?)\\b(?!\\s+(?:discussion|member|meeting|soiling|meter|board|door|interview|of judges|of experts)s?\\b)(?! of (?!(?:the )?(?:\\d+ )?(?:solar |PV )?(?:panels|modules|cells)\\b))",
           "rewrite": "solar panel\\1",
           "sense": "solar module, not a committee or board",
-          "i3": true
-        },
-        {
-          "term": "meter",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\byour )|(?<=\\bthis ))meter(s?)\\b",
-          "rewrite": "electricity meter\\1",
-          "sense": "electricity meter, not a length",
           "i3": true
         },
         {
@@ -158,7 +151,7 @@
         },
         {
           "term": "breaker",
-          "pattern": "(?<!circuit )\\bbreaker(s?)\\b",
+          "pattern": "(?<!circuit )(?<!ice )(?<!wave )(?<!record )(?<!law )(?<!deal )(?<!tie )(?<!jaw )(?<!wind )(?<!rule )(?<!strike )\\bbreaker(s?)\\b(?! of\\b)",
           "rewrite": "circuit breaker\\1",
           "sense": "electrical circuit breaker",
           "i3": true
@@ -172,49 +165,42 @@
         },
         {
           "term": "discharge",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\ba )|(?<=\\bdeep ))discharge\\b(?!\\s+(?:the|it|them|to|below)\\b)",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\ba )|(?<=\\bdeep ))discharge\\b(?!\\s+(?:the|it|them|to|below|from|of|papers|summary|letter|date)\\b)",
           "rewrite": "battery discharge",
           "sense": "battery discharge, not release or dismissal",
           "i3": true
         },
         {
           "term": "capacity",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b(?!\\s+of\\b)",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b(?!\\s+of\\b)(?!\\s+crowd)",
           "rewrite": "installed capacity",
           "sense": "installed power capacity",
           "i3": true
         },
         {
           "term": "credit",
-          "pattern": "\\bcredit (was|is|has been|will be|was not|is not|has not been) applied\\b",
+          "pattern": "\\bcredit (was|is|has been|will be|was not|is not|has not been) applied\\b(?! to\\b)(?! for\\b)",
           "rewrite": "credit \\1 added to the bill",
           "sense": "bill credit, not a loan application",
           "i3": true
         },
         {
-          "term": "bill",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))bill(s?)\\b(?!\\s+(?:of|for)\\b)",
-          "rewrite": "electricity bill\\1",
-          "sense": "electricity bill",
-          "i3": true
-        },
-        {
           "term": "service",
-          "pattern": "(?<=\\bthe )service\\b(?!\\s+(?:ticket|request|visit|engineer|team|charge|fee|provider|interval|frequency)s?\\b)",
+          "pattern": "(?<=\\bthe )service\\b(?=\\s+(?:is|was|has been)\\s+(?:due|overdue|scheduled|pending|completed|done|carried out)\\b)",
           "rewrite": "maintenance service",
           "sense": "maintenance service",
           "i3": true
         },
         {
           "term": "ticket",
-          "pattern": "\\bclose (the|this|your|that) (?:service )?ticket\\b",
+          "pattern": "\\bclose (the|this|your|that) (?:service )?ticket\\b(?!\\s+(?:to|counter|office|booth|window|price|fare|booking|collector|machine)s?\\b)",
           "rewrite": "mark \\1 service ticket as closed",
           "sense": "service request ticket",
           "i3": true
         },
         {
           "term": "ticket",
-          "pattern": "(?<!service )(?<!support )\\bticket(s?)\\b",
+          "pattern": "(?<!bus )(?<!train )(?<!movie )(?<!flight )(?<!air )(?<!cinema )(?<!lottery )(?<!parking )(?<!concert )(?<!plane )(?<!metro )(?<!rail )(?<!boat )(?<!ferry )(?<!match )(?<!show )(?<!entry )(?<!speeding )(?<!raffle )(?<!price of the )(?<!cost of the )(?<!fare of the )(?<!price of a )(?<!cost of a )(?<!service )(?<!support )\\bticket(s?)\\b(?!\\s+(?:to|counter|office|booth|window|price|fare|booking|collector|machine)s?\\b)",
           "rewrite": "service ticket\\1",
           "sense": "service request ticket",
           "i3": true
@@ -232,13 +218,13 @@
         },
         {
           "term": "cell",
-          "pattern": "(?<!battery )\\bcells\\b(?!\\s*phones?\\b)",
+          "pattern": "(?<!battery )(?<!prison )(?<!jail )(?<!stem )(?<!blood )(?<!brain )(?<!skin )(?<!spreadsheet )(?<!excel )(?<!table )(?<!padded )(?<!holding )(?<!police )(?<!sleeper )(?<!nerve )(?<!egg )(?<!fuel )\\bcells\\b(?!\\s*phones?\\b)(?!\\s+(?:membranes?|walls?|division|biology|cultures?|towers?|numbers?|block|mates?|contents?)\\b)",
           "rewrite": "battery cells",
           "sense": "electrochemical unit"
         },
         {
           "term": "cell",
-          "pattern": "(?<!battery )\\bcell\\b(?!\\s*phones?\\b)",
+          "pattern": "(?<!battery )(?<!prison )(?<!jail )(?<!stem )(?<!blood )(?<!brain )(?<!skin )(?<!spreadsheet )(?<!excel )(?<!table )(?<!padded )(?<!holding )(?<!police )(?<!sleeper )(?<!nerve )(?<!egg )(?<!fuel )\\bcell\\b(?!\\s*phones?\\b)(?!\\s+(?:membranes?|walls?|division|biology|cultures?|towers?|numbers?|block|mates?|contents?)\\b)",
           "rewrite": "battery cell",
           "sense": "electrochemical unit"
         },
@@ -256,7 +242,7 @@
         },
         {
           "term": "string",
-          "pattern": "(?<!PV )(?<!solar )(?<!panel )\\bstring\\b",
+          "pattern": "(?<!guitar )(?<!violin )(?<!kite )(?<!apron )(?<!tea )(?<!puppet )(?<!shoe )(?<!text )(?<!search )(?<!query )(?<!PV )(?<!solar )(?<!panel )\\bstring\\b(?!\\s+(?:lights?|lamps?|bulbs?|instruments?)\\b)(?!\\s+of\\s+(?:lights?|beads?|pearls?|flags?|words?|characters?|lamps?|bulbs?|text|numbers?|letters?|pearls|lies|wins|losses|events|questions))",
           "rewrite": "PV string",
           "sense": "series-connected PV modules"
         },
@@ -268,34 +254,34 @@
         },
         {
           "term": "operation",
-          "pattern": "(?<!further )\\boperation\\b(?! of\\b)",
+          "pattern": "(?<!further )(?<!surgical )(?<!military )(?<!rescue )(?<!police )(?<!heart )(?<!eye )(?<!knee )(?<!the doctor's )\\boperation\\b(?! of\\b)",
           "rewrite": "operation of the equipment",
           "sense": "running the equipment, not a surgery"
         },
         {
           "term": "load",
-          "pattern": "(?<!electrical )(?<!not )(?<!to )(?<!will )(?<!can )(?<!must )(?<!should )(?<!n't )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on|more|less)\\b)",
+          "pattern": "(?<!electrical )(?<!not )(?<!to )(?<!will )(?<!can )(?<!must )(?<!should )(?<!n't )(?<!truck )(?<!work )(?<!washing )(?<!laundry )(?<!heavy )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on|more|less|into|onto)\\b)(?! of (?!\\d))",
           "rewrite": "electrical load\\1",
           "sense": "electrical demand, not weight",
           "i3": true
         },
         {
           "term": "fault",
-          "pattern": "\\ba fault\\b(?!\\s+code)",
+          "pattern": "\\ba fault\\b(?!\\s+(?:code|of)\\b)",
           "rewrite": "an electrical fault",
           "sense": "electrical fault, not blame or software error",
           "i3": true
         },
         {
           "term": "fault",
-          "pattern": "\\b(the|any|no) fault(s?)\\b(?!\\s+code)",
+          "pattern": "\\b(the|any) fault(s?)\\b(?!\\s+(?:code|of)\\b)(?!\\s+(?:was|is|lies|lay)\\s+(?:mine|yours|his|hers|ours|theirs|with|entirely|not)\\b)",
           "rewrite": "\\1 electrical fault\\2",
           "sense": "electrical fault, not blame or software error",
           "i3": true
         },
         {
           "term": "breaker",
-          "pattern": "(?<!circuit )\\bbreaker(s?)\\b",
+          "pattern": "(?<!circuit )(?<!ice )(?<!wave )(?<!record )(?<!law )(?<!deal )(?<!tie )(?<!jaw )(?<!wind )(?<!rule )(?<!strike )\\bbreaker(s?)\\b(?! of\\b)",
           "rewrite": "circuit breaker\\1",
           "sense": "electrical circuit breaker",
           "i3": true
@@ -309,35 +295,35 @@
         },
         {
           "term": "discharge",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\ba )|(?<=\\bdeep ))discharge\\b(?!\\s+(?:the|it|them|to|below)\\b)",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\ba )|(?<=\\bdeep ))discharge\\b(?!\\s+(?:the|it|them|to|below|from|of|papers|summary|letter|date)\\b)",
           "rewrite": "battery discharge",
           "sense": "battery discharge, not release or dismissal",
           "i3": true
         },
         {
           "term": "capacity",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b(?!\\s+of\\b)",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b(?!\\s+of\\b)(?!\\s+crowd)",
           "rewrite": "battery storage capacity",
           "sense": "battery storage capacity",
           "i3": true
         },
         {
           "term": "service",
-          "pattern": "(?<=\\bthe )service\\b(?!\\s+(?:ticket|request|visit|engineer|team|charge|fee|provider|interval|frequency)s?\\b)",
+          "pattern": "(?<=\\bthe )service\\b(?=\\s+(?:is|was|has been)\\s+(?:due|overdue|scheduled|pending|completed|done|carried out)\\b)",
           "rewrite": "maintenance service",
           "sense": "maintenance service",
           "i3": true
         },
         {
           "term": "ticket",
-          "pattern": "\\bclose (the|this|your|that) (?:service )?ticket\\b",
+          "pattern": "\\bclose (the|this|your|that) (?:service )?ticket\\b(?!\\s+(?:to|counter|office|booth|window|price|fare|booking|collector|machine)s?\\b)",
           "rewrite": "mark \\1 service ticket as closed",
           "sense": "service request ticket",
           "i3": true
         },
         {
           "term": "ticket",
-          "pattern": "(?<!service )(?<!support )\\bticket(s?)\\b",
+          "pattern": "(?<!bus )(?<!train )(?<!movie )(?<!flight )(?<!air )(?<!cinema )(?<!lottery )(?<!parking )(?<!concert )(?<!plane )(?<!metro )(?<!rail )(?<!boat )(?<!ferry )(?<!match )(?<!show )(?<!entry )(?<!speeding )(?<!raffle )(?<!price of the )(?<!cost of the )(?<!fare of the )(?<!price of a )(?<!cost of a )(?<!service )(?<!support )\\bticket(s?)\\b(?!\\s+(?:to|counter|office|booth|window|price|fare|booking|collector|machine)s?\\b)",
           "rewrite": "service ticket\\1",
           "sense": "service request ticket",
           "i3": true
@@ -349,25 +335,25 @@
       "senses": [
         {
           "term": "string",
-          "pattern": "(?<!PV )(?<!solar )(?<!panel )\\bstring\\b",
+          "pattern": "(?<!guitar )(?<!violin )(?<!kite )(?<!apron )(?<!tea )(?<!puppet )(?<!shoe )(?<!text )(?<!search )(?<!query )(?<!PV )(?<!solar )(?<!panel )\\bstring\\b(?!\\s+(?:lights?|lamps?|bulbs?|instruments?)\\b)(?!\\s+of\\s+(?:lights?|beads?|pearls?|flags?|words?|characters?|lamps?|bulbs?|text|numbers?|letters?|pearls|lies|wins|losses|events|questions))",
           "rewrite": "PV string",
           "sense": "series-connected PV modules"
         },
         {
           "term": "plant",
-          "pattern": "(?<!power )(?<!solar )\\bplants?\\b",
+          "pattern": "(?<!power )(?<!solar )(?<!garden )(?<!potted )(?<!house )(?<!tea )(?<!water )(?<!treatment )(?<!manufacturing )(?<!my )(?<!your )(?<!her )(?<!his )(?<!rubber )(?<!coffee )(?<!money )(?<!indoor )\\bplants?\\b(?!\\s+(?:pots?|leaves|seeds?|grows?|needs water|in (?:my|the|your) garden)\\b)(?!\\s+(?:a|the) (?:tree|seed|flower|garden)s?\\b)",
           "rewrite": "solar power plant",
           "sense": "power generation installation"
         },
         {
           "term": "generation",
-          "pattern": "(?<!electricity )(?<!power )(?<!energy )\\bgeneration\\b",
+          "pattern": "(?<!electricity )(?<!power )(?<!energy )(?<!next )(?<!young )(?<!younger )(?<!older )(?<!future )(?<!my )(?<!our )(?<!his )(?<!her )(?<!their )(?<!every )(?<!new )(?<!previous )\\bgeneration\\b(?!\\s+gap\\b)(?! of (?:farmers|people|children|students|users|leaders|engineers|workers)\\b)",
           "rewrite": "electricity generation",
           "sense": "electrical energy production"
         },
         {
           "term": "trip",
-          "pattern": "\\btripped\\b",
+          "pattern": "\\btripped\\b(?!\\s+(?:over|on|up)\\b)",
           "rewrite": "switched off automatically for protection",
           "sense": "protective electrical interruption"
         },
@@ -379,7 +365,7 @@
         },
         {
           "term": "operation",
-          "pattern": "(?<!further )\\boperation\\b(?! of\\b)",
+          "pattern": "(?<!further )(?<!surgical )(?<!military )(?<!rescue )(?<!police )(?<!heart )(?<!eye )(?<!knee )(?<!the doctor's )\\boperation\\b(?! of\\b)",
           "rewrite": "operation of the equipment",
           "sense": "running the equipment, not a surgery"
         },
@@ -403,42 +389,42 @@
         },
         {
           "term": "trip",
-          "pattern": "\\btrips\\b(?!\\s+to\\b)",
+          "pattern": "\\btrips\\b(?!\\s+(?:to|over|on|up)\\b)",
           "rewrite": "switches off automatically for protection",
           "sense": "protective electrical interruption",
           "i3": true
         },
         {
           "term": "trip",
-          "pattern": "(?:(?<=\\bwill )|(?<=\\bmay )|(?<=\\bcan )|(?<=\\bmight )|(?<=\\bcould )|(?<=\\bnot )|(?<=\\bto ))trip\\b(?!\\s+to\\b)",
+          "pattern": "(?:(?<=\\bwill )|(?<=\\bmay )|(?<=\\bcan )|(?<=\\bmight )|(?<=\\bcould )|(?<=\\bnot ))trip\\b(?!\\s+(?:to|over|on|up)\\b)",
           "rewrite": "switch off automatically for protection",
           "sense": "protective electrical interruption",
           "i3": true
         },
         {
           "term": "trip",
-          "pattern": "(?:\\bprotective )?(?:\\bbreaker )?\\btrip\\b(?!\\s+(?:to|from)\\b)",
+          "pattern": "(?<!the )(?<!my )(?<!our )(?<!your )(?<!his )(?<!her )(?<!their )(?<!school )(?<!business )(?<!road )(?<!field )(?<!day )(?<!site )(?<!round )(?<!return )(?<!fishing )(?<!shopping )(?:\\bprotective )?(?:\\bbreaker )?\\btrip\\b(?=\\s+(?:at|on|in|occurred|happened|event|alarm|signal|log|count|reset|indicator|today|yesterday)\\b)",
           "rewrite": "breaker trip",
           "sense": "protective electrical interruption",
           "i3": true
         },
         {
           "term": "fault",
-          "pattern": "\\ba fault\\b(?!\\s+code)",
+          "pattern": "\\ba fault\\b(?!\\s+(?:code|of)\\b)",
           "rewrite": "an electrical fault",
           "sense": "electrical fault, not blame or software error",
           "i3": true
         },
         {
           "term": "fault",
-          "pattern": "\\b(the|any|no) fault(s?)\\b(?!\\s+code)",
+          "pattern": "\\b(the|any) fault(s?)\\b(?!\\s+(?:code|of)\\b)(?!\\s+(?:was|is|lies|lay)\\s+(?:mine|yours|his|hers|ours|theirs|with|entirely|not)\\b)",
           "rewrite": "\\1 electrical fault\\2",
           "sense": "electrical fault, not blame or software error",
           "i3": true
         },
         {
           "term": "breaker",
-          "pattern": "(?<!circuit )\\bbreaker(s?)\\b",
+          "pattern": "(?<!circuit )(?<!ice )(?<!wave )(?<!record )(?<!law )(?<!deal )(?<!tie )(?<!jaw )(?<!wind )(?<!rule )(?<!strike )\\bbreaker(s?)\\b(?! of\\b)",
           "rewrite": "circuit breaker\\1",
           "sense": "electrical circuit breaker",
           "i3": true
@@ -452,14 +438,14 @@
         },
         {
           "term": "ticket",
-          "pattern": "\\bclose (the|this|your|that) (?:service )?ticket\\b",
+          "pattern": "\\bclose (the|this|your|that) (?:service )?ticket\\b(?!\\s+(?:to|counter|office|booth|window|price|fare|booking|collector|machine)s?\\b)",
           "rewrite": "mark \\1 service ticket as closed",
           "sense": "service request ticket",
           "i3": true
         },
         {
           "term": "ticket",
-          "pattern": "(?<!service )(?<!support )\\bticket(s?)\\b",
+          "pattern": "(?<!bus )(?<!train )(?<!movie )(?<!flight )(?<!air )(?<!cinema )(?<!lottery )(?<!parking )(?<!concert )(?<!plane )(?<!metro )(?<!rail )(?<!boat )(?<!ferry )(?<!match )(?<!show )(?<!entry )(?<!speeding )(?<!raffle )(?<!price of the )(?<!cost of the )(?<!fare of the )(?<!price of a )(?<!cost of a )(?<!service )(?<!support )\\bticket(s?)\\b(?!\\s+(?:to|counter|office|booth|window|price|fare|booking|collector|machine)s?\\b)",
           "rewrite": "service ticket\\1",
           "sense": "service request ticket",
           "i3": true
@@ -471,13 +457,13 @@
       "senses": [
         {
           "term": "charge",
-          "pattern": "\\bcharges\\b(?!\\s+(?:the|to|your|it|a|an)\\b)",
+          "pattern": "(?<!service )(?<!delivery )(?<!cover )\\bcharges\\b(?!\\s+(?:the|to|your|it|a|an)\\b)",
           "rewrite": "fees",
           "sense": "fees or financial amounts"
         },
         {
           "term": "charge",
-          "pattern": "\\bcharge\\b(?!\\s+(?:the|to|your|it|a|an)\\b)",
+          "pattern": "(?<!service )(?<!delivery )(?<!cover )\\bcharge\\b(?!\\s+(?:the|to|your|it|a|an)\\b)",
           "rewrite": "fee",
           "sense": "fee or financial amount"
         },
@@ -486,13 +472,6 @@
           "pattern": "\\bline total\\b",
           "rewrite": "amount",
           "sense": "amount of one invoice line (ml 'ആകെ വരി' = total row, measured)"
-        },
-        {
-          "term": "meter",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\byour )|(?<=\\bthis ))meter(s?)\\b",
-          "rewrite": "electricity meter\\1",
-          "sense": "electricity meter, not a length",
-          "i3": true
         },
         {
           "term": "net metering",
@@ -510,16 +489,9 @@
         },
         {
           "term": "credit",
-          "pattern": "\\bcredit (was|is|has been|will be|was not|is not|has not been) applied\\b",
+          "pattern": "\\bcredit (was|is|has been|will be|was not|is not|has not been) applied\\b(?! to\\b)(?! for\\b)",
           "rewrite": "credit \\1 added to the bill",
           "sense": "bill credit, not a loan application",
-          "i3": true
-        },
-        {
-          "term": "bill",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))bill(s?)\\b(?!\\s+(?:of|for)\\b)",
-          "rewrite": "electricity bill\\1",
-          "sense": "electricity bill",
           "i3": true
         }
       ]
@@ -643,7 +615,7 @@
   ],
   "targetReplace": [],
   "toEnglish": {
-    "note": "Indic -> English: after translation, when the request's domain is listed and the source contains one of the cue words, 'find' (a regex on the English output) becomes 'replace'. general gets none. Measured 13 Dec 2026 (evidence/context_terms.md).",
+    "note": "Indic -> English: after translation, when the request's domain is listed and the source contains one of the cue words, 'find' (a regex on the English output) becomes 'replace'. general gets none. Measured 13 Dec 2026 (evidence/context_terms.md, evidence/context_false_positives.md).",
     "rules": [
       {
         "term": "load",
@@ -654,7 +626,7 @@
         "cues": [
           "भार"
         ],
-        "find": "\\bweight\\b(?!.*\\b(?:kg|kilos?|kilograms?|tonnes?|tons?|lbs?|grams?|കിലോ|किलो)\\b)",
+        "find": "\\bweight(?= (?:is|was) (?:too|very|much|quite|high|low|more|less|above|below)\\b)(?!.*\\b(?:kg|kilos?|kilograms?|tonnes?|tons?|lbs?|grams?|കിലോ|किलो)\\b)",
         "replace": "load"
       },
       {
@@ -666,32 +638,8 @@
         "cues": [
           "ट्रिप"
         ],
-        "find": "\\b(?:journey|ride|tour)\\b",
-        "replace": "trip"
-      },
-      {
-        "term": "trip",
-        "domains": [
-          "solar",
-          "service"
-        ],
-        "cues": [
-          "ट्रिप"
-        ],
-        "find": "\\btrips? to the\\b",
-        "replace": "trip of the"
-      },
-      {
-        "term": "trip",
-        "domains": [
-          "solar",
-          "service"
-        ],
-        "cues": [
-          "ट्रिप"
-        ],
-        "find": "(?<!breaker )(?<!protective )\\btrip(s?)\\b",
-        "replace": "protective trip\\1"
+        "find": "\\btrips? (?:to|of) the (?=(?:inverter|breaker|relay|system|plant|panel|grid)\\b)",
+        "replace": "protective trip of the "
       },
       {
         "term": "fault",
@@ -717,7 +665,7 @@
         "cues": [
           "पैनल"
         ],
-        "find": "(?<!solar )(?<!PV )(?<!control )(?<!distribution )(?<!display )(?<!LT )(?<!HT )(?<!DB )(?<!MCB )(?<!electrical )(?<!main )(?<!box )(?<!switch )(?<!breaker )(?<!fuse )(?<!meter )(?<!combiner )(?<!inverter )(?<!front )(?<!side )(?<!door )(?<!access )(?<!wall )\\bpanel(s?)\\b(?!\\s+(?:meter|board|door)s?\\b)",
+        "find": "(?<!solar )(?<!PV )(?<!control )(?<!distribution )(?<!display )(?<!LT )(?<!HT )(?<!DB )(?<!MCB )(?<!electrical )(?<!main )(?<!box )(?<!switch )(?<!breaker )(?<!fuse )(?<!meter )(?<!combiner )(?<!inverter )(?<!front )(?<!side )(?<!door )(?<!access )(?<!wall )(?<!instrument )(?<!dashboard )(?<!glass )(?<!wooden )(?<!expert )\\bpanel(s?)\\b(?!\\s+(?:discussion|member|meeting|soiling|meter|board|door|interview|of judges|of experts)s?\\b)(?! of (?!(?:the )?(?:\\d+ )?(?:solar |PV )?(?:panels|modules|cells)\\b))",
         "replace": "solar panel\\1"
       },
       {
@@ -743,7 +691,7 @@
         "cues": [
           "स्ट्रिंग"
         ],
-        "find": "(?<!PV )\\bstring(s?)\\b",
+        "find": "(?<!guitar )(?<!violin )(?<!kite )(?<!apron )(?<!tea )(?<!puppet )(?<!shoe )(?<!text )(?<!search )(?<!query )(?<!PV )\\bstring(s?)\\b(?!\\s+(?:lights?|lamps?|bulbs?|instruments?)\\b)(?!\\s+of\\s+(?:lights?|beads?|pearls?|flags?|words?|characters?|lamps?|bulbs?|text|numbers?|letters?|pearls|lies|wins|losses|events|questions))",
         "replace": "PV string\\1"
       },
       {
@@ -756,20 +704,8 @@
         "cues": [
           "स्ट्रिंग"
         ],
-        "find": "\\bcorrupted\\b",
+        "find": "(?<=\\bstring )(?:has been |is |was )?corrupted\\b|(?<=\\bstring has been )corrupted\\b",
         "replace": "damaged"
-      },
-      {
-        "term": "meter",
-        "domains": [
-          "solar",
-          "billing"
-        ],
-        "cues": [
-          "मीटर"
-        ],
-        "find": "(?<![\\d.] )(?<![\\d.])(?<!electricity )(?<!energy )(?<!net )(?<!square )(?<!cubic )(?<!panel )\\bmeter(s?)\\b",
-        "replace": "electricity meter\\1"
       },
       {
         "term": "net metering",
@@ -793,7 +729,7 @@
         "cues": [
           "ब्रेकर"
         ],
-        "find": "(?<!circuit )\\bbreaker(s?)\\b",
+        "find": "(?<!circuit )(?<!ice )(?<!wave )(?<!record )(?<!law )(?<!deal )(?<!tie )(?<!jaw )(?<!wind )(?<!rule )(?<!strike )\\bbreaker(s?)\\b(?! of\\b)",
         "replace": "circuit breaker\\1"
       },
       {
@@ -820,7 +756,7 @@
         "cues": [
           "अर्थिंग"
         ],
-        "find": "\\bearth\\b(?! day| fault)",
+        "find": "\\bearth\\b(?! day| fault|'s\\b| is (?:round|the)\\b)",
         "replace": "earthing"
       },
       {
@@ -844,7 +780,7 @@
           "service"
         ],
         "cues": [
-          "अर्थ"
+          "अर्थिंग"
         ],
         "find": "(?<=\\s)Earthing\\b",
         "replace": "earthing"
@@ -870,7 +806,7 @@
           "डिस्चार्ज",
           "निर्वहन"
         ],
-        "find": "(?<=\\bthe )discharge\\b(?!\\s+(?:the|it|them)\\b)",
+        "find": "(?<=\\bthe )discharge\\b(?!\\s+(?:the|it|them|from|of)\\b)",
         "replace": "battery discharge"
       },
       {
@@ -882,7 +818,7 @@
         "cues": [
           "क्षमता"
         ],
-        "find": "\\b(?:capabilit(?:y|ies)|abilit(?:y|ies)|potential)\\b",
+        "find": "(?<=\\bthe )(?:capabilit(?:y|ies)|abilit(?:y|ies)|potential)\\b",
         "replace": "capacity"
       },
       {
@@ -893,7 +829,7 @@
         "cues": [
           "चार्ज"
         ],
-        "find": "(?<=\\bthe )charge\\b(?!\\s+(?:the|it|them)\\b)",
+        "find": "(?<=\\bthe )charge\\b(?!\\s+(?:the|it|them|for|of)\\b)",
         "replace": "battery charge"
       },
       {
@@ -905,7 +841,7 @@
           "चार्ज",
           "शुल्क"
         ],
-        "find": "(?<=\\bthe )charges?\\b",
+        "find": "(?<!service )(?<!delivery )(?<=\\bthe )charges?\\b",
         "replace": "fee"
       },
       {
@@ -927,10 +863,9 @@
           "battery_management"
         ],
         "cues": [
-          "सर्विस",
-          "सेवा"
+          "सर्विस"
         ],
-        "find": "(?<=\\bthe )service\\b(?!\\s+(?:ticket|request|team|visit|engineer|centre|center|provider|number|charge|fee)s?\\b)",
+        "find": "(?<=\\bthe )service\\b(?=\\s+(?:is|was|has been)\\s+(?:due|overdue|scheduled|pending|completed|done|carried out)\\b)",
         "replace": "maintenance service"
       },
       {
@@ -956,7 +891,7 @@
         "cues": [
           "टिकट"
         ],
-        "find": "(?<!service )\\bticket(s?)\\b",
+        "find": "(?<!bus )(?<!train )(?<!movie )(?<!flight )(?<!air )(?<!cinema )(?<!lottery )(?<!parking )(?<!concert )(?<!plane )(?<!metro )(?<!rail )(?<!boat )(?<!ferry )(?<!match )(?<!show )(?<!entry )(?<!speeding )(?<!raffle )(?<!price of the )(?<!cost of the )(?<!fare of the )(?<!price of a )(?<!cost of a )(?<!service )\\bticket(s?)\\b(?!\\s+(?:to|counter|office|booth|window|price|fare|booking|collector|machine)s?\\b)",
         "replace": "service ticket\\1"
       }
     ]

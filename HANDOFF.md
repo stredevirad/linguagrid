@@ -89,6 +89,13 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Precision pass (Kirito: precision beats recall): eval/context_false_positives.jsonl (102 items: 36 English
+  sentences x ml/hi + 15 native ml + 15 native hi; voltage/price range, square meters, trip to Munnar, load the truck,
+  string of lights, cell phone, ground floor, panel discussion, service charge, bus ticket, electricity bill, plant
+  in my garden, tripped over, ...) -> 0 false fires (scripts/context_false_positives.py, evidence/
+  context_false_positives.md; fast replay + slow real-model test). Rules dropped: meter, bill, broad service, broad
+  trip noun, journey->trip; guards added to old rules (string, plant, generation, tripped, operation, billing charge,
+  cell). Contrast now 64/64 cases (meter/bill removed), old contrast 33/33, stress set still 0 errors.
 - Encoding root cause (13 Dec, Kirito asked): the stray "Â"/"®" are NOT our I/O - IndicTrans2's target vocabularies
   contain mojibake pieces (indic-en model.TGT 27959 "®", 28024 "Â", 28099 "Ã"; en-indic 121983 "Â", 121995 "®"),
   learnt from badly decoded training text; raw translate_batch already ends with "Â". Every read/write in engine/,

@@ -175,32 +175,6 @@
   "already_right": false
  },
  {
-  "id": "en-ml-meter",
-  "term": "meter",
-  "src": "en",
-  "tgt": "ml",
-  "text": "Read the meter.",
-  "domain": "solar",
-  "expect": [
-   "വൈദ്യുതി"
-  ],
-  "general_not": [],
-  "already_right": false
- },
- {
-  "id": "en-hi-meter",
-  "term": "meter",
-  "src": "en",
-  "tgt": "hi",
-  "text": "Read the meter.",
-  "domain": "solar",
-  "expect": [
-   "बिजली"
-  ],
-  "general_not": [],
-  "already_right": false
- },
- {
   "id": "en-ml-net metering",
   "term": "net metering",
   "src": "en",
@@ -387,32 +361,6 @@
   "already_right": false
  },
  {
-  "id": "en-ml-bill",
-  "term": "bill",
-  "src": "en",
-  "tgt": "ml",
-  "text": "The bill is ready.",
-  "domain": "billing",
-  "expect": [
-   "വൈദ്യുതി"
-  ],
-  "general_not": [],
-  "already_right": false
- },
- {
-  "id": "en-hi-bill",
-  "term": "bill",
-  "src": "en",
-  "tgt": "hi",
-  "text": "The bill is ready.",
-  "domain": "billing",
-  "expect": [
-   "बिजली"
-  ],
-  "general_not": [],
-  "already_right": false
- },
- {
   "id": "en-ml-credit",
   "term": "credit",
   "src": "en",
@@ -445,7 +393,7 @@
   "term": "service",
   "src": "en",
   "tgt": "ml",
-  "text": "The service starts tomorrow.",
+  "text": "The service is due tomorrow.",
   "domain": "solar",
   "expect": [
    "മെയിന്റനൻസ്",
@@ -459,7 +407,7 @@
   "term": "service",
   "src": "en",
   "tgt": "hi",
-  "text": "The service starts tomorrow.",
+  "text": "The service is due tomorrow.",
   "domain": "solar",
   "expect": [
    "रखरखाव"
@@ -667,36 +615,6 @@
   ],
   "general_not": [
    "PV"
-  ],
-  "already_right": false
- },
- {
-  "id": "ml-en-meter",
-  "term": "meter",
-  "src": "ml",
-  "tgt": "en",
-  "text": "മീറ്റർ റീഡിംഗ് എടുക്കുക.",
-  "domain": "solar",
-  "expect": [
-   "electricity meter"
-  ],
-  "general_not": [
-   "electricity"
-  ],
-  "already_right": false
- },
- {
-  "id": "hi-en-meter",
-  "term": "meter",
-  "src": "hi",
-  "tgt": "en",
-  "text": "मीटर रीडिंग लें।",
-  "domain": "solar",
-  "expect": [
-   "electricity meter"
-  ],
-  "general_not": [
-   "electricity"
   ],
   "already_right": false
  },
@@ -944,7 +862,7 @@
   "term": "service",
   "src": "hi",
   "tgt": "en",
-  "text": "सेवा कल से शुरू होगी।",
+  "text": "सर्विस कल होनी है।",
   "domain": "solar",
   "expect": [
    "maintenance service"

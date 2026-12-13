@@ -1,0 +1,102 @@
+{"id": "fp-en-ml-01", "src": "en", "tgt": "ml", "text": "The voltage range is 200 to 800 V.", "domain": "solar"}
+{"id": "fp-en-hi-01", "src": "en", "tgt": "hi", "text": "The voltage range is 200 to 800 V.", "domain": "solar"}
+{"id": "fp-en-ml-02", "src": "en", "tgt": "ml", "text": "Choose a price range for the quote.", "domain": "billing"}
+{"id": "fp-en-hi-02", "src": "en", "tgt": "hi", "text": "Choose a price range for the quote.", "domain": "billing"}
+{"id": "fp-en-ml-03", "src": "en", "tgt": "ml", "text": "The roof area is 50 square meters.", "domain": "solar"}
+{"id": "fp-en-hi-03", "src": "en", "tgt": "hi", "text": "The roof area is 50 square meters.", "domain": "solar"}
+{"id": "fp-en-ml-04", "src": "en", "tgt": "ml", "text": "We planned a trip to Munnar next week.", "domain": "solar"}
+{"id": "fp-en-hi-04", "src": "en", "tgt": "hi", "text": "We planned a trip to Munnar next week.", "domain": "solar"}
+{"id": "fp-en-ml-05", "src": "en", "tgt": "ml", "text": "Load the truck before noon.", "domain": "solar"}
+{"id": "fp-en-hi-05", "src": "en", "tgt": "hi", "text": "Load the truck before noon.", "domain": "solar"}
+{"id": "fp-en-ml-06", "src": "en", "tgt": "ml", "text": "Hang a string of lights on the gate.", "domain": "solar"}
+{"id": "fp-en-hi-06", "src": "en", "tgt": "hi", "text": "Hang a string of lights on the gate.", "domain": "solar"}
+{"id": "fp-en-ml-07", "src": "en", "tgt": "ml", "text": "Send the photo from your cell phone.", "domain": "battery_management"}
+{"id": "fp-en-hi-07", "src": "en", "tgt": "hi", "text": "Send the photo from your cell phone.", "domain": "battery_management"}
+{"id": "fp-en-ml-08", "src": "en", "tgt": "ml", "text": "The office is on the ground floor.", "domain": "solar"}
+{"id": "fp-en-hi-08", "src": "en", "tgt": "hi", "text": "The office is on the ground floor.", "domain": "solar"}
+{"id": "fp-en-ml-09", "src": "en", "tgt": "ml", "text": "The panel discussion starts at 10 AM.", "domain": "solar"}
+{"id": "fp-en-hi-09", "src": "en", "tgt": "hi", "text": "The panel discussion starts at 10 AM.", "domain": "solar"}
+{"id": "fp-en-ml-10", "src": "en", "tgt": "ml", "text": "The restaurant added a service charge.", "domain": "billing"}
+{"id": "fp-en-hi-10", "src": "en", "tgt": "hi", "text": "The restaurant added a service charge.", "domain": "billing"}
+{"id": "fp-en-ml-11", "src": "en", "tgt": "ml", "text": "I bought a bus ticket to Kochi.", "domain": "service"}
+{"id": "fp-en-hi-11", "src": "en", "tgt": "hi", "text": "I bought a bus ticket to Kochi.", "domain": "service"}
+{"id": "fp-en-ml-12", "src": "en", "tgt": "ml", "text": "Your electricity bill is ready and the meter reading is 4520.", "domain": "billing"}
+{"id": "fp-en-hi-12", "src": "en", "tgt": "hi", "text": "Your electricity bill is ready and the meter reading is 4520.", "domain": "billing"}
+{"id": "fp-en-ml-13", "src": "en", "tgt": "ml", "text": "The plant in my garden needs water.", "domain": "solar"}
+{"id": "fp-en-hi-13", "src": "en", "tgt": "hi", "text": "The plant in my garden needs water.", "domain": "solar"}
+{"id": "fp-en-ml-14", "src": "en", "tgt": "ml", "text": "He tripped over the cable near the inverter.", "domain": "solar"}
+{"id": "fp-en-hi-14", "src": "en", "tgt": "hi", "text": "He tripped over the cable near the inverter.", "domain": "solar"}
+{"id": "fp-en-ml-15", "src": "en", "tgt": "ml", "text": "The fault was mine, not the installer's.", "domain": "solar"}
+{"id": "fp-en-hi-15", "src": "en", "tgt": "hi", "text": "The fault was mine, not the installer's.", "domain": "solar"}
+{"id": "fp-en-ml-16", "src": "en", "tgt": "ml", "text": "This array of options is confusing.", "domain": "solar"}
+{"id": "fp-en-hi-16", "src": "en", "tgt": "hi", "text": "This array of options is confusing.", "domain": "solar"}
+{"id": "fp-en-ml-17", "src": "en", "tgt": "ml", "text": "Earth is the third planet from the sun.", "domain": "solar"}
+{"id": "fp-en-hi-17", "src": "en", "tgt": "hi", "text": "Earth is the third planet from the sun.", "domain": "solar"}
+{"id": "fp-en-ml-18", "src": "en", "tgt": "ml", "text": "The service at the hotel was slow.", "domain": "solar"}
+{"id": "fp-en-hi-18", "src": "en", "tgt": "hi", "text": "The service at the hotel was slow.", "domain": "solar"}
+{"id": "fp-en-ml-19", "src": "en", "tgt": "ml", "text": "The discharge from the hospital was on Monday.", "domain": "battery_management"}
+{"id": "fp-en-hi-19", "src": "en", "tgt": "hi", "text": "The discharge from the hospital was on Monday.", "domain": "battery_management"}
+{"id": "fp-en-ml-20", "src": "en", "tgt": "ml", "text": "Check the capacity of the hall before the meeting.", "domain": "solar"}
+{"id": "fp-en-hi-20", "src": "en", "tgt": "hi", "text": "Check the capacity of the hall before the meeting.", "domain": "solar"}
+{"id": "fp-en-ml-21", "src": "en", "tgt": "ml", "text": "Credit card payments are accepted.", "domain": "billing"}
+{"id": "fp-en-hi-21", "src": "en", "tgt": "hi", "text": "Credit card payments are accepted.", "domain": "billing"}
+{"id": "fp-en-ml-22", "src": "en", "tgt": "ml", "text": "The bill of the bird is yellow.", "domain": "billing"}
+{"id": "fp-en-hi-22", "src": "en", "tgt": "hi", "text": "The bill of the bird is yellow.", "domain": "billing"}
+{"id": "fp-en-ml-23", "src": "en", "tgt": "ml", "text": "Close the ticket counter at 6 PM.", "domain": "service"}
+{"id": "fp-en-hi-23", "src": "en", "tgt": "hi", "text": "Close the ticket counter at 6 PM.", "domain": "service"}
+{"id": "fp-en-ml-24", "src": "en", "tgt": "ml", "text": "He is a record breaker in athletics.", "domain": "solar"}
+{"id": "fp-en-hi-24", "src": "en", "tgt": "hi", "text": "He is a record breaker in athletics.", "domain": "solar"}
+{"id": "fp-en-ml-25", "src": "en", "tgt": "ml", "text": "The panel of judges will decide.", "domain": "solar"}
+{"id": "fp-en-hi-25", "src": "en", "tgt": "hi", "text": "The panel of judges will decide.", "domain": "solar"}
+{"id": "fp-en-ml-26", "src": "en", "tgt": "ml", "text": "The load of laundry is ready.", "domain": "solar"}
+{"id": "fp-en-hi-26", "src": "en", "tgt": "hi", "text": "The load of laundry is ready.", "domain": "solar"}
+{"id": "fp-en-ml-27", "src": "en", "tgt": "ml", "text": "Save the file before the trip.", "domain": "solar"}
+{"id": "fp-en-hi-27", "src": "en", "tgt": "hi", "text": "Save the file before the trip.", "domain": "solar"}
+{"id": "fp-en-ml-28", "src": "en", "tgt": "ml", "text": "The next generation of farmers uses phones.", "domain": "solar"}
+{"id": "fp-en-hi-28", "src": "en", "tgt": "hi", "text": "The next generation of farmers uses phones.", "domain": "solar"}
+{"id": "fp-en-ml-29", "src": "en", "tgt": "ml", "text": "The patient needs a heart operation.", "domain": "solar"}
+{"id": "fp-en-hi-29", "src": "en", "tgt": "hi", "text": "The patient needs a heart operation.", "domain": "solar"}
+{"id": "fp-en-ml-30", "src": "en", "tgt": "ml", "text": "A train ticket costs ₹450.", "domain": "service"}
+{"id": "fp-en-hi-30", "src": "en", "tgt": "hi", "text": "A train ticket costs ₹450.", "domain": "service"}
+{"id": "fp-en-ml-31", "src": "en", "tgt": "ml", "text": "The ice breaker game was fun.", "domain": "solar"}
+{"id": "fp-en-hi-31", "src": "en", "tgt": "hi", "text": "The ice breaker game was fun.", "domain": "solar"}
+{"id": "fp-en-ml-32", "src": "en", "tgt": "ml", "text": "Keep the receipt after paying the bill at the restaurant.", "domain": "billing"}
+{"id": "fp-en-hi-32", "src": "en", "tgt": "hi", "text": "Keep the receipt after paying the bill at the restaurant.", "domain": "billing"}
+{"id": "fp-en-ml-33", "src": "en", "tgt": "ml", "text": "The cell membrane protects the cell contents.", "domain": "battery_management"}
+{"id": "fp-en-hi-33", "src": "en", "tgt": "hi", "text": "The cell membrane protects the cell contents.", "domain": "battery_management"}
+{"id": "fp-en-ml-34", "src": "en", "tgt": "ml", "text": "Charge your phone before the trip.", "domain": "battery_management"}
+{"id": "fp-en-hi-34", "src": "en", "tgt": "hi", "text": "Charge your phone before the trip.", "domain": "battery_management"}
+{"id": "fp-en-ml-35", "src": "en", "tgt": "ml", "text": "The doctor will discharge her tomorrow.", "domain": "battery_management"}
+{"id": "fp-en-hi-35", "src": "en", "tgt": "hi", "text": "The doctor will discharge her tomorrow.", "domain": "battery_management"}
+{"id": "fp-en-ml-36", "src": "en", "tgt": "ml", "text": "The prisoner was moved to a jail cell.", "domain": "battery_management"}
+{"id": "fp-en-hi-36", "src": "en", "tgt": "hi", "text": "The prisoner was moved to a jail cell.", "domain": "battery_management"}
+{"id": "fp-ml-en-01", "src": "ml", "tgt": "en", "text": "മൂന്നാറിലേക്ക് ഒരു ട്രിപ്പ് പോയി.", "domain": "solar", "meaning": "went on a trip to Munnar"}
+{"id": "fp-ml-en-02", "src": "ml", "tgt": "en", "text": "ഗേറ്റിൽ ഒരു സ്ട്രിങ് ലൈറ്റ് തൂക്കുക.", "domain": "solar", "meaning": "hang string lights on the gate"}
+{"id": "fp-ml-en-03", "src": "ml", "tgt": "en", "text": "സെൽ ഫോണിൽ നിന്ന് ഫോട്ടോ അയയ്ക്കുക.", "domain": "battery_management", "meaning": "send a photo from the cell phone"}
+{"id": "fp-ml-en-04", "src": "ml", "tgt": "en", "text": "ഓഫീസ് ഗ്രൗണ്ട് ഫ്ലോറിലാണ്.", "domain": "solar", "meaning": "the office is on the ground floor"}
+{"id": "fp-ml-en-05", "src": "ml", "tgt": "en", "text": "പാനൽ ചർച്ച പത്ത് മണിക്ക് തുടങ്ങും.", "domain": "solar", "meaning": "the panel discussion starts at ten"}
+{"id": "fp-ml-en-06", "src": "ml", "tgt": "en", "text": "ബസ് ടിക്കറ്റ് വാങ്ങി.", "domain": "service", "meaning": "bought a bus ticket"}
+{"id": "fp-ml-en-07", "src": "ml", "tgt": "en", "text": "റെസ്റ്റോറന്റ് സർവീസ് ചാർജ് ചേർത്തു.", "domain": "billing", "meaning": "the restaurant added a service charge"}
+{"id": "fp-ml-en-08", "src": "ml", "tgt": "en", "text": "വോൾട്ടേജ് ശ്രേണി 200–800 V ആണ്.", "domain": "solar", "meaning": "the voltage range is 200-800 V"}
+{"id": "fp-ml-en-09", "src": "ml", "tgt": "en", "text": "മുറിയുടെ വിസ്തീർണ്ണം 50 ചതുരശ്ര മീറ്റർ ആണ്.", "domain": "solar", "meaning": "the room is 50 square meters"}
+{"id": "fp-ml-en-10", "src": "ml", "tgt": "en", "text": "ബാറ്ററിയുടെ ഭാരം 60 കിലോ ആണ്.", "domain": "battery_management", "meaning": "the battery weighs 60 kg"}
+{"id": "fp-ml-en-11", "src": "ml", "tgt": "en", "text": "എന്റെ ഫോണിന്റെ ചാർജ് തീർന്നു.", "domain": "battery_management", "meaning": "my phone ran out of charge"}
+{"id": "fp-ml-en-12", "src": "ml", "tgt": "en", "text": "വൈദ്യുതി ബിൽ തയ്യാറാണ്.", "domain": "billing", "meaning": "the electricity bill is ready"}
+{"id": "fp-ml-en-13", "src": "ml", "tgt": "en", "text": "ടിക്കറ്റ് നിരക്ക് കൂടി.", "domain": "service", "meaning": "ticket fares went up"}
+{"id": "fp-ml-en-14", "src": "ml", "tgt": "en", "text": "അയാൾ കേബിളിൽ തട്ടി വീണു.", "domain": "solar", "meaning": "he tripped over the cable"}
+{"id": "fp-ml-en-15", "src": "ml", "tgt": "en", "text": "ഭൂമി സൂര്യനെ ചുറ്റുന്നു.", "domain": "solar", "meaning": "the earth goes round the sun"}
+{"id": "fp-hi-en-16", "src": "hi", "tgt": "en", "text": "हम मुन्नार की ट्रिप पर गए।", "domain": "solar", "meaning": "we went on a trip to Munnar"}
+{"id": "fp-hi-en-17", "src": "hi", "tgt": "en", "text": "गेट पर लाइटों की स्ट्रिंग लटकाएँ।", "domain": "solar", "meaning": "hang a string of lights on the gate"}
+{"id": "fp-hi-en-18", "src": "hi", "tgt": "en", "text": "सेल फोन से फोटो भेजें।", "domain": "battery_management", "meaning": "send a photo from the cell phone"}
+{"id": "fp-hi-en-19", "src": "hi", "tgt": "en", "text": "दफ्तर ग्राउंड फ्लोर पर है।", "domain": "solar", "meaning": "the office is on the ground floor"}
+{"id": "fp-hi-en-20", "src": "hi", "tgt": "en", "text": "पैनल चर्चा दस बजे शुरू होगी।", "domain": "solar", "meaning": "the panel discussion starts at ten"}
+{"id": "fp-hi-en-21", "src": "hi", "tgt": "en", "text": "बस का टिकट खरीदा।", "domain": "service", "meaning": "bought a bus ticket"}
+{"id": "fp-hi-en-22", "src": "hi", "tgt": "en", "text": "रेस्टोरेंट ने सर्विस चार्ज जोड़ा।", "domain": "billing", "meaning": "the restaurant added a service charge"}
+{"id": "fp-hi-en-23", "src": "hi", "tgt": "en", "text": "वोल्टेज रेंज 200 से 800 V है।", "domain": "solar", "meaning": "the voltage range is 200 to 800 V"}
+{"id": "fp-hi-en-24", "src": "hi", "tgt": "en", "text": "कमरा 50 वर्ग मीटर का है।", "domain": "solar", "meaning": "the room is 50 square meters"}
+{"id": "fp-hi-en-25", "src": "hi", "tgt": "en", "text": "बैटरी का भार 60 किलो है।", "domain": "solar", "meaning": "the battery weighs 60 kg"}
+{"id": "fp-hi-en-26", "src": "hi", "tgt": "en", "text": "ट्रक में सामान लादें।", "domain": "solar", "meaning": "load the goods into the truck"}
+{"id": "fp-hi-en-27", "src": "hi", "tgt": "en", "text": "उसकी क्षमता अद्भुत है।", "domain": "solar", "meaning": "her ability is amazing"}
+{"id": "fp-hi-en-28", "src": "hi", "tgt": "en", "text": "गलती मेरी थी।", "domain": "solar", "meaning": "the mistake was mine"}
+{"id": "fp-hi-en-29", "src": "hi", "tgt": "en", "text": "पृथ्वी सूर्य के चारों ओर घूमती है।", "domain": "solar", "meaning": "the earth goes round the sun"}
+{"id": "fp-hi-en-30", "src": "hi", "tgt": "en", "text": "रेस्टोरेंट का बिल ज़्यादा था।", "domain": "billing", "meaning": "the restaurant bill was high"}

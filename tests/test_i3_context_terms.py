@@ -27,8 +27,9 @@ def prep(packs, text, domain, tgt="ml"):
 def test_every_term_has_a_case_in_both_directions_and_languages():
     terms = {"load", "trip", "fault", "panel", "array", "string", "meter", "net metering", "breaker", "earth", "cell",
              "discharge", "capacity", "charge", "bill", "service", "ticket"}
+    no_rule = {"en": {"meter", "bill"}, "ml": {"meter"}, "hi": {"meter"}}  # dropped: the model is right without one
     for src, tgt in (("en", "ml"), ("en", "hi"), ("ml", "en"), ("hi", "en")):
-        assert terms <= {c["term"] for c in CASES if c["src"] == src and c["tgt"] == tgt}, (src, tgt)
+        assert terms - no_rule[src] <= {c["term"] for c in CASES if c["src"] == src and c["tgt"] == tgt}, (src, tgt)
 
 
 @pytest.mark.parametrize("case", [c for c in CASES if c["src"] == "en"], ids=lambda c: c["id"])
@@ -122,3 +123,31 @@ def test_to_english_leaves_other_readings_alone(packs, src, domain, source, bare
 def test_en_guards_from_the_risk_probe(packs, text):
     out = prep(packs, text, "solar")
     assert "solar panel" not in out and "electrical load" not in out and "installed capacity" not in out, out
+
+
+# ---- precision: eval/context_false_positives.jsonl - no rule may fire (Kirito, 13 Dec: precision beats recall) ------
+FP = [json.loads(x) for x in (ROOT / "eval" / "context_false_positives.jsonl").read_text(encoding="utf-8").splitlines()
+      if x.strip()]
+FP_RECORDED = {r["id"]: r for r in
+               json.loads((ROOT / "evidence" / "context_false_positives.json").read_text(encoding="utf-8"))}
+
+
+@pytest.mark.parametrize("case", FP, ids=lambda c: c["id"])
+def test_no_false_fires(packs, case):
+    plan = context.build({"domain": case["domain"]}, case["src"], case["tgt"], packs)
+    if case["src"] == "en":
+        assert plan.prepare_source(case["text"]) == case["text"] and plan.applied_for(case["text"]) == []
+    else:  # the real model's output for this source (recorded), through the domain's English post-edits
+        bare = FP_RECORDED[case["id"]]["generalOutput"]
+        assert plan.finish_target(bare, case["text"]) == bare and plan.applied_for(case["text"]) == []
+
+
+@pytest.mark.slow
+def test_real_model_no_false_fires(model):
+    from engine.packs import manager
+    fired = []
+    for c in FP:
+        r = api.translate({"text": c["text"], "sourceLanguage": c["src"], "targetLanguage": c["tgt"],
+                           "context": {"domain": c["domain"]}}, backend=model, packs=manager())
+        fired += [(c["id"], a["from"]) for s in r["segments"] for a in s["contextApplied"]]
+    assert fired == []

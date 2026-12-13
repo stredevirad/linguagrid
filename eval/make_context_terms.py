@@ -1,5 +1,8 @@
 """Writes eval/context_terms.json: one context-contrast case per term, language and direction (I3, 13 Dec 2026).
 
+meter and bill (en -> xx) and meter (xx -> en) have no rule any more: the model reads them right in every domain,
+and a rewrite there only risked false fires (precision first, eval/context_false_positives.jsonl).
+
 Each case is translated twice - with its domain and with domain "general" - by scripts/context_terms.py (real model)
 and checked in tests/test_i3_context_terms.py. expect = stems the domain output must contain (any one);
 general_not = stems the general output must NOT contain (it must keep the everyday reading). Written by hand for this
@@ -16,7 +19,6 @@ EN = [  # term, English sentence, domain, {ml: expect}, {hi: expect}
     ("panel", "Clean the panel.", S, ["സോളാർ"], ["सौर", "सोलर"]),
     ("array", "The array is offline.", S, ["പാനൽ"], ["पैनल"]),
     ("string", "The string is damaged.", S, ["സ്ട്രിങ"], ["स्ट्रिंग"]),
-    ("meter", "Read the meter.", S, ["വൈദ്യുതി"], ["बिजली"]),
     ("net metering", "Net metering is active.", L, ["കയറ്റുമതി"], ["निर्यात"]),
     ("breaker", "The breaker is off.", S, ["സർക്യൂട്ട്"], ["सर्किट"]),
     ("earth", "Check the earth connection.", S, ["എർത്തിംഗ്", "എർത്തിങ്"], ["अर्थिंग"]),
@@ -24,9 +26,8 @@ EN = [  # term, English sentence, domain, {ml: expect}, {hi: expect}
     ("discharge", "The discharge was high.", B, ["ബാറ്ററി"], ["बैटरी"]),
     ("capacity", "Check the capacity.", S, ["ഇൻസ്റ്റാൾ", "സ്ഥാപിത"], ["स्थापित"]),
     ("charge", "The charge is too high.", B, ["ബാറ്ററി"], ["बैटरी"]),
-    ("bill", "The bill is ready.", L, ["വൈദ്യുതി"], ["बिजली"]),
     ("credit", "The credit was applied.", L, ["ചേർ"], ["जोड़"]),
-    ("service", "The service starts tomorrow.", S, ["മെയിന്റനൻസ്", "അറ്റകുറ്റ"], ["रखरखाव"]),
+    ("service", "The service is due tomorrow.", S, ["മെയിന്റനൻസ്", "അറ്റകുറ്റ"], ["रखरखाव"]),
     ("ticket", "Close the ticket.", V, ["ക്ലോസ"], ["सर्विस", "सेवा"]),
 ]
 XX = {  # term: (ml source, hi source, domain, English expect, general_not)
@@ -36,7 +37,6 @@ XX = {  # term: (ml source, hi source, domain, English expect, general_not)
     "panel": ("പാനൽ വൃത്തിയാക്കുക.", "पैनल को साफ करें।", S, ["solar panel"], ["solar"]),
     "array": ("ഈ നിര ഓഫ്‌ലൈനാണ്.", "सौर पैनलों की श्रृंखला ऑफ़लाइन है।", S, ["array"], ["array"]),
     "string": ("സ്ട്രിങ് കേടായി.", "स्ट्रिंग खराब हो गई है।", S, ["PV string"], ["PV"]),
-    "meter": ("മീറ്റർ റീഡിംഗ് എടുക്കുക.", "मीटर रीडिंग लें।", S, ["electricity meter"], ["electricity"]),
     "net metering": ("നെറ്റ് മീറ്ററിംഗ് സജീവമാണ്.", "नेट मीटरिंग सक्रिय है।", L, ["et metering"], []),
     "breaker": ("ബ്രേക്കർ ഓഫ് ചെയ്യുക.", "ब्रेकर बंद करें।", S, ["circuit breaker"], ["circuit"]),
     "earth": ("എർത്ത് കണക്ഷൻ പരിശോധിക്കുക.", "पृथ्वी कनेक्शन की जाँच करें।", S, ["earthing"], []),
@@ -45,7 +45,7 @@ XX = {  # term: (ml source, hi source, domain, English expect, general_not)
     "capacity": ("ശേഷി പരിശോധിക്കുക.", "क्षमता की जांच करें।", S, ["capacity"], []),
     "charge": ("ചാർജ് കൂടുതലാണ്.", "चार्ज बहुत अधिक है।", B, ["battery charge"], ["battery"]),
     "bill": ("ക്രെഡിറ്റ് ബില്ലിൽ ചേർത്തു.", "क्रेडिट बिल में जोड़ा गया।", L, ["as a credit"], []),
-    "service": ("സർവീസ് നാളെ തുടങ്ങും.", "सेवा कल से शुरू होगी।", S, ["maintenance service"], ["maintenance"]),
+    "service": ("സർവീസ് നാളെ തുടങ്ങും.", "सर्विस कल होनी है।", S, ["maintenance service"], ["maintenance"]),
     "ticket": ("ടിക്കറ്റ് അടയ്ക്കുക.", "टिकट बंद कर दें।", V, ["service ticket"], ["service"]),
 }
 # the bare model already gives the domain sense for these inputs; the rule only guards other readings, so "context

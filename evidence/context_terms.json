@@ -321,56 +321,6 @@
   "pass": true
  },
  {
-  "id": "en-ml-meter",
-  "term": "meter",
-  "src": "en",
-  "tgt": "ml",
-  "text": "Read the meter.",
-  "domain": "solar",
-  "expect": [
-   "വൈദ്യുതി"
-  ],
-  "general_not": [],
-  "already_right": false,
-  "domainOut": "വൈദ്യുതി മീറ്റർ വായിക്കുക.",
-  "generalOut": "മീറ്റർ വായിക്കുക.",
-  "checks": {
-   "domain output has the domain sense": true,
-   "general: no context change": true,
-   "general keeps the everyday word": true,
-   "context changed the output": true
-  },
-  "applied": [
-   "meter -> electricity meter"
-  ],
-  "pass": true
- },
- {
-  "id": "en-hi-meter",
-  "term": "meter",
-  "src": "en",
-  "tgt": "hi",
-  "text": "Read the meter.",
-  "domain": "solar",
-  "expect": [
-   "बिजली"
-  ],
-  "general_not": [],
-  "already_right": false,
-  "domainOut": "बिजली का मीटर पढ़ें।",
-  "generalOut": "मीटर पढ़ें।",
-  "checks": {
-   "domain output has the domain sense": true,
-   "general: no context change": true,
-   "general keeps the everyday word": true,
-   "context changed the output": true
-  },
-  "applied": [
-   "meter -> electricity meter"
-  ],
-  "pass": true
- },
- {
   "id": "en-ml-net metering",
   "term": "net metering",
   "src": "en",
@@ -725,56 +675,6 @@
   "pass": true
  },
  {
-  "id": "en-ml-bill",
-  "term": "bill",
-  "src": "en",
-  "tgt": "ml",
-  "text": "The bill is ready.",
-  "domain": "billing",
-  "expect": [
-   "വൈദ്യുതി"
-  ],
-  "general_not": [],
-  "already_right": false,
-  "domainOut": "വൈദ്യുതി ബിൽ തയ്യാറായി.",
-  "generalOut": "ബിൽ തയ്യാറായി.",
-  "checks": {
-   "domain output has the domain sense": true,
-   "general: no context change": true,
-   "general keeps the everyday word": true,
-   "context changed the output": true
-  },
-  "applied": [
-   "bill -> electricity bill"
-  ],
-  "pass": true
- },
- {
-  "id": "en-hi-bill",
-  "term": "bill",
-  "src": "en",
-  "tgt": "hi",
-  "text": "The bill is ready.",
-  "domain": "billing",
-  "expect": [
-   "बिजली"
-  ],
-  "general_not": [],
-  "already_right": false,
-  "domainOut": "बिजली का बिल तैयार है।",
-  "generalOut": "बिल तैयार है।",
-  "checks": {
-   "domain output has the domain sense": true,
-   "general: no context change": true,
-   "general keeps the everyday word": true,
-   "context changed the output": true
-  },
-  "applied": [
-   "bill -> electricity bill"
-  ],
-  "pass": true
- },
- {
   "id": "en-ml-credit",
   "term": "credit",
   "src": "en",
@@ -786,7 +686,7 @@
   ],
   "general_not": [],
   "already_right": false,
-  "domainOut": "ഈ ക്രെഡിറ്റ് വൈദ്യുതി ബില്ലിലേക്ക് ചേർത്തു.",
+  "domainOut": "ക്രെഡിറ്റ് ബില്ലിൽ ചേർത്തു.",
   "generalOut": "ക്രെഡിറ്റ് അപേക്ഷിച്ചു.",
   "checks": {
    "domain output has the domain sense": true,
@@ -795,8 +695,7 @@
    "context changed the output": true
   },
   "applied": [
-   "credit was applied -> credit was added to the bill",
-   "bill -> electricity bill"
+   "credit was applied -> credit was added to the bill"
   ],
   "pass": true
  },
@@ -814,7 +713,7 @@
    "जोड़"
   ],
   "already_right": false,
-  "domainOut": "क्रेडिट को बिजली के बिल में जोड़ा गया था।",
+  "domainOut": "बिल में क्रेडिट जोड़ा गया था।",
   "generalOut": "क्रेडिट का आवेदन किया गया था।",
   "checks": {
    "domain output has the domain sense": true,
@@ -823,8 +722,7 @@
    "context changed the output": true
   },
   "applied": [
-   "credit was applied -> credit was added to the bill",
-   "bill -> electricity bill"
+   "credit was applied -> credit was added to the bill"
   ],
   "pass": true
  },
@@ -833,7 +731,7 @@
   "term": "service",
   "src": "en",
   "tgt": "ml",
-  "text": "The service starts tomorrow.",
+  "text": "The service is due tomorrow.",
   "domain": "solar",
   "expect": [
    "മെയിന്റനൻസ്",
@@ -841,8 +739,8 @@
   ],
   "general_not": [],
   "already_right": false,
-  "domainOut": "മെയിന്റനൻസ് സർവീസ് നാളെ ആരംഭിക്കും.",
-  "generalOut": "സർവീസ് നാളെ തുടങ്ങും.",
+  "domainOut": "മെയിന്റനൻസ് സർവീസ് നാളെ വേണം.",
+  "generalOut": "സർവീസ് നാളെ വേണം.",
   "checks": {
    "domain output has the domain sense": true,
    "general: no context change": true,
@@ -859,15 +757,15 @@
   "term": "service",
   "src": "en",
   "tgt": "hi",
-  "text": "The service starts tomorrow.",
+  "text": "The service is due tomorrow.",
   "domain": "solar",
   "expect": [
    "रखरखाव"
   ],
   "general_not": [],
   "already_right": false,
-  "domainOut": "रखरखाव सेवा कल से शुरू हो जाएगी।",
-  "generalOut": "कल से सेवा शुरू हो जाएगी।",
+  "domainOut": "रखरखाव सेवा कल होने वाली है।",
+  "generalOut": "कल सेवा होनी है।",
   "checks": {
    "domain output has the domain sense": true,
    "general: no context change": true,
@@ -1007,7 +905,7 @@
    "context changed the output": true
   },
   "applied": [
-   "trip -> protective trip"
+   "trip of the  -> protective trip of the "
   ],
   "pass": true
  },
@@ -1034,8 +932,7 @@
    "context changed the output": true
   },
   "applied": [
-   "trip to the -> trip of the",
-   "trip -> protective trip"
+   "trip to the  -> protective trip of the "
   ],
   "pass": true
  },
@@ -1211,7 +1108,7 @@
    "PV"
   ],
   "already_right": false,
-  "domainOut": "The PV string has been damaged.",
+  "domainOut": "The PV string damaged.",
   "generalOut": "The string has been corrupted.",
   "checks": {
    "domain output has the domain sense": true,
@@ -1221,7 +1118,7 @@
   },
   "applied": [
    "string -> PV string",
-   "corrupted -> damaged"
+   "has been corrupted -> damaged"
   ],
   "pass": true
  },
@@ -1239,7 +1136,7 @@
    "PV"
   ],
   "already_right": false,
-  "domainOut": "The PV string has been damaged.",
+  "domainOut": "The PV string damaged.",
   "generalOut": "The string has been corrupted.",
   "checks": {
    "domain output has the domain sense": true,
@@ -1249,61 +1146,7 @@
   },
   "applied": [
    "string -> PV string",
-   "corrupted -> damaged"
-  ],
-  "pass": true
- },
- {
-  "id": "ml-en-meter",
-  "term": "meter",
-  "src": "ml",
-  "tgt": "en",
-  "text": "മീറ്റർ റീഡിംഗ് എടുക്കുക.",
-  "domain": "solar",
-  "expect": [
-   "electricity meter"
-  ],
-  "general_not": [
-   "electricity"
-  ],
-  "already_right": false,
-  "domainOut": "Take the electricity meter reading.",
-  "generalOut": "Take the meter reading.",
-  "checks": {
-   "domain output has the domain sense": true,
-   "general: no context change": true,
-   "general keeps the everyday word": true,
-   "context changed the output": true
-  },
-  "applied": [
-   "meter -> electricity meter"
-  ],
-  "pass": true
- },
- {
-  "id": "hi-en-meter",
-  "term": "meter",
-  "src": "hi",
-  "tgt": "en",
-  "text": "मीटर रीडिंग लें।",
-  "domain": "solar",
-  "expect": [
-   "electricity meter"
-  ],
-  "general_not": [
-   "electricity"
-  ],
-  "already_right": false,
-  "domainOut": "Take the electricity meter reading.",
-  "generalOut": "Take the meter reading.",
-  "checks": {
-   "domain output has the domain sense": true,
-   "general: no context change": true,
-   "general keeps the everyday word": true,
-   "context changed the output": true
-  },
-  "applied": [
-   "meter -> electricity meter"
+   "has been corrupted -> damaged"
   ],
   "pass": true
  },
@@ -1753,7 +1596,7 @@
   "term": "service",
   "src": "hi",
   "tgt": "en",
-  "text": "सेवा कल से शुरू होगी।",
+  "text": "सर्विस कल होनी है।",
   "domain": "solar",
   "expect": [
    "maintenance service"
@@ -1762,8 +1605,8 @@
    "maintenance"
   ],
   "already_right": false,
-  "domainOut": "The maintenance service will start from tomorrow.",
-  "generalOut": "The service will start from tomorrow.",
+  "domainOut": "The maintenance service is due to take place tomorrow.",
+  "generalOut": "The service is due to take place tomorrow.",
   "checks": {
    "domain output has the domain sense": true,
    "general: no context change": true,
