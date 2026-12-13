@@ -25,9 +25,12 @@ postprocessMs is the rest (restore, post-fixes, validation, retries' non-model t
 """
 from __future__ import annotations
 
+import re
 import time
+from datetime import date
 
 from engine import context as context_mod
+from engine import locale_fmt
 from engine import langs, pipeline, safeguards, segment
 from engine.packs import PackError, manager
 
@@ -57,6 +60,25 @@ class _TimedBackend:
         finally:
             self.model_ms += (time.perf_counter() - t0) * 1000
             self.calls += 1
+
+_MONTHS = ("january|february|march|april|may|june|july|august|september|october|november|december")
+_DMY = re.compile(rf"\b(\d{{1,2}}) ({_MONTHS}) (\d{{4}})\b", re.I)
+_MDY = re.compile(rf"\b({_MONTHS}) (\d{{1,2}}),? (\d{{4}})\b", re.I)
+
+
+def localize_dates(text: str, tgt: str) -> str:
+    """English dates with a month NAME ("31 January 2027", "January 31, 2027") that were protected (so the model
+    could not change them) are written the target language's way: ml "2027 ജനുവരി 31", hi "31 जनवरी 2027".
+    Day and year stay digits, so the safeguards still check them; ISO dates (2027-01-31) are left as they are."""
+    if tgt == "en":
+        return text
+
+    def fmt(day: str, month: str, year: str) -> str:
+        m = _MONTHS.split("|").index(month.lower()) + 1
+        return locale_fmt.format_date(date(int(year), m, int(day)), tgt)
+
+    text = _DMY.sub(lambda m: fmt(m.group(1), m.group(2), m.group(3)), text)
+    return _MDY.sub(lambda m: fmt(m.group(2), m.group(1), m.group(3)), text)
 
 
 def asset_needed(src: str, tgt: str) -> str:
@@ -115,7 +137,7 @@ def translate(request: dict, *, backend=None, packs=None) -> dict:
                if prepared else [])
     seg_out, retries = [], 0
     for original, r in zip(sentences, results):
-        out = plan.finish_target(r["text"], original)
+        out = localize_dates(plan.finish_target(r["text"], original), tgt)
         seg_warnings = [_issue_warning(i) for i in r["issues"] if i["type"] != "fallback_split"]
         if r["fallback_split"]:
             seg_warnings.append({"type": "fallback_split", "severity": "warning",
@@ -188,7 +210,7 @@ def translate_texts(texts: list[str], src: str, tgt: str, ctx: dict | None = Non
                                        mask_values=src == "en") if prepared else [])
     outs, warns = [], []
     for original, r in zip(flat, results):
-        out = plan.finish_target(r["text"], original)
+        out = localize_dates(plan.finish_target(r["text"], original), tgt)
         w = [_issue_warning(i) for i in r["issues"] if i["type"] != "fallback_split"]
         if r["fallback_split"]:
             w.append({"type": "fallback_split", "severity": "warning",

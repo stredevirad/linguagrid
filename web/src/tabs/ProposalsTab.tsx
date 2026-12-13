@@ -10,6 +10,7 @@ import {
   errorText,
   langAttrs,
   langInfo,
+  saveBlob,
   type Customer,
   type LocalizeResult,
   type ProposalDictionary,
@@ -28,19 +29,27 @@ const statusStyle: Record<string, string> = {
 const Badge = ({ s }: { s: string }) => <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${statusStyle[s] ?? ''}`}>{s}</span>
 
 function downloadJson(data: unknown, filename: string) {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }))
-  a.download = filename
-  a.click()
+  // saveBlob: the same download path that works in the desktop window (WebView2) and in a browser
+  saveBlob(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }), filename)
 }
+
+let alertBox: (msg: string) => void = () => undefined
 
 function pickJson(onLoad: (data: unknown) => void) {
   const input = document.createElement('input')
   input.type = 'file'
   input.accept = '.json,application/json'
+  input.style.display = 'none'
+  document.body.appendChild(input) // attached: WebView2 opens the file dialog reliably
   input.onchange = async () => {
     const f = input.files?.[0]
-    if (f) onLoad(JSON.parse((await f.text()).replace(/^﻿/, '')))
+    input.remove()
+    if (!f) return
+    try {
+      onLoad(JSON.parse((await f.text()).replace(/^\uFEFF/, '')))
+    } catch {
+      alertBox(`${f.name} is not valid JSON.`)
+    }
   }
   input.click()
 }
@@ -115,6 +124,7 @@ export default function ProposalsTab() {
   const [err, setErr] = useState('')
   const [note, setNote] = useState('')
   const renderSeq = useRef(0)
+  alertBox = setErr
 
   const refreshLists = () => {
     api.proposalTemplates().then(setTemplates).catch((e) => setErr(errorText(e)))

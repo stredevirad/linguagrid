@@ -9,6 +9,7 @@ import {
   errorText,
   langAttrs,
   langInfo,
+  saveBlob,
   type Domain,
   type EvalSample,
   type V2Context,
@@ -189,17 +190,14 @@ function ResultColumn({
       </ul>
       {editable ? (
         <div className="mt-2 flex gap-2">
-          <Button kind="ghost" onClick={() => navigator.clipboard?.writeText(finalText)}>
-            Copy text
-          </Button>
+          {navigator.clipboard ? (
+            <Button kind="ghost" onClick={() => navigator.clipboard.writeText(finalText).catch(() => undefined)}>
+              Copy text
+            </Button>
+          ) : null}
           <Button
             kind="ghost"
-            onClick={() => {
-              const a = document.createElement('a')
-              a.href = URL.createObjectURL(new Blob([finalText], { type: 'text/plain;charset=utf-8' }))
-              a.download = `translation.${lang}.txt`
-              a.click()
-            }}
+            onClick={() => saveBlob(new Blob([finalText], { type: 'text/plain;charset=utf-8' }), `translation.${lang}.txt`)}
           >
             Save .txt
           </Button>
@@ -292,7 +290,7 @@ export default function PlaygroundTab() {
 
   async function importTxt(file: File) {
     const raw = await file.text() // UTF-8
-    setText(raw.replace(/^﻿/, ''))
+    setText(raw.replace(/^\uFEFF/, ''))
     setResults({})
   }
 

@@ -337,12 +337,15 @@ def label(dictionary_name: str, value: str, locale: str, dictionary: dict, engli
     return (english.get(dictionary_name) or {}).get(value, value)
 
 
-def fill(text: str, values: dict[str, str], issues: list) -> str:
+def fill(text: str, value_of, issues: list) -> str:
+    """Replace each {{name}} by value_of(name); None = not a template variable (left as is, with an issue).
+    Only placeholders of VISIBLE blocks are formatted, so a hidden battery block never asks for a battery size."""
     def sub(m: re.Match) -> str:
-        if m.group(1) not in values:
+        value = value_of(m.group(1))
+        if value is None:
             issues.append({"type": "unknown_placeholder", "message": f"{{{{{m.group(1)}}}}} is not a variable."})
             return m.group(0)
-        return values[m.group(1)]
+        return value
     return PLACEHOLDER.sub(sub, text)
 
 
@@ -352,7 +355,9 @@ def render(template: dict, customer: dict, locale: str, variant: dict | None, di
     issues: list[dict] = []
     strings = source_strings(template)
     current = source_version(template)
-    if locale != "en":
+    if locale == "en":
+        dictionary = {"translations": english}  # English labels are the source dictionary
+    else:
         if variant is None:
             raise ProposalError(f"No {locale} variant of {template['templateId']} yet: localize it first.")
         if variant.get("sourceVersion") != current:
@@ -368,9 +373,15 @@ def render(template: dict, customer: dict, locale: str, variant: dict | None, di
             return strings[key]
         return s["text"]
 
-    values = {name: format_variable(spec, customer, locale, dictionary, english, issues)
-              for name, spec in template.get("variables", {}).items()
-              if customer.get(spec["source"]) is not None or name in _used_names(template)}
+    variables = template.get("variables", {})
+    cache: dict[str, str] = {}
+
+    def value_of(name: str) -> str | None:
+        if name not in variables:
+            return None
+        if name not in cache:
+            cache[name] = format_variable(variables[name], customer, locale, dictionary, english, issues)
+        return cache[name]
     t = totals(customer)
     currency = customer.get("currency")
     out_blocks = []
@@ -381,7 +392,7 @@ def render(template: dict, customer: dict, locale: str, variant: dict | None, di
             if customer.get(cond.get("field")) != cond.get("equals"):
                 continue
         if b["type"] in ("text", "conditionalText"):
-            out_blocks.append({"id": bid, "type": "text", "text": fill(text_of(f"block:{bid}"), values, issues)})
+            out_blocks.append({"id": bid, "type": "text", "text": fill(text_of(f"block:{bid}"), value_of, issues)})
         elif b["type"] == "serviceTable":
             cols = b.get("columns", [])
             rows = []
@@ -413,14 +424,9 @@ def render(template: dict, customer: dict, locale: str, variant: dict | None, di
                               "value": locale_fmt.format_money(amount, locale, currency, always_cents=True)})
             out_blocks.append({"id": bid, "type": "totals", "lines": lines})
     return {"templateId": template["templateId"], "customerId": customer.get("customerId"), "locale": locale,
-            "title": text_of("title"), "blocks": out_blocks, "issues": issues,
+            "title": fill(text_of("title"), value_of, issues), "blocks": out_blocks, "issues": issues,
             "totals": {k: str(v) for k, v in t.items() if k != "lines"},
             "variantStatus": None if locale == "en" else _status_counts(variant)}
-
-
-def _used_names(template: dict) -> set[str]:
-    names = set(PLACEHOLDER.findall(json.dumps(template.get("blocks", []), ensure_ascii=False)))
-    return names | set(PLACEHOLDER.findall(template.get("title", "")))
 
 
 def _status_counts(variant: dict) -> dict:

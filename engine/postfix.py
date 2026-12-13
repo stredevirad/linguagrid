@@ -160,6 +160,7 @@ _SPACE_AFTER_OPEN = re.compile(r"(?<=[(\[])[ \t]+")
 _DOUBLE_SPACE = re.compile(r"[ \t]{2,}")
 
 
+_TIME_SPACE = re.compile(r"(?<!\d)(\d{1,2}):[ \t]+(\d{2})(?!\d)")  # "4: 30 PM" -> "4:30 PM"
 _SPACE_BEFORE_CLITIC = re.compile(r"(?<=\w)[ \t]+(?=(?:'(?:s|re|ve|ll|d|m|t)|n't)\b)")
 
 
@@ -168,6 +169,7 @@ def detokenize(masked_output: str) -> str:
     inside English contractions ("What 's" -> "What's", "do n't" -> "don't")."""
     text = _SPACE_BEFORE_CLITIC.sub("", masked_output)
     text = _SPACE_BEFORE_PUNCT.sub("", text)
+    text = _TIME_SPACE.sub(r"\1:\2", text)
     text = _SPACE_AFTER_OPEN.sub("", text)
     return _DOUBLE_SPACE.sub(" ", text).strip()
 

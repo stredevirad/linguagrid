@@ -33,13 +33,13 @@ class DesktopApi:
     """The object the web UI talks to (window.pywebview.api). Only public methods are visible to JavaScript;
     everything else is kept in underscore attributes so pywebview does not try to expose it."""
 
-    def __init__(self, backend=None, db_path: Path | str | None = None) -> None:
+    def __init__(self, backend=None, db_path: Path | str | None = None, packs=None, proposals=None) -> None:
         from fastapi.testclient import TestClient
 
         from server.app import create_app
         from engine.tm import DEFAULT_DB
 
-        self._app = create_app(backend=backend, db_path=db_path or DEFAULT_DB)
+        self._app = create_app(backend=backend, db_path=db_path or DEFAULT_DB, packs=packs, proposals=proposals)
         self._client = TestClient(self._app, raise_server_exceptions=False)
         self._client.__enter__()  # runs the app's startup: loads the model, opens the database
 
@@ -84,9 +84,12 @@ def check() -> int:
     api = DesktopApi()
     health = api.request("GET", "/api/health")["json"]
     print(f"started in {time.perf_counter() - t0:.1f} s: {health['engine']} · model_loaded={health['model_loaded']}")
-    out = api.request("POST", "/api/translate", {"text": "Hello {{customer}}, your inverter is offline.",
-                                                  "source": "en", "targets": ["ml"]})
-    print(json.dumps(out["json"]["targets"]["ml"]["text"], ensure_ascii=False))
+    out = api.request("POST", "/api/v2/translate", {"text": "The string is damaged.", "sourceLanguage": "en",
+                                                     "targetLanguage": "ml", "context": {"domain": "solar"}})
+    print("Phase 2:", json.dumps(out["json"]["text"], ensure_ascii=False), f"{out['json']['metrics']['latencyMs']} ms")
+    tpl = api.request("GET", "/api/proposals/templates")["json"]
+    print(f"Phase 1: {len(tpl)} templates;", "packs:", [p["locale"] for p in api.request("GET", "/api/packs")["json"]["packs"]
+                                                        if p["active"]])
     api.close()
     return 0 if out["status"] == 200 else 1
 
@@ -103,9 +106,9 @@ def main() -> int:
         return 1
     import webview
 
-    print("LinguaGrid: loading the translation model (about 10-20 s)...", flush=True)
+    print("LinguaGrid: starting (the model loads on the first translation, about 5 s)...", flush=True)
     api = DesktopApi()
-    print("LinguaGrid: model ready, opening the window.", flush=True)
+    print("LinguaGrid: ready, opening the window.", flush=True)
     webview.create_window("LinguaGrid — offline localization", str(DIST / "index.html"), js_api=api,
                           width=1400, height=900, min_size=(900, 600), text_select=True)
     # http_server: pywebview's built-in static file server on 127.0.0.1 (a random port) serves web/dist only.

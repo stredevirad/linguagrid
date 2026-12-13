@@ -189,5 +189,8 @@ class IndicTrans2Backend:
             self.calls += 1
             self.sentences += len(batch)
         for i, r in zip(todo, results):
-            outputs[i] = from_devanagari(sp_tgt.decode(r.hypotheses[0]), tgt).strip()
+            out = from_devanagari(sp_tgt.decode(r.hypotheses[0]), tgt).strip()
+            if "\u2047" in out and "?" in texts[i]:  # "⁇" = unknown piece; measured: the source's "?" (hi -> en)
+                out = re.sub(r"\s*\u2047", "?", out)
+            outputs[i] = out
         return outputs

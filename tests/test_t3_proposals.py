@@ -179,3 +179,11 @@ def test_proposal_routes_full_workflow_and_render_after_unload(store, packs, tmp
         assert c.post("/api/proposals/render", json={"templateId": "asset_care", "locale": "ml",
                                                      "customerId": "DEMO-C-010"}).status_code == 409
         assert c.post("/api/proposals/import/customers", json={"customerId": "X-1", "services": []}).json()["id"] == "X-1"
+
+
+def test_hidden_block_needs_no_value(store):
+    t = store.template("annual_maintenance")
+    c = copy.deepcopy(store.customer("DEMO-C-001"))
+    del c["batteryCapacityKWh"]  # no battery and no battery size: the hidden block must not complain
+    out = proposals.render(t, c, "en", None, {"translations": {}}, store.english_labels())
+    assert out["issues"] == []

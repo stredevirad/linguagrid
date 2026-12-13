@@ -130,3 +130,21 @@ def test_phone_server_serves_files_and_nothing_else(tmp_path, monkeypatch):
         assert e.value.code == 501
     finally:
         httpd.shutdown()
+
+
+def test_bridge_carries_challenge_routes(tmp_path, packs):
+    """The desktop window's in-process bridge reaches the Phase 1 / Phase 2 / Packs routes (no socket)."""
+    from engine.proposals import ProposalStore
+    api = DesktopApi(backend=FakeBackend(lambda t, c: t), db_path=tmp_path / "lg.db", packs=packs,
+                     proposals=ProposalStore(root=tmp_path / "p"))
+    r = api.request("POST", "/api/v2/translate", {"text": "The string is damaged.", "sourceLanguage": "en",
+                                                  "targetLanguage": "ml", "context": {"domain": "solar"}})
+    assert r["status"] == 200 and r["json"]["segments"][0]["prepared"] == "The PV string is damaged."
+    assert api.request("POST", "/api/proposals/localize", {"templateId": "asset_care", "locale": "hi"})["status"] == 200
+    assert api.request("POST", "/api/model/unload")["status"] == 200
+    r = api.request("POST", "/api/proposals/render", {"templateId": "asset_care", "locale": "hi",
+                                                      "customerId": "DEMO-C-003"})
+    assert r["status"] == 200 and r["json"]["blocks"]
+    assert api.request("DELETE", "/api/packs/ml")["status"] == 200
+    r = api.request("POST", "/api/v2/translate", {"text": "Hello.", "sourceLanguage": "hi", "targetLanguage": "en"})
+    assert r["status"] == 200
