@@ -17,8 +17,8 @@
   "domains": "domains.json",
   "resources": {
     "glossary.json": {
-      "sizeBytes": 8607,
-      "sha256": "8f3af4128e9f078760b30fd2ac36acd0069e5e5f8a0966826eeced19c14e6343"
+      "sizeBytes": 11013,
+      "sha256": "7eb14a67367b83a8c80dea917bbb50084eb92496d8b3384b714c93b626557084"
     },
     "categories.json": {
       "sizeBytes": 299,
@@ -54,7 +54,7 @@
     }
   },
   "sizes": {
-    "packFilesBytes": 15817,
+    "packFilesBytes": 18223,
     "sharedModelAssetsBytes": 1712502545
   },
   "licences": {

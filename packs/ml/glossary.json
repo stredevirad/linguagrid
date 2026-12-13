@@ -5,59 +5,71 @@
       "term": "inverter",
       "definition": "Electrical power conversion equipment",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "ഇൻവെർട്ടർ"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "solar string",
       "definition": "Series-connected photovoltaic modules",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "സോളാർ സ്ട്രിംഗ്"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "grid import",
       "definition": "Energy received from the electricity grid",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "ഗ്രിഡിൽ നിന്നുള്ള വൈദ്യുതി ഇറക്കുമതി"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "grid export",
       "definition": "Energy supplied to the electricity grid",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി ചെയ്യുക"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "kW",
       "definition": "Power in kilowatts",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "kW"
       },
       "preserveExact": true,
       "domains": [
@@ -66,13 +78,16 @@
         "service",
         "billing",
         "general"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "kWp",
       "definition": "Rated peak PV power in kilowatt-peak",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "kWp"
       },
       "preserveExact": true,
       "domains": [
@@ -81,13 +96,16 @@
         "service",
         "billing",
         "general"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "kWh",
       "definition": "Energy in kilowatt-hours",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "kWh"
       },
       "preserveExact": true,
       "domains": [
@@ -96,13 +114,16 @@
         "service",
         "billing",
         "general"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "SOC",
       "definition": "Battery state of charge",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "SOC"
       },
       "preserveExact": true,
       "domains": [
@@ -111,13 +132,16 @@
         "service",
         "billing",
         "general"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "MPPT",
       "definition": "Maximum power point tracking",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "MPPT"
       },
       "preserveExact": true,
       "domains": [
@@ -126,156 +150,192 @@
         "service",
         "billing",
         "general"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "soiling",
       "definition": "Dust or dirt accumulation on modules",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "മണ്ണ്"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "curtailment",
       "definition": "Intentional restriction of generation",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "വെട്ടിക്കുറവ്"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "irradiance",
       "definition": "Solar radiation power per unit area",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "വികിരണശേഷി"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "insulation fault",
       "definition": "Electrical insulation failure",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "ഇൻസുലേഷൻ തകരാർ"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "earthing",
       "definition": "Connection to earth for electrical safety",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "എർത്തിംഗ്"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "performance ratio",
       "definition": "PV performance indicator",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "പ്രകടന അനുപാതം"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "temperature derating",
       "definition": "Reduced output caused by temperature",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "താപനില കുറയുന്നു"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "commissioning",
       "definition": "Verification and activation of an installed system",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "കമ്മീഷനിംഗ്"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "preventive maintenance",
       "definition": "Planned work to reduce faults",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "പ്രതിരോധ പരിപാലനം"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "reactive maintenance",
       "definition": "Work responding to faults",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "പ്രതിപ്രവർത്തനപരമായ പരിപാലനം"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "battery capacity",
       "definition": "Energy storage capacity",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "ബാറ്ററി ശേഷി"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "DC",
       "definition": "Direct current",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "DC"
       },
       "preserveExact": true,
       "domains": [
@@ -284,13 +344,16 @@
         "service",
         "billing",
         "general"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "AC",
       "definition": "Alternating current",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "AC"
       },
       "preserveExact": true,
       "domains": [
@@ -299,111 +362,138 @@
         "service",
         "billing",
         "general"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "power factor",
       "definition": "Ratio of real power to apparent power",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "പവർ ഘടകം"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "overvoltage",
       "definition": "Voltage above permitted level",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "ഓവർവോൾട്ടേജ്"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "circuit breaker",
       "definition": "Protective switching device",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "സർക്യൂട്ട് ബ്രേക്കർ"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "generation loss",
       "definition": "Reduction in produced energy",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "വൈദ്യുതി ഉൽപ്പാദന നഷ്ടം"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "validity",
       "definition": "Period during which an offer remains valid",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "സാധുത"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "unit price",
       "definition": "Price per unit of service",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "യൂണിറ്റ് വില"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "discount",
       "definition": "Reduction in price",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "ഡിസ്കൌണ്ട്"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     },
     {
       "term": "tax",
       "definition": "Statutory charge applied to a transaction",
       "preferredTranslations": {
-        "ml": ""
+        "ml": "നികുതി"
       },
       "preserveExact": false,
       "domains": [
         "solar",
         "battery_management",
         "service"
-      ]
+      ],
+      "reviewStatus": {
+        "ml": "draft"
+      }
     }
   ]
 }
