@@ -9,6 +9,8 @@ the issues each one shows. Writes evidence/proposal_matrix.md.
 """
 from __future__ import annotations
 
+import os
+
 import copy
 import sys
 import tempfile
@@ -79,8 +81,9 @@ def main() -> int:
             kinds = sorted({i["type"] for i in out["issues"]}) or ["(none - nothing is wrong)"]
             L.append(f"| {name} | {loc} | {', '.join(kinds)} | {total} |")
     pipeline.get_backend = real_get
-    (ROOT / "evidence" / "proposal_matrix.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"{n - len(fails)}/{n} renders pass; evidence/proposal_matrix.md")
+    out = ROOT / "evidence" / f"{os.environ.get('PROPOSAL_MATRIX_OUT', 'proposal_matrix')}.md"  # a re-run gets a new name
+    out.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"{n - len(fails)}/{n} renders pass; {out.relative_to(ROOT)}")
     return 1 if fails else 0
 
 
