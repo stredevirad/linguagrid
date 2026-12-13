@@ -109,6 +109,17 @@ def test_round2b_abbreviations_money_times_primes_and_number_abbreviation(packs)
     assert not any(x["type"] == "negation_lost" for x in w)
 
 
+def test_tamil_negation_suffix_and_inflected_month(packs):
+    from engine import context
+    plan = context.build({"domain": "solar"}, "en", "ta", packs)
+    w = safeguards.check("The inverter is not working.", "இன்வெர்ட்டர் வேலை செய்யவில்லை.", "en", "ta", plan)
+    assert not any(x["type"] == "negation_lost" for x in w)
+    w = safeguards.check("Generation in December was low.", "டிசம்பரில் உற்பத்தி குறைவாக இருந்தது.", "en", "ta", plan)
+    assert not any(x["type"] == "date_altered" for x in w)
+    w = safeguards.check("Generation in December was low.", "நவம்பரில் உற்பத்தி குறைவாக இருந்தது.", "en", "ta", plan)
+    assert any(x["type"] == "date_altered" for x in w)
+
+
 @pytest.mark.slow
 def test_real_model_round2_set(model):
     from engine import api

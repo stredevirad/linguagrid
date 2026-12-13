@@ -198,7 +198,8 @@ def _check_en_to_xx(source: str, output: str, cues: dict, domain: str | None = N
         if not re.search(pattern, source) or len(months) != 12 or cap in output:
             continue
         names = {months[i], *_LOCAL_MONTHS.get(i, ())}
-        stems = {n[:-1] for n in names if n and n[-1] in "ർൽൻൺൾ"}  # ml case endings: നവംബർ -> നവംബറിലെ
+        # case endings change the last letter: ml chillu നവംബർ -> നവംബറിലെ, a final virama ta டிசம்பர் -> டிசம்பரில்
+        stems = {n[:-1] for n in names if n and n[-1] in "ർൽൻൺൾ\u0bcd\u0d4d\u094d"}
         if not any(n.replace("\u093c", "") in plain for n in names | stems):
             out.append(_w("date_altered", "error", f"The month '{cap}' was not found in the translation.", cap))
     return out

@@ -143,7 +143,8 @@ HI = [
 ]
 
 rows = []
-for src, tgt, items in (("en", "ml", EN), ("en", "hi", EN), ("ml", "en", ML), ("hi", "en", HI)):
+# Tamil is the optional third language: the same 30 English inputs, en -> ta only (no Tamil sources written)
+for src, tgt, items in (("en", "ml", EN), ("en", "hi", EN), ("ml", "en", ML), ("hi", "en", HI), ("en", "ta", EN)):
     assert len(items) == 30, (src, tgt, len(items))
     for i, (dom, text) in enumerate(items, 1):
         rows.append({"id": f"r2-{src}-{tgt}-{i:02d}", "src": src, "tgt": tgt, "category": CAT[dom],

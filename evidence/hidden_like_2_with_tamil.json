@@ -1,0 +1,3081 @@
+{
+ "tag": "with_tamil",
+ "set": "hidden_like_2",
+ "run": "2026-12-13 12:58",
+ "seconds": 61.3,
+ "rows": [
+  {
+   "id": "r2-en-ml-01",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "inverter not working since morning pls send someone asap",
+   "output": "രാവിലെ മുതൽ ഇൻവെർട്ടർ പ്രവർത്തിക്കുന്നില്ല ദയവായി എത്രയും വേഗം ആരെയെങ്കിലും അയയ്ക്കുക",
+   "back": "the inverter is not working since morning please send someone as soon as possible",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 1309.7
+  },
+  {
+   "id": "r2-en-ml-02",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "battery showing 15 percent only what to do",
+   "output": "15% കാണിക്കുന്ന ബാറ്ററി മാത്രം എന്താണ് ചെയ്യേണ്ടത്",
+   "back": "What to do with a battery that only shows 15%",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 222.4
+  },
+  {
+   "id": "r2-en-ml-03",
+   "src": "en",
+   "tgt": "ml",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "bill amt 2450 paid yesterday still showing due",
+   "output": "ഇന്നലെ അടച്ച ബിൽ തുക 2450 ഇപ്പോഴും കുടിശ്ശിക കാണിക്കുന്നു",
+   "back": "The bill amount 2450 paid yesterday still shows arrears",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 144.0
+  },
+  {
+   "id": "r2-en-ml-04",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "panel cleaning done today next visit on 20th",
+   "output": "പാനൽ ശുചീകരണം ഇന്ന് നടത്തി അടുത്ത സന്ദർശനം 20ന്",
+   "back": "Panel cleaning today and next visit on 20th",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 125.6
+  },
+  {
+   "id": "r2-en-ml-05",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "DO NOT TOUCH THE INVERTER WHILE IT IS RUNNING.",
+   "output": "ഇൻവെർട്ടർ പ്രവർത്തിക്കുമ്പോൾ സ്പർശിക്കരുത്.",
+   "back": "Do not touch the inverter while it is working.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 190.0
+  },
+  {
+   "id": "r2-en-ml-06",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "URGENT: BATTERY TEMPERATURE ABOVE 55°C, SHUT DOWN THE SYSTEM NOW.",
+   "output": "അടിയന്തിരമായി: 55°C-ന് മുകളിലുള്ള ബാറ്ററി താപനില, ഇപ്പോൾ സിസ്റ്റം ഷട്ട് ഡൌൺ ചെയ്യുക.",
+   "back": "Emergency: Battery temperature above 55°C: Shut down the system now.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "direction_unverified",
+     "severity": "info",
+     "message": "Could not confirm the direction 'decrease' in the translation; please check it.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 265.6
+  },
+  {
+   "id": "r2-en-ml-07",
+   "src": "en",
+   "tgt": "ml",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "PAYMENT RECEIVED. THANK YOU FOR CHOOSING SOLYIELD.",
+   "output": "പ്രതിഫലം ലഭിച്ചു. സോളിയിൽഡ് തിരഞ്ഞെടുത്തതിന് നന്ദി.",
+   "back": "It has been rewarded. Thank you for choosing Solilid.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 149.0
+  },
+  {
+   "id": "r2-en-ml-08",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The invertor is showing an eror code E-21, plese check.",
+   "output": "ഇൻവെർട്ടർ ഒരു ഇറോർ കോഡ് E-21, പ്ലീസ് ചെക്ക് കാണിക്കുന്നു.",
+   "back": "The inverter shows an error code E-21, please check.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 225.9
+  },
+  {
+   "id": "r2-en-ml-09",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Your instalation is complted and the sistem is working fine.",
+   "output": "നിങ്ങളുടെ ഇൻസ്റ്റലേഷൻ പാലിക്കുകയും സിസ്റ്റം നന്നായി പ്രവർത്തിക്കുകയും ചെയ്യുന്നു.",
+   "back": "complies with your installation and the system works well.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 202.0
+  },
+  {
+   "id": "r2-en-ml-10",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Do not disconect the battery untill the technician arives.",
+   "output": "ടെക്നീഷ്യൻ സഞ്ചരിക്കുന്നതു വരെ ബാറ്ററി വിച്ഛേദിക്കരുത്.",
+   "back": "Don't disconnect the battery until the technician has traveled.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 156.2
+  },
+  {
+   "id": "r2-en-ml-11",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "- Check the DC isolator\n- Clean the panels\n- Record the meter reading",
+   "output": "- DC ഐസൊലേറ്റർ പരിശോധിക്കുക\n- പാനലുകൾ വൃത്തിയാക്കുക\n- മീറ്റർ വായന രേഖപ്പെടുത്തുക",
+   "back": "- Check the DC Isolator\n- Clean up the panels\n- Note down the meter reading",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 134.6
+  },
+  {
+   "id": "r2-en-ml-12",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "• Battery SOC: 64%\n• Grid export: 3.2 kWh\n• Alarms: none",
+   "output": "• ബാറ്ററി SOC: 64%\n• ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി: 3.2 kWh\n• അലാറങ്ങൾ: ഒന്നുമില്ല",
+   "back": "• Battery SOC: 64%\n• Power Export to the Grid: 3.2 kWh\n• Alarms: None",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 149.4
+  },
+  {
+   "id": "r2-en-ml-13",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "1. Switch off the AC breaker.\n2. Wait 5 minutes.\n3. Open the inverter cover.",
+   "output": "1. AC സർക്യൂട്ട് ബ്രേക്കർ ഓഫ് ചെയ്യുക.\n2. 5 മിനിറ്റ് കാത്തിരിക്കുക.\n3. ഇൻവെർട്ടർ കവർ തുറക്കുക.",
+   "back": "1. Turn off the AC circuit breaker.ac.\n2. Wait for 5 minutes.\n3. Open the inverter cover.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 192.5
+  },
+  {
+   "id": "r2-en-ml-14",
+   "src": "en",
+   "tgt": "ml",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "Download your invoice from https://portal.solyield.in/invoices/INV-2027-0042 before 31 March.",
+   "output": "മാർച്ച് 31-ന് മുമ്പ് നിങ്ങളുടെ ഇൻവോയ്സ് https://portal.solyield.in/invoices/INV-2027-0042-ൽ നിന്ന് ഡൌൺലോഡ് ചെയ്യുക.",
+   "back": "Download your invoice before March 31st from https://portal.solyield.in/invoices/INV-2027-0042-ൽ.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 251.1
+  },
+  {
+   "id": "r2-en-ml-15",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "For warranty claims, write to support@solyield.in with your site ID DEMO-PV-1006.",
+   "output": "വാറന്റി ക്ലെയിമുകൾക്കായി നിങ്ങളുടെ സൈറ്റ് ഐഡി DEMO-PV-1006 ഉപയോഗിച്ച് support@solyield.in-ലേക്ക് എഴുതുക.",
+   "back": "Write to support@solyield.in-ല with your site ID DEMO-PV-1006 for warranty claims.com",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 281.1
+  },
+  {
+   "id": "r2-en-ml-16",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Call our helpline +91 98470 12345 if the inverter shows a red light.",
+   "output": "ഇൻവെർട്ടർ ചുവന്ന ലൈറ്റ് കാണിക്കുകയാണെങ്കിൽ ഞങ്ങളുടെ ഹെൽപ്പ് ലൈൻ +91 98470 12345-ൽ വിളിക്കുക.",
+   "back": "If the inverter is showing a red light, call our help line +91 98470 12345.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 268.1
+  },
+  {
+   "id": "r2-en-ml-17",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Missed call? Ring back on +91-80-4567-8900 between 9 AM and 6 PM.",
+   "output": "കോൾ മിസ്സ് ചെയ്തു? രാവിലെ 9 നും വൈകുന്നേരം 6 നും ഇടയിൽ +91-80-4567-8900-ൽ റിംഗ് ചെയ്യുക.",
+   "back": "I missed the call? Ring +91-80-4567-8900 between 9 am and 6 pm.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 222.5
+  },
+  {
+   "id": "r2-en-ml-18",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Generation dropped by 20 % after the monsoon.",
+   "output": "കാലവർഷത്തിന് ശേഷം 20 % വൈദ്യുതി ഉൽപാദനം കുറഞ്ഞു.",
+   "back": "After the monsoon, electricity generation decreased by 20%.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 162.5
+  },
+  {
+   "id": "r2-en-ml-19",
+   "src": "en",
+   "tgt": "ml",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "A discount of 10 % applies if you pay before 5 January.",
+   "output": "നിങ്ങൾ ജനുവരി 5-ന് മുമ്പ് അടച്ചാൽ 10 %-ന്റെ കിഴിവ് ബാധകമാണ്.",
+   "back": "A 10% discount applies if you pay before January 5.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 223.1
+  },
+  {
+   "id": "r2-en-ml-20",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Your system generated 18.6 kWh today ☀️👍",
+   "output": "നിങ്ങളുടെ സിസ്റ്റം ഇന്ന് 18.6 kWh സൃഷ്ടിച്ചു ☀️👍",
+   "back": "Your system generated 18.6 kWh today ☀️👍",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 105.1
+  },
+  {
+   "id": "r2-en-ml-21",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "⚠️ Battery low: 12% remaining. Please reduce the load 🔋",
+   "output": "⚠️ ബാറ്ററി ലോ: 12% ബാക്കിയുണ്ട്. ദയവായി ഇലക്ട്രിക്കൽ ലോഡ് കുറയ്ക്കുക 🔋",
+   "back": "⚠️ Battery low: 12% left over. and battery low please lower the electrical load 🔋",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 152.7
+  },
+  {
+   "id": "r2-en-ml-22",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Thanks for the quick fix 🙏 everything works now",
+   "output": "പെട്ടെന്നുള്ള പരിഹാരത്തിന് നന്ദി 🙏 എല്ലാം ഇപ്പോൾ പ്രവർത്തിക്കുന്നു",
+   "back": "Thank you for the quick solution. 🙏 Everything is working at the moment",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 90.7
+  },
+  {
+   "id": "r2-en-ml-23",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Happy Onam to you and your family!",
+   "output": "നിങ്ങൾക്കും നിങ്ങളുടെ കുടുംബത്തിനും ഓണാശംസകൾ",
+   "back": "Happy Onam to you and your family",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 98.4
+  },
+  {
+   "id": "r2-en-ml-24",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The meeting has been moved to Friday at 3 PM.",
+   "output": "യോഗം വെള്ളിയാഴ്ച ഉച്ചക്ക് 3 മണിയിലേക്ക് മാറ്റി.",
+   "back": "The meeting was moved to 3 pm on Friday.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "auto_repaired",
+     "severity": "info",
+     "message": "Auto-repaired (n-best): the first translation failed number_missing; this one passes every check.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "auto_repaired"
+   ],
+   "autoRepaired": 1,
+   "latencyMs": 207.0
+  },
+  {
+   "id": "r2-en-ml-25",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "CALL ME BACK ASAP",
+   "output": "എത്രയും വേഗം എന്നെ തിരികെ വിളിക്കൂ.",
+   "back": "Call me back as soon as possible.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 82.0
+  },
+  {
+   "id": "r2-en-ml-26",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Next service: 05-02-2027, 10:30 hrs.",
+   "output": "അടുത്ത സേവനം: 05-02-2027, 10:30 hrs.",
+   "back": "Next service: 05-02-2027, 10:30hrs.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 158.2
+  },
+  {
+   "id": "r2-en-ml-27",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "dont restart the inverter till i come",
+   "output": "ഞാൻ വരുന്നതുവരെ ഇൻവെർട്ടർ വീണ്ടും തുടങ്ങരുത്",
+   "back": "Don't start the inverter again until I come",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 131.6
+  },
+  {
+   "id": "r2-en-ml-28",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "If the SOC falls below 20 %, the inverter will stop exporting.",
+   "output": "SOC 20 %-ന് താഴെയാണെങ്കിൽ, ഇൻവെർട്ടർ കയറ്റുമതി ചെയ്യുന്നത് നിർത്തും.",
+   "back": "If the SOC is below 20%, the inverter will stop exporting.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 254.0
+  },
+  {
+   "id": "r2-en-ml-29",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Site DEMO-PV-1010: 51.2 kWp, 2 inverters, 128 panels, tilt 12°.",
+   "output": "സൈറ്റ് DEMO-PV-1010: 51.2 kWp, 2 ഇൻവെർട്ടറുകൾ, 128 സോളാർ പാനലുകൾ, tilt 12°.",
+   "back": "Site DEMO-PV-1010: 51.2 kWp: 2 inverters and 128 solar panels: tilt 12°.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 328.8
+  },
+  {
+   "id": "r2-en-ml-30",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Dear customer, thank you for choosing SolYield for the maintenance of your rooftop plant. During the visit on 12 January 2027 our technician cleaned all 128 panels, checked the DC isolators and tightened the loose connectors on string 3. The insulation resistance was 2.4 MΩ, which is within the safe range. Inverter INV-02 showed alarm E-21 twice last week; the firmware was updated to version 3.1.4 and the alarm has not appeared since. Your generation in December was 1,240 kWh, which is 8% lower than in November because of the shorter days and two cloudy weeks. The battery is healthy: its capacity is 94% of the rated 10 kWh and the SOC never fell below 20%. Please do not switch off the AC breaker unless our support team asks you to, and do not wash the panels with hard water, because it leaves white marks that reduce the output. If you see a red light on the inverter, call our helpline on +91 98470 12345 or write to support@solyield.in with your site ID DEMO-PV-1006. Your next preventive maintenance visit is due on 15 April 2027. The invoice of ₹4,720.00, including 18% GST, can be paid until 31 January 2027 at https://portal.solyield.in. Our records also show that the export limit is set to 5 kW, as agreed with the electricity board, and the net meter was read on 2 January. If you plan to add more panels, please tell us first so that we can check the inverter capacity and the cable sizes. We look forward to serving you again.",
+   "output": "പ്രിയപ്പെട്ട ഉപഭോക്താവ് നിങ്ങളുടെ മേൽക്കൂര സോളാർ പവർ പ്ലാന്റിന്റെ പരിപാലനത്തിനായി SolYield തിരഞ്ഞെടുത്തതിന് നന്ദി. 2027 ജനുവരി 12-ന് സന്ദർശനത്തിനിടെ ഞങ്ങളുടെ ടെക്നീഷ്യൻ 128 പാനലുകളും വൃത്തിയാക്കി DC ഐസൊലേറ്ററുകൾ പരിശോധിച്ച് പിവി സ്ട്രിംഗ് 3-ൽ അയഞ്ഞ കണക്ടറുകൾ കർശനമാക്കി. ഇൻസുലേഷൻ റെസിസ്റ്റൻസ് സേഫ് റേഞ്ചിനുള്ളിലെ 2.4 MΩ ആയിരുന്നു. ഇൻവെർട്ടർ INV-02 കഴിഞ്ഞ ആഴ്ചയിൽ E-21 എന്ന അലാറം രണ്ട് തവണ കാണിച്ചു; ഫേംവെയർ 3.1.4 പതിപ്പിലേക്ക് അപ്ഡേറ്റ് ചെയ്തു, അതിനുശേഷം അലാറം പ്രത്യക്ഷപ്പെട്ടിട്ടില്ല. ഡിസംബറിൽ നിങ്ങളുടെ തലമുറ 1,240 kWh ആയിരുന്നു, ഇത് കുറഞ്ഞ ദിവസങ്ങളും രണ്ട് മേഘാവൃതമായ ആഴ്ചകളും കാരണം നവംബറിൽ ഉള്ളതിനേക്കാൾ 8% കുറവാണ്. ബാറ്ററി ആരോഗ്യകരമായ: അതിന്റെ ശേഷി റേറ്റുചെയ്ത 10 kWh ന്റെ 94% ആണ്, SOC ഒരിക്കലും 20% ന് താഴെ വീണില്ല. ഞങ്ങളുടെ പിന്തുണാ ടീം നിങ്ങളോട് ആവശ്യപ്പെടുന്നതുവരെ ദയവായി AC സർക്യൂട്ട് ബ്രേക്കർ ഓഫ് ചെയ്യരുത്, കൂടാതെ ഔട്ട്പുട്ട് കുറയ്ക്കുന്ന വെളുത്ത അടയാളങ്ങൾ അവശേഷിക്കുന്നതിനാൽ ഹാർഡ് വാട്ടർ ഉപയോഗിച്ച് പാനലുകൾ കഴുകരുത്. Inverter. com-ൽ നിങ്ങൾ ഒരു ചുവന്ന ലൈറ്റ് കാണുകയാണെങ്കിൽ +91 98470 12345-ൽ ഞങ്ങളുടെ ഹെൽപ്പ് ലൈനിൽ വിളിക്കുക അല്ലെങ്കിൽ നിങ്ങളുടെ സൈറ്റ് ഐഡി DEMO-PV-1006 ഉപയോഗിച്ച് support@solyield.in-ലേക്ക് എഴുതുക. ബ്രേക്ക്ഡൌൺ സന്ദർശനം തടയുന്നതിനുള്ള നിങ്ങളുടെ അടുത്ത അറ്റകുറ്റപ്പണികൾ 2027 ഏപ്രിൽ 15-ന് നടക്കും. 18% GST ഉൾപ്പെടെയുള്ള ₹4,720.00-ന്റെ ഇൻവോയ്സ് 2027 ജനുവരി 31 വരെ https://portal.solyield.in-ൽ അടയ്ക്കാം. വൈദ്യുതി ബോർഡുമായി യോജിച്ചതുപോലെ കയറ്റുമതി പരിധി 5 kW ആയി സജ്ജമാക്കിയതായും നെറ്റ് മീറ്റർ ജനുവരി 2-ൽ വായിച്ചതായും ഞങ്ങളുടെ രേഖകൾ കാണിക്കുന്നു. നിങ്ങൾ കൂടുതൽ പാനലുകൾ ചേർക്കാൻ പദ്ധതിയിടുകയാണെങ്കിൽ ദയവായി ആദ്യം ഞങ്ങളോട് പറയുക, അതുവഴി ഞങ്ങൾക്ക് ഇൻവെർട്ടർ കപ്പാസിറ്റിയും കേബിൾ വലുപ്പങ്ങളും പരിശോധിക്കാൻ കഴിയും. നിങ്ങളെ വീണ്ടും സേവിക്കാൻ ഞങ്ങൾ ആഗ്രഹിക്കുന്നു.",
+   "back": "Thank you dear customer for selecting SolYield for the maintenance of your rooftop solar power plant. During the visit on January 12, 2027 our technician cleaned all 128 panels and checked the DC isolators and tightened the PV String 3 th loose connectors. The resistance for insulation was 2.4 MΩ within the safe range. The inverter INV-02 showed the alarm E-21 twice in the last week. the firmware was updated to version 3.1.4 and the alarm has not appeared since. Your generation in December was 1,240 kWh: 8% less than in November due to fewer days and two cloudy weeks. The battery is healthy: its capacity is 94% of the rated 10 kWh: the SOC never fell below 20%. Please don't turn off the AC circuit breaker until our support team asks you to, and don't wash the panels with hard water because there are white marks left that reduce the output. Inverter.com-If you see a red light call +91 98470 12345 on our helpline or write to support@solyield.in-ല using your site ID DEMO-PV-1006. Your next repairs to prevent a breakdown visit will take place on April 15, 2027. ₹4,720.00 's invoice, which includes 18% GST, can be paid by https://portal.solyield.in-ൽ till January 31, 2027. Our records show that the export limit has been set at 5 kW as agreed with the electricity board and the net meter was read on January 2nd. If you are planning to add more panels please tell us first so that we can check the inverter capacity and cable sizes. We would like to serve you again.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "term_not_used",
+     "severity": "info",
+     "message": "Glossary: 'inverter' is usually 'ഇൻവെർട്ടർ' (Packs tab, glossary.json); check the wording.",
+     "segment": 7
+    },
+    {
+     "type": "term_not_used",
+     "severity": "info",
+     "message": "Glossary: 'preventive maintenance' is usually 'പ്രിവന്റീവ് മെയിന്റനൻസ് (തകരാറുകൾ തടയാനുള്ള പതിവ് പരിപാലനം)' (Packs tab, glossary.json); check the wording.",
+     "segment": 8
+    }
+   ],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 1955.5
+  },
+  {
+   "id": "r2-en-hi-01",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "inverter not working since morning pls send someone asap",
+   "output": "सुबह से इनवर्टर काम नहीं कर रहा है कृपया किसी को जल्द से जल्द भेजें",
+   "back": "the inverter is not working since morning please send someone as soon as possible",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "term_not_used",
+     "severity": "info",
+     "message": "Glossary: 'inverter' is usually 'इन्वर्टर' (Packs tab, glossary.json); check the wording.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 205.4
+  },
+  {
+   "id": "r2-en-hi-02",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "battery showing 15 percent only what to do",
+   "output": "बैटरी 15% दिखा रही है कि केवल क्या करना है",
+   "back": "The battery is showing 15% is just what to do",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 119.9
+  },
+  {
+   "id": "r2-en-hi-03",
+   "src": "en",
+   "tgt": "hi",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "bill amt 2450 paid yesterday still showing due",
+   "output": "कल भुगतान की गई बिल राशि 2450 अभी भी देय दिख रही है",
+   "back": "The bill amount 2450 paid yesterday still looks due",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 141.1
+  },
+  {
+   "id": "r2-en-hi-04",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "panel cleaning done today next visit on 20th",
+   "output": "पैनल की सफाई आज की गई अगली यात्रा 20 तारीख को",
+   "back": "Panel cleaned today Next visit on 20th",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 118.8
+  },
+  {
+   "id": "r2-en-hi-05",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "DO NOT TOUCH THE INVERTER WHILE IT IS RUNNING.",
+   "output": "इनवर्टर के चलते समय उसे न छुएं।",
+   "back": "Do not touch the inverter while it is running.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "term_not_used",
+     "severity": "info",
+     "message": "Glossary: 'inverter' is usually 'इन्वर्टर' (Packs tab, glossary.json); check the wording.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 109.1
+  },
+  {
+   "id": "r2-en-hi-06",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "URGENT: BATTERY TEMPERATURE ABOVE 55°C, SHUT DOWN THE SYSTEM NOW.",
+   "output": "तत्काल: 55°C से ऊपर बैटरी का तापमान, अब सिस्टम को बंद कर दें।",
+   "back": "Instant: Battery temperature above 55°C: Now turn off the system.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "direction_unverified",
+     "severity": "info",
+     "message": "Could not confirm the direction 'decrease' in the translation; please check it.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 194.7
+  },
+  {
+   "id": "r2-en-hi-07",
+   "src": "en",
+   "tgt": "hi",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "PAYMENT RECEIVED. THANK YOU FOR CHOOSING SOLYIELD.",
+   "output": "भुगतान प्राप्त हुआ। सॉलीफील्ड चुनने के लिए धन्यवाद।",
+   "back": "The payment has been received. Thank you for choosing Solifield.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 120.8
+  },
+  {
+   "id": "r2-en-hi-08",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The invertor is showing an eror code E-21, plese check.",
+   "output": "इन्वर्टर एक इरोर कोड E-21, प्लीस चेक दिखा रहा है।",
+   "back": "The inverter is showing an error code E-21, please check.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 195.3
+  },
+  {
+   "id": "r2-en-hi-09",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Your instalation is complted and the sistem is working fine.",
+   "output": "आपकी किस्त का अनुपालन किया गया है और प्रणाली ठीक से काम कर रही है।",
+   "back": "Your installment has been complied with and the system is working properly.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 158.5
+  },
+  {
+   "id": "r2-en-hi-10",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Do not disconect the battery untill the technician arives.",
+   "output": "तकनीशियन के ड्राइव तक बैटरी को डिस्कनेक्ट न करें।",
+   "back": "Don't disconnect the battery until the technician's drive.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 133.4
+  },
+  {
+   "id": "r2-en-hi-11",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "- Check the DC isolator\n- Clean the panels\n- Record the meter reading",
+   "output": "- DC आइसोलेटर की जाँच करें\n- पैनलों को साफ करें\n- मीटर रीडिंग रिकॉर्ड करें",
+   "back": "- Check the DC isolator\n- Clean the Panels\n- Record the meter reading",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 137.3
+  },
+  {
+   "id": "r2-en-hi-12",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "• Battery SOC: 64%\n• Grid export: 3.2 kWh\n• Alarms: none",
+   "output": "• बैटरी SOC: 64%\n• ग्रिड को बिजली का निर्यात: 3.2 kWh\n• अलार्म: कोई नहीं",
+   "back": "• The battery SOC is 64%.\n• Export of electricity to the grid: 3.2 kWh\n• Alarm: None",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 160.9
+  },
+  {
+   "id": "r2-en-hi-13",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "1. Switch off the AC breaker.\n2. Wait 5 minutes.\n3. Open the inverter cover.",
+   "output": "1. AC सर्किट ब्रेकर को बंद कर दें।\n2. 5 मिनट प्रतीक्षा करें।\n3. इन्वर्टर कवर खोलें।",
+   "back": "1. Turn off the AC circuit breaker.\n2. Wait for 5 minutes.\n3. Open the inverter cover.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 170.3
+  },
+  {
+   "id": "r2-en-hi-14",
+   "src": "en",
+   "tgt": "hi",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "Download your invoice from https://portal.solyield.in/invoices/INV-2027-0042 before 31 March.",
+   "output": "31 मार्च से पहले https://portal.solyield.in/invoices/INV-2027-0042 से अपना चालान डाउनलोड करें।",
+   "back": "Download your invoice from https://portal.solyield.in/invoices/INV-2027-0042 before March 31.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 153.2
+  },
+  {
+   "id": "r2-en-hi-15",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "For warranty claims, write to support@solyield.in with your site ID DEMO-PV-1006.",
+   "output": "वारंटी दावों के लिए अपनी साइट आईडी DEMO-PV-1006 के साथ support@solyield.in पर लिखें।",
+   "back": "Write to support@solyield.in with your site ID DEMO-PV-1006 for warranty claims.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 218.3
+  },
+  {
+   "id": "r2-en-hi-16",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Call our helpline +91 98470 12345 if the inverter shows a red light.",
+   "output": "यदि इन्वर्टर लाल बत्ती दिखाता है तो हमारी हेल्पलाइन +91 98470 12345 पर कॉल करें।",
+   "back": "Call our helpline +91 98470 12345 if the inverter shows a red light.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 213.0
+  },
+  {
+   "id": "r2-en-hi-17",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Missed call? Ring back on +91-80-4567-8900 between 9 AM and 6 PM.",
+   "output": "मिस्ड कॉल? सुबह 9 बजे से शाम 6 बजे के बीच +91-80-4567-8900 पर वापस रिंग करें।",
+   "back": "Missed call? Ring back to +91-80-4567-8900 between 9am and 6pm.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 170.3
+  },
+  {
+   "id": "r2-en-hi-18",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Generation dropped by 20 % after the monsoon.",
+   "output": "मानसून के बाद 20 % द्वारा बिजली उत्पादन में गिरावट आई।",
+   "back": "Power generation declined by 20% after the monsoon.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 130.6
+  },
+  {
+   "id": "r2-en-hi-19",
+   "src": "en",
+   "tgt": "hi",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "A discount of 10 % applies if you pay before 5 January.",
+   "output": "यदि आप 5 जनवरी से पहले भुगतान करते हैं तो 10 % की छूट लागू होती है।",
+   "back": "A 10% discount applies if you pay before January 5.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 175.0
+  },
+  {
+   "id": "r2-en-hi-20",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Your system generated 18.6 kWh today ☀️👍",
+   "output": "आपके सिस्टम ने आज 18.6 kWh उत्पन्न किया ☀️👍",
+   "back": "Your system generated 18.6 kWh today ☀️👍",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 104.4
+  },
+  {
+   "id": "r2-en-hi-21",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "⚠️ Battery low: 12% remaining. Please reduce the load 🔋",
+   "output": "⚠️ बैटरी निम्न: 12% शेष है। कृपया बिजली का भार कम करें 🔋",
+   "back": "⚠️ The battery is as follows: 12% remaining. please lower the power load 🔋",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 110.0
+  },
+  {
+   "id": "r2-en-hi-22",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Thanks for the quick fix 🙏 everything works now",
+   "output": "त्वरित सुधार के लिए धन्यवाद 🙏 अब सब कुछ काम करता है",
+   "back": "Thank you for the quick fix 🙏 Now it all seems to be working.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 70.3
+  },
+  {
+   "id": "r2-en-hi-23",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Happy Onam to you and your family!",
+   "output": "आपको और आपके परिवार को ओणम की शुभकामनाएं।",
+   "back": "Happy Onam to you and your family.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 99.9
+  },
+  {
+   "id": "r2-en-hi-24",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The meeting has been moved to Friday at 3 PM.",
+   "output": "बैठक को शुक्रवार दोपहर 3 बजे तक स्थानांतरित कर दिया गया है।",
+   "back": "The meeting has been moved to 3 p.m. Friday.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 117.7
+  },
+  {
+   "id": "r2-en-hi-25",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "CALL ME BACK ASAP",
+   "output": "जितनी जल्दी हो सके मुझे वापस कॉल करें।",
+   "back": "Call me back as soon as you can.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 83.6
+  },
+  {
+   "id": "r2-en-hi-26",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Next service: 05-02-2027, 10:30 hrs.",
+   "output": "अगली सेवा: 05-02-2027, 10:30 घंटे।",
+   "back": "Next service: 05-02-2027, 10:30 hours.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 144.5
+  },
+  {
+   "id": "r2-en-hi-27",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "dont restart the inverter till i come",
+   "output": "जब तक मैं नहीं आता तब तक इन्वर्टर को फिर से शुरू मत करो",
+   "back": "don't restart the inverter until i come",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 136.4
+  },
+  {
+   "id": "r2-en-hi-28",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "If the SOC falls below 20 %, the inverter will stop exporting.",
+   "output": "यदि SOC, 20 % से नीचे गिरता है, तो इन्वर्टर निर्यात करना बंद कर देगा।",
+   "back": "If the SOC drops below 20%, the inverter will stop exporting.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 275.9
+  },
+  {
+   "id": "r2-en-hi-29",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Site DEMO-PV-1010: 51.2 kWp, 2 inverters, 128 panels, tilt 12°.",
+   "output": "साइट DEMO-PV-1010: 51.2 kWp, 2 इन्वर्टर्स 128 सौर पैनलों का झुकाव 12°।",
+   "back": "Site DEMO-PV-1010: 51.2 kWp: 2 inverters 128 solar panels inclination 12°.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 287.0
+  },
+  {
+   "id": "r2-en-hi-30",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Dear customer, thank you for choosing SolYield for the maintenance of your rooftop plant. During the visit on 12 January 2027 our technician cleaned all 128 panels, checked the DC isolators and tightened the loose connectors on string 3. The insulation resistance was 2.4 MΩ, which is within the safe range. Inverter INV-02 showed alarm E-21 twice last week; the firmware was updated to version 3.1.4 and the alarm has not appeared since. Your generation in December was 1,240 kWh, which is 8% lower than in November because of the shorter days and two cloudy weeks. The battery is healthy: its capacity is 94% of the rated 10 kWh and the SOC never fell below 20%. Please do not switch off the AC breaker unless our support team asks you to, and do not wash the panels with hard water, because it leaves white marks that reduce the output. If you see a red light on the inverter, call our helpline on +91 98470 12345 or write to support@solyield.in with your site ID DEMO-PV-1006. Your next preventive maintenance visit is due on 15 April 2027. The invoice of ₹4,720.00, including 18% GST, can be paid until 31 January 2027 at https://portal.solyield.in. Our records also show that the export limit is set to 5 kW, as agreed with the electricity board, and the net meter was read on 2 January. If you plan to add more panels, please tell us first so that we can check the inverter capacity and the cable sizes. We look forward to serving you again.",
+   "output": "प्रिय ग्राहकः आपके छत सौर ऊर्जा संयंत्र के रखरखाव के लिए SolYield को चुनने के लिए धन्यवाद। 12 जनवरी 2027 की यात्रा के दौरान हमारे तकनीशियन ने सभी 128 पैनलों को साफ किया DC आइसोलेटर की जांच की और पीवी स्ट्रिंग 3 पर ढीले कनेक्टरों को कस दिया। इन्सुलेशन प्रतिरोध 2.4 MΩ था, जो सुरक्षित सीमा के भीतर है। इनवर्टर INV-02 ने पिछले सप्ताह दो बार अलार्म E-21 दिखाया फर्मवेयर को संस्करण 3.1.4 में अपडेट किया गया था और अलार्म तब से दिखाई नहीं दिया है। दिसंबर में आपकी पीढ़ी 1,240 kWh थी, जो कम दिनों और दो बादल वाले हफ्तों के कारण नवंबर की तुलना में 8% कम है। बैटरी स्वस्थ है: इसकी क्षमता रेटेड 10 kWh की 94% है और SOC कभी भी 20% से नीचे नहीं गिरा। कृपया AC सर्किट ब्रेकर को तब तक बंद न करें जब तक कि हमारी सहायता टीम आपसे यह न कहे और पैनलों को कठोर पानी से न धोएं क्योंकि इससे सफेद निशान निकलते हैं जो आउटपुट को कम करते हैं। यदि आप inverter पर लाल बत्ती देखते हैं तो +91 98470 12345 पर हमारी हेल्पलाइन पर कॉल करें या अपनी साइट आईडी DEMO-PV-1006 के साथ support@solyield.in को लिखें। आपकी अगली निवारक रखरखाव यात्रा 15 अप्रैल 2027 को होने वाली है। 18% जीएसटी सहित ₹4,720.00 के चालान का भुगतान 31 जनवरी 2027 तक https://portal.solyield.in पर किया जा सकता है। हमारे रिकॉर्ड से यह भी पता चलता है कि निर्यात सीमा 5 kW निर्धारित की गई है, जैसा कि बिजली बोर्ड के साथ सहमति हुई थी और शुद्ध मीटर 2 जनवरी को पढ़ा गया था। यदि आप और पैनल जोड़ने की योजना बना रहे हैं तो कृपया हमें पहले बताएं ताकि हम इन्वर्टर क्षमता और केबल आकार की जांच कर सकें। हम आपकी फिर से सेवा करने के लिए तत्पर हैं।",
+   "back": "Dear Customer: Thank you for choosing SolYield for the maintenance of your rooftop solar power plant. During the trip of 12 January 2027 our technician cleaned all 128 panels checked the DC isolator and tightened the loose connectors on PV String 3. The insulation resistance was 2.4 MΩ, which is within the safe range. The inverter INV-02 showed the alarm E-21 twice last week The firmware was updated to version 3.1.4 and the alarm has not appeared since. Your generation in December was 1,240 kWh, which is 8% less than in November due to fewer days and two cloudy weeks. The battery is healthy: its capacity is 94% of the rated 10 kWh and the SOC never dropped below 20%. Please don't turn off the AC circuit breaker until our support team tells you so and rinses the panels with hard water as this leaves white marks which reduce the output. If you see a red light on the inverter call our helpline on +91 98470 12345 or write to support@solyield.in with your site ID DEMO-PV-1006. Your next preventive maintenance trip is scheduled for April 15, 2027. ₹4,720.00 's invoices including 18% GST can be paid on https://portal.solyield.in till January 31, 2027. Our records also show that the export limit has been set at 5 kW, as agreed with the Electricity Board and the net meter was read on January 2. If you are planning to add more panels please let us know first so we can check the inverter capacity and cable size. We look forward to serving you again.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "term_not_used",
+     "severity": "info",
+     "message": "Glossary: 'inverter' is usually 'इन्वर्टर' (Packs tab, glossary.json); check the wording.",
+     "segment": 3
+    },
+    {
+     "type": "term_not_used",
+     "severity": "info",
+     "message": "Glossary: 'inverter' is usually 'इन्वर्टर' (Packs tab, glossary.json); check the wording.",
+     "segment": 7
+    },
+    {
+     "type": "direction_unverified",
+     "severity": "info",
+     "message": "Could not confirm the direction 'increase' in the translation; please check it.",
+     "segment": 11
+    }
+   ],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 1459.2
+  },
+  {
+   "id": "r2-ml-en-01",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "ഇൻവെർട്ടർ രാവിലെ മുതൽ ഓഫ് ആണ് ഒന്ന് വന്ന് നോക്കാമോ",
+   "output": "The inverter has been off since morning. Can you please come and check?",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 79.9
+  },
+  {
+   "id": "r2-ml-en-02",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "ബാറ്ററി 15 ശതമാനം മാത്രം കാണിക്കുന്നു എന്ത് ചെയ്യണം",
+   "output": "Battery shows only 15% what to do",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 46.8
+  },
+  {
+   "id": "r2-ml-en-03",
+   "src": "ml",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "ബിൽ 2450 രൂപ ഇന്നലെ അടച്ചു ഇപ്പോഴും ബാക്കി കാണിക്കുന്നു",
+   "output": "Bill Rs 2450 paid yesterday still shows balance",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 58.4
+  },
+  {
+   "id": "r2-ml-en-04",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "ഇന്ന് panel cleaning കഴിഞ്ഞു, next visit 20-ന് ആണ്.",
+   "output": "The panel cleaning is done today. Next visit is at 20.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 66.3
+  },
+  {
+   "id": "r2-ml-en-05",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Inverter-ൽ error code E-21 കാണിക്കുന്നു, please check ചെയ്യുക.",
+   "output": "Inverter shows error code E-21, please check.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 88.0
+  },
+  {
+   "id": "r2-ml-en-06",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Battery SOC 64% ആണ്, grid export 3.2 kWh.",
+   "output": "The battery SOC is 64%, grid export 3.2 kWh.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 73.2
+  },
+  {
+   "id": "r2-ml-en-07",
+   "src": "ml",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "എന്റെ meter reading ശരിയല്ല, bill വളരെ കൂടുതലാണ്.",
+   "output": "My meter reading is not correct, the bill is too high.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 69.3
+  },
+  {
+   "id": "r2-ml-en-08",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഇൻവെർടർ ശരിയായി പ്രവർത്തികുന്നില്ല.",
+   "output": "The inverter is not working properly.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 68.5
+  },
+  {
+   "id": "r2-ml-en-09",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "- ഡിസി ഐസൊലേറ്റർ പരിശോധിക്കുക\n- പാനലുകൾ വൃത്തിയാക്കുക\n- മീറ്റർ റീഡിംഗ് രേഖപ്പെടുത്തുക",
+   "output": "- Check the DC Isolator\n- Clean up the panels\n- Record the meter reading",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 46.4
+  },
+  {
+   "id": "r2-ml-en-10",
+   "src": "ml",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "https://portal.solyield.in എന്ന സൈറ്റിൽ നിന്ന് നിങ്ങളുടെ ഇൻവോയ്സ് ഡൗൺലോഡ് ചെയ്യുക.",
+   "output": "Download your invoice from the site https://portal.solyield.in.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 84.3
+  },
+  {
+   "id": "r2-ml-en-11",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "വാറന്റി ക്ലെയിമിന് support@solyield.in എന്ന വിലാസത്തിൽ എഴുതുക.",
+   "output": "Write to support@solyield.in for a warranty claim.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 73.9
+  },
+  {
+   "id": "r2-ml-en-12",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഇൻവെർട്ടറിൽ ചുവന്ന ലൈറ്റ് കണ്ടാൽ +91 98470 12345 എന്ന നമ്പറിൽ വിളിക്കുക.",
+   "output": "Call +91 98470 12345 if you see a red light on the inverter.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 88.2
+  },
+  {
+   "id": "r2-ml-en-13",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "മൺസൂണിന് ശേഷം ഉൽപ്പാദനം 20 % കുറഞ്ഞു.",
+   "output": "Production has decreased by 20% after the monsoon.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 63.4
+  },
+  {
+   "id": "r2-ml-en-14",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഇന്ന് 18.6 kWh ഉൽപ്പാദിപ്പിച്ചു ☀️👍",
+   "output": "18.6 kWh was produced today ☀️👍",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 46.2
+  },
+  {
+   "id": "r2-ml-en-15",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "⚠️ ബാറ്ററി കുറവാണ്: 12% മാത്രം ബാക്കി 🔋",
+   "output": "⚠️ Battery is low: only 12% left 🔋",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 45.9
+  },
+  {
+   "id": "r2-ml-en-16",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "പെട്ടെന്ന് ശരിയാക്കിയതിന് നന്ദി 🙏",
+   "output": "Thank you for the quick fix 🙏",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 38.0
+  },
+  {
+   "id": "r2-ml-en-17",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "നിങ്ങൾക്കും കുടുംബത്തിനും ഓണാശംസകൾ!",
+   "output": "Happy Onam to you and your family!",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 51.3
+  },
+  {
+   "id": "r2-ml-en-18",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "മീറ്റിംഗ് വെള്ളിയാഴ്ച വൈകുന്നേരം 3 മണിക്ക് മാറ്റി.",
+   "output": "The meeting was moved to Friday at 3 p.m.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 67.0
+  },
+  {
+   "id": "r2-ml-en-19",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഞാൻ വരുന്നതുവരെ ഇൻവെർട്ടർ റീസ്റ്റാർട്ട് ചെയ്യരുത്.",
+   "output": "Don't restart the inverter until I arrive.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 64.3
+  },
+  {
+   "id": "r2-ml-en-20",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "SOC 20%-ൽ താഴെ പോയാൽ ഇൻവെർട്ടർ എക്സ്പോർട്ട് നിർത്തും.",
+   "output": "The inverter will stop exporting if the SOC drops below 20%.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 91.4
+  },
+  {
+   "id": "r2-ml-en-21",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "സൈറ്റ് DEMO-PV-1010: 51.2 kWp, 2 ഇൻവെർട്ടറുകൾ, 128 പാനലുകൾ.",
+   "output": "Site DEMO-PV-1010: 51.2 kWp: 2 inverters and 128 panels.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 112.8
+  },
+  {
+   "id": "r2-ml-en-22",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "അടുത്ത സർവീസ് 05-02-2027 രാവിലെ 10:30-ന്.",
+   "output": "Next service is 05-02-2027 at 10:30 am.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 84.1
+  },
+  {
+   "id": "r2-ml-en-23",
+   "src": "ml",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "നിങ്ങളുടെ ബിൽ ₹3,250.50 ആണ്, ജനുവരി 15-നകം അടയ്ക്കുക.",
+   "output": "Your bill is ₹3,250.50, pay it by January 15.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 89.6
+  },
+  {
+   "id": "r2-ml-en-24",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "ബാറ്ററി താപനില 55°C കടന്നു, ഉടൻ സിസ്റ്റം ഓഫ് ചെയ്യുക.",
+   "output": "The battery temperature has crossed 55°C and immediately turn off the system.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 100.1
+  },
+  {
+   "id": "r2-ml-en-25",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "1. എസി ബ്രേക്കർ ഓഫ് ചെയ്യുക.\n2. 5 മിനിറ്റ് കാത്തിരിക്കുക.\n3. ഇൻവെർട്ടർ കവർ തുറക്കുക.",
+   "output": "1. Turn off the AC circuit breaker.\n2. Wait for 5 minutes.\n3. Open the inverter cover.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 97.2
+  },
+  {
+   "id": "r2-ml-en-26",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Technician നാളെ 11 മണിക്ക് വരും, gate open ആക്കി വെക്കണം.",
+   "output": "The technician will arrive at 11 tomorrow and the gate should be kept open.",
+   "back": null,
+   "leak": [],
+   "warnings": [
+    {
+     "type": "auto_repaired",
+     "severity": "info",
+     "message": "Auto-repaired (n-best): the first translation failed number_added; this one passes every check.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "auto_repaired"
+   ],
+   "autoRepaired": 1,
+   "latencyMs": 204.0
+  },
+  {
+   "id": "r2-ml-en-27",
+   "src": "ml",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "പൈസ അടച്ചു receipt അയക്കാമോ",
+   "output": "Can you send the receipt by paying the money?",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 51.6
+  },
+  {
+   "id": "r2-ml-en-28",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഗ്രിഡിൽ നിന്നുള്ള ഇറക്കുമതി 8% കുറഞ്ഞു, കയറ്റുമതി 12% കൂടി.",
+   "output": "Imports from the grid decreased by 8%, exports increased by 12%.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 85.8
+  },
+  {
+   "id": "r2-ml-en-29",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "നാളെ കട അവധി ആണ്",
+   "output": "it's a shop holiday tomorrow",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 42.6
+  },
+  {
+   "id": "r2-ml-en-30",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "പ്രിയ ഉപഭോക്താവേ, നിങ്ങളുടെ മേൽക്കൂര സോളാർ പ്ലാന്റിന്റെ പരിപാലനത്തിനായി SolYield തിരഞ്ഞെടുത്തതിന് നന്ദി. 2027 ജനുവരി 12-ന് നടന്ന സന്ദർശനത്തിൽ ഞങ്ങളുടെ ടെക്നീഷ്യൻ 128 പാനലുകളും വൃത്തിയാക്കി, ഡിസി ഐസൊലേറ്ററുകൾ പരിശോധിച്ചു. ഇൻവെർട്ടർ INV-02 കഴിഞ്ഞ ആഴ്ച രണ്ടുതവണ E-21 അലാറം കാണിച്ചു; ഫേംവെയർ പുതുക്കിയ ശേഷം അലാറം വന്നിട്ടില്ല. ഡിസംബറിലെ ഉൽപ്പാദനം 1,240 kWh ആയിരുന്നു, ഇത് നവംബറിനേക്കാൾ 8% കുറവാണ്. ബാറ്ററിയുടെ ശേഷി 94% ആണ്, SOC ഒരിക്കലും 20%-ൽ താഴെ പോയിട്ടില്ല. ഞങ്ങളുടെ സപ്പോർട്ട് ടീം ആവശ്യപ്പെടാതെ എസി ബ്രേക്കർ ഓഫ് ചെയ്യരുത്. ഇൻവെർട്ടറിൽ ചുവന്ന ലൈറ്റ് കണ്ടാൽ +91 98470 12345 എന്ന നമ്പറിൽ വിളിക്കുക. അടുത്ത സർവീസ് 2027 ഏപ്രിൽ 15-ന് ആണ്. 18% ജിഎസ്ടി ഉൾപ്പെടെ ₹4,720.00 ബിൽ 2027 ജനുവരി 31-നകം അടയ്ക്കുക.",
+   "output": "Dear Customer, thank you for choosing SolYield for the maintenance of your rooftop solar plant. During the visit on January 12, 2027, our technician cleaned all 128 panels and checked the DC isolators. The inverter INV-02 showed the E-21 alarm twice last week. The alarm did not come after the firmware was updated. Production in December was 1,240 kWh, 8% less than in November. The battery capacity is 94% and the SOC has never gone below 20%. Don't turn off the AC circuit breaker without being asked by our support team. Call +91 98470 12345 if you see a red light on the inverter. The next service is on April 15, 2027. Pay ₹4,720.00 bill by January 31, 2027, including 18% GST.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 435.6
+  },
+  {
+   "id": "r2-hi-en-01",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "इन्वर्टर सुबह से बंद है कोई भेज दो जल्दी",
+   "output": "the inverter is off since morning send someone early",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 60.8
+  },
+  {
+   "id": "r2-hi-en-02",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "बैटरी सिर्फ 15 प्रतिशत दिखा रही है क्या करूं",
+   "output": "The battery is only showing 15% what to do",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 55.9
+  },
+  {
+   "id": "r2-hi-en-03",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "आपकी दरख़्वास्त मंज़ूर हो गई है, तकनीशियन कल आएगा।",
+   "output": "Your request has been approved and the technician will be arriving tomorrow.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 79.8
+  },
+  {
+   "id": "r2-hi-en-04",
+   "src": "hi",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "बिल की रक़म ₹2,450 है, मेहरबानी करके वक़्त पर अदा करें।",
+   "output": "The bill amount is ₹2,450, please pay on time.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 93.8
+  },
+  {
+   "id": "r2-hi-en-05",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "इन्वर्टर में ख़राबी की वजह से बिजली की पैदावार कम हुई।",
+   "output": "The fault in the inverter caused the power output to be low.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 85.9
+  },
+  {
+   "id": "r2-hi-en-06",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "हमें अफ़सोस है कि आपको तकलीफ़ हुई।",
+   "output": "We're sorry to say that you've had a hard time.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 89.6
+  },
+  {
+   "id": "r2-hi-en-07",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "बैटरी का SOC ६४% है और ग्रिड निर्यात ३.२ kWh है।",
+   "output": "The SOC of the battery is 64% and the grid export is 3.2 kWh.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 114.5
+  },
+  {
+   "id": "r2-hi-en-08",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "अगली सर्विस ०५-०२-२०२७ को सुबह १०:३० बजे होगी।",
+   "output": "The next service will be on 05-02-2027 at 10:30 am.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 98.3
+  },
+  {
+   "id": "r2-hi-en-09",
+   "src": "hi",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "आपका बिल ₹३,२५०.५० है।",
+   "output": "Your bill is ₹3,250.50.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 58.0
+  },
+  {
+   "id": "r2-hi-en-10",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "हेल्पलाइन +९१ ९८४७० १२३४५ पर कॉल करें।",
+   "output": "Call the helpline +91 98470 12345.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 61.8
+  },
+  {
+   "id": "r2-hi-en-11",
+   "src": "hi",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "अपना चालान https://portal.solyield.in/invoices से डाउनलोड करें।",
+   "output": "Download your invoice from https://portal.solyield.in/invoices.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 76.2
+  },
+  {
+   "id": "r2-hi-en-12",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "वारंटी के लिए support@solyield.in पर लिखें।",
+   "output": "Write to support@solyield.in for a warranty.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 78.2
+  },
+  {
+   "id": "r2-hi-en-13",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "इन्वर्टर में लाल बत्ती दिखे तो +91 98470 12345 पर कॉल करें।",
+   "output": "If the inverter has a red light, call +91 98470 12345.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 92.8
+  },
+  {
+   "id": "r2-hi-en-14",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "मानसून के बाद उत्पादन 20 % घट गया।",
+   "output": "Production fell by 20% after the monsoon.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 57.8
+  },
+  {
+   "id": "r2-hi-en-15",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "आज 18.6 kWh बिजली बनी ☀️👍",
+   "output": "18.6 kWh of power was generated today ☀️👍",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 51.3
+  },
+  {
+   "id": "r2-hi-en-16",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "⚠️ बैटरी कम है: सिर्फ 12% बची है 🔋",
+   "output": "⚠️ Battery is low: just 12% left 🔋",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 55.5
+  },
+  {
+   "id": "r2-hi-en-17",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "आपको और आपके परिवार को दिवाली की शुभकामनाएं!",
+   "output": "Happy Diwali to you and your family!",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 53.2
+  },
+  {
+   "id": "r2-hi-en-18",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "मीटिंग शुक्रवार दोपहर 3 बजे कर दी गई है।",
+   "output": "The meeting has been rescheduled for Friday at 3 p.m.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 74.6
+  },
+  {
+   "id": "r2-hi-en-19",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "मेरे आने तक इन्वर्टर रीस्टार्ट मत करना।",
+   "output": "Don't restart the inverter until I arrive.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 69.8
+  },
+  {
+   "id": "r2-hi-en-20",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "अगर SOC 20% से नीचे जाए तो इन्वर्टर निर्यात बंद कर देगा।",
+   "output": "If the SOC goes below 20%, the inverter will stop exporting.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 91.4
+  },
+  {
+   "id": "r2-hi-en-21",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Panel cleaning आज हो गई, next visit 20 तारीख को है।",
+   "output": "Panel cleaning is done today, next visit is on the 20th.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 85.7
+  },
+  {
+   "id": "r2-hi-en-22",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "इनवर्टर ठीक से काम नहीं कर रहा हे।",
+   "output": "The inverter is not working properly.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 62.6
+  },
+  {
+   "id": "r2-hi-en-23",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "- डीसी आइसोलेटर जांचें\n- पैनल साफ़ करें\n- मीटर रीडिंग लिखें",
+   "output": "- Check the DC Isolator\n- Clear the Panel\n- Write down the meter reading",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 47.6
+  },
+  {
+   "id": "r2-hi-en-24",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "1. एसी ब्रेकर बंद करें।\n2. 5 मिनट रुकें।\n3. इन्वर्टर का कवर खोलें।",
+   "output": "1. Turn off the AC circuit breaker\n2. Wait for 5 minutes.\n3. Open the cover of the inverter.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 64.5
+  },
+  {
+   "id": "r2-hi-en-25",
+   "src": "hi",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "पैसे भेज दिए रसीद भेजो",
+   "output": "Send a receipt for the money sent",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 43.5
+  },
+  {
+   "id": "r2-hi-en-26",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "साइट DEMO-PV-1010: 51.2 kWp, 2 इन्वर्टर, 128 पैनल।",
+   "output": "Site DEMO-PV-1010: 51.2 kWp 2 inverters 128 solar panels.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 85.8
+  },
+  {
+   "id": "r2-hi-en-27",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ग्रिड से आयात 8% घटा और निर्यात 12% बढ़ा।",
+   "output": "Imports from the grid decreased by 8% and exports increased by 12%.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 88.8
+  },
+  {
+   "id": "r2-hi-en-28",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "बग़ैर इजाज़त के मीटर को हाथ न लगाएं।",
+   "output": "Do not touch the meter without permission.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 59.1
+  },
+  {
+   "id": "r2-hi-en-29",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "OTP किसी के साथ शेयर न करें।",
+   "output": "Do not share the OTP with anyone.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 63.0
+  },
+  {
+   "id": "r2-hi-en-30",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "प्रिय ग्राहक, अपने छत वाले सोलर प्लांट के रखरखाव के लिए SolYield को चुनने के लिए धन्यवाद। 12 जनवरी 2027 को हमारे तकनीशियन ने सभी 128 पैनल साफ़ किए और डीसी आइसोलेटर की जांच की। इन्सुलेशन प्रतिरोध 2.4 MΩ था, जो सुरक्षित सीमा में है। इन्वर्टर INV-02 ने पिछले हफ़्ते दो बार E-21 अलार्म दिखाया; फ़र्मवेयर अपडेट करने के बाद अलार्म दोबारा नहीं आया। दिसंबर में उत्पादन 1,240 kWh रहा, जो नवंबर से 8% कम है, क्योंकि दिन छोटे थे और दो हफ़्ते बादल रहे। बैटरी ठीक है: उसकी क्षमता 94% है और SOC कभी 20% से नीचे नहीं गया। हमारी सपोर्ट टीम के कहे बिना एसी ब्रेकर बंद न करें, और पैनलों को खारे पानी से न धोएं। अगर इन्वर्टर पर लाल बत्ती दिखे, तो +91 98470 12345 पर कॉल करें या अपनी साइट ID DEMO-PV-1006 के साथ support@solyield.in पर लिखें। आपकी अगली सर्विस 15 अप्रैल 2027 को है। 18% जीएसटी सहित ₹4,720.00 का बिल 31 जनवरी 2027 तक जमा करें।",
+   "output": "Dear Customer, thank you for choosing SolYield for the maintenance of your rooftop solar plant. On 12 January 2027 our technician cleaned all 128 panels and checked the DC isolator. The insulation resistance was 2.4 MΩ, which is in the safe range. The inverter INV-02 showed the E-21 alarm twice last week. after updating the firmware, the alarm did not come back. Production in December was 1,240 kWh, down 8% from November, due to shorter days and two cloudy weeks. The battery is OK: its capacity is 94% and the SOC never went below 20%. Don't turn off the AC circuit breaker and wash the panels with saline water without being told to do so by our support team. If the inverter shows a red light, call +91 98470 12345 or write to support@solyield.in with your site ID DEMO-PV-1006. Your next service is on April 15, 2027. Submit ₹4,720.00 's bill including 18% GST by January 31, 2027.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 603.0
+  },
+  {
+   "id": "r2-en-ta-01",
+   "src": "en",
+   "tgt": "ta",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "inverter not working since morning pls send someone asap",
+   "output": "காலை முதல் இன்வெர்ட்டர் வேலை செய்யவில்லை தயவுசெய்து யாரையாவது விரைவில் அனுப்புங்கள்",
+   "back": "the inverter is not working since morning please send someone as soon as possible",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "negation_lost",
+     "severity": "error",
+     "message": "The source contains a negation/prohibition, but no negation was found in the translation.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 479.4
+  },
+  {
+   "id": "r2-en-ta-02",
+   "src": "en",
+   "tgt": "ta",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "battery showing 15 percent only what to do",
+   "output": "என்ன செய்ய வேண்டும் என்பதை மட்டும் 15% காட்டும் பேட்டரி",
+   "back": "A battery that only shows 15% of what needs to be done",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 131.6
+  },
+  {
+   "id": "r2-en-ta-03",
+   "src": "en",
+   "tgt": "ta",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "bill amt 2450 paid yesterday still showing due",
+   "output": "நேற்று செலுத்திய பில் தொகை 2450 இன்னும் செலுத்த வேண்டிய தொகையை காட்டுகிறது",
+   "back": "The bill amount paid yesterday shows that 2450 is still due",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 150.1
+  },
+  {
+   "id": "r2-en-ta-04",
+   "src": "en",
+   "tgt": "ta",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "panel cleaning done today next visit on 20th",
+   "output": "பேனல் சுத்தம் இன்று செய்யப்பட்டது அடுத்த வருகை 20 ஆம் தேதி",
+   "back": "panel was cleaned today next visit on the 20th",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 148.6
+  },
+  {
+   "id": "r2-en-ta-05",
+   "src": "en",
+   "tgt": "ta",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "DO NOT TOUCH THE INVERTER WHILE IT IS RUNNING.",
+   "output": "இன்வெர்ட்டர் இயங்கும் போது அதைத் தொட வேண்டாம்.",
+   "back": "Do not touch the inverter while it is running.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "auto_repaired",
+     "severity": "info",
+     "message": "Auto-repaired (n-best): the first translation failed negation_lost; this one passes every check.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "auto_repaired"
+   ],
+   "autoRepaired": 1,
+   "latencyMs": 268.6
+  },
+  {
+   "id": "r2-en-ta-06",
+   "src": "en",
+   "tgt": "ta",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "URGENT: BATTERY TEMPERATURE ABOVE 55°C, SHUT DOWN THE SYSTEM NOW.",
+   "output": "அவசரம்: 55°C க்கு மேல் பேட்டரி வெப்பநிலை, இப்போது கணினியை மூடவும்.",
+   "back": "Urgent: Battery temperature above 55°C: Shut down the system now.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "direction_unverified",
+     "severity": "info",
+     "message": "Could not confirm the direction 'decrease' in the translation; please check it.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 230.2
+  },
+  {
+   "id": "r2-en-ta-07",
+   "src": "en",
+   "tgt": "ta",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "PAYMENT RECEIVED. THANK YOU FOR CHOOSING SOLYIELD.",
+   "output": "பணம் கிடைத்தது. சாலிஃபீல்டைத் தேர்ந்தெடுத்ததற்கு நன்றி.",
+   "back": "The money has been received. Thank you for choosing Salifield.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 124.2
+  },
+  {
+   "id": "r2-en-ta-08",
+   "src": "en",
+   "tgt": "ta",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The invertor is showing an eror code E-21, plese check.",
+   "output": "இன்வெர்ட்டர் ஒரு eror குறியீடு E-21, plese சரிபார்ப்பைக் காட்டுகிறது.",
+   "back": "Inverter shows an error code E-21, plese check.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 236.1
+  },
+  {
+   "id": "r2-en-ta-09",
+   "src": "en",
+   "tgt": "ta",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Your instalation is complted and the sistem is working fine.",
+   "output": "உங்கள் தவணை பூர்த்தி செய்யப்பட்டு, சிஸ்டம் நன்றாக வேலை செய்கிறது.",
+   "back": "Your payment has been made and the system is working fine.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 135.9
+  },
+  {
+   "id": "r2-en-ta-10",
+   "src": "en",
+   "tgt": "ta",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Do not disconect the battery untill the technician arives.",
+   "output": "தொழில்நுட்ப வல்லுநர் இயக்கும் வரை பேட்டரியை டிஸ்கோனக்ட் செய்ய வேண்டாம்.",
+   "back": "Don't disconnect the battery until the technician turns it on.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 198.5
+  },
+  {
+   "id": "r2-en-ta-11",
+   "src": "en",
+   "tgt": "ta",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "- Check the DC isolator\n- Clean the panels\n- Record the meter reading",
+   "output": "- DC தனிமைப்படுத்தியை சரிபார்க்கவும்\n- பேனல்களை சுத்தம் செய்யுங்கள்\n- மீட்டர் வாசிப்பை பதிவு செய்யுங்கள்",
+   "back": "- Check for DC isolation\n- Clean up the panels\n- Record the meter reading",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 290.7
+  },
+  {
+   "id": "r2-en-ta-12",
+   "src": "en",
+   "tgt": "ta",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "• Battery SOC: 64%\n• Grid export: 3.2 kWh\n• Alarms: none",
+   "output": "• பேட்டரி SOC: 64%\n• மின் தொகுப்புக்கு மின்சார ஏற்றுமதி: 3.2 kWh\n• அலாரங்கள்: எதுவும் இல்லை",
+   "back": "• Battery SOC: 64%\n• Power Export to the Grid: 3.2 kWh\n• Alarms: None",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 575.1
+  },
+  {
+   "id": "r2-en-ta-13",
+   "src": "en",
+   "tgt": "ta",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "1. Switch off the AC breaker.\n2. Wait 5 minutes.\n3. Open the inverter cover.",
+   "output": "1. AC பிரேக்கரை அணைக்கவும்.\n2. 5 நிமிடம் காத்திருக்கவும்.\n3. இன்வெர்ட்டர் கவரைத் திறக்கவும்.",
+   "back": "1. Turn off the AC breaker.\n2. Wait for 5 minutes.\n3. Open the inverter cover.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 502.6
+  },
+  {
+   "id": "r2-en-ta-14",
+   "src": "en",
+   "tgt": "ta",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "Download your invoice from https://portal.solyield.in/invoices/INV-2027-0042 before 31 March.",
+   "output": "உங்கள் விலைப்பட்டியலை 31 மார்ச் க்கு முன் https://portal.solyield.in/invoices/INV-2027-0042 இலிருந்து பதிவிறக்கவும்.",
+   "back": "Download your invoice from https://portal.solyield.in/invoices/INV-2027-0042 before 31st March.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 809.6
+  },
+  {
+   "id": "r2-en-ta-15",
+   "src": "en",
+   "tgt": "ta",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "For warranty claims, write to support@solyield.in with your site ID DEMO-PV-1006.",
+   "output": "உத்தரவாத உரிமைகோரல்களுக்கு உங்கள் தள ஐடி DEMO-PV-1006 உடன் support@solyield.in க்கு எழுதுங்கள்.",
+   "back": "Write to support@solyield.in with your site ID DEMO-PV-1006 for warranty claims.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 767.7
+  },
+  {
+   "id": "r2-en-ta-16",
+   "src": "en",
+   "tgt": "ta",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Call our helpline +91 98470 12345 if the inverter shows a red light.",
+   "output": "இன்வெர்ட்டர் சிவப்பு விளக்கைக் காட்டினால் எங்கள் உதவி எண் +91 98470 12345 ஐ அழைக்கவும்.",
+   "back": "Call our help number +91 98470 12345 if the inverter shows a red light.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 718.5
+  },
+  {
+   "id": "r2-en-ta-17",
+   "src": "en",
+   "tgt": "ta",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Missed call? Ring back on +91-80-4567-8900 between 9 AM and 6 PM.",
+   "output": "காணாமல் போன அழைப்பு? காலை 9 மணி முதல் மாலை 6 மணி வரை +91-80-4567-8900 இல் மீண்டும் ரிங் செய்யுங்கள்.",
+   "back": "The missing call ⋅? Ring back on +91-80-4567-8900 from 9am to 6pm.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 673.3
+  },
+  {
+   "id": "r2-en-ta-18",
+   "src": "en",
+   "tgt": "ta",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Generation dropped by 20 % after the monsoon.",
+   "output": "பருவமழைக்குப் பிறகு 20 % மின்சார உற்பத்தி குறைந்தது.",
+   "back": "Power generation decreased by 20% after the monsoon.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 529.4
+  },
+  {
+   "id": "r2-en-ta-19",
+   "src": "en",
+   "tgt": "ta",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "A discount of 10 % applies if you pay before 5 January.",
+   "output": "நீங்கள் 5 ஜனவரி க்கு முன் பணம் செலுத்தினால் 10 % தள்ளுபடி பொருந்தும்.",
+   "back": "A 10% discount applies if you pay before January 5.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 641.1
+  },
+  {
+   "id": "r2-en-ta-20",
+   "src": "en",
+   "tgt": "ta",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Your system generated 18.6 kWh today ☀️👍",
+   "output": "உங்கள் கணினி இன்று 18.6 kWh ஐ உருவாக்கியது ☀️👍",
+   "back": "Your computer generated 18.6 kWh today ☀️👍",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 395.5
+  },
+  {
+   "id": "r2-en-ta-21",
+   "src": "en",
+   "tgt": "ta",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "⚠️ Battery low: 12% remaining. Please reduce the load 🔋",
+   "output": "⚠️ பேட்டரி குறைவாக உள்ளது: 12% மீதமுள்ளது. தயவுசெய்து சுமையைக் குறைக்கவும் 🔋",
+   "back": "⚠️ The battery is low: 12% leftover. please reduce the load 🔋",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 626.5
+  },
+  {
+   "id": "r2-en-ta-22",
+   "src": "en",
+   "tgt": "ta",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Thanks for the quick fix 🙏 everything works now",
+   "output": "விரைவான சரிசெய்தலுக்கு நன்றி 🙏 இப்போது எல்லாம் வேலை செய்கிறது",
+   "back": "Thank you for the quick fix 🙏 Now it all seems to be working",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 340.4
+  },
+  {
+   "id": "r2-en-ta-23",
+   "src": "en",
+   "tgt": "ta",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Happy Onam to you and your family!",
+   "output": "உங்களுக்கும் உங்கள் குடும்பத்திற்கும் இனிய ஓணம் வாழ்த்துக்கள் Buigh",
+   "back": "Happy Onam to you and your family Buigh",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 463.3
+  },
+  {
+   "id": "r2-en-ta-24",
+   "src": "en",
+   "tgt": "ta",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The meeting has been moved to Friday at 3 PM.",
+   "output": "கூட்டம் வெள்ளிக்கிழமை பிற்பகல் 3 மணிக்கு மாற்றப்பட்டுள்ளது.",
+   "back": "The meeting has been moved to 3 p.m. Friday.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 386.7
+  },
+  {
+   "id": "r2-en-ta-25",
+   "src": "en",
+   "tgt": "ta",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "CALL ME BACK ASAP",
+   "output": "சீக்கிரம் என்னை கூப்பிடு.",
+   "back": "Give me a call as soon as possible.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 319.8
+  },
+  {
+   "id": "r2-en-ta-26",
+   "src": "en",
+   "tgt": "ta",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Next service: 05-02-2027, 10:30 hrs.",
+   "output": "அடுத்த சேவை: 05-02-2027, 10:30 மணி.",
+   "back": "Next service: 05-02-2027, 10:30 p.m.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 500.9
+  },
+  {
+   "id": "r2-en-ta-27",
+   "src": "en",
+   "tgt": "ta",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "dont restart the inverter till i come",
+   "output": "நான் வரும் வரை இன்வெர்ட்டரை மறுதொடக்கம் செய்ய வேண்டாம்",
+   "back": "Don't restart the inverter until I arrive",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 452.0
+  },
+  {
+   "id": "r2-en-ta-28",
+   "src": "en",
+   "tgt": "ta",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "If the SOC falls below 20 %, the inverter will stop exporting.",
+   "output": "20 % க்கு கீழே SOC விழுந்தால், இன்வெர்ட்டர் ஏற்றுமதி செய்வதை நிறுத்தும்.",
+   "back": "If the SOC drops below 20%, the inverter will stop exporting.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 963.6
+  },
+  {
+   "id": "r2-en-ta-29",
+   "src": "en",
+   "tgt": "ta",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Site DEMO-PV-1010: 51.2 kWp, 2 inverters, 128 panels, tilt 12°.",
+   "output": "தளம் DEMO-PV-1010: 51.2 kWp, 2 இன்வெர்ட்டர்கள் 128 பேனல்கள் சாய்வு 12°.",
+   "back": "Site DEMO-PV-1010: 51.2 kWp: 2 inverters 128 panels slope 12°.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 975.7
+  },
+  {
+   "id": "r2-en-ta-30",
+   "src": "en",
+   "tgt": "ta",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Dear customer, thank you for choosing SolYield for the maintenance of your rooftop plant. During the visit on 12 January 2027 our technician cleaned all 128 panels, checked the DC isolators and tightened the loose connectors on string 3. The insulation resistance was 2.4 MΩ, which is within the safe range. Inverter INV-02 showed alarm E-21 twice last week; the firmware was updated to version 3.1.4 and the alarm has not appeared since. Your generation in December was 1,240 kWh, which is 8% lower than in November because of the shorter days and two cloudy weeks. The battery is healthy: its capacity is 94% of the rated 10 kWh and the SOC never fell below 20%. Please do not switch off the AC breaker unless our support team asks you to, and do not wash the panels with hard water, because it leaves white marks that reduce the output. If you see a red light on the inverter, call our helpline on +91 98470 12345 or write to support@solyield.in with your site ID DEMO-PV-1006. Your next preventive maintenance visit is due on 15 April 2027. The invoice of ₹4,720.00, including 18% GST, can be paid until 31 January 2027 at https://portal.solyield.in. Our records also show that the export limit is set to 5 kW, as agreed with the electricity board, and the net meter was read on 2 January. If you plan to add more panels, please tell us first so that we can check the inverter capacity and the cable sizes. We look forward to serving you again.",
+   "output": "அன்புள்ள வாடிக்கையாளர் உங்கள் கூரை சூரிய மின் நிலையத்தின் பராமரிப்புக்காக SolYield ஐத் தேர்ந்தெடுத்ததற்கு நன்றி. 12 ஜனவரி 2027 அன்று விஜயத்தின் போது எங்கள் தொழில்நுட்ப வல்லுநர் அனைத்து 128 பேனல்களையும் சுத்தம் செய்தார் DC தனிமைப்படுத்திகளைச் சரிபார்த்து, PV ஸ்ட்ரிங் 3 இல் தளர்வான இணைப்பிகளை இறுக்கப்படுத்தினார். காப்பு எதிர்ப்பு 2.4 MΩ ஆகும், இது பாதுகாப்பான வரம்பிற்குள் உள்ளது. இன்வெர்ட்டர் INV-02 கடந்த வாரம் இரண்டு முறை அலாரம் E-21 ஐ காட்டியது ஃபார்ம்வேர் பதிப்பு 3.1.4 க்கு புதுப்பிக்கப்பட்டது மற்றும் பின்னர் அலாரம் தோன்றவில்லை. டிசம்பரில் உங்கள் மின்சார உற்பத்தி 1,240 kWh ஆக இருந்தது, இது குறுகிய நாட்கள் மற்றும் இரண்டு மேகமூட்டமான வாரங்கள் காரணமாக நவம்பர் மாதத்தை விட 8% குறைவாக உள்ளது. பேட்டரி ஆரோக்கியமானது: அதன் திறன் மதிப்பிடப்பட்ட 10 kWh இன் 94% மற்றும் SOC ஒருபோதும் 20% க்கு கீழே விழவில்லை. எங்கள் ஆதரவு குழு உங்களிடம் கேட்காவிட்டால் தயவுசெய்து AC பிரேக்கரை அணைக்க வேண்டாம் மற்றும் கடினமான தண்ணீரில் பேனல்களை கழுவ வேண்டாம், ஏனெனில் இது வெளியீட்டைக் குறைக்கும் வெள்ளை அடையாளங்களை விட்டுச் செல்கிறது. Inverter, இல் ஒரு சிவப்பு விளக்கை நீங்கள் கண்டால், +91 98470 12345 இல் எங்கள் ஹெல்ப்லைனை அழைக்கவும் அல்லது உங்கள் தள ஐடி DEMO-PV-1006 உடன் support@solyield.in க்கு எழுதவும். உங்கள் அடுத்த தடுப்பு பராமரிப்பு விஜயம் 15 ஏப்ரல் 2027 அன்று நடைபெற உள்ளது. 18% GST உட்பட ₹4,720.00 இன் விலைப்பட்டியல் 31 ஜனவரி 2027 வரை https://portal.solyield.in இல் செலுத்தப்படலாம். எங்கள் பதிவுகள் ஏற்றுமதி வரம்பு 5 kW க்கு அமைக்கப்பட்டுள்ளது என்பதையும் காட்டுகின்றன, மின்சார வாரியத்துடன் ஒப்புக் கொள்ளப்பட்டது மற்றும் நிகர மீட்டர் 2 ஜனவரி இல் படிக்கப்பட்டது. நீங்கள் மேலும் பேனல்களைச் சேர்க்க திட்டமிட்டால் தயவுசெய்து முதலில் எங்களிடம் சொல்லுங்கள், இதனால் இன்வெர்ட்டர் திறன் மற்றும் கேபிள் அளவுகளை நாங்கள் சரிபார்க்க முடியும். உங்களுக்கு மீண்டும் சேவை செய்ய நாங்கள் எதிர்நோக்குகிறோம்.",
+   "back": "Dear customer thank you for choosing SolYield for the maintenance of your rooftop solar power plant. During the visit on 12 January 2027 our technician cleaned all 128 panels checked the DC isolators, tightened the loose connectors in PV String 3.p. The insulation resistance is 2.4 MΩ, it is within the safe range. Inverter INV-02 showed the alarm E-21 twice last week The firmware was updated to version 3.1.4 and then the alarm did not appear. Your power generation in December was 1,240 kWh: 8% less than in November due to shorter days and two cloudy weeks. The battery is healthy: its capacity is 94% of the estimated 10 kWh and the SOC never drops below 20%. Please do not turn off the AC breaker and wash the panels in hard water unless our support team asks you to, because it leaves white marks that reduce the output. If you see a red light on Inverter, call our helpline on +91 98470 12345 or write to support@solyield.in with your site ID DEMO-PV-1006. Your next preventive care visit is scheduled to take place on 15 April 2027. ₹4,720.00 's invoice, including 18% GST, can be paid on https://portal.solyield.in till January 31, 2027. Our records also show that the export limit has been set to 5 kW, agreed with the Electricity Board and the net meter was read on January 2. If you are planning to add more panels please tell us first, so we can check the inverter capacity and cable sizes. We look forward to serving you again.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "negation_lost",
+     "severity": "error",
+     "message": "The source contains a negation/prohibition, but no negation was found in the translation.",
+     "segment": 3
+    },
+    {
+     "type": "date_altered",
+     "severity": "error",
+     "message": "The month 'December' was not found in the translation.",
+     "segment": 4
+    },
+    {
+     "type": "negation_lost",
+     "severity": "error",
+     "message": "The source contains a negation/prohibition, but no negation was found in the translation.",
+     "segment": 5
+    },
+    {
+     "type": "direction_unverified",
+     "severity": "info",
+     "message": "Could not confirm the direction 'decrease' in the translation; please check it.",
+     "segment": 5
+    },
+    {
+     "type": "term_not_used",
+     "severity": "info",
+     "message": "Glossary: 'inverter' is usually 'இன்வெர்ட்டர்' (Packs tab, glossary.json); check the wording.",
+     "segment": 7
+    },
+    {
+     "type": "direction_unverified",
+     "severity": "info",
+     "message": "Could not confirm the direction 'increase' in the translation; please check it.",
+     "segment": 11
+    }
+   ],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 8717.8
+  }
+ ]
+}

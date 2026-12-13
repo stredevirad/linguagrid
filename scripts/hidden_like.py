@@ -22,6 +22,7 @@ SET = ROOT / "eval" / "hidden_like.jsonl"  # --set hidden_like_2 for round 2 (ev
 # words that mean "solar" equipment in each output language; general text must not get them unless the source has them
 SOLAR_WORDS = {"ml": ["സോളാർ", "സൗരോർജ", "സൌരോർജ", "പി. വി.", "ഇൻവെർട്ടർ", "ഗ്രിഡ്"],
                "hi": ["सौर", "सोलर", "पी. वी.", "इन्वर्टर", "ग्रिड"],
+               "ta": ["சூரிய", "சோலார்", "பி. வி.", "இன்வெர்ட்டர்", "கிரிட்"],
                "en": ["solar", "photovoltaic", "pv ", "inverter", "grid", "power plant", "electricity production"]}
 SOURCE_SOLAR = re.compile(r"solar|inverter|grid|\bPV\b|സോളാർ|ഇൻവെർട്ടർ|ഗ്രിഡ്|सोलर|सौर|इन्वर्टर|ग्रिड|power plant", re.I)
 

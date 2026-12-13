@@ -89,6 +89,11 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Round 2c (13 Dec ~13:20): Tamil (optional) through the 30 English round-2 inputs: 2 false errors fixed at the
+  cause - ta negation cue "-ில்லை" (செய்யவில்லை ends in the vowel sign, not இ) and month names ending in a virama
+  are matched by their stem (டிசம்பர் -> டிசம்பரில்). 150 inputs, 5 directions, 0 errors. inter_threads 2/3 tried
+  for paragraphs: inconclusive on a busy machine (Lenovo Vantage scan + Defender) and inter=3 changed outputs, so
+  the measured 1 x 6 threads stays.
 - Round 2b (13 Dec ~13:00): SMS shorthand expanded (pls, amt, dont -> don't; "dont" now counts as a negation),
   abbreviation dots (approx., Rs., Mr., No.) never end a sentence, "10.30 am" and "₹2,450/-" protected, rule 16
   (stray "′" -> comma), "No. 5" is not a negation. Round 1 + round 2 still 0 errors, context 64/64.
