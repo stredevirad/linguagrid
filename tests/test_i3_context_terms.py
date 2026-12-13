@@ -90,3 +90,35 @@ def test_real_model_contrast_per_term(model, case):
     from scripts.context_terms import run_case
     r = run_case(case, backend=model, packs=manager())
     assert r["pass"], (r["checks"], r["domainOut"], r["generalOut"])
+
+
+# ---- guards found by the 13 Dec risk probe (real model outputs without context, replayed) -------------------------
+@pytest.mark.parametrize("src, domain, source, bare, wrong", [
+    ("hi", "solar", "पैनल श्रृंखला में जुड़े हैं।", "The panels are connected in the series.", "array"),        # wired in series
+    ("ml", "solar", "വോൾട്ടേജ് ശ്രേണി 200–800 V ആണ്.", "The voltage range is 200-800 V.", "array"),             # a voltage range
+    ("ml", "solar", "50 ചതുരശ്ര മീറ്റർ മേൽക്കൂരയിൽ പാനലുകൾ.", "Panels on a roof of 50 square meters.", "electricity"),  # area unit
+    ("ml", "service", "ടിക്കറ്റ് തുക അടച്ചു, ടിക്കറ്റ് ഇപ്പോഴും തുറന്നിരിക്കുന്നു.",
+     "The ticket price has been paid and the ticket is still open.", "closed"),                                # really paid
+    ("ml", "solar", "വൈദ്യുതി തകരാർ കാരണം ഇൻവെർട്ടർ നിന്നു.", "The inverter stopped because of a power failure.", "fault"),
+    ("hi", "solar", "बिजली गुल होने से इन्वर्टर बंद हो गया, कोई दोष नहीं मिला।",
+     "The power failure caused the inverter to shut down, and no fault was found.", "power fault"),
+    ("hi", "solar", "कंट्रोल पैनल पर त्रुटि संदेश दिखा।", "An error message appeared on the Control Panel.", "fault"),
+    ("hi", "solar", "सेवा टीम कल आएगी।", "The service team will be arriving tomorrow.", "maintenance"),
+    ("ml", "battery_management", "ബാറ്ററിയുടെ ഭാരം 60 കിലോ ആണ്.", "The weight of the battery is 60 kg.", "load"),  # real weight
+    ("hi", "solar", "बैटरी का भार 60 किलो है।", "The weight of the battery is 60 kg.", "load"),
+    ("hi", "solar", "पृथ्वी दिवस पर पैनल साफ करें।", "Clean up the solar panel on Earth Day.", "Earthing"),
+    ("ml", "solar", "ഇൻവെർട്ടറിന് എർത്ത് ഫോൾട്ട് ഉണ്ട്.", "The inverter has an earth fault.", "earthing"),        # standard term
+    ("hi", "battery_management", "सेल फोन से फोटो भेजें।", "Send a photo with your cell phone.", "battery"),
+])
+def test_to_english_leaves_other_readings_alone(packs, src, domain, source, bare, wrong):
+    """The domain must not force its word onto another reading (other, correct rules may still fire)."""
+    plan = context.build({"domain": domain}, src, "en", packs)
+    assert wrong not in bare and wrong not in plan.finish_target(bare, source)
+
+
+@pytest.mark.parametrize("text", ["Open the electrical panel.", "The main panel has a breaker.",
+                                  "Check the junction box panel.", "Check the panel meter.", "Do not load more than 5 kW.",
+                                  "The capacity of the cable is 32 A."])
+def test_en_guards_from_the_risk_probe(packs, text):
+    out = prep(packs, text, "solar")
+    assert "solar panel" not in out and "electrical load" not in out and "installed capacity" not in out, out

@@ -343,8 +343,7 @@ def flow_playground(page, api, log: Log) -> None:
     # auto-repair: the brief's "unless" sentence is repaired before any warning is shown
     r = run_playground(page, root, *REPAIR_CASE)
     badge = root.get_by_test_id("col-on").get_by_test_id("auto-repaired").count()
-    log.step(page, "playground auto-repaired badge (unless sentence)", True,
-             f"{'badge shown' if badge else 'right first time, no repair needed'} · {r['text'][:70]!r}")
+    log.check(page, "playground auto-repaired badge (unless sentence)", badge > 0, f"{r['text'][:70]!r}")
     # a sentence that stays flagged: Edit + Use source
     col = root.get_by_test_id("col-on")
     terms = root.locator("label:has(span:text-is('Protected terms (comma-separated)')) input")

@@ -95,7 +95,7 @@
         },
         {
           "term": "load",
-          "pattern": "(?<!electrical )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on)\\b)",
+          "pattern": "(?<!electrical )(?<!not )(?<!to )(?<!will )(?<!can )(?<!must )(?<!should )(?<!n't )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on|more|less)\\b)",
           "rewrite": "electrical load\\1",
           "sense": "electrical demand, not weight",
           "i3": true
@@ -130,7 +130,7 @@
         },
         {
           "term": "panel",
-          "pattern": "(?<!solar )(?<!control )(?<!distribution )(?<!PV )(?<!display )(?<!LT )(?<!HT )\\bpanel(s?)\\b(?!\\s+(?:discussion|member|meeting|soiling)s?\\b)",
+          "pattern": "(?<!solar )(?<!PV )(?<!control )(?<!distribution )(?<!display )(?<!LT )(?<!HT )(?<!DB )(?<!MCB )(?<!electrical )(?<!main )(?<!box )(?<!switch )(?<!breaker )(?<!fuse )(?<!meter )(?<!combiner )(?<!inverter )(?<!front )(?<!side )(?<!door )(?<!access )(?<!wall )\\bpanel(s?)\\b(?!\\s+(?:discussion|member|meeting|soiling|meter|board|door)s?\\b)",
           "rewrite": "solar panel\\1",
           "sense": "solar module, not a committee or board",
           "i3": true
@@ -179,7 +179,7 @@
         },
         {
           "term": "capacity",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b(?! of the battery)",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b(?!\\s+of\\b)",
           "rewrite": "installed capacity",
           "sense": "installed power capacity",
           "i3": true
@@ -232,13 +232,13 @@
         },
         {
           "term": "cell",
-          "pattern": "(?<!battery )\\bcells\\b",
+          "pattern": "(?<!battery )\\bcells\\b(?!\\s*phones?\\b)",
           "rewrite": "battery cells",
           "sense": "electrochemical unit"
         },
         {
           "term": "cell",
-          "pattern": "(?<!battery )\\bcell\\b",
+          "pattern": "(?<!battery )\\bcell\\b(?!\\s*phones?\\b)",
           "rewrite": "battery cell",
           "sense": "electrochemical unit"
         },
@@ -274,7 +274,7 @@
         },
         {
           "term": "load",
-          "pattern": "(?<!electrical )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on)\\b)",
+          "pattern": "(?<!electrical )(?<!not )(?<!to )(?<!will )(?<!can )(?<!must )(?<!should )(?<!n't )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on|more|less)\\b)",
           "rewrite": "electrical load\\1",
           "sense": "electrical demand, not weight",
           "i3": true
@@ -316,7 +316,7 @@
         },
         {
           "term": "capacity",
-          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b(?!\\s+of\\b)",
           "rewrite": "battery storage capacity",
           "sense": "battery storage capacity",
           "i3": true
@@ -654,7 +654,7 @@
         "cues": [
           "भार"
         ],
-        "find": "\\bweight\\b",
+        "find": "\\bweight\\b(?!.*\\b(?:kg|kilos?|kilograms?|tonnes?|tons?|lbs?|grams?|കിലോ|किलो)\\b)",
         "replace": "load"
       },
       {
@@ -706,7 +706,7 @@
           "त्रुटि",
           "फॉल्ट"
         ],
-        "find": "\\b(?:error|defect|flaw|malfunction|failure)(s?)\\b",
+        "find": "\\b(?:error|defect|flaw|malfunction)(s?)\\b(?!\\s+(?:message|code|log)s?\\b)",
         "replace": "fault\\1"
       },
       {
@@ -717,7 +717,7 @@
         "cues": [
           "पैनल"
         ],
-        "find": "(?<!solar )(?<!control )\\bpanel(s?)\\b",
+        "find": "(?<!solar )(?<!PV )(?<!control )(?<!distribution )(?<!display )(?<!LT )(?<!HT )(?<!DB )(?<!MCB )(?<!electrical )(?<!main )(?<!box )(?<!switch )(?<!breaker )(?<!fuse )(?<!meter )(?<!combiner )(?<!inverter )(?<!front )(?<!side )(?<!door )(?<!access )(?<!wall )\\bpanel(s?)\\b(?!\\s+(?:meter|board|door)s?\\b)",
         "replace": "solar panel\\1"
       },
       {
@@ -730,8 +730,8 @@
           "श्रृंखला",
           "ऐरे"
         ],
-        "find": "\\b(?:range|series|chain|row)(s?)\\b",
-        "replace": "array\\1"
+        "find": "\\b(?:range|series|chain|row)(?= of (?:the )?(?:solar )?(?:PV )?(?:panels|modules)\\b)",
+        "replace": "array"
       },
       {
         "term": "string",
@@ -768,7 +768,7 @@
         "cues": [
           "मीटर"
         ],
-        "find": "(?<![\\d.] )(?<![\\d.])(?<!electricity )(?<!energy )(?<!net )\\bmeter(s?)\\b",
+        "find": "(?<![\\d.] )(?<![\\d.])(?<!electricity )(?<!energy )(?<!net )(?<!square )(?<!cubic )(?<!panel )\\bmeter(s?)\\b",
         "replace": "electricity meter\\1"
       },
       {
@@ -804,7 +804,7 @@
           "service"
         ],
         "cues": [
-          "अर्थ",
+          "अर्थिंग",
           "पृथ्वी"
         ],
         "find": "\\bconnection to the earth\\b",
@@ -818,10 +818,22 @@
           "service"
         ],
         "cues": [
-          "अर्थ",
+          "अर्थिंग"
+        ],
+        "find": "\\bearth\\b(?! day| fault)",
+        "replace": "earthing"
+      },
+      {
+        "term": "earth",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
           "पृथ्वी"
         ],
-        "find": "\\bearth(?!ing)\\b",
+        "find": "\\bearth(?= (?:connection|wire|cable|pit|rod|terminal|electrode|resistance|leakage|conductor|bar|strip)s?\\b)",
         "replace": "earthing"
       },
       {
@@ -846,7 +858,7 @@
           "सेल",
           "कोशिका"
         ],
-        "find": "(?<!battery )(?<!solar )\\bcell(s?)\\b",
+        "find": "(?<!battery )(?<!solar )\\bcell(s?)\\b(?!\\s*phones?\\b)",
         "replace": "battery cell\\1"
       },
       {
@@ -918,7 +930,7 @@
           "सर्विस",
           "सेवा"
         ],
-        "find": "(?<=\\bthe )service\\b(?!\\s+(?:ticket|request)\\b)",
+        "find": "(?<=\\bthe )service\\b(?!\\s+(?:ticket|request|team|visit|engineer|centre|center|provider|number|charge|fee)s?\\b)",
         "replace": "maintenance service"
       },
       {

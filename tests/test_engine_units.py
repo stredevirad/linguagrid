@@ -444,3 +444,10 @@ def test_space_after_sentence_end():
         "The inverter displays the [0] error. Pay [1] on [2]."
     for keep in ("Made in the U.S. Today", "It is 2.5 kW", "See file.txt now", "e.g. Kochi"):
         assert postfix.space_after_sentence_end("", keep) == keep
+
+
+def test_drop_stray_latin1():
+    from engine import postfix
+    assert postfix.drop_stray_latin1("[0] ചതുരശ്ര മീറ്റർ", "Panels on a roof of [0] square meters.Â") == \
+        "Panels on a roof of [0] square meters."
+    assert postfix.drop_stray_latin1("Ângela", "Ângela said hi") == "Ângela said hi"

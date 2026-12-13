@@ -43,7 +43,7 @@ import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
-RULES_VERSION = "13"
+RULES_VERSION = "14"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -111,6 +111,16 @@ def drop_marker_fragments(masked_source: str, masked_output: str) -> str:
     if "zz" in re.sub(r"\[\d+\]", "", masked_source).lower():
         return masked_output
     return re.sub(r"\s?(?<![A-Za-z\d])[zZ]{2}(?![A-Za-z\d])", "", masked_output)
+
+
+def drop_stray_latin1(masked_source: str, masked_output: str) -> str:
+    """Rule 14: IndicTrans2 sometimes ends an English sentence with a lone "Â" ("... 50 square meters.Â", ml -> en,
+    13 Dec) - a byte-level vocabulary artefact. A lone Â or Ã (not inside a word) is removed unless the source has it."""
+    out = masked_output
+    for ch in "ÂÃ":
+        if ch not in masked_source:
+            out = re.sub(r"\s?(?<![A-Za-zÀ-ÿ])" + ch + r"(?![A-Za-zÀ-ÿ])", "", out)
+    return out
 
 
 def space_after_sentence_end(masked_source: str, masked_output: str) -> str:
