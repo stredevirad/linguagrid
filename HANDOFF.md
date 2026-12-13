@@ -89,6 +89,9 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Round 2f (13 Dec ~13:40): sentence-casing of ALL-CAPS input and the SMS expansion never touch placeholders, tags,
+  URLs or e-mails ({{SITE_ID}}, {AMOUNT}, https://x.in/pls). Round 2 (165 inputs, 6 directions) 0 errors.
+  NEXT: 17:00 final re-freeze (see the plan below; use a NEW zip-check folder, remove junctions with cmd /c rmdir).
 - Round 2e (13 Dec ~13:45): ta -> en, 15 Tamil sources in the round-2 styles: 0 errors. Rule 11 now also works when
   the source has its own colons (keeps that many, swaps only the extra ones): "51.2 kWp: 2 inverters" -> ", 2".
   Round 1 + round 2 (6 directions, 165 inputs) 0 errors, context 64/64, slow I3 + round-2 tests green.

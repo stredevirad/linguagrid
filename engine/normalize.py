@@ -43,8 +43,12 @@ _SMS = re.compile(r"\b(" + "|".join(sorted(SMS_WORDS, key=len, reverse=True)) + 
 
 
 def expand_sms(sentence: str) -> str:
-    """'dont restart pls' -> "don't restart please" (lower-case shorthand only; 'PLS' in capitals is left)."""
-    return _SMS.sub(lambda m: SMS_WORDS[m.group(1)], sentence)
+    """'dont restart pls' -> "don't restart please" (lower-case shorthand only; 'PLS' in capitals is left).
+    Never inside a placeholder, tag, URL or e-mail ({{amt}}, https://x.in/pls stay as they are)."""
+    from engine import protect
+    hidden = protect.protected_spans(sentence)
+    return _SMS.sub(lambda m: m.group(0) if any(a <= m.start() < b for a, b in hidden) else SMS_WORDS[m.group(1)],
+                    sentence)
 
 
 def native_digits(text: str) -> str:
@@ -64,12 +68,17 @@ def sentence_case(sentence: str, protected=()) -> str:
     """'DO NOT TOUCH THE INVERTER.' -> 'Do not touch the inverter.'; 'BATTERY SOC 64 KWH' -> 'Battery SOC 64 kWh'.
     Tokens with a digit (INV-03, E-21) and protected terms (matched without case) keep their spelling."""
     keep = {p.upper(): p for p in protected or [] if p}
-    out, first = [], True
+    # placeholders ({{SITE_ID}}), tags, URLs, e-mails, codes ... are never re-cased: the names must match exactly
+    from engine import protect
+    hidden = protect.protected_spans(sentence)
+    first = True
 
     def fix(m: re.Match) -> str:
         nonlocal first
         w, up = m.group(0), m.group(0).upper()
         start, end = m.start(), m.end()
+        if any(a <= start < b for a, b in hidden):
+            return w  # (does not count as the sentence's first word)
         glued_digit = (start > 0 and (sentence[start - 1].isdigit() or sentence[start - 1] in "°-")) or \
             (end < len(sentence) and sentence[end:end + 1].isdigit())
         after_number = up in ("AM", "PM") and re.search(r"\d\s?$", sentence[:start]) is not None

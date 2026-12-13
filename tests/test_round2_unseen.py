@@ -37,6 +37,13 @@ def test_all_caps_english_is_sentence_cased(src, want):
     assert normalize.prepare(src, "en", ["SolYield"]) == want
 
 
+def test_all_caps_never_touches_placeholders_tags_or_addresses():
+    assert normalize.prepare("VISIT {{SITE_ID}} TODAY AND EMAIL SUPPORT@SOLYIELD.IN", "en") == \
+        "Visit {{SITE_ID}} today and email SUPPORT@SOLYIELD.IN"
+    assert normalize.prepare("<B>PAY {AMOUNT} NOW</B> PLEASE", "en") == "<B>Pay {AMOUNT} now</B> please"
+    assert normalize.prepare("pls pay {{amt}} at https://x.in/pls", "en") == "please pay {{amt}} at https://x.in/pls"
+
+
 @pytest.mark.parametrize("text", ["Check the SOC now.", "INV-03 OK", "The DC isolator is OFF.", "Call NOW"])
 def test_normal_english_is_not_recased(text):
     assert normalize.prepare(text, "en") == text
