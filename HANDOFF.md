@@ -37,11 +37,22 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   medians en-ml 137.8, ml-en 68.8, en-hi 120.0, hi-en 64.2 ms vs 137.2/72.3/146.2/77.8 this morning), peak RSS
   1170 MB, 33/33 contrast, T01-T05 need 0 repairs.
 
+- I3 (11:01-11:20) broader context, BOTH directions: 17 terms (load, trip, fault, panel, array, string, meter, net
+  metering, breaker, earth/ground, cell, discharge, capacity, charge, bill/credit, service, ticket).
+  en->xx: new English sense pre-edits in packs/ml|hi domains.json (rewrite may use \1 groups; guards for verb/unit/
+  control panel/ground-mounted/fault code/trip to ...). xx->en: NEW "toEnglish" list in domains.json - English
+  post-edits per domain, fired only when the source has the cue word (hi भार -> weight -> load; ml സ്ട്രിങ് -> PV string;
+  ml ടിക്കറ്റ് അടയ്ക്കുക "Pay the ticket" -> "Close the service ticket"); a/an kept right. general: never changed.
+  eval/context_terms.json (70 cases) + scripts/context_terms.py -> evidence/context_terms.md: 70/70 pass;
+  tests/test_i3_context_terms.py (79 fast, 70 slow). Old contrast 33/33; stress set still 0 errors / 0 leaks;
+  proposal strings: 0 changed (checked old vs new service-domain pre-edits on all 64 template/dictionary strings).
+  Post-fix rule 12 drops a stray "zz" marker fragment. ui_smoke 46/46.
+
 ## In progress
-- I3 broader domain context.
+- I4 proposal robustness.
 
 ## Next
-- I3 -> I4 -> I5 -> FREEZE at 17:00.
+- I4 -> I5 -> FREEZE at 17:00.
 
 ## Broken / known
 
@@ -62,6 +73,11 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- I3: Indic -> English context is an English post-edit (not a pre-edit of the Indic): English has no case endings,
+  and a rule fires only if the source has its cue word. Tamil pack not extended (optional language, unmeasured).
+- I3: billing "charge" stays "शुल्क"/fee in general Hindi too (the everyday reading is already the billing one), so
+  the charge contrast case uses battery vs general.
+- I3: net metering rewrite is skipped before credit/meter/bill ("net metering credit" got mangled otherwise).
 - I2: a repaired candidate must pass the safeguards against the original sentence; rewrites never weaken a check.
   "do not A until B" -> "before B" is only tried when the sentence has a negation (otherwise it changes meaning).
 - I2: the UI smoke test's "stays flagged" case is a user-protected Malayalam word in ml->en (it can never appear in

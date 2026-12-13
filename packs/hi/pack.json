@@ -25,8 +25,8 @@
       "sha256": "6a9001f4964e85f126f598513865c81e4fadff1d237c62711bad8a8ac8f4eb0d"
     },
     "domains.json": {
-      "sizeBytes": 9864,
-      "sha256": "0d77857bdcfa178e938512eccd9ccd08ced41b952cbd8c063f396ca3120541c0"
+      "sizeBytes": 29214,
+      "sha256": "5fa570de5cdcb6aa2cb06edb99e447b1444e37146ac7ea7ff85378239f722c4a"
     }
   },
   "models": {
@@ -54,7 +54,7 @@
     }
   },
   "sizes": {
-    "packFilesBytes": 22140,
+    "packFilesBytes": 41490,
     "sharedModelAssetsBytes": 1712502545
   },
   "licences": {

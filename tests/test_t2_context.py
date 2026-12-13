@@ -175,11 +175,11 @@ def test_t2_routes_samples_pack_files_and_install(packs, tmp_path):
         assert [s["id"] for s in samples] == ["T01", "T02", "T03", "T04", "T05"]
         assert all("expectedChecks" not in s for s in samples) and samples[3]["texts"]["ml"]
         dom = c.get("/api/packs/ml/files/domains.json").json()
-        dom["domains"]["solar"]["senses"].append({"term": "panel", "pattern": r"\bpanel\b", "rewrite": "solar panel"})
+        dom["domains"]["solar"]["senses"].append({"term": "roof", "pattern": r"\broof\b", "rewrite": "rooftop"})
         assert c.put("/api/packs/ml/files/domains.json", json=dom).status_code == 200
-        r = c.post("/api/v2/translate", json={"text": "The panel is dirty.", "sourceLanguage": "en",
+        r = c.post("/api/v2/translate", json={"text": "The roof is dirty.", "sourceLanguage": "en",
                                               "targetLanguage": "ml", "context": {"domain": "solar"}}).json()
-        assert r["segments"][0]["prepared"] == "The solar panel is dirty."  # the edit is used at once
+        assert r["segments"][0]["prepared"] == "The rooftop is dirty."  # the edit is used at once
         dom["domains"]["solar"]["senses"][-1]["pattern"] = "(unclosed"
         assert c.put("/api/packs/ml/files/domains.json", json=dom).status_code == 400
         assert c.get("/api/packs/ml/files/secrets.txt").status_code == 400

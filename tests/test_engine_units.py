@@ -428,3 +428,11 @@ def test_indic_to_english_hides_only_the_values_the_model_mangles():
     m = protect.mask("ബിൽ ₹2,450, തീയതി 15/01/2027, E-21, 45 °C, 20%", kinds=protect.XX_EN_KINDS)
     assert m.tokens == ["₹2,450", "15/01/2027", "E-21", "45 °C"]  # 20% stays visible (copied fine by the model)
     assert protect.mask("on 1 February and March 3").tokens == ["1 February", "March 3"]
+
+
+def test_drop_marker_fragments():
+    from engine import postfix
+    assert postfix.drop_marker_fragments("[0] ന്റെ ക്രെഡിറ്റ്.", "Credit of [0] applied to your bill.zz") == \
+        "Credit of [0] applied to your bill."
+    assert postfix.drop_marker_fragments("[0] the band", "[0] jazz band zz") == "[0] jazz band"  # jazz kept
+    assert postfix.drop_marker_fragments("Sleep zz now", "Sleep zz now") == "Sleep zz now"  # in the source: kept

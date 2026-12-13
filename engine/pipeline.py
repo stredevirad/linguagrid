@@ -89,6 +89,7 @@ def finish(source: str, masked: protect.Masked, output: str, style: str, rung: s
         return Attempt(rung, canonical, text, validate.validate(source, text, counts, masked.tokens))
     canonical = postfix.detokenize(canonical)
     canonical = postfix.drop_stray_marker_symbols(masked.text, canonical)
+    canonical = postfix.drop_marker_fragments(masked.text, canonical)
     canonical = postfix.fix_question_mark(masked.text, canonical)
     canonical = postfix.fix_hyphens(masked.text, canonical)
     canonical = postfix.fix_tag_spacing(masked.text, canonical, masked.tokens)

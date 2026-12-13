@@ -1,0 +1,987 @@
+[
+ {
+  "id": "en-ml-load",
+  "term": "load",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The load is too high.",
+  "domain": "solar",
+  "expect": [
+   "ഇലക്ട്രിക്കൽ",
+   "വൈദ്യുത"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-load",
+  "term": "load",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The load is too high.",
+  "domain": "solar",
+  "expect": [
+   "बिजली",
+   "विद्युत"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-trip",
+  "term": "trip",
+  "src": "en",
+  "tgt": "ml",
+  "text": "There was a trip at 3 PM.",
+  "domain": "solar",
+  "expect": [
+   "ട്രിപ്പ"
+  ],
+  "general_not": [
+   "ട്രിപ്പ"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-trip",
+  "term": "trip",
+  "src": "en",
+  "tgt": "hi",
+  "text": "There was a trip at 3 PM.",
+  "domain": "solar",
+  "expect": [
+   "ट्रिप"
+  ],
+  "general_not": [
+   "ट्रिप"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-fault",
+  "term": "fault",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The fault is in the cable.",
+  "domain": "solar",
+  "expect": [
+   "ഫോൾട്ട",
+   "ഇലക്ട്രിക്കൽ"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-fault",
+  "term": "fault",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The fault is in the cable.",
+  "domain": "solar",
+  "expect": [
+   "दोष",
+   "फॉल्ट",
+   "विद्युत"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-panel",
+  "term": "panel",
+  "src": "en",
+  "tgt": "ml",
+  "text": "Clean the panel.",
+  "domain": "solar",
+  "expect": [
+   "സോളാർ"
+  ],
+  "general_not": [
+   "സോളാർ"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-panel",
+  "term": "panel",
+  "src": "en",
+  "tgt": "hi",
+  "text": "Clean the panel.",
+  "domain": "solar",
+  "expect": [
+   "सौर",
+   "सोलर"
+  ],
+  "general_not": [
+   "सौर",
+   "सोलर"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-array",
+  "term": "array",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The array is offline.",
+  "domain": "solar",
+  "expect": [
+   "പാനൽ"
+  ],
+  "general_not": [
+   "പാനൽ"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-array",
+  "term": "array",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The array is offline.",
+  "domain": "solar",
+  "expect": [
+   "पैनल"
+  ],
+  "general_not": [
+   "पैनल"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-string",
+  "term": "string",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The string is damaged.",
+  "domain": "solar",
+  "expect": [
+   "സ്ട്രിങ"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-string",
+  "term": "string",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The string is damaged.",
+  "domain": "solar",
+  "expect": [
+   "स्ट्रिंग"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-meter",
+  "term": "meter",
+  "src": "en",
+  "tgt": "ml",
+  "text": "Read the meter.",
+  "domain": "solar",
+  "expect": [
+   "വൈദ്യുതി"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-meter",
+  "term": "meter",
+  "src": "en",
+  "tgt": "hi",
+  "text": "Read the meter.",
+  "domain": "solar",
+  "expect": [
+   "बिजली"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-net metering",
+  "term": "net metering",
+  "src": "en",
+  "tgt": "ml",
+  "text": "Net metering is active.",
+  "domain": "billing",
+  "expect": [
+   "കയറ്റുമതി"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-net metering",
+  "term": "net metering",
+  "src": "en",
+  "tgt": "hi",
+  "text": "Net metering is active.",
+  "domain": "billing",
+  "expect": [
+   "निर्यात"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-breaker",
+  "term": "breaker",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The breaker is off.",
+  "domain": "solar",
+  "expect": [
+   "സർക്യൂട്ട്"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-breaker",
+  "term": "breaker",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The breaker is off.",
+  "domain": "solar",
+  "expect": [
+   "सर्किट"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-earth",
+  "term": "earth",
+  "src": "en",
+  "tgt": "ml",
+  "text": "Check the earth connection.",
+  "domain": "solar",
+  "expect": [
+   "എർത്തിംഗ്",
+   "എർത്തിങ്"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-earth",
+  "term": "earth",
+  "src": "en",
+  "tgt": "hi",
+  "text": "Check the earth connection.",
+  "domain": "solar",
+  "expect": [
+   "अर्थिंग"
+  ],
+  "general_not": [
+   "अर्थिंग"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-cell",
+  "term": "cell",
+  "src": "en",
+  "tgt": "ml",
+  "text": "One cell is damaged.",
+  "domain": "battery_management",
+  "expect": [
+   "ബാറ്ററി"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-cell",
+  "term": "cell",
+  "src": "en",
+  "tgt": "hi",
+  "text": "One cell is damaged.",
+  "domain": "battery_management",
+  "expect": [
+   "बैटरी"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-discharge",
+  "term": "discharge",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The discharge was high.",
+  "domain": "battery_management",
+  "expect": [
+   "ബാറ്ററി"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-discharge",
+  "term": "discharge",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The discharge was high.",
+  "domain": "battery_management",
+  "expect": [
+   "बैटरी"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-capacity",
+  "term": "capacity",
+  "src": "en",
+  "tgt": "ml",
+  "text": "Check the capacity.",
+  "domain": "solar",
+  "expect": [
+   "ഇൻസ്റ്റാൾ",
+   "സ്ഥാപിത"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-capacity",
+  "term": "capacity",
+  "src": "en",
+  "tgt": "hi",
+  "text": "Check the capacity.",
+  "domain": "solar",
+  "expect": [
+   "स्थापित"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-charge",
+  "term": "charge",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The charge is too high.",
+  "domain": "battery_management",
+  "expect": [
+   "ബാറ്ററി"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-charge",
+  "term": "charge",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The charge is too high.",
+  "domain": "battery_management",
+  "expect": [
+   "बैटरी"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-bill",
+  "term": "bill",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The bill is ready.",
+  "domain": "billing",
+  "expect": [
+   "വൈദ്യുതി"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-bill",
+  "term": "bill",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The bill is ready.",
+  "domain": "billing",
+  "expect": [
+   "बिजली"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-credit",
+  "term": "credit",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The credit was applied.",
+  "domain": "billing",
+  "expect": [
+   "ചേർ"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-credit",
+  "term": "credit",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The credit was applied.",
+  "domain": "billing",
+  "expect": [
+   "जोड़"
+  ],
+  "general_not": [
+   "जोड़"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-service",
+  "term": "service",
+  "src": "en",
+  "tgt": "ml",
+  "text": "The service starts tomorrow.",
+  "domain": "solar",
+  "expect": [
+   "മെയിന്റനൻസ്",
+   "അറ്റകുറ്റ"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-service",
+  "term": "service",
+  "src": "en",
+  "tgt": "hi",
+  "text": "The service starts tomorrow.",
+  "domain": "solar",
+  "expect": [
+   "रखरखाव"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-ml-ticket",
+  "term": "ticket",
+  "src": "en",
+  "tgt": "ml",
+  "text": "Close the ticket.",
+  "domain": "service",
+  "expect": [
+   "ക്ലോസ"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "en-hi-ticket",
+  "term": "ticket",
+  "src": "en",
+  "tgt": "hi",
+  "text": "Close the ticket.",
+  "domain": "service",
+  "expect": [
+   "सर्विस",
+   "सेवा"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-load",
+  "term": "load",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ഭാരം വളരെ കൂടുതലാണ്.",
+  "domain": "solar",
+  "expect": [
+   "load"
+  ],
+  "general_not": [
+   "load"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-load",
+  "term": "load",
+  "src": "hi",
+  "tgt": "en",
+  "text": "भार बहुत अधिक है।",
+  "domain": "solar",
+  "expect": [
+   "load"
+  ],
+  "general_not": [
+   "load"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-trip",
+  "term": "trip",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ഇൻവെർട്ടറിന്റെ ട്രിപ്പ് പരിശോധിക്കുക.",
+  "domain": "solar",
+  "expect": [
+   "protective trip"
+  ],
+  "general_not": [
+   "protective"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-trip",
+  "term": "trip",
+  "src": "hi",
+  "tgt": "en",
+  "text": "इन्वर्टर की ट्रिप की जाँच करें।",
+  "domain": "solar",
+  "expect": [
+   "protective trip"
+  ],
+  "general_not": [
+   "protective"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-fault",
+  "term": "fault",
+  "src": "ml",
+  "tgt": "en",
+  "text": "കേബിളിൽ തകരാർ ഉണ്ട്.",
+  "domain": "solar",
+  "expect": [
+   "fault"
+  ],
+  "general_not": [],
+  "already_right": true
+ },
+ {
+  "id": "hi-en-fault",
+  "term": "fault",
+  "src": "hi",
+  "tgt": "en",
+  "text": "केबल में त्रुटि है।",
+  "domain": "solar",
+  "expect": [
+   "fault"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-panel",
+  "term": "panel",
+  "src": "ml",
+  "tgt": "en",
+  "text": "പാനൽ വൃത്തിയാക്കുക.",
+  "domain": "solar",
+  "expect": [
+   "solar panel"
+  ],
+  "general_not": [
+   "solar"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-panel",
+  "term": "panel",
+  "src": "hi",
+  "tgt": "en",
+  "text": "पैनल को साफ करें।",
+  "domain": "solar",
+  "expect": [
+   "solar panel"
+  ],
+  "general_not": [
+   "solar"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-array",
+  "term": "array",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ഈ നിര ഓഫ്‌ലൈനാണ്.",
+  "domain": "solar",
+  "expect": [
+   "array"
+  ],
+  "general_not": [
+   "array"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-array",
+  "term": "array",
+  "src": "hi",
+  "tgt": "en",
+  "text": "सौर पैनलों की श्रृंखला ऑफ़लाइन है।",
+  "domain": "solar",
+  "expect": [
+   "array"
+  ],
+  "general_not": [
+   "array"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-string",
+  "term": "string",
+  "src": "ml",
+  "tgt": "en",
+  "text": "സ്ട്രിങ് കേടായി.",
+  "domain": "solar",
+  "expect": [
+   "PV string"
+  ],
+  "general_not": [
+   "PV"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-string",
+  "term": "string",
+  "src": "hi",
+  "tgt": "en",
+  "text": "स्ट्रिंग खराब हो गई है।",
+  "domain": "solar",
+  "expect": [
+   "PV string"
+  ],
+  "general_not": [
+   "PV"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-meter",
+  "term": "meter",
+  "src": "ml",
+  "tgt": "en",
+  "text": "മീറ്റർ റീഡിംഗ് എടുക്കുക.",
+  "domain": "solar",
+  "expect": [
+   "electricity meter"
+  ],
+  "general_not": [
+   "electricity"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-meter",
+  "term": "meter",
+  "src": "hi",
+  "tgt": "en",
+  "text": "मीटर रीडिंग लें।",
+  "domain": "solar",
+  "expect": [
+   "electricity meter"
+  ],
+  "general_not": [
+   "electricity"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-net metering",
+  "term": "net metering",
+  "src": "ml",
+  "tgt": "en",
+  "text": "നെറ്റ് മീറ്ററിംഗ് സജീവമാണ്.",
+  "domain": "billing",
+  "expect": [
+   "et metering"
+  ],
+  "general_not": [],
+  "already_right": true
+ },
+ {
+  "id": "hi-en-net metering",
+  "term": "net metering",
+  "src": "hi",
+  "tgt": "en",
+  "text": "नेट मीटरिंग सक्रिय है।",
+  "domain": "billing",
+  "expect": [
+   "et metering"
+  ],
+  "general_not": [],
+  "already_right": true
+ },
+ {
+  "id": "ml-en-breaker",
+  "term": "breaker",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ബ്രേക്കർ ഓഫ് ചെയ്യുക.",
+  "domain": "solar",
+  "expect": [
+   "circuit breaker"
+  ],
+  "general_not": [
+   "circuit"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-breaker",
+  "term": "breaker",
+  "src": "hi",
+  "tgt": "en",
+  "text": "ब्रेकर बंद करें।",
+  "domain": "solar",
+  "expect": [
+   "circuit breaker"
+  ],
+  "general_not": [
+   "circuit"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-earth",
+  "term": "earth",
+  "src": "ml",
+  "tgt": "en",
+  "text": "എർത്ത് കണക്ഷൻ പരിശോധിക്കുക.",
+  "domain": "solar",
+  "expect": [
+   "earthing"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-earth",
+  "term": "earth",
+  "src": "hi",
+  "tgt": "en",
+  "text": "पृथ्वी कनेक्शन की जाँच करें।",
+  "domain": "solar",
+  "expect": [
+   "earthing"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-cell",
+  "term": "cell",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ഒരു സെൽ കേടായി.",
+  "domain": "battery_management",
+  "expect": [
+   "battery cell"
+  ],
+  "general_not": [
+   "battery"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-cell",
+  "term": "cell",
+  "src": "hi",
+  "tgt": "en",
+  "text": "एक सेल खराब है।",
+  "domain": "battery_management",
+  "expect": [
+   "battery cell"
+  ],
+  "general_not": [
+   "battery"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-discharge",
+  "term": "discharge",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ഡിസ്ചാർജ് കൂടുതലായിരുന്നു.",
+  "domain": "battery_management",
+  "expect": [
+   "battery discharge"
+  ],
+  "general_not": [
+   "battery"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-discharge",
+  "term": "discharge",
+  "src": "hi",
+  "tgt": "en",
+  "text": "डिस्चार्ज बहुत अधिक था।",
+  "domain": "battery_management",
+  "expect": [
+   "battery discharge"
+  ],
+  "general_not": [
+   "battery"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-capacity",
+  "term": "capacity",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ശേഷി പരിശോധിക്കുക.",
+  "domain": "solar",
+  "expect": [
+   "capacity"
+  ],
+  "general_not": [],
+  "already_right": true
+ },
+ {
+  "id": "hi-en-capacity",
+  "term": "capacity",
+  "src": "hi",
+  "tgt": "en",
+  "text": "क्षमता की जांच करें।",
+  "domain": "solar",
+  "expect": [
+   "capacity"
+  ],
+  "general_not": [],
+  "already_right": true
+ },
+ {
+  "id": "ml-en-charge",
+  "term": "charge",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ചാർജ് കൂടുതലാണ്.",
+  "domain": "battery_management",
+  "expect": [
+   "battery charge"
+  ],
+  "general_not": [
+   "battery"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-charge",
+  "term": "charge",
+  "src": "hi",
+  "tgt": "en",
+  "text": "चार्ज बहुत अधिक है।",
+  "domain": "battery_management",
+  "expect": [
+   "battery charge"
+  ],
+  "general_not": [
+   "battery"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-bill",
+  "term": "bill",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ക്രെഡിറ്റ് ബില്ലിൽ ചേർത്തു.",
+  "domain": "billing",
+  "expect": [
+   "as a credit"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-bill",
+  "term": "bill",
+  "src": "hi",
+  "tgt": "en",
+  "text": "क्रेडिट बिल में जोड़ा गया।",
+  "domain": "billing",
+  "expect": [
+   "as a credit"
+  ],
+  "general_not": [],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-service",
+  "term": "service",
+  "src": "ml",
+  "tgt": "en",
+  "text": "സർവീസ് നാളെ തുടങ്ങും.",
+  "domain": "solar",
+  "expect": [
+   "maintenance service"
+  ],
+  "general_not": [
+   "maintenance"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-service",
+  "term": "service",
+  "src": "hi",
+  "tgt": "en",
+  "text": "सेवा कल से शुरू होगी।",
+  "domain": "solar",
+  "expect": [
+   "maintenance service"
+  ],
+  "general_not": [
+   "maintenance"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "ml-en-ticket",
+  "term": "ticket",
+  "src": "ml",
+  "tgt": "en",
+  "text": "ടിക്കറ്റ് അടയ്ക്കുക.",
+  "domain": "service",
+  "expect": [
+   "service ticket"
+  ],
+  "general_not": [
+   "service"
+  ],
+  "already_right": false
+ },
+ {
+  "id": "hi-en-ticket",
+  "term": "ticket",
+  "src": "hi",
+  "tgt": "en",
+  "text": "टिकट बंद कर दें।",
+  "domain": "service",
+  "expect": [
+   "service ticket"
+  ],
+  "general_not": [
+   "service"
+  ],
+  "already_right": false
+ }
+]

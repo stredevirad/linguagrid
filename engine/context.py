@@ -10,8 +10,12 @@ What the plan does (engine/api.py calls these):
                        chosen sense ("The string is damaged." + solar -> "The PV string is damaged."; + sewing hint ->
                        "The thread is damaged."). Never inside a protected value. General text: no rewrites at all.
   protect_patterns     request protectedTerms + the pack's preserveExact terms -> hidden behind markers
-  finish_target(t, s)  target-side fixes that apply ONLY when the matching English sense was used for sentence s
-                       (Tamil: சரம் -> ஸ்ட்ரிங் for a PV string)
+  finish_target(t, s)  English -> xx: target-side fixes that apply ONLY when the matching English sense was used for
+                       sentence s (Tamil: சரம் -> ஸ்ட்ரிங் for a PV string).
+                       xx -> English: the pack's "toEnglish" rules fix the English word for the chosen domain, only
+                       when the source sentence has the rule's cue word (solar: hi "भार ..." -> "weight" -> "load";
+                       ml "സ്ട്രിങ് ..." -> "string" -> "PV string"). English is not inflected, so a word swap after
+                       translation is safe in this direction. General text: no post-edits.
   notes_for(s)         without a domain (or general text without a hint) an ambiguous word gets an info note
                        ("'string' can mean ...; choose a domain") - the brief's "neutral or warning when ambiguous"
 
@@ -67,6 +71,7 @@ class ContextPlan:
     ambiguous: dict = field(default_factory=dict)
     cues: dict = field(default_factory=dict)     # negation / conditional / direction / months for the safeguards
     terms: list = field(default_factory=list)    # glossary.json terms (the safeguards check preferred translations)
+    to_english: list = field(default_factory=list)  # xx -> en: English post-edits for this domain (toEnglish rules)
     glossary = None                               # Phase 2 does not use the legacy data/glossary.csv
     _applied: dict = field(default_factory=dict)  # original sentence -> list of applied senses
 
@@ -86,7 +91,7 @@ class ContextPlan:
                     if any(s < m.end() and m.start() < e for s, e in spans):
                         continue  # never rewrite inside a protected value
                     out.append(sentence[cursor:m.start()])
-                    new = _match_case(m.group(0), sense.rewrite)
+                    new = _match_case(m.group(0), m.expand(sense.rewrite))  # rewrite may use \\1 groups
                     out.append(new)
                     applied.append({"term": sense.term, "from": m.group(0), "to": new, "sense": sense.sense,
                                     "origin": sense.origin})
@@ -102,10 +107,36 @@ class ContextPlan:
         return self._applied.get(original, [])
 
     def finish_target(self, text: str, original: str) -> str:
+        if self.src != "en":
+            return self._to_english(text, original)
         terms = {a["term"] for a in self.applied_for(original)}
         for rule in self.target_replace:
             if rule.get("domain") in (None, self.domain) and rule.get("whenSense") in terms:
                 text = text.replace(rule["find"], rule["replace"])
+        return text
+
+    def _to_english(self, text: str, original: str) -> str:
+        """Indic -> English: fix the English word for the chosen domain (e.g. solar: hi 'भार' came out as 'weight'
+        -> 'load'). A rule fires only if the SOURCE contains one of its cue words, so the English of an unrelated
+        sentence is never touched. Recomputed on every call (auto-repair calls this more than once)."""
+        applied = []
+        for rule in self.to_english:
+            if not any(c in original for c in rule["cues"]):
+                continue
+            out, cursor = [], 0
+            for m in re.finditer(rule["find"], text, re.I):
+                before = text[cursor:m.start()]
+                new = _match_case(m.group(0), m.expand(rule["replace"]))
+                # keep "a"/"an" right for the new word ("an error" -> "a fault")
+                before = re.sub(r"\b([Aa])n? $", lambda a: a.group(1) + ("n " if new[:1].lower() in "aeiou" else " "),
+                                before)
+                out += [before, new]
+                applied.append({"term": rule["term"], "from": m.group(0), "to": new, "sense": rule.get("sense", ""),
+                                "origin": f"domain:{self.domain}"})
+                cursor = m.end()
+            if out:
+                text = "".join(out) + text[cursor:]
+        self._applied[original] = applied
         return text
 
     def notes_for(self, original: str) -> list[dict]:
@@ -154,6 +185,9 @@ def build(context: dict | None, src: str, tgt: str, packs) -> ContextPlan:
     patterns = [re.compile(re.escape(t)) for t in sorted(set(protected), key=len, reverse=True)]
     patterns += [re.compile(word_pattern(t, case_sensitive=True)) for t in sorted(set(exact), key=len, reverse=True)]
     cues = {k: domains.get(k) for k in ("negation", "conditional", "direction", "months")}
+    to_english = []
+    if src != "en" and domain in TECHNICAL_DOMAINS:  # general (or no domain) is never post-edited
+        to_english = [r for r in (domains.get("toEnglish") or {}).get("rules", []) if domain in r.get("domains", [])]
     return ContextPlan(domain, hint, src, tgt, senses, tuple(patterns), protected,
                        list(domains.get("targetReplace") or []), dict(domains.get("ambiguous") or {}), cues,
-                       terms=list(terms))
+                       terms=list(terms), to_english=to_english)

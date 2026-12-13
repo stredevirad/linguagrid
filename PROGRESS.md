@@ -18,6 +18,9 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## 13 Dec 2026 autonomous round (U1-I5, newest first)
+- I3 context for 17 terms in both directions (en->xx pre-edits; new xx->en "toEnglish" post-edits with source cues);
+  70/70 per-term contrast cases (evidence/context_terms.md), 33/33 old contrast, stress set clean, proposals unchanged,
+  ui_smoke 46/46; post-fix rule 12 (stray "zz").
 - I2 auto-repair (engine/repair.py: n-best beam 4 -> rewrites -> split) only for flagged sentences; brief's "unless"
   example now repaired; metrics.autoRepaired + UI badge; benchmark_i2: no latency regression, peak 1170 MB.
 - I1 hidden-like stress set (160 new inputs): inputs with a safeguard error 18 -> 0, 0 general leaks; 9 systematic

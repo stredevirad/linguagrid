@@ -77,6 +77,153 @@
           "pattern": "\\b(?:temperature|thermal) derating\\b",
           "rewrite": "output reduction due to high temperature",
           "sense": "inverter limits power when hot (bare: 'temperature drops')"
+        },
+        {
+          "term": "trip",
+          "pattern": "\\btrips\\b(?!\\s+to\\b)",
+          "rewrite": "switches off automatically for protection",
+          "sense": "protective electrical interruption",
+          "i3": true
+        },
+        {
+          "term": "trip",
+          "pattern": "(?:(?<=\\bwill )|(?<=\\bmay )|(?<=\\bcan )|(?<=\\bmight )|(?<=\\bcould )|(?<=\\bnot )|(?<=\\bto ))trip\\b(?!\\s+to\\b)",
+          "rewrite": "switch off automatically for protection",
+          "sense": "protective electrical interruption",
+          "i3": true
+        },
+        {
+          "term": "trip",
+          "pattern": "(?:\\bprotective )?(?:\\bbreaker )?\\btrip\\b(?!\\s+(?:to|from)\\b)",
+          "rewrite": "breaker trip",
+          "sense": "protective electrical interruption",
+          "i3": true
+        },
+        {
+          "term": "load",
+          "pattern": "(?<!electrical )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on)\\b)",
+          "rewrite": "electrical load\\1",
+          "sense": "electrical demand, not weight",
+          "i3": true
+        },
+        {
+          "term": "fault",
+          "pattern": "\\ba fault\\b(?!\\s+code)",
+          "rewrite": "an electrical fault",
+          "sense": "electrical fault, not blame or software error",
+          "i3": true
+        },
+        {
+          "term": "fault",
+          "pattern": "\\b(the|any|no) fault(s?)\\b(?!\\s+code)",
+          "rewrite": "\\1 electrical fault\\2",
+          "sense": "electrical fault, not blame or software error",
+          "i3": true
+        },
+        {
+          "term": "array",
+          "pattern": "\\ban (?:(?:PV|solar) )?array\\b",
+          "rewrite": "a solar panel array",
+          "sense": "group of solar panels",
+          "i3": true
+        },
+        {
+          "term": "array",
+          "pattern": "(?<!panel )\\b(?:(?:PV|solar) )?array(s?)\\b",
+          "rewrite": "solar panel array\\1",
+          "sense": "group of solar panels",
+          "i3": true
+        },
+        {
+          "term": "panel",
+          "pattern": "(?<!solar )(?<!control )(?<!distribution )(?<!PV )(?<!display )(?<!LT )(?<!HT )\\bpanel(s?)\\b(?!\\s+(?:discussion|member|meeting|soiling)s?\\b)",
+          "rewrite": "solar panel\\1",
+          "sense": "solar module, not a committee or board",
+          "i3": true
+        },
+        {
+          "term": "meter",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\byour )|(?<=\\bthis ))meter(s?)\\b",
+          "rewrite": "electricity meter\\1",
+          "sense": "electricity meter, not a length",
+          "i3": true
+        },
+        {
+          "term": "net metering",
+          "pattern": "\\bnet[- ]meter(?!ing)(s?)\\b",
+          "rewrite": "net-metering electricity meter\\1",
+          "sense": "bidirectional electricity meter",
+          "i3": true
+        },
+        {
+          "term": "net metering",
+          "pattern": "\\bnet[- ]metering\\b(?! (?:for|of) )(?![- ](?:credits?|meters?|bills?|accounts?|scheme|arrangement|connection)\\b)",
+          "rewrite": "net metering for exported electricity",
+          "sense": "billing credit for exported electricity",
+          "i3": true
+        },
+        {
+          "term": "breaker",
+          "pattern": "(?<!circuit )\\bbreaker(s?)\\b",
+          "rewrite": "circuit breaker\\1",
+          "sense": "electrical circuit breaker",
+          "i3": true
+        },
+        {
+          "term": "earth",
+          "pattern": "\\b(?:earth|ground)(?=[- ](?:connection|wire|cable|pit|rod|terminal|electrode|resistance|leakage|fault|conductor|bar|strip)s?\\b)",
+          "rewrite": "earthing",
+          "sense": "electrical earthing / grounding",
+          "i3": true
+        },
+        {
+          "term": "discharge",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\ba )|(?<=\\bdeep ))discharge\\b(?!\\s+(?:the|it|them|to|below)\\b)",
+          "rewrite": "battery discharge",
+          "sense": "battery discharge, not release or dismissal",
+          "i3": true
+        },
+        {
+          "term": "capacity",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b(?! of the battery)",
+          "rewrite": "installed capacity",
+          "sense": "installed power capacity",
+          "i3": true
+        },
+        {
+          "term": "credit",
+          "pattern": "\\bcredit (was|is|has been|will be|was not|is not|has not been) applied\\b",
+          "rewrite": "credit \\1 added to the bill",
+          "sense": "bill credit, not a loan application",
+          "i3": true
+        },
+        {
+          "term": "bill",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))bill(s?)\\b(?!\\s+(?:of|for)\\b)",
+          "rewrite": "electricity bill\\1",
+          "sense": "electricity bill",
+          "i3": true
+        },
+        {
+          "term": "service",
+          "pattern": "(?<=\\bthe )service\\b(?!\\s+(?:ticket|request|visit|engineer|team|charge|fee|provider|interval|frequency)s?\\b)",
+          "rewrite": "maintenance service",
+          "sense": "maintenance service",
+          "i3": true
+        },
+        {
+          "term": "ticket",
+          "pattern": "\\bclose (the|this|your|that) (?:service )?ticket\\b",
+          "rewrite": "change \\1 service ticket status to closed",
+          "sense": "service request ticket",
+          "i3": true
+        },
+        {
+          "term": "ticket",
+          "pattern": "(?<!service )(?<!support )\\bticket(s?)\\b",
+          "rewrite": "service ticket\\1",
+          "sense": "service request ticket",
+          "i3": true
         }
       ]
     },
@@ -136,6 +283,76 @@
           "pattern": "\\bpreventive maintenance\\b",
           "rewrite": "maintenance to prevent breakdowns",
           "sense": "planned maintenance (ml പ്രതിരോധ = defence/immunity, measured)"
+        },
+        {
+          "term": "load",
+          "pattern": "(?<!electrical )\\bload(s?)\\b(?!\\s+(?:the|it|them|this|that|shedding|up|on)\\b)",
+          "rewrite": "electrical load\\1",
+          "sense": "electrical demand, not weight",
+          "i3": true
+        },
+        {
+          "term": "fault",
+          "pattern": "\\ba fault\\b(?!\\s+code)",
+          "rewrite": "an electrical fault",
+          "sense": "electrical fault, not blame or software error",
+          "i3": true
+        },
+        {
+          "term": "fault",
+          "pattern": "\\b(the|any|no) fault(s?)\\b(?!\\s+code)",
+          "rewrite": "\\1 electrical fault\\2",
+          "sense": "electrical fault, not blame or software error",
+          "i3": true
+        },
+        {
+          "term": "breaker",
+          "pattern": "(?<!circuit )\\bbreaker(s?)\\b",
+          "rewrite": "circuit breaker\\1",
+          "sense": "electrical circuit breaker",
+          "i3": true
+        },
+        {
+          "term": "earth",
+          "pattern": "\\b(?:earth|ground)(?=[- ](?:connection|wire|cable|pit|rod|terminal|electrode|resistance|leakage|fault|conductor|bar|strip)s?\\b)",
+          "rewrite": "earthing",
+          "sense": "electrical earthing / grounding",
+          "i3": true
+        },
+        {
+          "term": "discharge",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\ba )|(?<=\\bdeep ))discharge\\b(?!\\s+(?:the|it|them|to|below)\\b)",
+          "rewrite": "battery discharge",
+          "sense": "battery discharge, not release or dismissal",
+          "i3": true
+        },
+        {
+          "term": "capacity",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))capacity\\b",
+          "rewrite": "battery storage capacity",
+          "sense": "battery storage capacity",
+          "i3": true
+        },
+        {
+          "term": "service",
+          "pattern": "(?<=\\bthe )service\\b(?!\\s+(?:ticket|request|visit|engineer|team|charge|fee|provider|interval|frequency)s?\\b)",
+          "rewrite": "maintenance service",
+          "sense": "maintenance service",
+          "i3": true
+        },
+        {
+          "term": "ticket",
+          "pattern": "\\bclose (the|this|your|that) (?:service )?ticket\\b",
+          "rewrite": "change \\1 service ticket status to closed",
+          "sense": "service request ticket",
+          "i3": true
+        },
+        {
+          "term": "ticket",
+          "pattern": "(?<!service )(?<!support )\\bticket(s?)\\b",
+          "rewrite": "service ticket\\1",
+          "sense": "service request ticket",
+          "i3": true
         }
       ]
     },
@@ -213,6 +430,69 @@
           "pattern": "\\b(?:temperature|thermal) derating\\b",
           "rewrite": "output reduction due to high temperature",
           "sense": "inverter limits power when hot (bare: 'temperature drops')"
+        },
+        {
+          "term": "trip",
+          "pattern": "\\btrips\\b(?!\\s+to\\b)",
+          "rewrite": "switches off automatically for protection",
+          "sense": "protective electrical interruption",
+          "i3": true
+        },
+        {
+          "term": "trip",
+          "pattern": "(?:(?<=\\bwill )|(?<=\\bmay )|(?<=\\bcan )|(?<=\\bmight )|(?<=\\bcould )|(?<=\\bnot )|(?<=\\bto ))trip\\b(?!\\s+to\\b)",
+          "rewrite": "switch off automatically for protection",
+          "sense": "protective electrical interruption",
+          "i3": true
+        },
+        {
+          "term": "trip",
+          "pattern": "(?:\\bprotective )?(?:\\bbreaker )?\\btrip\\b(?!\\s+(?:to|from)\\b)",
+          "rewrite": "breaker trip",
+          "sense": "protective electrical interruption",
+          "i3": true
+        },
+        {
+          "term": "fault",
+          "pattern": "\\ba fault\\b(?!\\s+code)",
+          "rewrite": "an electrical fault",
+          "sense": "electrical fault, not blame or software error",
+          "i3": true
+        },
+        {
+          "term": "fault",
+          "pattern": "\\b(the|any|no) fault(s?)\\b(?!\\s+code)",
+          "rewrite": "\\1 electrical fault\\2",
+          "sense": "electrical fault, not blame or software error",
+          "i3": true
+        },
+        {
+          "term": "breaker",
+          "pattern": "(?<!circuit )\\bbreaker(s?)\\b",
+          "rewrite": "circuit breaker\\1",
+          "sense": "electrical circuit breaker",
+          "i3": true
+        },
+        {
+          "term": "earth",
+          "pattern": "\\b(?:earth|ground)(?=[- ](?:connection|wire|cable|pit|rod|terminal|electrode|resistance|leakage|fault|conductor|bar|strip)s?\\b)",
+          "rewrite": "earthing",
+          "sense": "electrical earthing / grounding",
+          "i3": true
+        },
+        {
+          "term": "ticket",
+          "pattern": "\\bclose (the|this|your|that) (?:service )?ticket\\b",
+          "rewrite": "change \\1 service ticket status to closed",
+          "sense": "service request ticket",
+          "i3": true
+        },
+        {
+          "term": "ticket",
+          "pattern": "(?<!service )(?<!support )\\bticket(s?)\\b",
+          "rewrite": "service ticket\\1",
+          "sense": "service request ticket",
+          "i3": true
         }
       ]
     },
@@ -248,6 +528,41 @@
           "pattern": "\\bproposal reference\\b(?! number)",
           "rewrite": "proposal reference number",
           "sense": "a reference number (bare: 'proposal mention')"
+        },
+        {
+          "term": "meter",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\byour )|(?<=\\bthis ))meter(s?)\\b",
+          "rewrite": "electricity meter\\1",
+          "sense": "electricity meter, not a length",
+          "i3": true
+        },
+        {
+          "term": "net metering",
+          "pattern": "\\bnet[- ]meter(?!ing)(s?)\\b",
+          "rewrite": "net-metering electricity meter\\1",
+          "sense": "bidirectional electricity meter",
+          "i3": true
+        },
+        {
+          "term": "net metering",
+          "pattern": "\\bnet[- ]metering\\b(?! (?:for|of) )(?![- ](?:credits?|meters?|bills?|accounts?|scheme|arrangement|connection)\\b)",
+          "rewrite": "net metering for exported electricity",
+          "sense": "billing credit for exported electricity",
+          "i3": true
+        },
+        {
+          "term": "credit",
+          "pattern": "\\bcredit (was|is|has been|will be|was not|is not|has not been) applied\\b",
+          "rewrite": "credit \\1 added to the bill",
+          "sense": "bill credit, not a loan application",
+          "i3": true
+        },
+        {
+          "term": "bill",
+          "pattern": "(?:(?<=\\bthe )|(?<=\\bthis )|(?<=\\byour )|(?<=\\bour )|(?<=\\bthat ))bill(s?)\\b(?!\\s+(?:of|for)\\b)",
+          "rewrite": "electricity bill\\1",
+          "sense": "electricity bill",
+          "i3": true
         }
       ]
     },
@@ -290,7 +605,11 @@
     "export": "electricity supplied to the grid (solar) or goods/files",
     "trip": "a protective electrical trip (solar) or a journey",
     "generation": "electricity production (solar) or a group of people",
-    "cell": "a battery cell or a spreadsheet/biological cell"
+    "cell": "a battery cell or a spreadsheet/biological cell",
+    "fault": "an electrical fault (solar) or blame / a software error",
+    "earth": "electrical earthing (solar) or the planet / soil",
+    "ticket": "a service request ticket (service) or a travel ticket",
+    "load": "an electrical load (solar) or a weight / cargo"
   },
   "negation": [
     "അരുത്",
@@ -385,5 +704,308 @@
     "നവംബർ",
     "ഡിസംബർ"
   ],
-  "targetReplace": []
+  "targetReplace": [],
+  "toEnglish": {
+    "note": "Indic -> English: after translation, when the request's domain is listed and the source contains one of the cue words, 'find' (a regex on the English output) becomes 'replace'. general gets none. Measured 13 Dec 2026 (evidence/context_terms.md).",
+    "rules": [
+      {
+        "term": "load",
+        "domains": [
+          "solar",
+          "battery_management"
+        ],
+        "cues": [
+          "ഭാര"
+        ],
+        "find": "\\bweight\\b",
+        "replace": "load"
+      },
+      {
+        "term": "trip",
+        "domains": [
+          "solar",
+          "service"
+        ],
+        "cues": [
+          "ട്രിപ്പ"
+        ],
+        "find": "\\b(?:journey|ride|tour)\\b",
+        "replace": "trip"
+      },
+      {
+        "term": "trip",
+        "domains": [
+          "solar",
+          "service"
+        ],
+        "cues": [
+          "ട്രിപ്പ"
+        ],
+        "find": "\\btrips? to the\\b",
+        "replace": "trip of the"
+      },
+      {
+        "term": "trip",
+        "domains": [
+          "solar",
+          "service"
+        ],
+        "cues": [
+          "ട്രിപ്പ"
+        ],
+        "find": "(?<!breaker )(?<!protective )\\btrip(s?)\\b",
+        "replace": "protective trip\\1"
+      },
+      {
+        "term": "fault",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
+          "തകരാ",
+          "ഫോൾട്ട"
+        ],
+        "find": "\\b(?:break|breakdown|defect|failure|malfunction)(s?)\\b",
+        "replace": "fault\\1"
+      },
+      {
+        "term": "panel",
+        "domains": [
+          "solar"
+        ],
+        "cues": [
+          "പാനൽ"
+        ],
+        "find": "(?<!solar )(?<!control )\\bpanel(s?)\\b",
+        "replace": "solar panel\\1"
+      },
+      {
+        "term": "array",
+        "domains": [
+          "solar"
+        ],
+        "cues": [
+          "നിര",
+          "ശ്രേണി",
+          "അറേ"
+        ],
+        "find": "\\b(?:column|range|row|series|line)(s?)\\b",
+        "replace": "array\\1"
+      },
+      {
+        "term": "string",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
+          "സ്ട്രിങ",
+          "സ്ട്രിംഗ"
+        ],
+        "find": "(?<!PV )\\bstring(s?)\\b",
+        "replace": "PV string\\1"
+      },
+      {
+        "term": "string",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
+          "സ്ട്രിങ",
+          "സ്ട്രിംഗ"
+        ],
+        "find": "\\bcorrupted\\b",
+        "replace": "damaged"
+      },
+      {
+        "term": "meter",
+        "domains": [
+          "solar",
+          "billing"
+        ],
+        "cues": [
+          "മീറ്റർ"
+        ],
+        "find": "(?<![\\d.] )(?<![\\d.])(?<!electricity )(?<!energy )(?<!net )\\bmeter(s?)\\b",
+        "replace": "electricity meter\\1"
+      },
+      {
+        "term": "net metering",
+        "domains": [
+          "solar",
+          "billing"
+        ],
+        "cues": [
+          "നെറ്റ് മീറ്ററ"
+        ],
+        "find": "\\b[Tt]he net metering\\b",
+        "replace": "net metering"
+      },
+      {
+        "term": "breaker",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
+          "ബ്രേക്കർ"
+        ],
+        "find": "(?<!circuit )\\bbreaker(s?)\\b",
+        "replace": "circuit breaker\\1"
+      },
+      {
+        "term": "earth",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
+          "എർത്ത"
+        ],
+        "find": "\\bconnection to the earth\\b",
+        "replace": "earthing connection"
+      },
+      {
+        "term": "earth",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
+          "എർത്ത"
+        ],
+        "find": "\\bearth(?!ing)\\b",
+        "replace": "earthing"
+      },
+      {
+        "term": "cell",
+        "domains": [
+          "battery_management"
+        ],
+        "cues": [
+          "സെൽ",
+          "കോശ"
+        ],
+        "find": "(?<!battery )(?<!solar )\\bcell(s?)\\b",
+        "replace": "battery cell\\1"
+      },
+      {
+        "term": "discharge",
+        "domains": [
+          "battery_management"
+        ],
+        "cues": [
+          "ഡിസ്ചാർജ"
+        ],
+        "find": "(?<=\\bthe )discharge\\b(?!\\s+(?:the|it|them)\\b)",
+        "replace": "battery discharge"
+      },
+      {
+        "term": "capacity",
+        "domains": [
+          "solar",
+          "battery_management"
+        ],
+        "cues": [
+          "ശേഷി"
+        ],
+        "find": "\\b(?:capabilit(?:y|ies)|abilit(?:y|ies)|potential|strength)\\b",
+        "replace": "capacity"
+      },
+      {
+        "term": "charge",
+        "domains": [
+          "battery_management"
+        ],
+        "cues": [
+          "ചാർജ"
+        ],
+        "find": "(?<=\\bthe )charge\\b(?!\\s+(?:the|it|them)\\b)",
+        "replace": "battery charge"
+      },
+      {
+        "term": "charge",
+        "domains": [
+          "billing"
+        ],
+        "cues": [
+          "ചാർജ"
+        ],
+        "find": "(?<=\\bthe )charges?\\b",
+        "replace": "fee"
+      },
+      {
+        "term": "credit",
+        "domains": [
+          "solar",
+          "billing"
+        ],
+        "cues": [
+          "ക്രെഡിറ്റ"
+        ],
+        "find": "\\bbill of credit\\b",
+        "replace": "bill as a credit"
+      },
+      {
+        "term": "service",
+        "domains": [
+          "solar",
+          "battery_management"
+        ],
+        "cues": [
+          "സർവീസ്",
+          "സേവന"
+        ],
+        "find": "(?<=\\bthe )service\\b(?!\\s+(?:ticket|request)\\b)",
+        "replace": "maintenance service"
+      },
+      {
+        "term": "ticket",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
+          "ടിക്കറ്റ"
+        ],
+        "find": "\\b[Pp]ay(?= (?:the |this |your )?(?:service )?ticket\\b)",
+        "replace": "close"
+      },
+      {
+        "term": "ticket",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
+          "ടിക്കറ്റ"
+        ],
+        "find": "\\bpaid\\b",
+        "replace": "closed"
+      },
+      {
+        "term": "ticket",
+        "domains": [
+          "solar",
+          "battery_management",
+          "service"
+        ],
+        "cues": [
+          "ടിക്കറ്റ"
+        ],
+        "find": "(?<!service )\\bticket(s?)\\b",
+        "replace": "service ticket\\1"
+      }
+    ]
+  }
 }

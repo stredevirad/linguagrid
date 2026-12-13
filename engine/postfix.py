@@ -43,7 +43,7 @@ import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
-RULES_VERSION = "11"
+RULES_VERSION = "12"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -103,6 +103,14 @@ def drop_stray_marker_symbols(masked_source: str, masked_output: str) -> str:
         if sym not in masked_source:
             out = re.sub(r"(\[\d+\])" + re.escape(sym), r"\1", out)
     return out
+
+
+def drop_marker_fragments(masked_source: str, masked_output: str) -> str:
+    """Rule 12: remove a leftover "zz" / "ZZ" (a piece of the ZZNZZ marker style) that the model wrote outside any
+    marker, when the source has no such letters ("... your March bill.zz", ml -> en with a marker first, 13 Dec)."""
+    if "zz" in re.sub(r"\[\d+\]", "", masked_source).lower():
+        return masked_output
+    return re.sub(r"\s?(?<![A-Za-z\d])[zZ]{2}(?![A-Za-z\d])", "", masked_output)
 
 
 def fix_comma_read_as_colon(masked_source: str, masked_output: str) -> str:
