@@ -1,22 +1,31 @@
-# Submission status: candidate 1 (13 Dec 2026, 12:16 IST)
+# Submission status: FINAL (13 Dec 2026, 15:40 IST)
 
 | | |
 |---|---|
-| Zip | `exports/Source_Code.zip` (git-ignored; rebuild with `git archive --format=zip -o exports/Source_Code.zip HEAD`) |
-| Size | 9,137,113 bytes (418 files) |
-| SHA-256 | `2d80d1a322d836cc9af7591d918fa2509d0569d036899f7f52d6158403e42687` |
-| Commit | `ab4b30a` (main). This file was committed after the zip, so it is not inside it |
-| Status | **candidate 1**, not final. The final zip, its SHA-256 and the `submission-final` tag come at the 17:00 re-freeze |
+| Zip | `exports/Source_Code.zip` (git-ignored; rebuilt with `git archive --format=zip -o exports/Source_Code.zip submission-final`) |
+| Size | 9,573,097 bytes (423 files) |
+| SHA-256 | `38239dc14519c04df436eb4004c99f584612e588a973162ef8e5a6186e7e706c` |
+| Commit | `d9106e89a95e4744f65dca6e751231c9bb07cfb5` (main), tag **`submission-final`** (pushed) |
+| Status | **FINAL**. This file was committed after the zip and the tag, so it is not inside the zip; the code in the zip is exactly the tagged commit |
 
-**Verified in a clean folder:** the zip was extracted to a temp folder, `models\` linked to the downloaded models
-and `web\node_modules` to the installed packages (no internet), then `npm run build`, `python -m engine.packs
-install-defaults`, fast tests **532 passed**, `scripts\verify_offline.py` **OFFLINE OK - no inference server**
-(0 blocked network attempts, 0 server sockets).
+**Verified in a clean folder (`C:\hack\verify_final`, no links):** the zip was extracted, the models were copied in
+(1.71 GB, a real copy), `npm ci` + `npm run build` in web/, `python -m engine.packs install-defaults` (ml, hi, ta
+active), fast tests **554 passed**, `scripts\verify_offline.py` **OFFLINE OK - no inference server** (0 blocked network
+attempts, 0 server sockets). In the repo the same commit passed the slow suite (96 passed, 17 legacy skips) and
+`scripts\ui_smoke.py` (47/47, 0 console errors).
 
 **Contents:** source (engine/, server/, web/ without node_modules or dist, app_desktop.py), language packs
 (packs/), starter-kit inputs (sample_content/), tests/, scripts/, eval/, evidence/, examples/, docs, setup
-scripts. Checked absent: notes/, _to_delete/, EVENT_PLAN.md, OVERNIGHT_PLAN.md, PROMPTS.md, any .db, .pdf, model
-weights (.bin), data/proposals and installed packs. The models are downloaded by `setup.bat` (SHA-256 pinned).
+scripts. Checked absent: notes/, _to_delete/, EVENT_PLAN.md, OVERNIGHT_PLAN.md, PROMPTS.md, any .db, .env, .pdf,
+model weights (.bin), models/, node_modules, data/proposals and installed packs. The models are downloaded by
+`setup.bat` (SHA-256 pinned).
+
+**Headline numbers (evidence/benchmark.md, median of 3 runs):** short message median en → ml 153 ms, ml → en 87,
+en → hi 170, hi → en 82 (engine overhead 3.5-7 ms); typical 60-66-word paragraph 0.36-1.1 s; +523 MB RAM, peak
+1.17 GB; safeguard errors baseline 5-16 → 0 per direction; context contrast 33/33, 64/64 term cases, 0/102 false
+fires; 325 unseen-style inputs in 6 directions, 0 safeguard errors.
+
+Earlier: candidate 1 (12:16, commit ab4b30a, SHA-256 2d80d1a3...) is superseded.
 
 ## Pre-filled form answers
 
@@ -32,13 +41,17 @@ weights (.bin), data/proposals and installed packs. The models are downloaded by
   check, language packs), then `LinguaGrid.bat` with the network off. Checks:
   `.venv\Scripts\python scripts\verify_offline.py`, `.venv\Scripts\python scripts\benchmark.py`.
 - **Repository:** https://github.com/stredevirad/linguagrid (private: add the judges as collaborators or attach the zip).
+- **Final commit SHA:** d9106e89a95e4744f65dca6e751231c9bb07cfb5 (tag `submission-final`).
+- **Hardware tested:** Intel Core Ultra 5 125H, 16 GB RAM, Windows 11, CPU only, no GPU.
+- **Offline:** yes; nothing at runtime calls the internet and no server runs inference (scripts/verify_offline.py).
+- **Tests:** 554 fast + 96 real-model tests; GUI smoke 47/47.
 
 ## Risks
 
 - The repository is private: judges need access, or the zip is the submission.
 - Setup needs internet once (pip, npm, 1.7 GB of models). Offline copy: `setup.bat --offline-models D:\models`.
 - The glossary and label drafts are not reviewed by a native speaker (evidence/native_check.md, 20 items).
-- Latency numbers depend on machine load: a check run during a Windows Defender scan was up to 18% slower for
-  ml → en, with the bare model equally slower (evidence/benchmark_candidate1_run2.md).
+- Latency depends on machine load: the final runs were 6-21% slower than the morning run with the bare model
+  equally slower (engine overhead unchanged). The < 500 ms paragraph target is missed for English → Indic.
 - The safeguards are rule-based; a fluent meaning shift outside their checks ("decrease by" vs "to") is not caught.
 - The mobile app is a documented path only (docs/MOBILE_INTEGRATION.md).
