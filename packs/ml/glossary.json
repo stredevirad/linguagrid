@@ -14,7 +14,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -30,7 +30,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -46,14 +46,14 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
       "term": "grid export",
       "definition": "Energy supplied to the electricity grid",
       "preferredTranslations": {
-        "ml": "ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി ചെയ്യുക"
+        "ml": "ഗ്രിഡിലേക്കുള്ള വൈദ്യുതി കയറ്റുമതി"
       },
       "preserveExact": false,
       "domains": [
@@ -62,7 +62,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -80,7 +80,7 @@
         "general"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -98,7 +98,7 @@
         "general"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -116,7 +116,7 @@
         "general"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -134,7 +134,7 @@
         "general"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -152,14 +152,14 @@
         "general"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
       "term": "soiling",
       "definition": "Dust or dirt accumulation on modules",
       "preferredTranslations": {
-        "ml": "മണ്ണ്"
+        "ml": "പാനലുകളിലെ പൊടിയും അഴുക്കും"
       },
       "preserveExact": false,
       "domains": [
@@ -168,14 +168,14 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
       "term": "curtailment",
       "definition": "Intentional restriction of generation",
       "preferredTranslations": {
-        "ml": "വെട്ടിക്കുറവ്"
+        "ml": "ഉൽപ്പാദന നിയന്ത്രണം"
       },
       "preserveExact": false,
       "domains": [
@@ -191,7 +191,7 @@
       "term": "irradiance",
       "definition": "Solar radiation power per unit area",
       "preferredTranslations": {
-        "ml": "വികിരണശേഷി"
+        "ml": "സൗരവികിരണ തീവ്രത"
       },
       "preserveExact": false,
       "domains": [
@@ -200,7 +200,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -216,7 +216,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -232,14 +232,14 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
       "term": "performance ratio",
       "definition": "PV performance indicator",
       "preferredTranslations": {
-        "ml": "പ്രകടന അനുപാതം"
+        "ml": "പെർഫോമൻസ് റേഷ്യോ (PR)"
       },
       "preserveExact": false,
       "domains": [
@@ -248,14 +248,14 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
       "term": "temperature derating",
       "definition": "Reduced output caused by temperature",
       "preferredTranslations": {
-        "ml": "താപനില കുറയുന്നു"
+        "ml": "ചൂട് കാരണമുള്ള ഉൽപ്പാദനക്കുറവ്"
       },
       "preserveExact": false,
       "domains": [
@@ -264,7 +264,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -280,14 +280,14 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
       "term": "preventive maintenance",
       "definition": "Planned work to reduce faults",
       "preferredTranslations": {
-        "ml": "പ്രതിരോധ പരിപാലനം"
+        "ml": "പ്രിവന്റീവ് മെയിന്റനൻസ് (തകരാറുകൾ തടയാനുള്ള പതിവ് പരിപാലനം)"
       },
       "preserveExact": false,
       "domains": [
@@ -303,7 +303,7 @@
       "term": "reactive maintenance",
       "definition": "Work responding to faults",
       "preferredTranslations": {
-        "ml": "പ്രതിപ്രവർത്തനപരമായ പരിപാലനം"
+        "ml": "തകരാർ വന്ന ശേഷമുള്ള അറ്റകുറ്റപ്പണി"
       },
       "preserveExact": false,
       "domains": [
@@ -312,7 +312,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -328,7 +328,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -346,7 +346,7 @@
         "general"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -364,14 +364,14 @@
         "general"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
       "term": "power factor",
       "definition": "Ratio of real power to apparent power",
       "preferredTranslations": {
-        "ml": "പവർ ഘടകം"
+        "ml": "പവർ ഫാക്ടർ"
       },
       "preserveExact": false,
       "domains": [
@@ -380,7 +380,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -396,7 +396,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -412,7 +412,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -428,7 +428,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -444,7 +444,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -460,7 +460,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -476,7 +476,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     },
     {
@@ -492,7 +492,7 @@
         "service"
       ],
       "reviewStatus": {
-        "ml": "draft"
+        "ml": "ai-reviewed"
       }
     }
   ]

@@ -11,6 +11,8 @@ What is checked (rules are deterministic, so a judge can predict them):
   units        kW, kWh, kWp, MW, MWh, V, A, Hz, %, ₹, INR ... in the source must be in the output
   ids          alarm codes and IDs (INV-03, E-21, DEMO-PV-1001, codes with digits) must be in the output unchanged
   protected    the request's protectedTerms must be in the output unchanged
+  terms        (info only) a glossary.json term of the request's domain whose preferred translation is not used
+  symbols      a ®, © or ™ in the output that the source does not have (a model quirk next to placeholders)
   dates        ISO dates/times are numbers (checked above); an English month name needs the month in the output
   negation     a prohibition in the source (not, no, never, don't...) needs a negation cue in the output (ml അരുത്,
                ഇല്ല..., hi नहीं, मत, न..., ta வேண்டாம், இல்லை...); cue lists are in the pack's domains.json
@@ -134,9 +136,15 @@ def check(source: str, output: str, src: str, tgt: str, plan=None) -> list[dict]
             warnings.append(_w("protected_missing", "error", f"The protected term '{term}' is missing or altered.",
                                term))
 
+    # symbols the model sometimes invents next to a value ("Dear {{customerName}}®"): flag any the source lacks
+    for sym in sorted({c for c in output if c in "®©™"} - set(source)):
+        warnings.append(_w("symbol_added", "warning", f"The translation has a symbol ({sym}) that is not in the "
+                                                      f"source.", sym))
+
     domain = getattr(plan, "domain", None)
     if src == "en":
         warnings += _check_en_to_xx(source, output, cues, domain)
+        warnings += check_terms(source, output, tgt, getattr(plan, "terms", None) or [], domain)
     else:
         warnings += _check_xx_to_en(source, output, cues)
     return warnings
@@ -176,6 +184,26 @@ def _check_en_to_xx(source: str, output: str, cues: dict, domain: str | None = N
                 and name.capitalize() not in output:
             out.append(_w("date_altered", "error", f"The month '{name.capitalize()}' was not found in the "
                                                    f"translation.", name.capitalize()))
+    return out
+
+
+def check_terms(source: str, output: str, tgt: str, terms: list[dict], domain: str | None) -> list[dict]:
+    """Terminology note: a glossary.json term of the request's domain is in the English source, but no word of its
+    preferred translation is in the output. Only an "info" note (Malayalam/Hindi inflect nouns, so the term is never
+    forced into the sentence); terms copied exactly (preserveExact) are checked as protected values instead."""
+    out = []
+    if not domain or domain == "general":
+        return out
+    for t in terms:
+        pref = (t.get("preferredTranslations") or {}).get(tgt)
+        if not pref or t.get("preserveExact") or domain not in (t.get("domains") or []):
+            continue
+        if not re.search(rf"\b{re.escape(t['term'])}\b", source, re.I):
+            continue
+        stems = [w[:max(3, int(len(w) * 0.6))] for w in re.findall(r"[^\s()\[\],.]+", pref) if len(w) >= 3]
+        if stems and not any(st in output for st in stems):
+            out.append(_w("term_not_used", "info", f"Glossary: '{t['term']}' is usually '{pref}' (Packs tab, "
+                                                   f"glossary.json); check the wording.", t["term"], pref))
     return out
 
 

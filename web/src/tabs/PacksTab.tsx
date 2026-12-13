@@ -38,7 +38,14 @@ function Editor({ locales }: { locales: string[] }) {
     }
     try {
       await api.savePackFile(locale, file, parsed)
-      setMsg(`Saved ${locale}/${file}. The next translation uses it.`)
+      setMsg(
+        `Saved ${locale}/${file}. ` +
+          (file === 'domains.json'
+            ? 'The next translation uses the new sense rules and safeguard cues.'
+            : file === 'categories.json'
+              ? 'New proposal dictionaries start from these labels (saved dictionaries are never overwritten).'
+              : 'preserveExact terms are kept unchanged; the next translation checks the preferred terms.'),
+      )
     } catch (e) {
       setErr(errorText(e))
     }

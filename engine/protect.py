@@ -109,9 +109,14 @@ def mask(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = ()
 
 
 def with_style(masked_text: str, style: str) -> str:
-    """Rewrite canonical [N] markers in another style, e.g. "ZZ0ZZ" for the retry."""
+    """Rewrite canonical [N] markers in another style, e.g. "ZZ0ZZ" for the retry, for the model's input.
+
+    A marker glued to a comma, semicolon or colon gets a space before that mark ("Dear ZZ0ZZ , we ..."): glued, the
+    model wrote a stray "®" or "′" in its place and dropped the comma (measured 13 Dec, "Dear {{customerName}}," in
+    the service_renewal kit template, ml and hi). postfix.fix_tag_spacing glues the mark back afterwards."""
     template = STYLES[style]
-    return _CANONICAL.sub(lambda m: template.format(m.group(1)), masked_text)
+    spaced = re.sub(r"(\[\d+\])(?=[,;:])", r"\1 ", masked_text)
+    return _CANONICAL.sub(lambda m: template.format(m.group(1)), spaced)
 
 
 def canonicalize(model_output: str, style: str) -> tuple[str, Counter]:

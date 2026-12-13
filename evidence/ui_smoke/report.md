@@ -1,10 +1,10 @@
 # UI smoke test (scripts/ui_smoke.py)
 
-Run 2026-12-13 10:25 · Microsoft Edge (Playwright, channel msedge) · web/dist served as static files · API calls through the injected pywebview bridge into an in-process DesktopApi (temporary data folder).
+Run 2026-12-13 10:39 · Microsoft Edge (Playwright, channel msedge) · web/dist served as static files · API calls through the injected pywebview bridge into an in-process DesktopApi (temporary data folder).
 
 | # | step | result | detail | time s |
 |---|---|---|---|---|
-| 01 | open app | PASS | LinguaGrid | 2.7 |
+| 01 | open app | PASS | LinguaGrid | 2.8 |
 | 02 | layout 1366x768 proposals | PASS | horizontal overflow 0px | 0.7 |
 | 03 | layout 1366x768 playground | PASS | horizontal overflow 0px | 0.7 |
 | 04 | layout 1366x768 packs | PASS | horizontal overflow 0px | 0.7 |
@@ -14,43 +14,43 @@ Run 2026-12-13 10:25 · Microsoft Edge (Playwright, channel msedge) · web/dist 
 | 08 | fonts: Noto Malayalam + Devanagari bundled and loaded | PASS | loaded faces: ['Noto Sans', 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans Malayalam', 'Noto Sans Tamil'] | 0.1 |
 | 09 | proposals: import template JSON | PASS | import_template.json | 0.2 |
 | 10 | proposals: import customer JSON | PASS | import_customer.json | 0.2 |
-| 11 | proposals ml: Localize | PASS | Translated 15 string(s), reused 0, drafted 12 label(s) · 2168 ms, 1 model call(s) · spinner shown | 3.4 |
-| 12 | proposals ml: edit paragraph + label (typed) | PASS | paragraph saved=True, label saved=True, edit+label+site id in preview=True | 1.0 |
-| 13 | proposals ml: Export variant JSON | PASS | ui_smoke_annual.ml.variant.json | 0.2 |
+| 11 | proposals ml: Localize | PASS | Translated 15 string(s), reused 0, drafted 6 label(s) · 2017 ms, 1 model call(s) · (finished before the spinner check) | 3.3 |
+| 12 | proposals ml: edit paragraph + label (typed) | PASS | paragraph saved=True, label saved=True, edit+label+site id in preview=True | 1.1 |
+| 13 | proposals ml: Export variant JSON | PASS | ui_smoke_annual.ml.variant.json | 0.3 |
 | 14 | proposals ml: Export dictionary JSON | PASS | dictionary.ml.json | 0.2 |
 | 15 | proposals ml: exported variant keeps the edit as approved | PASS |  | 0.1 |
-| 16 | proposals ml: reload + reopen saved variant | PASS |  | 0.7 |
+| 16 | proposals ml: reload + reopen saved variant | PASS |  | 0.8 |
 | 17 | proposals ml: switch customer, render | PASS | Preview for DEMO-C-002 in Malayalam · 0 model calls to render · 14 machine, 1 approved | 0.6 |
 | 18 | proposals ml: model unloaded, re-render from saved variant | PASS | loaded=[]; Preview for UI-SMOKE-C-11 in Malayalam · 0 model calls to render · 14 machine, 1 approved | 1.2 |
 | 19 | proposals ml: total for UI-SMOKE-C-11 | PASS | shown '₹1,61,648.20', independent Decimal 161648.20 | 0.5 |
 | 20 | proposals ml: total for DEMO-C-002 | PASS | shown '₹15,200.00', independent Decimal 15200.00 | 0.5 |
-| 21 | proposals hi: Localize | PASS | Translated 15 string(s), reused 0, drafted 12 label(s) · 1886 ms, 1 model call(s) · spinner shown | 2.6 |
+| 21 | proposals hi: Localize | PASS | Translated 15 string(s), reused 0, drafted 6 label(s) · 1705 ms, 1 model call(s) · spinner shown | 2.4 |
 | 22 | proposals hi: edit paragraph + label (typed) | PASS | paragraph saved=True, label saved=True, edit+label+site id in preview=True | 1.0 |
 | 23 | proposals hi: Export variant JSON | PASS | ui_smoke_annual.hi.variant.json | 0.2 |
 | 24 | proposals hi: Export dictionary JSON | PASS | dictionary.hi.json | 0.2 |
-| 25 | proposals hi: exported variant keeps the edit as approved | PASS |  | 0.0 |
-| 26 | proposals hi: reload + reopen saved variant | PASS |  | 0.7 |
+| 25 | proposals hi: exported variant keeps the edit as approved | PASS |  | 0.1 |
+| 26 | proposals hi: reload + reopen saved variant | PASS |  | 0.8 |
 | 27 | proposals hi: switch customer, render | PASS | Preview for DEMO-C-002 in Hindi · 0 model calls to render · 14 machine, 1 approved | 0.6 |
 | 28 | proposals hi: model unloaded, re-render from saved variant | PASS | loaded=[]; Preview for UI-SMOKE-C-11 in Hindi · 0 model calls to render · 14 machine, 1 approved | 1.2 |
 | 29 | proposals hi: total for UI-SMOKE-C-11 | PASS | shown '₹1,61,648.20', independent Decimal 161648.20 | 0.5 |
 | 30 | proposals hi: total for DEMO-C-002 | PASS | shown '₹15,200.00', independent Decimal 15200.00 | 0.5 |
-| 31 | playground en->ml | PASS | 'ഇൻവെർട്ടർ INV-03 അലാറം E-21 കാണിക്കുന്നു.\n\nപിഴവ് പരിഹരിക്കുന്നതുവരെ അത് പുനരാരംഭിക്കരുത്.' · 1475 ms end-to-end · model 1471 ms · pre 4 · post 1 · 2 sent · 0.3 s · spinner | 2.1 |
-| 32 | playground ml->en | PASS | 'The inverter shows E21.\n\nERROR\nThe number 21 is missing or altered.\nEdit\nUse source text f' · 1222 ms end-to-end · model 1216 ms · pre 6 · post 0 · 2 sent · 0.1 s · spinner | 1.6 |
-| 33 | playground en->hi | PASS | '12 मार्च 2026 को ग्रिड में बिजली का निर्यात 125.4 kWh था।\n\nGrid export → Export of electri' · 276 ms end-to-end · model 269 ms · pre 7 · post 0 · 1 senten · 0.2 s · spinner | 0.7 |
-| 34 | playground hi->en | PASS | 'The E21 alarm is visible on the inverter INV-03.\n\nERROR\nThe number 21 is missing or altere' · 198 ms end-to-end · model 194 ms · pre 4 · post 0 · 2 senten · 0.1 s · spinner | 0.6 |
+| 31 | playground en->ml | PASS | 'ഇൻവെർട്ടർ INV-03 അലാറം E-21 കാണിക്കുന്നു.\n\nപിഴവ് പരിഹരിക്കുന്നതുവരെ അത് പുനരാരംഭിക്കരുത്.' · 1397 ms end-to-end · model 1393 ms · pre 4 · post 1 · 2 sent · 0.3 s · spinner | 2.0 |
+| 32 | playground ml->en | PASS | 'The inverter shows E21.\n\nERROR\nThe number 21 is missing or altered.\nEdit\nUse source text f' · 1165 ms end-to-end · model 1153 ms · pre 11 · post 0 · 2 sen · 0.1 s · spinner | 1.6 |
+| 33 | playground en->hi | PASS | '12 मार्च 2026 को ग्रिड में बिजली का निर्यात 125.4 kWh था।\n\nGrid export → Export of electri' · 287 ms end-to-end · model 280 ms · pre 7 · post 0 · 1 senten · 0.2 s · spinner | 0.7 |
+| 34 | playground hi->en | PASS | 'The E21 alarm is visible on the inverter INV-03.\n\nERROR\nThe number 21 is missing or altere' · 200 ms end-to-end · model 195 ms · pre 5 · post 0 · 2 senten · 0.1 s · spinner | 0.6 |
 | 35 | playground context: solar | PASS | പി. വി. സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട്.
 
-string → PV string (domain:s | 0.6 |
-| 36 | playground context: general + hint 'sewing' | PASS | solar 'പി. വി. സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട്.' vs sewing 'നൂലിന് കേടുപാടുകൾ സംഭവിച്ചു.\n\nstring → thread (hin' | 0.6 |
+string → PV string (domain:s | 0.7 |
+| 36 | playground context: general + hint 'sewing' | PASS | solar 'പി. വി. സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട്.' vs sewing 'നൂലിന് കേടുപാടുകൾ സംഭവിച്ചു.\n\nstring → thread (hin' | 0.5 |
 | 37 | playground flagged sentence shows the warning | PASS | en->ml: 'Do not export power to the grid unless the battery is above ' | 0.8 |
 | 38 | playground flagged: Use source | PASS |  | 0.1 |
 | 39 | playground flagged: Edit | PASS |  | 0.2 |
-| 40 | packs: remove ml | PASS | Malayalam മലയാളം ml	en-ml, ml-en	1.0.0	19 KB	not installed · ready to install	Install | 0.2 |
+| 40 | packs: remove ml | PASS | Malayalam മലയാളം ml	en-ml, ml-en	1.0.0	25 KB	not installed · ready to install	Install | 0.3 |
 | 41 | playground: ml offered nowhere, clear 'not installed' note | PASS | From options ['English · English', 'Hindi · हिन्दी', 'Tamil · தமிழ்'] | 0.7 |
-| 42 | playground: hi still translates without ml | PASS | इन्वर्टर ऑफ़लाइन है। | 0.5 |
+| 42 | playground: hi still translates without ml | PASS | इन्वर्टर ऑफ़लाइन है। | 0.6 |
 | 43 | api: en->ml without the pack | PASS | status 200, warnings ['pack_missing'] | 0.1 |
-| 44 | packs: re-import ml from packs/ml | PASS |  | 0.1 |
-| 45 | playground: ml translates again | PASS | ഇൻവെർട്ടർ ഓഫ്‌ലൈനാണ്. | 1.4 |
+| 44 | packs: re-import ml from packs/ml | PASS |  | 0.2 |
+| 45 | playground: ml translates again | PASS | ഇൻവെർട്ടർ ഓഫ്‌ലൈനാണ്. | 1.5 |
 
 Console errors: 0
 

@@ -66,6 +66,7 @@ class ContextPlan:
     target_replace: list[dict] = field(default_factory=list)
     ambiguous: dict = field(default_factory=dict)
     cues: dict = field(default_factory=dict)     # negation / conditional / direction / months for the safeguards
+    terms: list = field(default_factory=list)    # glossary.json terms (the safeguards check preferred translations)
     glossary = None                               # Phase 2 does not use the legacy data/glossary.csv
     _applied: dict = field(default_factory=dict)  # original sentence -> list of applied senses
 
@@ -154,4 +155,5 @@ def build(context: dict | None, src: str, tgt: str, packs) -> ContextPlan:
     patterns += [re.compile(word_pattern(t, case_sensitive=True)) for t in sorted(set(exact), key=len, reverse=True)]
     cues = {k: domains.get(k) for k in ("negation", "conditional", "direction", "months")}
     return ContextPlan(domain, hint, src, tgt, senses, tuple(patterns), protected,
-                       list(domains.get("targetReplace") or []), dict(domains.get("ambiguous") or {}), cues)
+                       list(domains.get("targetReplace") or []), dict(domains.get("ambiguous") or {}), cues,
+                       terms=list(terms))

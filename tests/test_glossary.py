@@ -141,7 +141,8 @@ def test_pipeline_full_mode_uses_the_glossary(tm, glossary):
     fb = FakeBackend(lambda t, call: t.replace("inverter", "محول"))
     r = localize_batch(["SolYield: soiling on your inverter."], "en", "ar", backend=fb, tm=tm,
                        glossary=glossary)[0]
-    assert fb.inputs[0] == ["[0]: dust on the panels on your inverter."]  # rewritten + brand masked
+    # rewritten + brand masked; the model sees a space between a marker and ":" (protect.with_style)
+    assert fb.inputs[0] == ["[0] : dust on the panels on your inverter."]
     assert r["text"] == "SolYield: dust on the panels on your عاكس." and r["protected_tokens"] == ["SolYield"]
 
 

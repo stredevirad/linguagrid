@@ -17,16 +17,16 @@
   "domains": "domains.json",
   "resources": {
     "glossary.json": {
-      "sizeBytes": 11013,
-      "sha256": "7eb14a67367b83a8c80dea917bbb50084eb92496d8b3384b714c93b626557084"
+      "sizeBytes": 11391,
+      "sha256": "d5ce089d11210c25a0c4d13273e84e0fce49230968cfc2ef858e936081c37178"
     },
     "categories.json": {
-      "sizeBytes": 299,
-      "sha256": "401224fd8e18fcb4a145e0c25335b7052434fb93ff6d341f113b53ac11402c71"
+      "sizeBytes": 885,
+      "sha256": "6a9001f4964e85f126f598513865c81e4fadff1d237c62711bad8a8ac8f4eb0d"
     },
     "domains.json": {
-      "sizeBytes": 6911,
-      "sha256": "d412f03dbab8ad7b573f37efd2aaa44d306f9d76cf02a4a7caeca456c3692c4b"
+      "sizeBytes": 9799,
+      "sha256": "74e5dae9c1f4c12f5db7d1e2e2f3776104e33944ad4ee1d74f895909ebfafe9a"
     }
   },
   "models": {
@@ -54,7 +54,7 @@
     }
   },
   "sizes": {
-    "packFilesBytes": 18223,
+    "packFilesBytes": 22075,
     "sharedModelAssetsBytes": 1712502545
   },
   "licences": {

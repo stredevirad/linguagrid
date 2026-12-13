@@ -10,4 +10,6 @@
 Variants are keyed by `templateId` + `sourceVersion` (hash of the English template) + `locale` and are stored apart from
 customer JSON (`data/proposals/variants/<templateId>/<locale>/<sourceVersion>.json`). Import them in the Proposals tab
 ("Import variant" / "Import dictionary") and render any customer: rendering never calls the model.
-Drafts are machine output awaiting native review.
+Drafts are machine output awaiting native review. 13 Dec self-review (evidence/glossary_review.md): ml
+`totals:subtotal` ഉപമൊത്തം -> സബ്-ടോട്ടൽ (loanword policy); mountingType + serviceFrequency labels now match the reviewed
+pack seeds (`seed`).

@@ -5,7 +5,17 @@
       "residential": "आवासीय",
       "commercial": "व्यावसायिक",
       "industrial": "औद्योगिक"
+    },
+    "mountingType": {
+      "rooftop": "रूफटॉप",
+      "ground_mounted": "ग्राउंड-माउंटेड"
+    },
+    "serviceFrequency": {
+      "monthly": "मासिक",
+      "quarterly": "तिमाही",
+      "half_yearly": "अर्धवार्षिक",
+      "annual": "वार्षिक"
     }
   },
-  "note": "Illustrative seed; missing entries must be translated and reviewed."
+  "note": "plantCategory: the starter kit's illustrative seed. mountingType + serviceFrequency: reviewed on 13 Dec (back-translation + loanword policy, evidence/glossary_review.md) because the model mistranslated these one-word labels. serviceId labels are left missing on purpose: the engine drafts them on Localize."
 }

@@ -47,6 +47,36 @@
           "pattern": "\\btripped\\b",
           "rewrite": "switched off automatically for protection",
           "sense": "protective electrical interruption"
+        },
+        {
+          "term": "operation",
+          "pattern": "\\bfurther operation\\b",
+          "rewrite": "further use of the equipment",
+          "sense": "running the equipment (ml read 'operation' as surgery, measured 13 Dec)"
+        },
+        {
+          "term": "operation",
+          "pattern": "(?<!further )\\boperation\\b(?! of\\b)",
+          "rewrite": "operation of the equipment",
+          "sense": "running the equipment, not a surgery"
+        },
+        {
+          "term": "preventive maintenance",
+          "pattern": "\\bpreventive maintenance\\b",
+          "rewrite": "maintenance to prevent breakdowns",
+          "sense": "planned maintenance (ml പ്രതിരോധ = defence/immunity, measured)"
+        },
+        {
+          "term": "soiling",
+          "pattern": "\\b(?:panel |module )?soiling\\b",
+          "rewrite": "dust and dirt on the panels",
+          "sense": "dust/dirt on PV modules (bare 'soiling' gave 'soil'/'soil erosion', measured)"
+        },
+        {
+          "term": "derating",
+          "pattern": "\\b(?:temperature|thermal) derating\\b",
+          "rewrite": "output reduction due to high temperature",
+          "sense": "inverter limits power when hot (bare: 'temperature drops')"
         }
       ]
     },
@@ -88,6 +118,24 @@
           "pattern": "(?<!PV )(?<!solar )(?<!panel )\\bstring\\b",
           "rewrite": "PV string",
           "sense": "series-connected PV modules"
+        },
+        {
+          "term": "operation",
+          "pattern": "\\bfurther operation\\b",
+          "rewrite": "further use of the equipment",
+          "sense": "running the equipment (ml read 'operation' as surgery, measured 13 Dec)"
+        },
+        {
+          "term": "operation",
+          "pattern": "(?<!further )\\boperation\\b(?! of\\b)",
+          "rewrite": "operation of the equipment",
+          "sense": "running the equipment, not a surgery"
+        },
+        {
+          "term": "preventive maintenance",
+          "pattern": "\\bpreventive maintenance\\b",
+          "rewrite": "maintenance to prevent breakdowns",
+          "sense": "planned maintenance (ml പ്രതിരോധ = defence/immunity, measured)"
         }
       ]
     },
@@ -117,6 +165,54 @@
           "pattern": "\\btripped\\b",
           "rewrite": "switched off automatically for protection",
           "sense": "protective electrical interruption"
+        },
+        {
+          "term": "operation",
+          "pattern": "\\bfurther operation\\b",
+          "rewrite": "further use of the equipment",
+          "sense": "running the equipment (ml read 'operation' as surgery, measured 13 Dec)"
+        },
+        {
+          "term": "operation",
+          "pattern": "(?<!further )\\boperation\\b(?! of\\b)",
+          "rewrite": "operation of the equipment",
+          "sense": "running the equipment, not a surgery"
+        },
+        {
+          "term": "line total",
+          "pattern": "\\bline total\\b",
+          "rewrite": "amount",
+          "sense": "amount of one invoice line (ml 'ആകെ വരി' = total row, measured)"
+        },
+        {
+          "term": "subtotal",
+          "pattern": "(?-i:\\bSubtotal\\b)",
+          "rewrite": "Sub-total",
+          "sense": "sum before discount and tax; loanword സബ്-ടോട്ടൽ (bare 'Subtotal' gave 'total sub-component')"
+        },
+        {
+          "term": "proposal reference",
+          "pattern": "\\bproposal reference\\b(?! number)",
+          "rewrite": "proposal reference number",
+          "sense": "a reference number (bare: 'proposal mention')"
+        },
+        {
+          "term": "preventive maintenance",
+          "pattern": "\\bpreventive maintenance\\b",
+          "rewrite": "maintenance to prevent breakdowns",
+          "sense": "planned maintenance (ml പ്രതിരോധ = defence/immunity, measured)"
+        },
+        {
+          "term": "soiling",
+          "pattern": "\\b(?:panel |module )?soiling\\b",
+          "rewrite": "dust and dirt on the panels",
+          "sense": "dust/dirt on PV modules (bare 'soiling' gave 'soil'/'soil erosion', measured)"
+        },
+        {
+          "term": "derating",
+          "pattern": "\\b(?:temperature|thermal) derating\\b",
+          "rewrite": "output reduction due to high temperature",
+          "sense": "inverter limits power when hot (bare: 'temperature drops')"
         }
       ]
     },
@@ -134,6 +230,24 @@
           "pattern": "\\bcharge\\b(?!\\s+(?:the|to|your|it|a|an)\\b)",
           "rewrite": "fee",
           "sense": "fee or financial amount"
+        },
+        {
+          "term": "line total",
+          "pattern": "\\bline total\\b",
+          "rewrite": "amount",
+          "sense": "amount of one invoice line (ml 'ആകെ വരി' = total row, measured)"
+        },
+        {
+          "term": "subtotal",
+          "pattern": "(?-i:\\bSubtotal\\b)",
+          "rewrite": "Sub-total",
+          "sense": "sum before discount and tax; loanword സബ്-ടോട്ടൽ (bare 'Subtotal' gave 'total sub-component')"
+        },
+        {
+          "term": "proposal reference",
+          "pattern": "\\bproposal reference\\b(?! number)",
+          "rewrite": "proposal reference number",
+          "sense": "a reference number (bare: 'proposal mention')"
         }
       ]
     },

@@ -14,14 +14,14 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
       "term": "solar string",
       "definition": "Series-connected photovoltaic modules",
       "preferredTranslations": {
-        "hi": "सौर तार"
+        "hi": "पी. वी. स्ट्रिंग"
       },
       "preserveExact": false,
       "domains": [
@@ -30,7 +30,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -46,7 +46,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -62,7 +62,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -80,7 +80,7 @@
         "general"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -98,7 +98,7 @@
         "general"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -116,7 +116,7 @@
         "general"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -134,7 +134,7 @@
         "general"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -152,14 +152,14 @@
         "general"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
       "term": "soiling",
       "definition": "Dust or dirt accumulation on modules",
       "preferredTranslations": {
-        "hi": "मिट्टी"
+        "hi": "पैनलों पर धूल और गंदगी"
       },
       "preserveExact": false,
       "domains": [
@@ -168,14 +168,14 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
       "term": "curtailment",
       "definition": "Intentional restriction of generation",
       "preferredTranslations": {
-        "hi": "कटौती"
+        "hi": "उत्पादन सीमित करना (कर्टेलमेंट)"
       },
       "preserveExact": false,
       "domains": [
@@ -191,7 +191,7 @@
       "term": "irradiance",
       "definition": "Solar radiation power per unit area",
       "preferredTranslations": {
-        "hi": "विकिरण"
+        "hi": "सौर विकिरण तीव्रता"
       },
       "preserveExact": false,
       "domains": [
@@ -200,7 +200,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -216,7 +216,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -232,14 +232,14 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
       "term": "performance ratio",
       "definition": "PV performance indicator",
       "preferredTranslations": {
-        "hi": "प्रदर्शन अनुपात"
+        "hi": "परफॉर्मेंस रेशियो (PR)"
       },
       "preserveExact": false,
       "domains": [
@@ -248,14 +248,14 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
       "term": "temperature derating",
       "definition": "Reduced output caused by temperature",
       "preferredTranslations": {
-        "hi": "तापमान में गिरावट"
+        "hi": "गर्मी के कारण उत्पादन में कमी"
       },
       "preserveExact": false,
       "domains": [
@@ -264,14 +264,14 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
       "term": "commissioning",
       "definition": "Verification and activation of an installed system",
       "preferredTranslations": {
-        "hi": "कमीशन"
+        "hi": "कमीशनिंग"
       },
       "preserveExact": false,
       "domains": [
@@ -280,7 +280,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -296,14 +296,14 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
       "term": "reactive maintenance",
       "definition": "Work responding to faults",
       "preferredTranslations": {
-        "hi": "प्रतिक्रियाशील रखरखाव"
+        "hi": "खराबी के बाद मरम्मत"
       },
       "preserveExact": false,
       "domains": [
@@ -312,7 +312,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -328,7 +328,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -346,7 +346,7 @@
         "general"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -364,14 +364,14 @@
         "general"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
       "term": "power factor",
       "definition": "Ratio of real power to apparent power",
       "preferredTranslations": {
-        "hi": "शक्ति कारक"
+        "hi": "पावर फैक्टर"
       },
       "preserveExact": false,
       "domains": [
@@ -380,7 +380,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -396,7 +396,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -412,7 +412,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -428,7 +428,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -444,7 +444,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -460,7 +460,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -476,7 +476,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     },
     {
@@ -492,7 +492,7 @@
         "service"
       ],
       "reviewStatus": {
-        "hi": "draft"
+        "hi": "ai-reviewed"
       }
     }
   ]

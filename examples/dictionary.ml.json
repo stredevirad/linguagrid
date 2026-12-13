@@ -8,14 +8,14 @@
       "industrial": "വ്യാവസായിക"
     },
     "mountingType": {
-      "rooftop": "മേൽക്കൂര",
+      "rooftop": "മേൽക്കൂരയിൽ സ്ഥാപിച്ചത്",
       "ground_mounted": "നിലത്ത് സ്ഥാപിച്ചത്"
     },
     "serviceFrequency": {
-      "monthly": "പ്രതിമാസം",
-      "quarterly": "ത്രൈമാസം",
-      "half_yearly": "അർദ്ധവർഷ",
-      "annual": "വാർഷികം"
+      "monthly": "മാസത്തിലൊരിക്കൽ",
+      "quarterly": "മൂന്ന് മാസത്തിലൊരിക്കൽ",
+      "half_yearly": "ആറ് മാസത്തിലൊരിക്കൽ",
+      "annual": "വർഷത്തിലൊരിക്കൽ"
     },
     "serviceId": {
       "panel_cleaning": "സോളാർ പാനൽ ക്ലീനിംഗ്",
@@ -30,12 +30,12 @@
     "plantCategory.residential": "seed",
     "plantCategory.commercial": "seed",
     "plantCategory.industrial": "seed",
-    "mountingType.rooftop": "draft",
+    "mountingType.rooftop": "seed",
     "mountingType.ground_mounted": "approved",
-    "serviceFrequency.monthly": "draft",
-    "serviceFrequency.quarterly": "draft",
-    "serviceFrequency.half_yearly": "draft",
-    "serviceFrequency.annual": "draft",
+    "serviceFrequency.monthly": "seed",
+    "serviceFrequency.quarterly": "seed",
+    "serviceFrequency.half_yearly": "seed",
+    "serviceFrequency.annual": "seed",
     "serviceId.panel_cleaning": "draft",
     "serviceId.inverter_inspection": "draft",
     "serviceId.electrical_test": "draft",

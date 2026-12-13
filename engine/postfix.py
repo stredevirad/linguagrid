@@ -43,7 +43,7 @@ import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
-RULES_VERSION = "9"
+RULES_VERSION = "10"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -89,6 +89,19 @@ def fix_tag_spacing(masked_source: str, masked_output: str, tokens: list[str]) -
         # The source never puts a space before punctuation, so a space the model put between a marker and the
         # final punctuation is a quirk: "عاكسك [0] ." -> "عاكسك [0]." (measured in Arabic, P2).
         out = re.sub(rf"(\[\d+\])[ \t]+(?=[{_GLUED_PUNCT}{_TARGET_PUNCT}](?:\s|$))", r"\1", out)
+    return out
+
+
+_STRAY_SYMBOLS = "®©™′″"
+
+
+def drop_stray_marker_symbols(masked_source: str, masked_output: str) -> str:
+    """Rule 10: remove a symbol such as "®" or "′" that the model glued to a marker when the source has no such
+    symbol ("ZZ0ZZ®" was measured where the source had "ZZ0ZZ,"). Symbols that ARE in the source are kept."""
+    out = masked_output
+    for sym in _STRAY_SYMBOLS:
+        if sym not in masked_source:
+            out = re.sub(r"(\[\d+\])" + re.escape(sym), r"\1", out)
     return out
 
 

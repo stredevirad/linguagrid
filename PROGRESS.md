@@ -18,6 +18,9 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## 13 Dec 2026 autonomous round (U1-I5, newest first)
+- U2 glossary/label self-review: evidence/glossary_review.md; 18 term fixes (back-translated), reviewed label seeds,
+  kit-template bugs fixed at the cause (® after {{customerName}}, ml "operation" = surgery, Subtotal, Line total ...);
+  term_not_used info note; context contrast 33/33; fast tests 297 pass; ui_smoke 45/45.
 - U1 GUI click-through: scripts/ui_smoke.py (Playwright + installed Edge, pywebview bridge injected, temp data) 45/45 pass,
   0 console errors; scripts/desktop_smoke.py opened the real window + translated through the bridge. Packs/Playground now
   say "not installed" clearly. Found: ml/hi->en "E-21"->"E21"; "unless" flipped in en->ml (flagged, fixed later).

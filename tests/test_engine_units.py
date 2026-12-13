@@ -391,3 +391,16 @@ def test_machine_tm_key_includes_the_model(tm):
     third.cache_id = "third@1"
     r = localize_batch(["Site online."], "en", "ml", backend=third, tm=tm)[0]
     assert third.calls == 0 and r["text"] == "സൈറ്റ് ഓൺലൈൻ." and r["memory_origin"] == "human"
+
+
+def test_marker_glued_to_comma_is_spaced_for_the_model_and_stray_symbol_dropped():
+    # measured 13 Dec: "Dear ZZ0ZZ," made IndicTrans2 write "ZZ0ZZ®" and drop the comma (ml and hi)
+    assert protect.with_style("Dear [0], we [1]; x [2]: y", "zz") == "Dear ZZ0ZZ , we ZZ1ZZ ; x ZZ2ZZ : y"
+    assert postfix.drop_stray_marker_symbols("Dear [0], we", "प्रिय [0]® हम") == "प्रिय [0] हम"
+    assert postfix.drop_stray_marker_symbols("Brand[0]® here", "x [0]® y") == "x [0]® y"  # in the source: kept
+
+
+def test_safeguard_flags_a_symbol_the_source_does_not_have():
+    from engine import safeguards
+    w = safeguards.check("Dear Asha, welcome.", "प्रिय Asha® स्वागत है।", "en", "hi")
+    assert [x["type"] for x in w] == ["symbol_added"]
