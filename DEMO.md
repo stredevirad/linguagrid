@@ -20,7 +20,8 @@ Record the screen with the narration. Internet stays **off** for the whole video
 
 **0:20 – 1:50 · Phase 1, Malayalam proposal.**
 1. Proposals → template **annual_maintenance**, customer **DEMO-C-006**, language **Malayalam** → **Localize**.
-   Point at the summary: "15 strings translated, 12 labels drafted, 1 model call".
+   Point at the summary (on an empty store: "15 strings translated, 12 labels drafted, 1 model call"). For a clean
+   take, move `data/proposals/` aside before recording.
 2. Edit one paragraph (block:recipient), then click outside. It turns **approved**.
 3. Edit one category label: mountingType `ground_mounted` → നിലത്ത് സ്ഥാപിച്ചത്. It turns **approved**.
 4. **Preview**: point at the Indian grouping ₹1,57,394.30 and the edited label.
@@ -34,10 +35,14 @@ Record the screen with the narration. Internet stays **off** for the whole video
 1. **T04**, en → ml, tick **Compare context OFF vs ON**. Switch the domain to **solar**: പി. വി. സ്ട്രിങ്. Then the
    hint **sewing**: നൂൽ. With no context, the ambiguity note appears.
    > "The same sentence gets three interpretations, depending on context."
-2. **T02** (battery), en → hi, tick **Baseline**. The baseline column shows red warnings: the "-2.5 kW" sign is
-   lost, kW is written out, "INV - 03". The customized column shows 0 errors.
-3. Show a safeguard warning with its fallback: in the baseline result, click **Use source text for this sentence**.
-   > "Critical-information warnings are visible, and you can edit or fall back to the source."
+2. **T02** (battery), en → hi, tick **Baseline (raw model)**. The baseline column shows red warnings: "-2.5 kW"
+   came out as "- 2.5 किलोवाट" (sign split off, unit spelled out) and SOC as "एस . ओ . सी .". The customized column
+   shows 0 errors.
+3. Show a safeguard catching a real meaning change, and the fallback. Paste, en → ml, domain **battery**:
+   `Do not export power to the grid unless the battery is above 20%.`
+   The model writes "if the battery is above 20%, do not export", which is the opposite rule. A red
+   **conditional_lost** warning appears under the sentence. Click **Use source text for this sentence** (or **Edit**).
+   > "The safeguards don't hide a wrong translation: they flag it, and you can fall back to the source."
 4. Reverse directions: **ml → en** (T01) and **hi → en** (T03). Point at the latency line (~100–300 ms).
 5. Mention the protected terms box: add "SolYield" and translate a general sentence. No solar words appear.
 

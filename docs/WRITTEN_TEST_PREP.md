@@ -79,7 +79,7 @@ or written, and `metrics.cached` is always `False`. `scripts/benchmark.py` asser
 **10. How does context change the interpretation of "The string is damaged"?**
 `engine/context.py`, `build()` and `ContextPlan.prepare_source()`. The pack's `domains.json` lists senses per
 domain:
-- solar: `\bstring(s)?\b` → "PV string"
+- solar: the pattern `(?<!PV )(?<!solar )(?<!panel )\bstring\b` (not already "PV string") → "PV string"
 - with the hint "sewing": → "thread"
 The English sentence is rewritten *before* translation, so the model translates an unambiguous phrase and the
 Malayalam grammar stays intact. Results:
@@ -130,11 +130,15 @@ Before this syntax, Hindi न matched inside उत्पादन and raised fa
 In billing, "service charge" is a fee, not an energy flow. `_check_en_to_xx` skips charge/discharge unless the
 domain is `battery_management` or `solar`, or the sentence also says "discharge".
 
-**17. What can the user do when a safeguard fires?**
+**17. What can the user do when a safeguard fires? Give a real example.**
 In the Playground (`web/src/tabs/PlaygroundTab.tsx`), each warning is shown under its sentence, with two buttons:
 - **Edit**: fix the translation by hand.
 - **Use source text for this sentence**: put the original sentence back.
-The warning stays visible, so nothing wrong is hidden.
+The warning stays visible, so nothing wrong is hidden. (The baseline column is read-only.)
+
+Real example: "Do not export power to the grid unless the battery is above 20%." (en → ml, battery) came out as "if
+the battery is above 20%, do not export", which is the opposite rule. The English has "unless", but no
+conditional cue for "unless" was found in the Malayalam, so `conditional_lost` was raised as an error.
 
 ## Protection and the retry ladder
 

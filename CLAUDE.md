@@ -2,7 +2,7 @@
 
 You are working on a hackathon entry. Read this file, then HANDOFF.md (current state), DECISIONS.md (judgment calls)
 and OFFICIAL_RULES.md section C (the brief + rubric; it wins over this file). EVENT_PLAN.md (git-ignored, private)
-holds the task list T1-T7 and time gates. PROMPTS.md / OVERNIGHT_PLAN.md are from before the brief: obsolete.
+holds the task list T1-T7 and time gates. notes/ (git-ignored) holds the obsolete pre-brief plans and the playbook.
 
 ## The brief in one screen (OFFICIAL_RULES.md C)
 - Languages: English <-> Malayalam (required) and Hindi (required), both directions; Tamil optional (+1).

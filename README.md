@@ -64,14 +64,14 @@ Warm, **uncached**, end-to-end (`engine/api.translate`: split, context, protecti
 safeguards). Inputs are every sentence and every passage of the starter kit's T01–T05 **source** files. Baseline =
 the bare model on identical inputs. Intel Core Ultra 5 125H, 16 GB, Windows 11, beam 2, 6 threads.
 
-| Direction | short message median / P95 | passage median | safeguard errors baseline → LinguaGrid (16 sentences + 5 passages) |
+| Direction | short message median / P95 | passage median | safeguard errors baseline → LinguaGrid (sentences run; passages run) |
 |---|---|---|---|
-| en → ml | 137 / 384 ms | 255 ms | 32 → **0** |
-| ml → en | 72 / 111 ms | 198 ms | 10 → **0** |
-| en → hi | 146 / 273 ms | 294 ms | 32 → **0** |
-| hi → en | 78 / 129 ms | 163 ms | 12 → **0** |
-| en → ta (optional) | 140 / 345 ms | 318 ms | 32 → **0** |
-| ta → en (optional) | 81 / 143 ms | 184 ms | 10 → **0** |
+| en → ml | 137 / 384 ms | 255 ms | 16 → 0; 16 → 0 |
+| ml → en | 72 / 111 ms | 198 ms | 5 → 0; 5 → 0 |
+| en → hi | 146 / 273 ms | 294 ms | 16 → 0; 16 → 0 |
+| hi → en | 78 / 129 ms | 163 ms | 6 → 0; 6 → 0 |
+| en → ta (optional) | 140 / 345 ms | 318 ms | 16 → 0; 16 → 0 |
+| ta → en (optional) | 81 / 143 ms | 184 ms | 5 → 0; 5 → 0 |
 
 - **Cold init:** 1.2 s per model with the OS file cache warm, 4.5–6.4 s for both after a reboot. +523 MB RSS after
   loading both; peak process 1.17 GB during the whole benchmark.
@@ -146,9 +146,11 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
 - **Native review is still needed.** The glossary `preferredTranslations` and the category labels made by the
   engine are marked `draft` ([evidence/glossary_review_pending.md](evidence/glossary_review_pending.md)). Some are
   wrong: "soiling" → മണ്ണ് means "soil".
-- **Safeguards are rule-based.** They check numbers, units, IDs, negation, condition and direction cue words. They
-  cannot prove that a fluent sentence means the same thing: T01 "decrease **by** 20%" became "decreased **to** 20%"
-  in Malayalam, and no rule caught it.
+- **Safeguards are rule-based.** They do catch real meaning changes: "Do not export … **unless** the battery is
+  above 20%" became "**if** … above 20%, do not export" in Malayalam, and that was flagged as `conditional_lost`.
+  But they only check numbers, units, IDs, and negation, condition and direction cue words. They cannot prove that
+  a fluent sentence means the same thing: T01 "decrease **by** 20%" became "decreased **to** 20%" in Malayalam, and
+  no rule caught it.
 - **Context covers the words we measured** (string, plant, generation, grid export/import, charge, cell, trip).
   Other ambiguous words pass through unchanged. Add them in `domains.json`.
 - The 200M model's English output is sometimes clumsy ("Do not restart the device until the insulation has fixed
@@ -159,17 +161,24 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
 
 ## Background IP & AI-use disclosure
 
-- **Before the event (5 Dec 2026 – 13 Dec 2026 08:30 IST, commits `ad3db71` … `2500142`)**, the participant built
-  these with AI coding assistants (Claude Code, Gemini CLI): the engine core (CTranslate2 loading, sentence
-  splitting, placeholder protection and validation, retry ladder, post-fix rules 1–6, locale formatting), the
-  glossary/translation-memory machinery, the web UI shell and legacy tabs, the pywebview desktop bridge, the
-  offline-verification and licence scripts.
-- **On event day (13 Dec 2026, from commit `5c09bc2`, git history is the record)**, also with Claude Code: the switch
-  to IndicTrans2 200M (backend, script unification, marker and beam/thread tuning), language packs and manifests
-  (`engine/packs.py`, `packs/`), the `translate()` module API (`engine/api.py`), the domain context engine
-  (`engine/context.py`, `domains.json`), the critical-information safeguards (`engine/safeguards.py`), post-fix
-  rules 7–9 and date localization, all of Phase 1 (`engine/proposals.py`, routes, Proposals tab), the Playground and
-  Packs tabs, benchmarks, the mobile integration document and these docs.
+- **Before the event, 5–12 Dec 2026** (commits `ad3db71` … `1c2c6b3`, all on 5 Dec): the participant, using AI coding
+  assistants (Claude Code, Gemini CLI), built the engine core (CTranslate2 loading, sentence splitting, placeholder
+  protection and validation, retry ladder, post-fix rules 1–6, locale formatting), the glossary/translation-memory
+  machinery, the web UI shell (now the legacy tabs) and the evaluation scripts.
+- **13 Dec 2026, 07:25–08:30 IST, before the brief was released** (commits `8ebacda` … `2500142`), with Claude Code:
+  a MADLAD-400 backend (since replaced), the pywebview desktop bridge, the offline-verification and licence scripts,
+  setup scripts, and early docs.
+- **13 Dec 2026, after the brief (08:30 onwards; from commit `5c09bc2`, the git history is the record)**, with
+  Claude Code:
+  - the switch to IndicTrans2 200M (backend, script unification, marker and beam/thread tuning)
+  - language packs and manifests (`engine/packs.py`, `packs/`)
+  - the `translate()` module API (`engine/api.py`)
+  - the domain context engine (`engine/context.py`, `domains.json`)
+  - the critical-information safeguards (`engine/safeguards.py`)
+  - post-fix rules 7–9 and date localization
+  - all of Phase 1 (`engine/proposals.py`, routes, Proposals tab)
+  - the Playground and Packs tabs
+  - benchmarks, the mobile integration document and these docs.
 - **Credits and reuse:** IndicTrans2 / IndicTransToolkit by AI4Bharat (MIT): model weights and the tagging/script
   conventions. CTranslate2 conversions by adalat-ai (MIT). Ideas for CTranslate2 + SentencePiece + Indic sentence
   splitting from [ymoslem/DesktopTranslator](https://github.com/ymoslem/DesktopTranslator) (MIT). Indic NLP Library
