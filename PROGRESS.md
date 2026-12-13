@@ -1,5 +1,7 @@
 # PROGRESS — read this first, update it at the end of every phase
 
+> **Release cleanup (13 Dec 2026):** HANDOFF.md, GEMINI.md, OFFICIAL_RULES.md, SUBMISSION_STATUS.md, docs/WRITTEN_TEST_PREP.md and superseded evidence files (MADLAD/Arabic/Swahili probes and artefacts, most UI screenshots) were removed from the tree. Mentions of them below refer to the git history.
+
 > **History log, not current docs.** Everything that mentions NLLB-200, MADLAD-400, M2M100, fastText, Arabic or Swahili below is pre-brief history (rejected models / legacy features). The current system is described in README.md and docs/HOW_IT_WORKS.md.
 
 Status legend: [ ] not started · [~] in progress · [x] done and tested

@@ -31,7 +31,7 @@ triggered 0. It runs in ~0.1 s per sentence, on this laptop, with Wi-Fi off."
    see a grey "auto-repaired" note instead. For each remaining warning you can edit the sentence or keep the
    original text. Chunk mode translates text that arrives in pieces (like a chat or a live caption), one finished
    sentence at a time.
-3. **Packs**. Each language is a small pack (~20 KB of dictionaries and a manifest). The two AI models (0.8 GB
+3. **Packs**. Each language is a small pack (~20 KB of dictionaries and a manifest). The two AI models (model.bin 847.2 MB
    each) are shared by all packs. Removing Malayalam leaves Hindi working and keeps the saved proposals.
 
 ## What happens to one sentence

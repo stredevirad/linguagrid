@@ -16,7 +16,7 @@
 - **Context contrast:** 33/33 in every run.
 - **Memory:** +521-524 MB RSS after loading both models (523 in the middle run); peak process 1173 MB over a whole run (all three runs 1169, 1173, 1172 MB).
 - **Cold init:** 1.01-1.13 s per model with the OS file cache warm; 4.5-6.4 s for both after a reboot (evidence/it2_tuning.md).
-- **Size:** model assets 817 MB each (two, shared by all packs); packs ml 52 KB, hi 49 KB, ta 21 KB; inference runtime 101 MB.
+- **Size:** two model assets shared by all packs: model.bin 847.2 MB per direction (847,151,318 B en-indic, 847,167,702 B indic-en); the whole model folder incl. vocabularies is 856.2 / 856.3 MB (MB = 10^6 bytes). The per-run files print the folder as 817 "MB", which is MiB; packs ml 52 KB, hi 49 KB, ta 21 KB; inference runtime 101 MB.
 - **Auto-repair:** the brief's "unless" sentence (en → ml) is repaired by the n-best step in 3/3 calls of each run (per-run files, "Auto-repair path").
 
 ## Paragraphs ([paragraph_latency_final.md](paragraph_latency_final.md), 5 timed runs each, same session)

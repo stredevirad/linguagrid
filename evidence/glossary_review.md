@@ -16,7 +16,7 @@ is marked `approved`: that status is reserved for a native speaker.
 use it), so nothing there was changed.
 
 Important: `glossary.json` `preferredTranslations` are the editable term list shown in the Packs tab. Before I3 the
-engine only used `preserveExact` from it; see HANDOFF.md for what uses them now.
+engine only used `preserveExact` from it; see the git history (HANDOFF.md, removed in the release cleanup) for what uses them now.
 
 ## Changed terms (glossary.json)
 

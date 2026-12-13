@@ -10,7 +10,7 @@ is the optional third pair) with IndicTrans2 distilled 200M (MIT) on the CPU. It
 
 Start with [README.md](README.md) "For judges". Measurements are in [evidence/benchmark.md](evidence/benchmark.md).
 
-## Compliance matrix ([OFFICIAL_RULES.md](OFFICIAL_RULES.md) section C)
+## Compliance matrix (the organisers' brief and submission guide)
 
 | Rule | How we comply | Evidence |
 |---|---|---|
@@ -53,8 +53,13 @@ README "Background IP & AI-use disclosure".
 
 - **Claude Code** (Anthropic): writing code, tests, scripts and docs, under the participant's direction, before and
   during the event.
-- **Gemini CLI** (Google): used in the pre-event build (`GEMINI.md` is its context file).
+- **Gemini CLI** (Google): used in the pre-event build (`GEMINI.md` was its context file).
 - No AI service is used at runtime. The only model in the product is IndicTrans2 200M, running locally.
+- **Agent working files:** GEMINI.md, HANDOFF.md and SUBMISSION_STATUS.md were removed from the final tree for
+  clarity. They remain in the git history, which is the record of pre-event vs event work. CLAUDE.md and PROGRESS.md
+  stay in the tree because code comments refer to them. The Background-IP commit ranges above are unchanged.
+- The git tag `submission-final` marks the code freeze. The submitted revision is the HEAD given in the submission
+  form; it differs from the tag only by a docs-only cleanup after the freeze.
 - **Demo video:** Demo narration uses an AI-generated voice; UI actions in the demo are scripted for a steady
   recording; all translations shown are live model output.
 

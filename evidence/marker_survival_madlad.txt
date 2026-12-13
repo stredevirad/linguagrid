@@ -1,9 +1,0 @@
-Marker survival, MADLAD-400 3B int8 (2026-12-13 08:12), 10 sentences per language; a marker counts when it appears exactly once.
-style            hi         ml         ta         ar         sw   total raw / normalized
-
-[0]        17/17      17/17      17/17      16/17      17/17      84/85 / 84/85
-ZZ0ZZ      16/17      11/17      17/17      13/17      13/17      70/85 / 70/85
-{0}        17/17      17/17      17/17      16/17      17/17      84/85 / 84/85
-
-[N] failures (the retry ladder in engine/pipeline.py handles these):
-  ar: 'Dust on the panels is reducing output by [0] per day.' -> 'ويؤدي الغبار على الألواح إلى خفض الناتج بمقدار [صفر] في اليوم.'

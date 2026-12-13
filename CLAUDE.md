@@ -1,5 +1,7 @@
 # LinguaGrid — offline translation & localization engine (SolYield AI Hackathon, Challenge 1, 13 Dec 2026)
 
+> **Release cleanup (13 Dec 2026):** HANDOFF.md, GEMINI.md, OFFICIAL_RULES.md, SUBMISSION_STATUS.md, docs/WRITTEN_TEST_PREP.md and superseded evidence files (MADLAD/Arabic/Swahili probes and artefacts, most UI screenshots) were removed from the tree. Mentions of them below refer to the git history.
+
 You are working on a hackathon entry. Read this file, then HANDOFF.md (current state), DECISIONS.md (judgment calls)
 and OFFICIAL_RULES.md section C (the brief + rubric; it wins over this file). EVENT_PLAN.md (git-ignored, private)
 holds the task list T1-T7 and time gates. notes/ (git-ignored) holds the obsolete pre-brief plans and the playbook.

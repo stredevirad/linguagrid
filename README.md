@@ -4,6 +4,15 @@ SolYield AI Hackathon 2026, **Challenge 1: Offline AI Translation & Intelligent 
 English ↔ **Malayalam** and English ↔ **Hindi**, both directions; English ↔ Tamil as the optional third language.
 Everything runs on a laptop CPU with the network off.
 
+## Repository notice
+
+- New intellectual property in this repository is assigned to the Organiser under the hackathon Terms. No
+  open-source licence is granted for this repository.
+- `sample_content/` is the organisers' starter kit, included for evaluation only.
+- Third-party components keep their own licences: see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+- The git tag `submission-final` marks the code freeze. The submitted revision is the HEAD given in the submission
+  form; it differs from the tag only by a docs-only cleanup after the freeze.
+
 ## For judges
 
 **What it is.** A desktop app (one window, three tabs) with a reusable Python translation module behind it:
@@ -82,7 +91,8 @@ stayed at 3.5-7 ms per message.
   the first translated sentence appears after 0.15–0.4 s.
 - **Cold init:** 1.0–1.1 s per model with the OS file cache warm, 4.5–6.4 s for both after a reboot. +521–524 MB RSS
   after loading both; peak process 1.17 GB during the whole benchmark.
-- **Size:** two shared model assets of 817 MB each, downloaded once. A language pack is 21–52 KB (manifest +
+- **Size:** two shared model assets, downloaded once: model.bin 847.2 MB per direction (847,151,318 B en-indic, 847,167,702 B indic-en); the whole model folder incl. vocabularies is 856.2 / 856.3 MB (MB = 10^6 bytes). The Packs tab's "856 MB" is that whole
+  folder; older benchmark run files print it as 817 "MB", which is MiB. A language pack is 21–52 KB (manifest +
   dictionaries). The inference runtime (ctranslate2 + sentencepiece + indic-nlp + pysbd + babel) is 101 MB.
 - **Context contrast:** 33/33 checks pass (brief §9 sentences), plus 64/64 per-term cases for 17 ambiguous terms
   in both directions ([evidence/context_terms.md](evidence/context_terms.md)) and **0 false fires** on 102
@@ -146,9 +156,11 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
 
 ## Model choice
 
+Summary of the measurements behind this table: [docs/MODEL_SELECTION.md](docs/MODEL_SELECTION.md).
+
 | Model | Licence | Why |
 |---|---|---|
-| **IndicTrans2 distilled 200M** (chosen) | MIT | Built for Indian languages; 0.82 GB per direction; ~80–170 ms per sentence warm on CPU; +523 MB RAM |
+| **IndicTrans2 distilled 200M** (chosen) | MIT | Built for Indian languages; model.bin 847.2 MB per direction; ~80–170 ms per sentence warm on CPU; +523 MB RAM |
 | NLLB-200 distilled 600M | CC-BY-NC 4.0 | Rejected: non-commercial licence (the rules require commercial use + redistribution) |
 | MADLAD-400 3B MT (int8) | Apache-2.0 | Used before the brief, then replaced: 2.97 GB download, 5.2 GB peak RAM while loading, ~1.2 s per sentence batched |
 | M2M100 1.2B | MIT | Rejected: only 21/85 placeholder markers survived; Malayalam and Tamil output was nonsense |
@@ -228,8 +240,17 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
 
 ## Project files
 
-- `app_desktop.py` (the app), `engine/` (the module), `server/` (routes, called in-process), `web/` (UI)
-- `packs/` (language packs), `sample_content/proposals` + `sample_content/evaluation` (starter-kit inputs, copied)
-- `examples/` (exported ml + hi variants and dictionaries), `evidence/` (measurements), `scripts/`, `tests/`
-- [DEMO.md](DEMO.md) (5-minute video script), [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md),
-  [docs/MOBILE_INTEGRATION.md](docs/MOBILE_INTEGRATION.md), [DECISIONS.md](DECISIONS.md)
+- `app_desktop.py` (the app), `engine/` (the module), `web/` (UI).
+- `server/`: an in-process API that the desktop bridge calls; it is not a network server. `dev_server.*` is a
+  developer tool and the app does not use it.
+- `packs/`: language packs.
+- `sample_content/proposals` and `sample_content/evaluation`: the organisers' starter kit, copied.
+- `examples/`: exported ml and hi variants and dictionaries.
+- `evidence/`: measurements. `evidence/ui_smoke/` keeps 8 key screenshots and the full step report.
+- `eval/`: stress sets. Also `scripts/` and `tests/`.
+- Root `glossary.csv` and `seed_tm.csv` are factory defaults; `data/` holds the active copies.
+- Docs: [DEMO.md](DEMO.md) (video script), [SUBMISSION.md](SUBMISSION.md), [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md),
+  [docs/MODEL_SELECTION.md](docs/MODEL_SELECTION.md), [docs/MOBILE_INTEGRATION.md](docs/MOBILE_INTEGRATION.md),
+  [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+- History logs: [DECISIONS.md](DECISIONS.md), `PROGRESS.md`. `CLAUDE.md` is the coding agent's working file; it is
+  kept because code comments refer to it.
