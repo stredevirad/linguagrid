@@ -154,7 +154,7 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
   the Swahili stop-word heuristic as the primary en/sw check and fastText only as a secondary signal.
 - The raw smoke test reproduces the evidence: hi `{{ग्राहक}}`; ml/ta/ar drop `{{customer}}`; sw `mteja}}`; ar `محول`
   (transformer) for inverter; ml transliterates SolYield/Sungrow into Malayalam script. P1 masking fixes these.
-- Wi-Fi/hotspot path NOT tested yet. The laptop's current Wi-Fi ("Airtel_joshua") is Public. The process that listens
+- Wi-Fi/hotspot path NOT tested yet. The laptop's current Wi-Fi (home Wi-Fi) is Public. The process that listens
   is the uv interpreter C:\Users\LENOVO\AppData\Roaming\uv\python\cpython-3.11.16-windows-x86_64-none\python.exe
   (.venv\Scripts\python.exe is only a launcher). Windows created inbound Allow rules (TCP+UDP) for that exe on the
   **Public profile only** when uvicorn first bound 0.0.0.0. After the hotspot is set to Private, an Allow rule for the

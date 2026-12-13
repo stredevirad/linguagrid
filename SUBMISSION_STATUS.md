@@ -2,11 +2,9 @@
 
 | | |
 |---|---|
-| Zip | `exports/Source_Code.zip` (git-ignored; rebuilt with `git archive --format=zip -o exports/Source_Code.zip submission-final`) |
-| Size | 9,573,097 bytes (423 files) |
-| SHA-256 | `38239dc14519c04df436eb4004c99f584612e588a973162ef8e5a6186e7e706c` |
-| Commit | `d9106e89a95e4744f65dca6e751231c9bb07cfb5` (main), tag **`submission-final`** (pushed) |
-| Status | **FINAL**. This file was committed after the zip and the tag, so it is not inside the zip; the code in the zip is exactly the tagged commit |
+| Zip | `exports/Source_Code.zip` (git-ignored; built with `git archive --format=zip -o exports/Source_Code.zip HEAD`) |
+| Commit | Source_Code.zip is built from the HEAD of main at submission time (SHA given in the submission form). Tag submission-final (d9106e8) marks the code freeze; later commits change only docs/status files. |
+| Status | **FINAL** |
 
 **Verified in a clean folder (`C:\hack\verify_final`, no links):** the zip was extracted, the models were copied in
 (1.71 GB, a real copy), `npm ci` + `npm run build` in web/, `python -m engine.packs install-defaults` (ml, hi, ta
@@ -41,7 +39,7 @@ Earlier: candidate 1 (12:16, commit ab4b30a, SHA-256 2d80d1a3...) is superseded.
   check, language packs), then `LinguaGrid.bat` with the network off. Checks:
   `.venv\Scripts\python scripts\verify_offline.py`, `.venv\Scripts\python scripts\benchmark.py`.
 - **Repository:** https://github.com/stredevirad/linguagrid (private: add the judges as collaborators or attach the zip).
-- **Final commit SHA:** d9106e89a95e4744f65dca6e751231c9bb07cfb5 (tag `submission-final`).
+- **Commit SHA:** the HEAD of main at submission time (given in the form); tag `submission-final` (d9106e8) marks the code freeze.
 - **Hardware tested:** Intel Core Ultra 5 125H, 16 GB RAM, Windows 11, CPU only, no GPU.
 - **Offline:** yes; nothing at runtime calls the internet and no server runs inference (scripts/verify_offline.py).
 - **Tests:** 554 fast + 96 real-model tests; GUI smoke 47/47.

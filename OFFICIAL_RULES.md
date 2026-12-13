@@ -1,6 +1,6 @@
 # Official rules from the organisers
 
-These win over CLAUDE.md where they differ. Sources: `Guidelines.docx` (repo root, "Hardware & compute guidelines",
+These win over CLAUDE.md where they differ. Sources: `Guidelines.docx` (organiser document, not in the repo; "Hardware & compute guidelines",
 converted verbatim below), the Challenge 1 application-form text and the organisers' 12 Dec announcement.
 Detailed submission guidelines arrive at the hackathon start (13 Dec 2026, 08:30 IST): paste them at the bottom.
 
@@ -40,7 +40,7 @@ Intelligent localization of application interfaces, chatbot conversations, stati
 (forms, reports, proposals): customize, translate, preserve formatting, save reusable templates. On-device AI only,
 no paid APIs or cloud inference, potential integration into Android and iOS apps (React Native).
 
-### 1b. "Hardware & compute guidelines" (Guidelines.docx in the repo root; also put verbatim into OFFICIAL_RULES.md)
+### 1b. "Hardware & compute guidelines" (Guidelines.docx, an organiser document kept outside the repo; its text is verbatim in section A)
 Key binding sentences:
 - "All translation, speech recognition and synthesis run on the local device. No remote inference, proprietary AI
   engines or paid inference APIs."
