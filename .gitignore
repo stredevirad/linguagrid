@@ -10,3 +10,8 @@ data/backups/
 _to_delete/
 data/webview/
 data/phone-pack/
+# event brief + personal strategy files: never in the repo / Source_Code.zip (decide later with the user)
+EVENT_PLAN.md
+event_docs/
+SolYield Hackathon Playbook*.pdf
+notes/

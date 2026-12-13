@@ -41,3 +41,13 @@
   misread Swahili anyway · git history of engine/detect.py.
 - 13 Dec 08:16 · Moved to `_to_delete/` (git-ignored; delete by hand): models/nllb-200-distilled-600M-int8/,
   models/lid.176.ftz, engine/backends/nllb_ct2.py (also removed from git; history keeps it).
+- 13 Dec 08:29 · Fresh-clone rehearsal ran the setup.bat steps one by one (same commands, from Git Bash) instead of
+  double-clicking setup.bat, so each step could be timed and the eval could keep the only model slot · setup.bat is
+  a straight list of those commands · run `setup.bat --offline-models <dir>` in a new clone to check the .bat itself.
+  Times: clone 0:10, venv+pip (lock) 3:33, npm ci+build 0:51, model copy+sha256 0:13, fast tests 229 passed 2:03.
+- 13 Dec 08:45 · Event brief released; OVERNIGHT_PLAN.md obsolete (user). The MADLAD eval was stopped before
+  finishing. eval/results.json (committed in 7d9fa39) and evidence/eval_report.md held DRY-RUN numbers from a fake
+  backend: both moved to `_to_delete/dry_run/*.DRY_RUN_NOT_REAL.*` and results.json removed from git, so no fake
+  number can be submitted. (Git history of 7d9fa39 still has the file; HEAD and Source_Code.zip will not.)
+- 13 Dec 08:45 · EVENT_PLAN.md, event_docs/, the playbook PDF and notes/ added to .gitignore (not committed) until
+  the user decides what may be public · undo: remove those .gitignore lines.

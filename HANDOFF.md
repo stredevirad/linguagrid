@@ -1,14 +1,11 @@
-# HANDOFF — 13 Dec 2026 08:31 IST
+# HANDOFF — 13 Dec 2026 08:46 IST (paused for event brief)
 
-Steps done: 1, 2, 3 (code, tests, verify_offline PASS), 4.1-4.3, 4.5 (hardware_profile.md), 6 (all docs).
-In progress:
-- Step 5: `eval/run_eval.py` running in background since 08:23 (chain2). evidence/eval_report.md currently holds a
-  DRY-RUN placeholder until it finishes - do not cite those numbers.
-- Step 4.4: fresh clone at %LOCALAPPDATA%\Temp\lg_fresh (git clone 08:29); venv + pip install -r requirements-lock.txt
-  + npm ci/build running. Next there: setup_models.py --offline-models C:\hack\linguagrid\models\madlad400-3b-mt-ct2-int8,
-  then prepare_demo + export_phone_pack + fast tests.
-- Step 3.7: GUI window (LinguaGrid.bat) not yet opened - waits for eval (never two model processes).
-Broken: nothing known. verify_offline: "OFFLINE OK - no inference server".
-Next 3 actions: (1) when eval finishes, write eval/README.md + README "Measurable improvements" table;
-(2) finish fresh-clone rehearsal and record times in DECISIONS/hardware_profile; (3) Step 7 final verification +
-MORNING_BRIEF.md.
+The overnight run (OVERNIGHT_PLAN.md, now OBSOLETE) finished: MADLAD-400 swap replacing CC-BY-NC NLLB (tests green,
+demo DB re-localized), the desktop app with no inference server (app_desktop.py + JS bridge) and the static phone pack
+(serve_phone.py), fastText removal, THIRD_PARTY_LICENSES.md, setup.bat/sh, verify_offline.py ("OFFLINE OK - no
+inference server"), the eval harness (eval/, 42-sentence stress set, metric tests), hardware_profile.md, and judge docs
+(README, SUBMISSION, DEMO, HOW_IT_WORKS, QA_PREP, PITCH) written for MADLAD + ar/sw. Fresh-clone rehearsal got as far
+as pip/npm/model copy + 229 fast tests passing; the .bat end-to-end run and the real eval were stopped. OBSOLETE under
+EVENT_PLAN.md: MADLAD as the shipped model, Arabic/Swahili, every MADLAD/ar/sw number and claim in the docs, the
+5-language eval report (dry-run outputs moved to _to_delete/dry_run/), MORNING_BRIEF.md. Next: STEP B (read
+EVENT_PLAN.md + event_docs), then tasks T1-T7.
