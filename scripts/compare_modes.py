@@ -1,4 +1,4 @@
-"""Raw NLLB vs no_glossary vs full LinguaGrid, side by side, for the solar-jargon sentences.
+"""Raw model (MADLAD) vs no_glossary vs full LinguaGrid, side by side, for the solar-jargon sentences.
 
 For every target language and sentence it prints three rows:
   raw          what the bare model does (mode=raw)
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine import langs  # noqa: E402
-from engine.backends.nllb_ct2 import NllbCt2Backend  # noqa: E402
+from engine.backends.madlad_ct2 import MadladCt2Backend  # noqa: E402
 from engine.glossary import get_glossary  # noqa: E402
 from engine.paths import data_file  # noqa: E402
 from engine.pipeline import MODES, localize_batch  # noqa: E402
@@ -71,12 +71,12 @@ def run_all(backend, sentences: list[str], tm: TranslationMemory, lang: str) -> 
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    backend = NllbCt2Backend()
+    backend = MadladCt2Backend()
     glossary = get_glossary()
     with tempfile.TemporaryDirectory() as tmp:
         tm = TranslationMemory(Path(tmp) / "compare.db")
         seeded = tm.import_csv(data_file("seed_tm.csv"))
-        lines = [f"Raw NLLB vs no_glossary vs full LinguaGrid. Model: {backend.name}. "
+        lines = [f"Raw model vs no_glossary vs full LinguaGrid. Model: {backend.name}. "
                  f"Glossary {glossary.version} ({len(glossary.rules)} rules). Seed TM: {seeded} human entries.", ""]
         hindi = {}
         for lang in TARGETS:

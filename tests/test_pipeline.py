@@ -1,4 +1,4 @@
-"""P1 tests against the real NLLB model ("slow") plus language detection on the chat sample.
+"""P1 tests against the real MADLAD model ("slow") plus language detection on the chat sample.
 
 Each test maps to a line in CLAUDE.md "Known model behaviour" or the P1 prompt. Tests named test_raw_* prove the
 bare model really has the problem (they document the model, they are not goals). The full-mode tests prove the
@@ -63,16 +63,16 @@ def test_detect_other_scripts_and_short_swahili():
 
 # ---- placeholders --------------------------------------------------------------------------------------------
 @pytest.mark.slow
-def test_raw_model_translates_placeholder_names(nllb):
+def test_raw_model_translates_placeholder_names(model):
     for lang in TARGETS:
-        raw = localize_batch([CUSTOMER], "en", lang, "raw", backend=nllb)[0]["text"]
+        raw = localize_batch([CUSTOMER], "en", lang, "raw", backend=model)[0]["text"]
         assert "{{customer}}" not in raw, f"{lang}: raw model kept the placeholder this time: {raw}"
 
 
 @pytest.mark.slow
 @pytest.mark.parametrize("lang", TARGETS)
-def test_full_keeps_every_token(nllb, tm, lang):
-    results = localize_batch([CUSTOMER, SITE, WARNING], "en", lang, "full", backend=nllb, tm=tm)
+def test_full_keeps_every_token(model, tm, lang):
+    results = localize_batch([CUSTOMER, SITE, WARNING], "en", lang, "full", backend=model, tm=tm)
     for r, tokens in zip(results, [["{{customer}}", "%s"], ["{site_name}", "412.5 kWh", "8%"], ["<b>", "</b>"]]):
         for tok in tokens:
             assert r["text"].count(tok) == 1, f"{lang}: {tok} lost in {r['text']} ({r['issues']})"
@@ -80,17 +80,17 @@ def test_full_keeps_every_token(nllb, tm, lang):
 
 
 @pytest.mark.slow
-def test_raw_model_drops_site_name_and_kwh_in_ml_and_ar(nllb):
+def test_raw_model_drops_site_name_and_kwh_in_ml_and_ar(model):
     for lang in ["ml", "ar"]:
-        raw = localize_batch([SITE], "en", lang, "raw", backend=nllb)[0]["text"]
+        raw = localize_batch([SITE], "en", lang, "raw", backend=model)[0]["text"]
         assert "{site_name}" not in raw and "412.5 kWh" not in raw, raw
 
 
 # ---- HTML tags and the colon quirk ----------------------------------------------------------------------------
 @pytest.mark.slow
 @pytest.mark.parametrize("lang", TARGETS)
-def test_tags_kept_and_colon_not_turned_into_visarga(nllb, tm, lang):
-    r = localize_batch([WARNING], "en", lang, "no_glossary", backend=nllb, tm=tm)[0]
+def test_tags_kept_and_colon_not_turned_into_visarga(model, tm, lang):
+    r = localize_batch([WARNING], "en", lang, "no_glossary", backend=model, tm=tm)[0]
     assert r["text"].startswith("<b>") and r["text"].count("</b>") == 1, r
     for sign in "ःഃஃ":
         assert sign + "</b>" not in r["text"], r["text"]
@@ -100,8 +100,8 @@ def test_tags_kept_and_colon_not_turned_into_visarga(nllb, tm, lang):
 # ---- the retry ladder on the evidence sentences ---------------------------------------------------------------
 @pytest.mark.slow
 @pytest.mark.parametrize("lang,sentence,tokens", LADDER_CASES)
-def test_evidence_failures_come_back_with_all_tokens(nllb, tm, lang, sentence, tokens):
-    r = localize_batch([sentence], "en", lang, "full", backend=nllb, tm=tm)[0]
+def test_evidence_failures_come_back_with_all_tokens(model, tm, lang, sentence, tokens):
+    r = localize_batch([sentence], "en", lang, "full", backend=model, tm=tm)[0]
     print(f"{lang} rung={r['rung']}: {r['text']}")
     for tok in tokens:
         assert r["text"].count(tok) == 1, r
@@ -110,8 +110,8 @@ def test_evidence_failures_come_back_with_all_tokens(nllb, tm, lang, sentence, t
 
 # ---- translation memory --------------------------------------------------------------------------------------
 @pytest.mark.slow
-def test_pattern_tier_serves_second_number_without_model(nllb, tm):
-    counting = CountingBackend(nllb)
+def test_pattern_tier_serves_second_number_without_model(model, tm):
+    counting = CountingBackend(model)
     first = localize_batch(["Generated 412.5 kWh today"], "en", "hi", "full", backend=counting, tm=tm)[0]
     assert first["rung"] in ("primary", "zz_retry"), first
     calls = counting.calls
@@ -122,9 +122,9 @@ def test_pattern_tier_serves_second_number_without_model(nllb, tm):
 
 
 @pytest.mark.slow
-def test_raw_mode_is_the_untouched_model_output(nllb, tm):
-    direct = nllb.translate_batch([CUSTOMER], "en", "hi")[0]
-    assert localize_batch([CUSTOMER], "en", "hi", "raw", backend=nllb, tm=tm)[0]["text"] == direct
+def test_raw_mode_is_the_untouched_model_output(model, tm):
+    direct = model.translate_batch([CUSTOMER], "en", "hi")[0]
+    assert localize_batch([CUSTOMER], "en", "hi", "raw", backend=model, tm=tm)[0]["text"] == direct
     assert tm.count() == 0
 
 
@@ -154,8 +154,8 @@ RAW_JARGON_PROBLEMS = [  # (lang, sentence index, wrong word the bare model uses
 
 
 @pytest.mark.slow
-def test_raw_model_gets_solar_jargon_wrong(nllb):
-    raw = {lang: nllb.translate_batch(JARGON, "en", lang) for lang in TARGETS}
+def test_raw_model_gets_solar_jargon_wrong(model):
+    raw = {lang: model.translate_batch(JARGON, "en", lang) for lang in TARGETS}
     for lang, i, wrong, meaning in RAW_JARGON_PROBLEMS:
         assert wrong in raw[lang][i], f"{lang}: expected the known mistake ({meaning}) in {raw[lang][i]}"
     assert "தூசி" not in raw["ta"][0], "ta: 'soiling' should NOT come out as dust without the glossary"
@@ -165,8 +165,8 @@ def test_raw_model_gets_solar_jargon_wrong(nllb):
 
 
 @pytest.mark.slow
-def test_full_fixes_solar_jargon(nllb, tm):
-    full = {lang: [r["text"] for r in localize_batch(JARGON, "en", lang, "full", backend=nllb, tm=tm)]
+def test_full_fixes_solar_jargon(model, tm):
+    full = {lang: [r["text"] for r in localize_batch(JARGON, "en", lang, "full", backend=model, tm=tm)]
             for lang in TARGETS}
     for lang, i, wrong, _ in RAW_JARGON_PROBLEMS:
         assert wrong not in full[lang][i], f"{lang}: {full[lang][i]}"
@@ -177,29 +177,29 @@ def test_full_fixes_solar_jargon(nllb, tm):
 
 @pytest.mark.slow
 @pytest.mark.parametrize("lang", TARGETS)
-def test_full_mode_has_no_crop_or_botanical_words(nllb, tm, lang):
-    outputs = [r["text"] for r in localize_batch(PROBE_JARGON + JARGON, "en", lang, "full", backend=nllb, tm=tm)]
+def test_full_mode_has_no_crop_or_botanical_words(model, tm, lang):
+    outputs = [r["text"] for r in localize_batch(PROBE_JARGON + JARGON, "en", lang, "full", backend=model, tm=tm)]
     for out in outputs:
         for wrong in WRONG_SENSE_WORDS[lang]:
             assert wrong not in out, f"{lang}: {wrong!r} (wrong sense) in {out}"
 
 
 @pytest.mark.slow
-def test_report_generation_is_not_rewritten(nllb, tm):
-    counting = CountingBackend(nllb)
+def test_report_generation_is_not_rewritten(model, tm):
+    counting = CountingBackend(model)
     localize_batch(["Weekly report generation is scheduled for Monday."], "en", "hi", "full", backend=counting, tm=tm)
     assert counting.inputs == [["Weekly report generation is scheduled for Monday."]]  # what the model was given
 
 
 # ---- reverse direction ---------------------------------------------------------------------------------------
 @pytest.mark.slow
-def test_reverse_direction_on_chat_sample(nllb, tm):
+def test_reverse_direction_on_chat_sample(model, tm):
     chat = json.loads((ROOT / "sample_content" / "chat_session.json").read_text(encoding="utf-8"))
     owners = [m["text"] for m in chat["messages"] if m["role"] == "owner"]
     # "?" checks that the second sentence of a message was not lost
     expected_words = [["solar", "today.", "?"], ["E-21"], ["pay", "?"], ["panels", "clean", "?"]]
     for text, words in zip(owners, expected_words):
-        out = localize_text(text, detect(text), "en", "full", nllb, tm)
+        out = localize_text(text, detect(text), "en", "full", model, tm)
         print(f"{detect(text)} -> en: {out}")
         assert out.isascii(), out
         for w in words:

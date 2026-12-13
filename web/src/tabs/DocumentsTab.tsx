@@ -2,7 +2,7 @@
 // kept (bold, tables, headings, tags). POST /api/documents starts a background job; the tab polls
 // GET /api/documents/{job_id} once a second and shows a before/after preview per language.
 import { useEffect, useRef, useState } from 'react'
-import { api, errorText, langAttrs, TARGETS, type DocJob, type Lang } from '../api'
+import { api, downloadFile, errorText, langAttrs, saveBlob, TARGETS, type DocJob, type Lang } from '../api'
 import { DOCUMENT_SAMPLES, sampleFile } from '../lib/samples'
 import { Button, Card, DocPreview, ErrorBox, LangChips, LangName, LangSelect, Working } from '../components/ui'
 
@@ -92,8 +92,8 @@ export default function DocumentsTab() {
     if (!job || job.kind === 'docx') return
     for (const [lang, r] of Object.entries(job.results)) {
       if (r.status === 'done' && r.download_url && results[lang] === undefined) {
-        fetch(r.download_url)
-          .then((res) => res.text())
+        downloadFile(r.download_url)
+          .then(({ blob }) => blob.text())
           .then((text) => setResults((prev) => ({ ...prev, [lang]: text })))
           .catch(() => {})
       }
@@ -161,9 +161,18 @@ export default function DocumentsTab() {
                   </span>
                 )}
                 {r.download_url && (
-                  <a className="font-semibold text-amber-700 underline" href={r.download_url} download>
+                  <button
+                    type="button"
+                    className="font-semibold text-amber-700 underline"
+                    onClick={() => {
+                      const url = r.download_url as string
+                      downloadFile(url)
+                        .then(({ blob, filename }) => saveBlob(blob, filename))
+                        .catch((e) => setError(errorText(e)))
+                    }}
+                  >
                     Download
-                  </a>
+                  </button>
                 )}
               </li>
             ))}

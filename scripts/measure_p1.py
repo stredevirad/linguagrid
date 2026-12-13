@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine import protect  # noqa: E402
-from engine.backends.nllb_ct2 import NllbCt2Backend  # noqa: E402
+from engine.backends.madlad_ct2 import MadladCt2Backend  # noqa: E402
 from engine.pipeline import localize_batch  # noqa: E402
 
 TARGETS = ["hi", "ml", "ta", "ar", "sw"]
@@ -41,7 +41,7 @@ SENTENCES = [  # evidence/probe_markers.py SENTS with real tokens in the slots
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    backend = NllbCt2Backend()
+    backend = MadladCt2Backend()
     masked = [protect.mask(s) for s in SENTENCES]
     lines = [f"P1 pipeline measurement: {len(SENTENCES)} probe sentences x {len(TARGETS)} languages, "
              f"{sum(len(m.tokens) for m in masked)} tokens per language, intra_threads=4, beam 2", "",

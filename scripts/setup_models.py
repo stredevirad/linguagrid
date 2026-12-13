@@ -1,61 +1,46 @@
-"""Download the offline models LinguaGrid needs (run once, while online).
+"""Download (or copy) the offline model LinguaGrid needs. Run once, while online. Safe to run again.
 
 What it does, in plain words:
-1. Downloads the NLLB-200 distilled 600M int8 CTranslate2 model (a ~582 MB zip) and checks its SHA-256.
-2. Unzips it into models/nllb-200-distilled-600M-int8/ (the folder must hold model.bin and sentencepiece.model).
-3. Downloads fastText's tiny language-ID model lid.176.ftz into models/.
-Anything that is already present is skipped, so it is safe to run again.
+1. For each file of MADLAD-400 3B MT (int8 CTranslate2 conversion, Hugging Face repo
+   SoybeanMilk/madlad400-3b-mt-ct2-int8_float16, pinned to one commit so the files can never change):
+   skip it if it is already there with the right SHA-256; otherwise download it (resumes a broken download) or copy
+   it from a folder you name with --offline-models (a USB stick, another clone), then check its SHA-256.
+2. Puts everything in models/madlad400-3b-mt-ct2-int8/ (about 2.97 GB).
+
+Usage:
+  python scripts/setup_models.py                         # download from Hugging Face
+  python scripts/setup_models.py --offline-models D:\\madlad400-3b-mt-ct2-int8   # copy, no network
+  python scripts/setup_models.py --verify                # only check what is on disk
 
 Only the Python standard library is used, so it works before the virtualenv exists.
-Model files come from ymoslem/DesktopTranslator (MIT); NLLB weights are CC-BY-NC 4.0, lid.176 is CC-BY-SA 3.0.
+Licences: MADLAD-400 weights Apache-2.0 (Google); this CTranslate2 conversion is tagged MIT. Both allow commercial use
+and redistribution (THIRD_PARTY_LICENSES.md).
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import shutil
 import sys
 import time
 import urllib.request
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "models"
+MADLAD_DIR = MODELS / "madlad400-3b-mt-ct2-int8"
+HF_REPO = "SoybeanMilk/madlad400-3b-mt-ct2-int8_float16"
+HF_REVISION = "9e4271d719749689f9b5e885f8206de8727be126"
+BASE_URL = f"https://huggingface.co/{HF_REPO}/resolve/{HF_REVISION}/"
 
-NLLB_URL = ("https://github.com/ymoslem/DesktopTranslator/releases/download/models/"
-            "NLLB-200_distilled_600M_int8_ct2.zip")
-NLLB_SIZE = 582_009_597
-NLLB_SHA256 = "7200fafd17973779a0f8aaeb0e09dda96b0e89d3bf07b65c26cecab7e4a42f1f"
-NLLB_DIR = MODELS / "nllb-200-distilled-600M-int8"
-
-LID_URL = "https://raw.githubusercontent.com/ymoslem/DesktopTranslator/main/utils/lid.176.ftz"
-LID_PATH = MODELS / "lid.176.ftz"
-
-
-def download(url: str, dest: Path, expected_size: int | None = None) -> None:
-    """Stream `url` to `dest` with a simple text progress bar. Writes to a .part file first."""
-    part = dest.with_name(dest.name + ".part")
-    req = urllib.request.Request(url, headers={"User-Agent": "linguagrid-setup"})
-    with urllib.request.urlopen(req, timeout=60) as resp, open(part, "wb") as out:
-        total = int(resp.headers.get("Content-Length") or expected_size or 0)
-        done, start, last = 0, time.time(), 0.0
-        while chunk := resp.read(1 << 20):
-            out.write(chunk)
-            done += len(chunk)
-            now = time.time()
-            if now - last > 0.5 or done == total:
-                last = now
-                mb, speed = done / 1e6, done / 1e6 / max(now - start, 1e-6)
-                if total:
-                    pct = done / total
-                    bar = "#" * int(pct * 30)
-                    print(f"\r  [{bar:<30}] {pct:6.1%} {mb:7.1f} MB  {speed:5.1f} MB/s", end="", flush=True)
-                else:
-                    print(f"\r  {mb:7.1f} MB  {speed:5.1f} MB/s", end="", flush=True)
-        print()
-    if expected_size is not None and part.stat().st_size != expected_size:
-        raise RuntimeError(f"{dest.name}: got {part.stat().st_size} bytes, expected {expected_size}")
-    part.replace(dest)
+# name -> (size in bytes, sha256). model.bin and spiece.model hashes are the Hugging Face LFS ids (= sha256);
+# the small files were hashed after download (13 Dec 2026). Only these four files are needed at runtime.
+FILES: dict[str, tuple[int, str]] = {
+    "model.bin": (2_949_874_427, "df0eb5ec1b781e7d979493715d81ab5ddc5afc86ed4ea6b010658a10bf8227bf"),
+    "spiece.model": (4_427_844, "ef11ac9a22c7503492f56d48dce53be20e339b63605983e9f27d2cd0e0f3922c"),
+    "config.json": (190, "a428c51cd35517554523b3c6b6974a5928bc35e82b130869a543566a34a83b93"),
+    "shared_vocabulary.json": (5_477_099, "c327551ce3ca6efc7b437e11a267f79979893332dda8a1d146e2c950815193f8"),
+}
 
 
 def sha256(path: Path) -> str:
@@ -67,59 +52,88 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def setup_nllb() -> None:
-    """Download, verify and unzip the NLLB model unless model.bin is already in place."""
-    if (NLLB_DIR / "model.bin").exists() and (NLLB_DIR / "sentencepiece.model").exists():
-        print(f"NLLB: already present in {NLLB_DIR.relative_to(ROOT)}")
-        return
-    zip_path = MODELS / "NLLB-200_distilled_600M_int8_ct2.zip"
-    if not zip_path.exists():
-        print("NLLB: downloading (582 MB)...")
-        download(NLLB_URL, zip_path, NLLB_SIZE)
-    print("NLLB: verifying SHA-256...")
-    digest = sha256(zip_path)
-    if digest != NLLB_SHA256:
-        zip_path.unlink()
-        raise RuntimeError(f"NLLB zip checksum mismatch ({digest}); deleted it, run again")
-    print("NLLB: checksum OK, unzipping...")
-    tmp = MODELS / "_unzip_tmp"
-    shutil.rmtree(tmp, ignore_errors=True)
-    with zipfile.ZipFile(zip_path) as z:
-        z.extractall(tmp)
-    # The zip may contain the files at its root or inside one folder: find the folder holding model.bin.
-    model_bins = list(tmp.rglob("model.bin"))
-    if not model_bins:
-        raise RuntimeError("model.bin not found inside the NLLB zip")
-    src_dir = model_bins[0].parent
-    shutil.rmtree(NLLB_DIR, ignore_errors=True)
-    shutil.move(str(src_dir), str(NLLB_DIR))
-    shutil.rmtree(tmp, ignore_errors=True)
-    # Our code expects the SentencePiece file to be called sentencepiece.model.
-    if not (NLLB_DIR / "sentencepiece.model").exists():
-        spm_files = list(NLLB_DIR.glob("*.model"))
-        if not spm_files:
-            raise RuntimeError("no SentencePiece *.model file inside the NLLB folder")
-        shutil.copy(spm_files[0], NLLB_DIR / "sentencepiece.model")
-    zip_path.unlink()  # 582 MB we no longer need; the unzipped folder is what we use
-    print(f"NLLB: ready in {NLLB_DIR.relative_to(ROOT)}")
+def is_ok(path: Path, size: int, digest: str, check_hash: bool = True) -> bool:
+    """True if the file exists with the expected size (and SHA-256)."""
+    if not path.exists() or path.stat().st_size != size:
+        return False
+    return not check_hash or sha256(path) == digest
 
 
-def setup_lid() -> None:
-    """Download fastText's language-ID model unless it is already there."""
-    if LID_PATH.exists() and LID_PATH.stat().st_size > 100_000:
-        print(f"lid.176.ftz: already present")
-        return
-    print("lid.176.ftz: downloading (~0.9 MB)...")
-    download(LID_URL, LID_PATH)
-    print("lid.176.ftz: ready")
+def download(url: str, dest: Path, size: int) -> None:
+    """Stream `url` to `dest` with a progress bar. Resumes from a .part file left by a broken download."""
+    part = dest.with_name(dest.name + ".part")
+    have = part.stat().st_size if part.exists() else 0
+    headers = {"User-Agent": "linguagrid-setup"}
+    if 0 < have < size:
+        headers["Range"] = f"bytes={have}-"
+    elif have >= size:
+        part.unlink()
+        have = 0
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        if have and resp.status != 206:  # the server ignored the Range header: start again
+            have = 0
+        with open(part, "ab" if have else "wb") as out:
+            done, start, last = have, time.time(), 0.0
+            while chunk := resp.read(1 << 20):
+                out.write(chunk)
+                done += len(chunk)
+                now = time.time()
+                if now - last > 0.5 or done == size:
+                    last = now
+                    pct = done / size
+                    speed = (done - have) / 1e6 / max(now - start, 1e-6)
+                    print(f"\r  [{'#' * int(pct * 30):<30}] {pct:6.1%} {done / 1e6:8.1f} MB  {speed:5.1f} MB/s",
+                          end="", flush=True)
+    print()
+    if part.stat().st_size != size:
+        raise RuntimeError(f"{dest.name}: got {part.stat().st_size} bytes, expected {size}; run again to resume")
+    part.replace(dest)
+
+
+def setup(offline_dir: Path | None = None, verify_only: bool = False) -> bool:
+    """Make sure every model file is present and verified. Returns True when all are OK."""
+    MADLAD_DIR.mkdir(parents=True, exist_ok=True)
+    all_ok = True
+    for name, (size, digest) in FILES.items():
+        dest = MADLAD_DIR / name
+        print(f"{name}: checking...", flush=True)
+        if is_ok(dest, size, digest):
+            print(f"{name}: OK (sha256 verified)")
+            continue
+        if verify_only:
+            print(f"{name}: MISSING or WRONG")
+            all_ok = False
+            continue
+        if offline_dir is not None:
+            src = offline_dir / name
+            if not src.exists():
+                raise FileNotFoundError(f"{src} not found (--offline-models must point at the model folder)")
+            print(f"{name}: copying from {offline_dir} ...", flush=True)
+            shutil.copyfile(src, dest)
+        else:
+            print(f"{name}: downloading ({size / 1e6:,.1f} MB)...", flush=True)
+            download(BASE_URL + name, dest, size)
+        if not is_ok(dest, size, digest):
+            bad = dest.with_name(dest.name + ".bad")
+            dest.replace(bad)
+            raise RuntimeError(f"{name}: checksum mismatch; moved to {bad.name}. Run again.")
+        print(f"{name}: OK (sha256 verified)")
+    return all_ok
 
 
 def main() -> int:
-    MODELS.mkdir(exist_ok=True)
-    setup_nllb()
-    setup_lid()
-    print("All models ready. Nothing else needs downloading at runtime.")
-    return 0
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--offline-models", type=Path, default=None,
+                    help="copy the model files from this folder instead of downloading")
+    ap.add_argument("--verify", action="store_true", help="only check the files on disk; never download")
+    args = ap.parse_args()
+    ok = setup(args.offline_models, args.verify)
+    if ok:
+        print(f"Model ready in {MADLAD_DIR.relative_to(ROOT)}. Nothing else needs downloading at runtime.")
+        return 0
+    print("Model files missing or wrong: run without --verify (online) or with --offline-models <folder>.")
+    return 1
 
 
 if __name__ == "__main__":

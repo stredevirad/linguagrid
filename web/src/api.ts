@@ -1,4 +1,5 @@
-// Typed calls to the LinguaGrid API (server/app.py; the list is in CLAUDE.md "API").
+// Typed calls to the LinguaGrid API (server/app.py; the list is in CLAUDE.md "API"). In the desktop app the same
+// calls go through the pywebview bridge instead of HTTP (see "Desktop bridge" below).
 // Every URL is RELATIVE (/api/...), so the same build works on the laptop, over the phone hotspot
 // (the laptop's LAN IP, port 8000) and over USB with `adb reverse` - the browser always talks to the server that
 // served it. Never put a host name in an API URL.
@@ -184,7 +185,119 @@ export class ApiError extends Error {
   }
 }
 
+// ---- Desktop bridge ------------------------------------------------------------------------------------------
+// In the desktop app (app_desktop.py) there is NO API server: the page is served as static files by pywebview on
+// 127.0.0.1 (a random port), and every API call goes through window.pywebview.api.request(...) - a direct Python
+// call into the same FastAPI app, in-process. In a browser (dev server, run.bat) we use fetch as before.
+interface BridgeAnswer {
+  status: number
+  json?: unknown
+  b64?: string
+  filename?: string
+  mime?: string
+}
+interface Bridge {
+  request: (method: string, path: string, body?: unknown, files?: unknown) => Promise<BridgeAnswer>
+  export_phone_pack: () => Promise<{ dir: string; bundles: number; templates: number; build: string }>
+}
+declare global {
+  interface Window {
+    pywebview?: { api: Bridge }
+  }
+}
+
+/** True when this page was opened by the desktop app (static server on 127.0.0.1, not a dev/test port). */
+const DESKTOP_HINT =
+  typeof location !== 'undefined' && location.hostname === '127.0.0.1' && !['8000', '5173', '4173'].includes(location.port)
+
+let bridgePromise: Promise<Bridge | null> | null = null
+
+/** The desktop bridge, or null in a normal browser. Waits for pywebview's 'pywebviewready' event in the app. */
+export function getBridge(): Promise<Bridge | null> {
+  if (!bridgePromise) {
+    bridgePromise = new Promise((resolve) => {
+      if (window.pywebview?.api) return resolve(window.pywebview.api)
+      if (!DESKTOP_HINT) return resolve(null)
+      const done = () => resolve(window.pywebview?.api ?? null)
+      window.addEventListener('pywebviewready', done, { once: true })
+      setTimeout(done, 15000) // never hang forever
+    })
+  }
+  return bridgePromise
+}
+
+async function fileToBase64(file: Blob): Promise<string> {
+  const bytes = new Uint8Array(await file.arrayBuffer())
+  let binary = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+  return btoa(binary)
+}
+
+function base64ToBlob(b64: string, mime: string): Blob {
+  const binary = atob(b64)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return new Blob([bytes], { type: mime })
+}
+
+/** Send one call through the bridge; FormData (uploads) becomes {field: {name, b64, type}} + plain form fields. */
+async function bridgeCall(bridge: Bridge, method: string, url: string, body?: unknown): Promise<BridgeAnswer> {
+  if (body instanceof FormData) {
+    const fields: Record<string, string> = {}
+    const files: Record<string, { name: string; b64: string; type: string }> = {}
+    for (const [key, value] of body.entries()) {
+      if (typeof value === 'string') fields[key] = value
+      else files[key] = { name: value.name, b64: await fileToBase64(value), type: value.type }
+    }
+    return bridge.request(method, url, fields, files)
+  }
+  return bridge.request(method, url, body ?? null, null)
+}
+
+function detailOf(data: unknown, fallback: string): string {
+  const d = (data as { detail?: unknown } | undefined)?.detail
+  if (typeof d === 'string') return d
+  if (Array.isArray(d)) return d.map((x: { msg: string }) => x.msg).join('; ')
+  return fallback
+}
+
+/** A translated file (document download) as a Blob + file name, from the bridge or over HTTP. */
+export async function downloadFile(url: string): Promise<{ blob: Blob; filename: string }> {
+  const bridge = await getBridge()
+  if (bridge) {
+    const r = await bridge.request('GET', url, null, null)
+    if (r.status !== 200 || r.b64 === undefined) throw new ApiError(r.status, detailOf(r.json, 'download failed'))
+    return { blob: base64ToBlob(r.b64, r.mime ?? 'application/octet-stream'), filename: r.filename ?? 'download' }
+  }
+  const res = await fetch(url)
+  if (!res.ok) throw new ApiError(res.status, res.statusText)
+  const cd = res.headers.get('content-disposition') ?? ''
+  return { blob: await res.blob(), filename: /filename="([^"]+)"/.exec(cd)?.[1] ?? 'download' }
+}
+
+/** Save a Blob as a file (the browser's / WebView2's normal download). */
+export function saveBlob(blob: Blob, filename: string): void {
+  const href = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = href
+  a.download = filename
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(href), 10000)
+}
+
 async function request<T>(method: string, url: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  const bridge = await getBridge()
+  if (bridge) {
+    const r = await bridgeCall(bridge, method, url, body)
+    if (r.status < 200 || r.status >= 300) {
+      let detail = detailOf(r.json, `error ${r.status}`)
+      if (r.status === 503) detail = `The translation model is not loaded. ${detail}`
+      throw new ApiError(r.status, detail)
+    }
+    return r.json as T
+  }
   const init: RequestInit = { method, signal }
   if (body instanceof FormData) init.body = body
   else if (body !== undefined) {
@@ -214,6 +327,12 @@ async function request<T>(method: string, url: string, body?: unknown, signal?: 
 
 export const api = {
   health: () => request<Health>('GET', '/api/health'),
+
+  /** Desktop app only: write the static phone pack (web/dist/phone-pack/). null in a browser. */
+  exportPhonePack: async () => {
+    const bridge = await getBridge()
+    return bridge ? bridge.export_phone_pack() : null
+  },
 
   translate: (text: string, source: Lang | 'auto', targets: Lang[], mode: Mode, confidence = false) =>
     request<TranslateResult>('POST', '/api/translate', { text, source, targets, mode, confidence }),

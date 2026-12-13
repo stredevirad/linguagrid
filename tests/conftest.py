@@ -1,4 +1,4 @@
-"""Shared test helpers: a scriptable fake backend (no model) and the real NLLB backend (slow tests only)."""
+"""Shared test helpers: a scriptable fake backend (no model) and the real MADLAD backend (slow tests only)."""
 from __future__ import annotations
 
 import sys
@@ -34,6 +34,7 @@ class CountingBackend:
 
     def __init__(self, inner) -> None:
         self.inner, self.name, self.calls, self.sentences = inner, inner.name, 0, 0
+        self.cache_id = getattr(inner, "cache_id", None)
         self.inputs: list[list[str]] = []
 
     def translate_batch(self, texts, src, tgt):
@@ -50,8 +51,9 @@ def tm(tmp_path):
 
 
 @pytest.fixture(scope="session")
-def nllb():
-    from engine.backends.nllb_ct2 import DEFAULT_MODEL_DIR, NllbCt2Backend
+def model():
+    """The real shipped model (MADLAD-400 3B), loaded once per test session. Slow tests only."""
+    from engine.backends.madlad_ct2 import DEFAULT_MODEL_DIR, MadladCt2Backend
     if not (DEFAULT_MODEL_DIR / "model.bin").exists():
-        pytest.skip("NLLB model not downloaded (run scripts/setup_models.py)")
-    return NllbCt2Backend()
+        pytest.skip("MADLAD model not downloaded (run scripts/setup_models.py)")
+    return MadladCt2Backend()

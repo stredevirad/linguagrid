@@ -3,7 +3,7 @@
 Every test builds its own app on a temporary SQLite file with a fake model, and a COPY of the live glossary, so
 nothing here can change data/linguagrid.db or data/glossary.csv. The live data/seed_tm.csv is loaded (read-only),
 like the real server does. "Restarting the server" = a second create_app on the same database file.
-Tests marked slow use the real NLLB model.
+Tests marked slow use the real MADLAD model.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ TARGETS = ["hi", "ml", "ta", "ar", "sw"]
 CUSTOMER = "Hello {{customer}}, SolYield detected a fault on your Sungrow inverter. A technician will visit on %s."
 
 
-def like_nllb(text: str, call: int) -> str:
+def like_model(text: str, call: int) -> str:
     """A fake model that misbehaves like the real one: it translates placeholder NAMES. Markers like [0] survive
     (upper-casing keeps them), so anything protected comes back unchanged."""
     return "ML:" + text.replace("{{customer}}", "{{ഉപഭോക്താവ്}}").upper()
@@ -60,7 +60,7 @@ def db(tmp_path) -> Path:
 
 @pytest.fixture
 def fake() -> FakeBackend:
-    return FakeBackend(like_nllb)
+    return FakeBackend(like_model)
 
 
 def start(db: Path, backend) -> TestClient:
@@ -257,7 +257,7 @@ def test_localize_json_then_get_the_bundle_after_a_restart(db, fake):
         ml = r.json()["targets"]["ml"]
         assert {"json", "translated_keys", "reused_keys", "issues"} <= set(ml)
         assert ml["translated_keys"] and not ml["reused_keys"]
-    after = FakeBackend(like_nllb)
+    after = FakeBackend(like_model)
     with start(db, after) as c:  # a new server process on the same database
         assert c.get("/api/bundles/ml").json() == ml["json"]
         assert c.get("/api/bundles/en").json() == data
@@ -377,7 +377,7 @@ def test_template_localize_once_then_render_without_the_model_even_after_a_resta
         r = c.post(f"/api/templates/{quote}/localize", json={"targets": ["ml", "ar"]})
         assert r.status_code == 200 and set(r.json()["targets"]) == {"ml", "ar"}
         assert r.json()["targets"]["ml"]["issues"] == []
-    after = FakeBackend(like_nllb)
+    after = FakeBackend(like_model)
     with start(db, after) as c:  # restart: the localized versions come from SQLite
         ml = c.post(f"/api/templates/{quote}/render", json={"lang": "ml"}).json()
         assert "₹1,25,000" in ml["body"] and ml["dir"] == "ltr" and ml["missing"] == []
@@ -461,8 +461,8 @@ def test_glossary_crud_changes_the_version_and_the_translation(db, isolated):
 
 # ---- the real model ------------------------------------------------------------------------------------------------
 @pytest.mark.slow
-def test_real_raw_vs_full_on_the_customer_sentence(db, nllb):
-    with start(db, nllb) as c:
+def test_real_raw_vs_full_on_the_customer_sentence(db, model):
+    with start(db, model) as c:
         for lang in TARGETS:
             body = {"text": CUSTOMER, "source": "en", "targets": [lang]}
             raw = c.post("/api/translate", json={**body, "mode": "raw"}).json()["targets"][lang]["text"]

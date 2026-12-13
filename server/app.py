@@ -4,7 +4,7 @@ The server only translates HTTP into calls to engine/ - there is no translation 
 one listed in CLAUDE.md "API". OpenAPI docs: /docs. Nothing here talks to the internet (offline: true).
 
 Startup (create_app's lifespan) does four things and nothing else:
-  1. load and warm up the NLLB model (about 1 s on the laptop) - or use the backend a test passes in;
+  1. load and warm up the MADLAD-400 model (see evidence/hardware_profile.md) - or use the backend a test passes in;
   2. open the translation memory in data/linguagrid.db and add data/seed_tm.csv rows that are not there yet
      (insert-only: a correction made in the UI is never overwritten by the seed file);
   3. open the bundle store and the template store (the three sample templates are added if missing);
@@ -13,7 +13,7 @@ Nothing is translated at startup: localized app bundles and templates are served
 /api/health shows model_calls, so you can see that for yourself.
 
 Threads: every endpoint that may call the model is a plain `def`, so FastAPI runs it in its thread pool and the
-server stays responsive; the backend itself translates one batch at a time (a lock in backends/nllb_ct2.py).
+server stays responsive; the backend itself translates one batch at a time (a lock in backends/madlad_ct2.py).
 Document jobs run as background tasks and are kept in memory (they are lost when the server stops).
 """
 from __future__ import annotations
@@ -72,7 +72,7 @@ def _now() -> str:
 @dataclass
 class Engine:
     """The engine objects every request uses (one set per app; tests make their own on a temporary database)."""
-    backend: Any                    # NllbCt2Backend, or a fake in tests; None if the model files are missing
+    backend: Any                    # MadladCt2Backend, or a fake in tests; None if the model files are missing
     tm: TranslationMemory
     bundles: BundleStore
     templates: TemplateStore
@@ -509,7 +509,7 @@ def _media_type(file: Path) -> str | None:
 
 
 def _load_backend():
-    """The shared NLLB model, loaded and warmed up; None if the model files are missing."""
+    """The shared MADLAD-400 model, loaded and warmed up; None if the model files are missing."""
     try:
         return pipeline.get_backend()
     except FileNotFoundError:
@@ -518,7 +518,7 @@ def _load_backend():
 
 def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | None = None) -> FastAPI:
     """Build the app. Tests pass a fake backend and a temporary database; run.bat uses the defaults
-    (the NLLB model, data/linguagrid.db, data/seed_tm.csv)."""
+    (the MADLAD model, data/linguagrid.db, data/seed_tm.csv)."""
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -540,7 +540,7 @@ def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | 
                   telemetry={"auto_configure": False, "tracing": False, "metrics": False, "logs": False,
                              "operation_spans": False},
                   description="Offline translation & localization engine: English, Hindi, Malayalam, Tamil, "
-                              "Arabic, Swahili. NLLB-200 on the CPU; no internet, no API keys.")
+                              "Arabic, Swahili. MADLAD-400 3B (Apache-2.0) on the CPU; no internet, no API keys.")
     app.add_middleware(CORSMiddleware, allow_origin_regex=LOCAL_ORIGINS, allow_credentials=False,
                        allow_methods=["*"], allow_headers=["*"])
 

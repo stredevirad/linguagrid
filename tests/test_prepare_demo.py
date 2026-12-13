@@ -93,3 +93,26 @@ def test_from_sample_resyncs_to_the_sample_file(tmp_path):
 
     prepare(db, FakeBackend(), from_sample=True, log=_quiet)
     assert "extra_key" not in _strings(bundles.get(BUNDLE, "sw").data)
+
+
+def test_relocalize_after_a_model_change_retranslates_but_keeps_human_text(tmp_path):
+    """--relocalize (used after the MADLAD swap): every string goes back through the pipeline, machine memory from
+    the old model is not reused, and a human translation still wins."""
+    db = tmp_path / "demo.db"
+    old = FakeBackend(lambda t, c: f"OLD({t})")
+    old.cache_id = "old-model@1"
+    prepare(db, old, log=_quiet)
+    tm = TranslationMemory(db)
+    first_key, first_text = next(iter(_strings(json.loads(SAMPLE_BUNDLE.read_text(encoding="utf-8"))).items()))
+    tm.put_human("en", "ml", first_text, "HUMAN-ML")
+
+    new = FakeBackend(lambda t, c: f"NEW({t})")
+    new.cache_id = "new-model@1"
+    summary = prepare(db, new, relocalize=True, log=_quiet)
+    assert new.calls > 0 and summary["model_calls"] == new.calls
+    ml = _strings(BundleStore(db).get(BUNDLE, "ml").data)
+    assert ml[first_key] == "HUMAN-ML"
+    assert not any(v.startswith("OLD(") for v in ml.values())
+    store = TemplateStore(db)
+    for t in store.list():
+        assert sorted(t.localized) == sorted(TARGETS), t.name

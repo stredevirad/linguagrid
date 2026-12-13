@@ -23,6 +23,11 @@
    render as one conjunct ഫ്ല. Malayalam spells the English loan word with a zero-width non-joiner (U+200C)
    after the virama: ഓഫ്‌ലൈൻ, ഓഫ്‌ലൈനാണ്. We insert it (and remove a space the model sometimes puts there,
    "ഓഫ് ലൈനിൽ"). Native review, P3/P4.
+6. Malayalam old-style chillus (ml only, first of the Malayalam rules). MADLAD writes a chillu the pre-2009 way:
+   consonant + virama + ZERO WIDTH JOINER (U+200D), e.g. "ര്‍" instead of the atomic letter "ർ" (U+0D7C).
+   Fonts usually draw both the same, but search, sorting, our own chillu rules and the human seeds all use the
+   atomic letters (ൺ ൻ ർ ൽ ൾ ൿ, U+0D7A-U+0D7F), so we convert. One exception: old "ന്‍റ" (the nta sound) becomes
+   the modern "ന്റ", not "ൻറ". A virama + ZERO WIDTH NON-JOINER (U+200C, as in ഓഫ്‌ലൈൻ) is never touched.
 """
 from __future__ import annotations
 
@@ -30,7 +35,7 @@ import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
-RULES_VERSION = "5"
+RULES_VERSION = "6"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -125,3 +130,17 @@ _OFFLINE_NO_ZWNJ = re.compile(rf"ഓഫ{VIRAMA} ?(?=ലൈ)")  # ഓഫ് + opt
 def fix_malayalam_offline(masked_output: str) -> str:
     """Malayalam output: ഓഫ്ലൈ / ഓഫ് ലൈ -> ഓഫ്‌ലൈ (zero-width non-joiner after the virama)."""
     return _OFFLINE_NO_ZWNJ.sub(f"ഓഫ{VIRAMA}{ZWNJ}", masked_output)
+
+
+# ---- 6. Malayalam: old-style (ZWJ) chillus -> atomic chillus -------------------------------------------------
+ZWJ = "\u200d"
+_ATOMIC_CHILLU = {"\u0d23": "\u0d7a", "\u0d28": "\u0d7b", "\u0d30": "\u0d7c", "\u0d32": "\u0d7d",
+                  "\u0d33": "\u0d7e", "\u0d15": "\u0d7f"}  # ണ ന ര ല ള ക -> ൺ ൻ ർ ൽ ൾ ൿ
+_OLD_NTA = re.compile(f"\u0d28{VIRAMA}{ZWJ}\u0d31")  # ന് + ZWJ + റ (old spelling of nta)
+_ZWJ_CHILLU = re.compile(f"([{''.join(_ATOMIC_CHILLU)}]){VIRAMA}{ZWJ}")
+
+
+def fix_malayalam_zwj_chillu(masked_output: str) -> str:
+    """Malayalam output: consonant + virama + ZWJ -> the atomic chillu letter (rule 6 in the module docstring)."""
+    text = _OLD_NTA.sub(f"\u0d28{VIRAMA}\u0d31", masked_output)
+    return _ZWJ_CHILLU.sub(lambda m: _ATOMIC_CHILLU[m.group(1)], text)

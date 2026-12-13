@@ -43,12 +43,12 @@ _defaults_lock = threading.Lock()
 
 
 def get_backend() -> TranslationBackend:
-    """The shared NLLB backend, loaded (and warmed up) on first use."""
+    """The shared MADLAD-400 backend, loaded (and warmed up) on first use."""
     global _default_backend
     with _defaults_lock:
         if _default_backend is None:
-            from engine.backends.nllb_ct2 import NllbCt2Backend
-            _default_backend = NllbCt2Backend()
+            from engine.backends.madlad_ct2 import MadladCt2Backend
+            _default_backend = MadladCt2Backend()
         return _default_backend
 
 
@@ -60,6 +60,13 @@ def get_tm() -> TranslationMemory:
             _default_tm = TranslationMemory()
             _default_tm.import_csv(data_file("seed_tm.csv"))
         return _default_tm
+
+
+def machine_tm_version(gloss: Glossary, backend: TranslationBackend) -> str:
+    """The version part of every machine TM key: glossary hash + post-fix rules version + model id.
+    Example: "e2534729af+pf6+madlad400-3b@9e4271d"."""
+    model_id = getattr(backend, "cache_id", None) or backend.name
+    return f"{gloss.version}+pf{postfix.RULES_VERSION}+{model_id}"
 
 
 # ---- one attempt ---------------------------------------------------------------------------------------------
@@ -85,6 +92,7 @@ def finish(source: str, masked: protect.Masked, output: str, style: str, rung: s
     if tgt == "hi":
         canonical = postfix.fix_hindi_full_stop(masked.text, canonical)
     if tgt == "ml":
+        canonical = postfix.fix_malayalam_zwj_chillu(canonical)
         canonical = postfix.fix_malayalam_chillu(canonical)
         canonical = postfix.fix_malayalam_offline(canonical)
     if glossary is not None:
@@ -203,8 +211,9 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
     full = mode == "full"  # only full mode uses the glossary and the TM
     gloss = (glossary or get_glossary()) if full else None
     tm = (tm or get_tm()) if full else None
-    # machine TM key: a new glossary.csv or new post-fix rules both mean old machine answers are not reused
-    version = f"{gloss.version}+pf{postfix.RULES_VERSION}" if gloss else ""
+    # machine TM key: a new glossary.csv, new post-fix rules or a different model all mean old machine answers
+    # are not reused (human entries ignore this key)
+    version = machine_tm_version(gloss, backend) if gloss else ""
     dnt = gloss.dnt_patterns(tgt) if gloss else ()
 
     unique = list(dict.fromkeys(texts))  # identical segments are translated once

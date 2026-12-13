@@ -318,7 +318,7 @@ def test_placeholder_and_its_unit_or_currency_are_one_token():
 
 
 def test_symbols_the_model_cannot_write_are_protected():
-    # NLLB writes " ⁇ " for — – ⚠ and turns CO₂ into CO2 (P3, scratch probe of the SentencePiece vocabulary)
+    # NLLB (the P1-P8 model) wrote " ⁇ " for — – ⚠ and turns CO₂ into CO2 (P3, scratch probe of the SentencePiece vocabulary)
     m = protect.mask("Report — {{site}}: 3 tonnes of CO₂ avoided ⚠ area of 20 m²")
     assert m.tokens == ["—", "{{site}}", "CO₂", "⚠", "m²"]
     assert protect.mask("well-known 10-12 items").tokens == []  # an ASCII hyphen is ordinary text
@@ -331,7 +331,7 @@ def test_validate_flags_unknown_character():
 
 
 def test_curly_quotes_are_folded_for_the_model_only():
-    from engine.backends.nllb_ct2 import QUOTE_FOLD
+    from engine.backends.madlad_ct2 import QUOTE_FOLD
     assert "Today’s “normal” «x»".translate(QUOTE_FOLD) == "Today's \"normal\" \"x\""
 
 
@@ -342,3 +342,52 @@ def test_mask_like_turns_a_human_translation_into_a_pattern():
     assert protect.mask_like("{{x}} {{x}}", ["{{x}}"]) is None                     # ... or repeated
     assert protect.mask_like("<b>a</b> <b>b</b>", ["<b>", "</b>", "<b>", "</b>"]) is None  # which <b> is which?
     assert protect.mask_like("no tokens", []) is None
+
+
+# ---- Malayalam old-style ZWJ chillus (MADLAD writes them; Step 2 of the overnight plan) ---------------------
+VIR, ZWJ = "\u0d4d", "\u200d"
+
+
+@pytest.mark.parametrize("old,atomic", [
+    (f"\u0d30{VIR}{ZWJ}", "\u0d7c"),                       # ര്‍ -> ർ
+    (f"\u0d32{VIR}{ZWJ}", "\u0d7d"),                       # ല്‍ -> ൽ
+    (f"\u0d33{VIR}{ZWJ}", "\u0d7e"),                       # ള്‍ -> ൾ
+    (f"\u0d23{VIR}{ZWJ}", "\u0d7a"),                       # ണ്‍ -> ൺ
+    (f"\u0d28{VIR}{ZWJ}", "\u0d7b"),                       # ന്‍ -> ൻ
+    (f"\u0d15{VIR}{ZWJ}", "\u0d7f"),                       # ക്‍ -> ൿ
+    (f"നിങ്ങള{VIR}{ZWJ} ഓഫ്{ZWNJ}ലൈനിലാണ്", f"നിങ്ങൾ ഓഫ്{ZWNJ}ലൈനിലാണ്"),
+    (f"\u0d0e\u0d28{VIR}{ZWJ}\u0d31\u0d46", f"\u0d0e\u0d28{VIR}\u0d31\u0d46"),  # old nta എന്‍റെ -> എന്റെ
+])
+def test_malayalam_zwj_chillu_becomes_atomic(old, atomic):
+    assert postfix.fix_malayalam_zwj_chillu(old) == atomic
+
+
+@pytest.mark.parametrize("keep", [
+    f"ഓഫ്{ZWNJ}ലൈൻ",            # virama + ZWNJ is a different, correct thing
+    "ആണ്", "കല്ല്", "ഉയർത്തുക",   # plain virama and atomic chillus are untouched
+    f"\u0d2e{VIR}{ZWJ}",          # മ് + ZWJ: no chillu exists for മ, leave it
+])
+def test_malayalam_zwj_fix_leaves_other_text_alone(keep):
+    assert postfix.fix_malayalam_zwj_chillu(keep) == keep
+
+
+def test_zwj_chillu_fix_runs_in_the_pipeline_for_ml(tm):
+    out = f"[0] നിങ്ങള{VIR}{ZWJ} ഓഫ്ലൈനിലാണ്"
+    ml = localize_batch(["{{id}} you are offline"], "en", "ml", backend=FakeBackend(lambda t, c: out), tm=tm)[0]
+    assert ml["text"] == f"{{{{id}}}} നിങ്ങൾ ഓഫ്{ZWNJ}ലൈനിലാണ്"
+
+
+def test_machine_tm_key_includes_the_model(tm):
+    """A different model never reuses another model's machine translations; human entries still apply."""
+    class OtherModel(FakeBackend):
+        cache_id = "other-model@1"
+    first = FakeBackend()
+    localize_batch(["Site online."], "en", "ml", backend=first, tm=tm)
+    second = OtherModel()
+    localize_batch(["Site online."], "en", "ml", backend=second, tm=tm)
+    assert second.calls == 1  # not served from the first model's cache
+    tm.put_human("en", "ml", "Site online.", "സൈറ്റ് ഓൺലൈൻ.")
+    third = OtherModel(lambda t, c: "x")
+    third.cache_id = "third@1"
+    r = localize_batch(["Site online."], "en", "ml", backend=third, tm=tm)[0]
+    assert third.calls == 0 and r["text"] == "സൈറ്റ് ഓൺലൈൻ." and r["memory_origin"] == "human"

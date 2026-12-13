@@ -1,7 +1,7 @@
 """P3 format adapters: plain text, i18n JSON + bundles, chat, HTML, Markdown, DOCX.
 
 Fast tests use a fake model that upper-cases text (markers like [0] survive, so anything NOT upper-cased in the
-output was protected). Tests marked slow run the real NLLB model on the sample_content files.
+output was protected). Tests marked slow run the real MADLAD model on the sample_content files.
 Every test uses a temporary TM / bundle database - never data/linguagrid.db - but the LIVE data/glossary.csv and
 data/seed_tm.csv, which is what the app uses.
 """
@@ -429,9 +429,9 @@ TOKENS = re.compile(r"\{\{\w+\}\}%?|₹\{\{\w+\}\}|</?b>|CO₂|\bkWh\b|\bDC\b|\b
 
 
 @pytest.mark.slow
-def test_real_field_app_in_all_five_languages(nllb, seeded_tm, store):
+def test_real_field_app_in_all_five_languages(model, seeded_tm, store):
     data = load_json("field_app.en.json")
-    res = i18n_json.localize_json(data, "en", TARGETS, store=store, backend=nllb, tm=seeded_tm)
+    res = i18n_json.localize_json(data, "en", TARGETS, store=store, backend=model, tm=seeded_tm)
     source = {key_of(p): t for p, t in flatten_strings(data)}
     for lang in TARGETS:
         assert res[lang]["summary"]["needs_review"] == 0, lang
@@ -441,13 +441,13 @@ def test_real_field_app_in_all_five_languages(nllb, seeded_tm, store):
             assert "⁇" not in out
     # resync with one changed key: only that key reaches the model
     data["dashboard"]["greeting"] = "Good evening, {{name}}"
-    again = i18n_json.localize_json(data, "en", ["ml"], store=store, backend=nllb, tm=seeded_tm)["ml"]
+    again = i18n_json.localize_json(data, "en", ["ml"], store=store, backend=model, tm=seeded_tm)["ml"]
     assert again["translated_keys"] == ["dashboard.greeting"] and "{{name}}" in again["json"]["dashboard"]["greeting"]
 
 
 @pytest.mark.slow
-def test_real_chat_replay(nllb, seeded_tm):
-    out = chat.localize_chat(load_json("chat_session.json")["messages"], backend=nllb, tm=seeded_tm)
+def test_real_chat_replay(model, seeded_tm):
+    out = chat.localize_chat(load_json("chat_session.json")["messages"], backend=model, tm=seeded_tm)
     assert [m["target_lang"] for m in out] == ["en", "ml", "en", "ml", "en", "hi", "en", "sw"]
     assert "E-21" in out[2]["text"] and "display" in out[2]["text"].lower()
     assert "INV-02" in out[1]["text"] and "11:40 AM" in out[1]["text"]
@@ -457,17 +457,17 @@ def test_real_chat_replay(nllb, seeded_tm):
 
 @pytest.mark.slow
 @pytest.mark.parametrize("lang", ["ml", "ar"])
-def test_real_html_and_markdown(nllb, seeded_tm, lang):
+def test_real_html_and_markdown(model, seeded_tm, lang):
     for name in ("service_request_form.html", "maintenance_quote.template.html"):
         html = (SAMPLES / name).read_text(encoding="utf-8")
-        res = html_md.localize_html(html, "en", [lang], backend=nllb, tm=seeded_tm)[lang]
+        res = html_md.localize_html(html, "en", [lang], backend=model, tm=seeded_tm)[lang]
         # same tags and attributes; inline tags may change order (ml human seed: <i>{{site_name}}</i>-ലെ
         # <b>{{service_type}}</b>-നുള്ള ... - Malayalam puts the site first)
         assert sorted(tag_structure(res["html"])) == sorted(tag_structure(html))
         assert sorted(PLACEHOLDER.findall(res["html"])) == sorted(PLACEHOLDER.findall(html))
         assert "⁇" not in res["html"] and res["summary"]["needs_review"] == 0
     md = (SAMPLES / "weekly_report.template.md").read_text(encoding="utf-8")
-    res = html_md.localize_markdown(md, "en", [lang], backend=nllb, tm=seeded_tm)[lang]
+    res = html_md.localize_markdown(md, "en", [lang], backend=model, tm=seeded_tm)[lang]
     out = res["markdown"]
     assert sorted(PLACEHOLDER.findall(out)) == sorted(PLACEHOLDER.findall(md))
     assert out.split("\n")[0].startswith("# ") and "—" in out.split("\n")[0] and "⁇" not in out
@@ -476,8 +476,8 @@ def test_real_html_and_markdown(nllb, seeded_tm, lang):
 
 @pytest.mark.slow
 @pytest.mark.parametrize("lang", ["ml", "ar"])
-def test_real_docx(nllb, seeded_tm, lang):
-    res = localize_docx(DOCX_FIXTURE.read_bytes(), "en", [lang], backend=nllb, tm=seeded_tm)[lang]
+def test_real_docx(model, seeded_tm, lang):
+    res = localize_docx(DOCX_FIXTURE.read_bytes(), "en", [lang], backend=model, tm=seeded_tm)[lang]
     doc = Document(io.BytesIO(res["docx"]))
     bold = [r.text for r in doc.paragraphs[1].runs if r.bold]
     assert bold == ["412.5 kWh"]

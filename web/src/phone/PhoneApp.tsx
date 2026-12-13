@@ -3,14 +3,14 @@
 //
 // How it stays useful offline:
 //  1. On every load it first shows what is saved in localStorage (instant, no network).
-//  2. Then it asks the laptop for every saved app bundle (GET /api/bundles/{lang}) and every localized template,
-//     rendered with the template's example values (POST /api/templates/{id}/render - no model call), and saves
-//     the lot in localStorage.
+//  2. Then it fetches /phone-pack/pack.json - a STATIC file with every saved app bundle and every localized
+//     template rendered with its example values (scripts/export_phone_pack.py) - and saves it in localStorage.
+//     The laptop's phone server (scripts/serve_phone.py) only serves files: no inference (hackathon rule).
 //  3. If the laptop is unreachable it keeps showing the saved copy and says so.
 // The service worker (lib/pwa.ts) makes the page itself reload without the laptop (USB / localhost only).
 // Translation itself always runs on the laptop; the phone only carries content that was localized there.
 import { useCallback, useEffect, useState } from 'react'
-import { api, langAttrs, LANGS, type Lang, type RenderResult, type Template } from '../api'
+import { langAttrs, LANGS, type Lang, type RenderResult, type Template } from '../api'
 import { PhoneMock } from '../components/PhoneMock'
 import { DocPreview, Spinner } from '../components/ui'
 import { FIELD_APP } from '../lib/samples'
@@ -52,34 +52,14 @@ function writeCache(cache: PhoneCache) {
   }
 }
 
-/** Everything the phone needs, fetched from the laptop. Throws if the laptop cannot be reached. */
+/** Everything the phone needs: ONE static file, /phone-pack/pack.json, written on the laptop by
+ *  scripts/export_phone_pack.py (or the desktop app's "Export phone pack" button). No API call, no translation:
+ *  the laptop's phone server only serves files. Throws if the file cannot be fetched. */
 async function fetchEverything(): Promise<PhoneCache> {
-  const signal = AbortSignal.timeout(TIMEOUT_MS)
-  const bundles: Partial<Record<Lang, Json>> = {}
-  const results = await Promise.allSettled(
-    LANGS.map(async (l) => {
-      bundles[l.code] = await api.phone.getBundle(l.code, signal)
-    }),
-  )
-  // A language with no saved bundle is a 404 (fine); status 0 means the laptop is not reachable at all.
-  const unreachable = results.find((r) => r.status === 'rejected' && (r.reason as { status?: number }).status === 0)
-  if (unreachable) throw (unreachable as PromiseRejectedResult).reason
-
-  const list = await api.phone.listTemplates(signal)
-  const templates: CachedTemplate[] = []
-  // Word templates are files to download, not something to read on a phone screen: left out here.
-  for (const t of list.filter((t) => t.kind !== 'docx')) {
-    const langs = [...new Set([t.src, ...t.localized])]
-    const renders: CachedTemplate['renders'] = {}
-    await Promise.allSettled(
-      langs.map(async (lang) => {
-        const r = await api.phone.renderExample(t.id, lang, signal)
-        renders[lang] = { dir: r.dir, body: r.body }
-      }),
-    )
-    templates.push({ id: t.id, name: t.name, kind: t.kind as CachedTemplate['kind'], renders })
-  }
-  return { savedAt: new Date().toISOString(), bundles, templates }
+  const res = await fetch('/phone-pack/pack.json', { signal: AbortSignal.timeout(TIMEOUT_MS), cache: 'no-cache' })
+  if (!res.ok) throw new Error(`phone pack missing (${res.status})`)
+  const pack = (await res.json()) as PhoneCache & { build?: string }
+  return { savedAt: pack.savedAt ?? new Date().toISOString(), bundles: pack.bundles ?? {}, templates: pack.templates ?? [] }
 }
 
 const timeOf = (iso: string) => new Date(iso).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })
@@ -225,7 +205,7 @@ export default function PhoneApp() {
       </main>
 
       <footer className="mx-auto max-w-xl px-3 pb-6 text-xs text-slate-500">
-        Translation runs on the laptop (NLLB-200, no internet). This phone keeps the localized content, so it works
+        Translation runs on the laptop (MADLAD-400, no internet). This phone keeps the localized content, so it works
         with the cable unplugged. <span className="whitespace-nowrap">Build {__BUILD_ID__}</span>
       </footer>
     </div>

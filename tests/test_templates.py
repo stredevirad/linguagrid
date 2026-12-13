@@ -313,10 +313,10 @@ def test_docx_template_localize_then_render_ml(store, tm, forbid_model):
 
 # ---- real model ----------------------------------------------------------------------------------------------
 @pytest.mark.slow
-def test_weekly_report_real_model_all_languages(store, tm, nllb, forbid_model):
+def test_weekly_report_real_model_all_languages(store, tm, model, forbid_model):
     tm.import_csv(data_file("seed_tm.csv"))  # the live human translations, in a temporary database
     t = _weekly(store)
-    results = store.localize(t.id, backend=nllb, tm=tm)
+    results = store.localize(t.id, backend=model, tm=tm)
     for lang, r in results.items():
         assert not [i for i in r["issues"] if i["type"] == "placeholder_mismatch"], lang
         assert r["summary"]["needs_review"] == 0, lang

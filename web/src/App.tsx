@@ -70,7 +70,7 @@ export default function App() {
           >
             ● OFFLINE
           </span>
-          <span className="text-sm text-slate-600">{health?.engine ?? 'NLLB-200 distilled 600M · int8 · CTranslate2 (CPU)'}</span>
+          <span className="text-sm text-slate-600">{health?.engine ?? 'MADLAD-400 3B MT · int8 · CTranslate2 (CPU)'}</span>
           <span className="ml-auto text-xs text-slate-500">
             {serverDown ? (
               <span className="font-semibold text-red-700">Server not reachable</span>

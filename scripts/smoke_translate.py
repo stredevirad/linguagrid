@@ -1,96 +1,126 @@
-"""Smoke test: load NLLB-200 600M (CTranslate2, CPU, int8) and translate one English text into hi/ml/ta/ar/sw.
+"""Smoke test + thread tuning for the shipped model (MADLAD-400 3B MT, CTranslate2, CPU, int8).
 
 Usage:
     .venv\\Scripts\\python scripts\\smoke_translate.py "Hello {{customer}}, SolYield detected a fault."
-    .venv\\Scripts\\python scripts\\smoke_translate.py --bench      # compare intra_threads settings
+    .venv\\Scripts\\python scripts\\smoke_translate.py --bench            # tries intra_threads 4, 6, 8
+    .venv\\Scripts\\python scripts\\smoke_translate.py --bench-one 6      # one setting (used by --bench)
 
 This is the RAW model (no masking, no glossary) - it shows what the bare model does. The pipeline in engine/ fixes
-placeholders and jargon. Loading code adapted from ymoslem/DesktopTranslator (MIT).
+placeholders and jargon. --bench runs every setting in a fresh process, so each peak-RAM number is clean, and writes
+evidence/madlad_tuning.txt.
 """
 from __future__ import annotations
 
 import argparse
+import json
+import subprocess
 import sys
 import time
 from pathlib import Path
 
-import ctranslate2
-import sentencepiece as spm
-
 ROOT = Path(__file__).resolve().parent.parent
-MODEL_DIR = ROOT / "models" / "nllb-200-distilled-600M-int8"
-TARGETS = {"hi": "hin_Deva", "ml": "mal_Mlym", "ta": "tam_Taml", "ar": "arb_Arab", "sw": "swh_Latn"}
-DEFAULT_TEXT = "Hello {{customer}}, SolYield detected a fault on your Sungrow inverter."
-# The Core Ultra 5 125H has 14 cores (4 P + 8 E + 2 LP-E). Measured with --bench: 4 threads = 0.25 s/sentence,
-# 8 threads = 0.31-0.52 s, 14 threads = 0.49 s (extra threads land on the slower E-cores). See PROGRESS.md.
-DEFAULT_INTRA_THREADS = 4
+sys.path.insert(0, str(ROOT))
 
+from scripts.memory import peak_rss_mb, rss_mb  # noqa: E402
+
+TARGETS = ["hi", "ml", "ta", "ar", "sw"]
+DEFAULT_TEXT = "Hello {{customer}}, SolYield detected a fault on your Sungrow inverter."
 BENCH_SENTENCES = [
     "Your site generated 412.5 kWh today, 8% below the expected output.",
     "A technician will visit on Monday to clean the solar panels.",
     "The inverter reported error E-21 at 10:42 this morning.",
     "Please approve the maintenance quote before Friday.",
+    "Your annual maintenance contract renews next month.",
+    "Dust on the panels reduced electricity production by 6%.",
+    "Raise a service request if the display shows a red light.",
+    "The weekly solar health report is ready to download.",
 ]
 
 
-def load(intra_threads: int) -> tuple[ctranslate2.Translator, spm.SentencePieceProcessor]:
-    """Load the CTranslate2 model and its SentencePiece tokenizer on the CPU in int8."""
-    translator = ctranslate2.Translator(str(MODEL_DIR), device="cpu", compute_type="int8",
-                                        inter_threads=1, intra_threads=intra_threads)
-    sp = spm.SentencePieceProcessor(model_file=str(MODEL_DIR / "sentencepiece.model"))
-    return translator, sp
-
-
-def translate(tr, sp, texts: list[str], tgt: str, src: str = "eng_Latn") -> list[str]:
-    """NLLB format: source tokens are [src_lang] + pieces + </s>; the target starts with the target language code."""
-    tokens = [[src] + sp.encode(t, out_type=str) + ["</s>"] for t in texts]
-    results = tr.translate_batch(tokens, target_prefix=[[tgt]] * len(texts), beam_size=2,
-                                 max_decoding_length=256)
-    return [sp.decode(r.hypotheses[0][1:]) for r in results]
-
-
 def smoke(text: str, threads: int) -> None:
+    from engine.backends.madlad_ct2 import MadladCt2Backend
     t0 = time.perf_counter()
-    tr, sp = load(threads)
-    print(f"Model loaded in {time.perf_counter() - t0:.1f}s (intra_threads={threads})")
-    translate(tr, sp, ["Warm-up."], "hin_Deva")  # first call is slower; keep it out of the timings
+    b = MadladCt2Backend(intra_threads=threads)
+    print(f"Model loaded + warmed up in {time.perf_counter() - t0:.1f}s (intra_threads={threads}), "
+          f"RAM now {rss_mb():.0f} MB, peak {peak_rss_mb():.0f} MB")
     print(f"\nEN: {text}\n")
-    total = 0.0
-    for code, flores in TARGETS.items():
+    for lang in TARGETS:
         t = time.perf_counter()
-        out = translate(tr, sp, [text], flores)[0]
-        dt = time.perf_counter() - t
-        total += dt
-        print(f"{code} ({dt:.2f}s): {out}")
-    print(f"\nTotal {total:.2f}s for 5 languages ({total / 5:.2f}s per sentence)")
+        out = b.translate_batch([text], "en", lang)[0]
+        print(f"{lang} ({time.perf_counter() - t:.2f}s): {out}")
+        print(f"   code points: {' '.join(f'{ord(c):04X}' for c in out[:40])}" if lang == "ar" else "", end="")
+        print()
 
 
-def bench() -> None:
-    """Translate 4 sentences x 5 languages (batched per language) for several thread counts."""
-    for threads in (4, 6, 8, 10, 14):
-        tr, sp = load(threads)
-        translate(tr, sp, ["Warm-up."], "hin_Deva")
+def bench_one(threads: int, inter: int = 1) -> dict:
+    """Load with one setting, then time single sentences and one batch per language. Returns a dict."""
+    from engine.backends.madlad_ct2 import MadladCt2Backend
+    t0 = time.perf_counter()
+    b = MadladCt2Backend(intra_threads=threads, inter_threads=inter, warm_up=False)
+    load_s = time.perf_counter() - t0
+    load_peak = peak_rss_mb()
+    b.translate_batch(["Warm-up sentence."], "en", "hi")
+    singles = []
+    for s in BENCH_SENTENCES[:3]:
         t = time.perf_counter()
-        for flores in TARGETS.values():
-            translate(tr, sp, BENCH_SENTENCES, flores)
-        dt = time.perf_counter() - t
-        n = len(BENCH_SENTENCES) * len(TARGETS)
-        print(f"intra_threads={threads:2d}: {dt:5.2f}s for {n} sentences = {dt / n:.3f}s per sentence")
-        del tr
+        b.translate_batch([s], "en", "ml")
+        singles.append(time.perf_counter() - t)
+    batch_times = []
+    for lang in TARGETS:
+        t = time.perf_counter()
+        b.translate_batch(BENCH_SENTENCES, "en", lang)
+        batch_times.append(time.perf_counter() - t)
+    n = len(BENCH_SENTENCES) * len(TARGETS)
+    return {"intra_threads": threads, "inter_threads": inter, "load_s": round(load_s, 1),
+            "single_s": round(sum(singles) / len(singles), 2),
+            "batched_s_per_sentence": round(sum(batch_times) / n, 3),
+            "peak_rss_load_mb": round(load_peak), "peak_rss_mb": round(peak_rss_mb()),
+            "steady_rss_mb": round(rss_mb())}
+
+
+def bench(settings: list[int]) -> None:
+    rows = []
+    for threads in settings:
+        print(f"intra_threads={threads} ...", flush=True)
+        out = subprocess.run([sys.executable, __file__, "--bench-one", str(threads)], capture_output=True,
+                             text=True, encoding="utf-8", cwd=ROOT)
+        line = [l for l in out.stdout.splitlines() if l.startswith("{")]
+        if out.returncode or not line:
+            print(out.stdout, out.stderr)
+            raise SystemExit(f"bench failed for {threads} threads")
+        rows.append(json.loads(line[-1]))
+        print("  ", rows[-1], flush=True)
+    best = min(rows, key=lambda r: r["batched_s_per_sentence"])
+    lines = ["MADLAD-400 3B MT int8 (CTranslate2 4.x, CPU) - thread tuning on the Intel Core Ultra 5 125H, 16 GB",
+             f"Made by scripts/smoke_translate.py --bench on {time.strftime('%Y-%m-%d %H:%M')}.",
+             f"{len(BENCH_SENTENCES)} solar sentences x {len(TARGETS)} languages per batch; single = one sentence en->ml.",
+             "", "intra | load s | single s | batched s/sentence | peak RSS load MB | peak RSS MB | steady RSS MB",
+             "------|--------|----------|--------------------|------------------|-------------|--------------"]
+    for r in rows:
+        lines.append(f"{r['intra_threads']:>5} | {r['load_s']:>6} | {r['single_s']:>8} | "
+                     f"{r['batched_s_per_sentence']:>18} | {r['peak_rss_load_mb']:>16} | {r['peak_rss_mb']:>11} | "
+                     f"{r['steady_rss_mb']:>12}")
+    lines += ["", f"Chosen default: intra_threads={best['intra_threads']} (fastest batched). "
+              "Override with the LINGUAGRID_THREADS environment variable."]
+    (ROOT / "evidence" / "madlad_tuning.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
 
 
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
     ap.add_argument("text", nargs="?", default=DEFAULT_TEXT)
-    ap.add_argument("--threads", type=int, default=DEFAULT_INTRA_THREADS)
-    ap.add_argument("--bench", action="store_true", help="compare intra_threads settings")
+    ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--bench", action="store_true")
+    ap.add_argument("--bench-one", type=int, default=None)
     args = ap.parse_args()
-    if not (MODEL_DIR / "model.bin").exists():
-        print(f"Model missing in {MODEL_DIR}. Run: python scripts/setup_models.py")
-        return 1
-    bench() if args.bench else smoke(args.text, args.threads)
+    if args.bench_one is not None:
+        print(json.dumps(bench_one(args.bench_one)))
+    elif args.bench:
+        bench([4, 6, 8])
+    else:
+        smoke(args.text, args.threads)
     return 0
 
 

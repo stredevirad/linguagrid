@@ -1,5 +1,5 @@
 // Translate tab: text box, source auto-detect, target languages, per-segment badges and confidence.
-// "Compare" shows three columns per language: Raw NLLB (mode=raw) · Glossary off (mode=no_glossary) ·
+// "Compare" shows three columns per language: Raw model (mode=raw) · Glossary off (mode=no_glossary) ·
 // LinguaGrid (mode=full). raw and no_glossary never read or write the translation memory, so the comparison is
 // live every time.
 import { useState } from 'react'
@@ -8,7 +8,7 @@ import { TRANSLATE_SENTENCES } from '../lib/samples'
 import { Button, Card, ErrorBox, LangChips, LangName, LangSelect, SegmentList, Working } from '../components/ui'
 
 const COLUMNS: { mode: Mode; title: string; note: string }[] = [
-  { mode: 'raw', title: 'Raw NLLB', note: 'the bare model' },
+  { mode: 'raw', title: 'Raw model', note: 'the bare model' },
   { mode: 'no_glossary', title: 'Glossary off', note: 'tokens protected, no glossary or memory' },
   { mode: 'full', title: 'LinguaGrid', note: 'glossary + memory + checks' },
 ]

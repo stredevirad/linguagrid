@@ -1,0 +1,12 @@
+MADLAD-400 3B MT int8 (CTranslate2 4.x, CPU) - thread tuning on the Intel Core Ultra 5 125H, 16 GB
+Made by scripts/smoke_translate.py --bench on 2026-12-13 07:42.
+8 solar sentences x 5 languages per batch; single = one sentence en->ml.
+
+intra | load s | single s | batched s/sentence | peak RSS load MB | peak RSS MB | steady RSS MB
+------|--------|----------|--------------------|------------------|-------------|--------------
+    4 |    8.5 |     5.29 |              1.737 |             5168 |        5168 |         2926
+    6 |    8.7 |     4.01 |              1.414 |             5168 |        5168 |         2927
+    8 |    8.3 |     3.08 |              1.175 |             5169 |        5169 |         2927
+   12 |    8.4 |     3.26 |              1.235 |             5169 |        5169 |         2929   (run separately, --bench-one 12)
+
+Chosen default: intra_threads=8 (fastest batched). 12 threads is no faster. Default = min(8, CPU cores). Override with the LINGUAGRID_THREADS environment variable.

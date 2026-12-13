@@ -5,7 +5,7 @@ What it does
      socket.socket.connect / connect_ex and socket.getaddrinfo refuse every host that is not this machine
      (localhost, 127.x, ::1). Every refused attempt is also RECORDED, so a library that catches the error and
      carries on quietly still makes the check fail.
-  2. Starts the real server (create_app: loads + warms the NLLB model) on a temporary COPY of data/linguagrid.db,
+  2. Starts the real server (create_app: loads + warms the MADLAD model) on a temporary COPY of data/linguagrid.db,
      so the demo data is never changed, and drives it with FastAPI's TestClient (in-process, no real socket):
      health; translate in raw / no_glossary / full (+ confidence); app JSON (one language forced to re-translate);
      chat replay with auto-detect; template render in ml/ar/hi (+ Arabic-Indic digits); an HTML page and a Word
@@ -185,7 +185,7 @@ def main() -> int:
 
     t0 = time.perf_counter()
     with TestClient(create_app(db_path=db)) as c:
-        results.append(("server start: load + warm up NLLB, open TM/bundles/templates", not ATTEMPTS[:],
+        results.append(("server start: load + warm up MADLAD, open TM/bundles/templates", not ATTEMPTS[:],
                         "" if not ATTEMPTS else f"tried the network: {ATTEMPTS[:3]}", time.perf_counter() - t0))
 
         @check("GET /api/health")
