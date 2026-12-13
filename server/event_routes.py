@@ -4,8 +4,12 @@ They are thin wrappers - every decision is in engine/ (api.py, packs.py, context
 desktop app they are called in memory through the pywebview bridge (app_desktop.py); no socket serves them.
 
   POST   /api/v2/translate              engine.api.translate request -> {text, warnings, metrics, segments, ...}
+  GET    /api/v2/samples                the starter kit's evaluation texts T01-T05, as SOURCE texts for the playground
   GET    /api/packs                     installed + available packs, manifest info, missing model assets
   POST   /api/packs/import              {path} folder or .zip  -> manifest   (local file, never a download)
+  POST   /api/packs/{locale}/install    install a pack shipped in packs/ (the "available" list)
+  GET    /api/packs/{locale}/files/{name}   domains.json / glossary.json / categories.json of an installed pack
+  PUT    /api/packs/{locale}/files/{name}   save an edited file (JSON object; validated before writing)
   POST   /api/packs/{locale}/activate   {active: bool}
   DELETE /api/packs/{locale}            remove the pack; saved proposals/dictionaries and shared models are kept
   GET    /api/model                     which model assets are loaded, calls so far
@@ -13,6 +17,8 @@ desktop app they are called in memory through the pywebview bridge (app_desktop.
 """
 from __future__ import annotations
 
+import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -58,6 +64,22 @@ def translate_v2(req: TranslateV2, request: Request, packs: PackManager = Depend
     return engine_api.translate(req.model_dump(), backend=backend, packs=packs)
 
 
+SAMPLES = Path(__file__).resolve().parent.parent / "sample_content" / "evaluation"
+
+
+@router.get("/v2/samples")
+def samples() -> list[dict]:
+    """T01-T05 with their suggested context and text per language (used only as inputs to translate)."""
+    index = json.loads((SAMPLES / "free_text_samples.json").read_text(encoding="utf-8"))
+    out = []
+    for s in index["samples"]:
+        texts = {lang: (SAMPLES / f).read_text(encoding="utf-8").strip() for lang, f in s["files"].items()
+                 if (SAMPLES / f).exists()}
+        out.append({"id": s["id"], "title": s.get("title", s["id"]), "context": s.get("context", {}), "texts": texts,
+                    "alternateContexts": s.get("alternateContexts", [])})  # never expectedChecks
+    return out
+
+
 @router.get("/packs")
 def list_packs(packs: PackManager = Depends(get_packs)) -> dict:
     return {"packs": packs.list_packs(), "active": packs.active_locales(),
@@ -71,6 +93,50 @@ def import_pack(req: PackImport, packs: PackManager = Depends(get_packs)) -> dic
         return packs.import_pack(Path(req.path))
     except PackError as e:
         raise HTTPException(400, str(e)) from None
+
+
+PACK_FILES = ("domains.json", "glossary.json", "categories.json")
+
+
+def _pack_file(packs: PackManager, locale: str, name: str) -> Path:
+    if name not in PACK_FILES:
+        raise HTTPException(400, f"Editable pack files: {', '.join(PACK_FILES)}")
+    if locale not in packs.installed():
+        raise HTTPException(404, f"The {locale!r} pack is not installed")
+    return packs.install_dir / locale / name
+
+
+@router.post("/packs/{locale}/install")
+def install_bundled(locale: str, packs: PackManager = Depends(get_packs)) -> dict:
+    folder = packs.source_dir / locale
+    if not (folder / "pack.json").exists():
+        raise HTTPException(404, f"No bundled pack {locale!r} in {packs.source_dir}")
+    try:
+        return packs.import_pack(folder)
+    except PackError as e:
+        raise HTTPException(400, str(e)) from None
+
+
+@router.get("/packs/{locale}/files/{name}")
+def get_pack_file(locale: str, name: str, packs: PackManager = Depends(get_packs)) -> Any:
+    path = _pack_file(packs, locale, name)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+@router.put("/packs/{locale}/files/{name}")
+def put_pack_file(locale: str, name: str, body: dict[str, Any], packs: PackManager = Depends(get_packs)) -> dict:
+    """Save an edited dictionary. The regexes in domains.json are compiled first, so a typo is a 400, not a crash."""
+    path = _pack_file(packs, locale, name)
+    if name == "domains.json":
+        try:
+            for d in (body.get("domains") or {}).values():
+                for sense in d.get("senses", []):
+                    re.compile(sense["pattern"])
+                    str(sense["rewrite"])
+        except (re.error, KeyError, TypeError, AttributeError) as e:
+            raise HTTPException(400, f"domains.json: {e}") from None
+    path.write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {"locale": locale, "file": name, "saved": True}
 
 
 @router.post("/packs/{locale}/activate")

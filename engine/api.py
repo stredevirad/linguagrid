@@ -95,13 +95,16 @@ def translate(request: dict, *, backend=None, packs=None) -> dict:
 
     if baseline:
         results = pipeline.localize_batch(sentences, src, tgt, mode="raw", backend=timed) if sentences else []
-        seg_out = []
-        for r in results:
-            seg_out.append({"source": r["source"], "text": r["text"], "warnings": [], "rung": "raw",
-                            "protected": []})
+        # the same safeguards REPORT on the bare output (nothing is repaired): baseline vs customized comparison
+        check_plan = context_mod.build({"protectedTerms": (ctx or {}).get("protectedTerms") or []}, src, tgt, packs)
+        seg_out, warnings = [], []
+        for i, r in enumerate(results):
+            w = safeguards.check(r["source"], r["text"], src, tgt, check_plan)
+            warnings += [{**x, "segment": i} for x in w]
+            seg_out.append({"source": r["source"], "text": r["text"], "warnings": w, "rung": "raw", "protected": []})
         out_text = segment.join(chunks, [s["text"] for s in seg_out])
-        return {"text": out_text, "warnings": [], "segments": seg_out, "baseline": True,
-                "metrics": _metrics(t_start, timed, len(sentences), 0, timed)}
+        return {"text": out_text, "warnings": warnings, "segments": seg_out, "baseline": True,
+                "separators": _separators(chunks), "metrics": _metrics(t_start, timed, len(sentences), 0, timed)}
 
     plan = context_mod.build(ctx, src, tgt, packs)
     prepared = [plan.prepare_source(s) for s in sentences]
@@ -128,7 +131,21 @@ def translate(request: dict, *, backend=None, packs=None) -> dict:
             warnings.append({**w, "segment": i})
     out_text = segment.join(chunks, [s["text"] for s in seg_out])
     return {"text": out_text, "warnings": warnings, "segments": seg_out, "baseline": False,
+            "separators": _separators(chunks),
             "context": plan.describe(), "metrics": _metrics(t_start, timed, len(sentences), retries, timed)}
+
+
+def _separators(chunks) -> list[str]:
+    """The text before each sentence and after the last one (len = sentences + 1), so a UI can rebuild the full text
+    after editing one sentence: sep[0] + seg[0] + sep[1] + ... + seg[n-1] + sep[n]."""
+    seps, current = [], ""
+    for c in chunks:
+        if c.is_sentence:
+            seps.append(current)
+            current = ""
+        else:
+            current += c.text
+    return seps + [current]
 
 
 def _issue_warning(issue: dict) -> dict:

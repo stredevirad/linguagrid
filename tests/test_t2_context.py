@@ -164,3 +164,27 @@ def test_real_t04_contrast(model, tgt):
     pv = {"ml": "സ്ട്രിങ", "hi": "स्ट्रिंग", "ta": "ஸ்ட்ரிங்"}[tgt]
     assert any(t in out["sewing"] for t in thread) and pv in out["solar"]
     assert not any(t in out["solar"] for t in thread)
+
+
+def test_t2_routes_samples_pack_files_and_install(packs, tmp_path):
+    from fastapi.testclient import TestClient
+
+    from server.app import create_app
+    with TestClient(create_app(backend=FakeBackend(lambda t, c: t), db_path=tmp_path / "t.db", packs=packs)) as c:
+        samples = c.get("/api/v2/samples").json()
+        assert [s["id"] for s in samples] == ["T01", "T02", "T03", "T04", "T05"]
+        assert all("expectedChecks" not in s for s in samples) and samples[3]["texts"]["ml"]
+        dom = c.get("/api/packs/ml/files/domains.json").json()
+        dom["domains"]["solar"]["senses"].append({"term": "panel", "pattern": r"\bpanel\b", "rewrite": "solar panel"})
+        assert c.put("/api/packs/ml/files/domains.json", json=dom).status_code == 200
+        r = c.post("/api/v2/translate", json={"text": "The panel is dirty.", "sourceLanguage": "en",
+                                              "targetLanguage": "ml", "context": {"domain": "solar"}}).json()
+        assert r["segments"][0]["prepared"] == "The solar panel is dirty."  # the edit is used at once
+        dom["domains"]["solar"]["senses"][-1]["pattern"] = "(unclosed"
+        assert c.put("/api/packs/ml/files/domains.json", json=dom).status_code == 400
+        assert c.get("/api/packs/ml/files/secrets.txt").status_code == 400
+        c.delete("/api/packs/ta")
+        assert c.post("/api/packs/ta/install").json()["locale"] == "ta"
+        base = c.post("/api/v2/translate", json={"text": "The meter showed -2.5 kW.", "sourceLanguage": "en",
+                                                 "targetLanguage": "hi", "baseline": True}).json()
+        assert base["baseline"] is True and base["separators"] == ["", ""]

@@ -177,6 +177,100 @@ export interface TmEntry {
 }
 
 /** An API error with the server's plain-English message (FastAPI's "detail"). */
+// ---- Challenge 1 (event day): Phase 2 translate, packs, model --------------------------------------------------
+export type Domain = 'solar' | 'battery_management' | 'service' | 'billing' | 'general'
+export const DOMAINS: { id: Domain; label: string }[] = [
+  { id: 'solar', label: 'Solar / electrical' },
+  { id: 'battery_management', label: 'Battery management' },
+  { id: 'service', label: 'Service' },
+  { id: 'billing', label: 'Billing' },
+  { id: 'general', label: 'General text' },
+]
+
+export interface V2Context {
+  domain?: Domain | null
+  hint?: string
+  protectedTerms?: string[]
+}
+
+export interface V2Warning {
+  type: string
+  severity: 'error' | 'warning' | 'info'
+  message: string
+  value?: string | null
+  found?: string | null
+  segment?: number
+}
+
+export interface V2Segment {
+  source: string
+  prepared?: string
+  text: string
+  warnings: V2Warning[]
+  rung: string
+  protected: string[]
+  contextApplied?: { term: string; from: string; to: string; sense: string; origin: string }[]
+}
+
+export interface V2Metrics {
+  latencyMs: number
+  preprocessMs: number
+  inferenceMs: number
+  postprocessMs: number
+  segments: number
+  retries: number
+  modelCalls: number
+  model: string | null
+  cached: boolean
+  coldStart?: boolean
+}
+
+export interface V2Result {
+  text: string
+  warnings: V2Warning[]
+  segments: V2Segment[]
+  separators?: string[]
+  baseline: boolean
+  context?: { domain: string | null; hint: string | null; protectedTerms: string[]; senses: { term: string; rewrite: string; sense: string; origin: string }[] }
+  metrics: V2Metrics
+}
+
+export interface EvalSample {
+  id: string
+  title: string
+  context: V2Context
+  texts: Record<string, string>
+  alternateContexts: V2Context[]
+}
+
+export interface PackInfo {
+  locale: string
+  name: string
+  nativeName: string
+  version: string
+  directions: string[]
+  dependencies: string[]
+  installed: boolean
+  active: boolean
+  missingAssets: string[]
+  resources: Record<string, { sizeBytes: number; sha256: string }>
+  sizes: Record<string, number>
+  licences: Record<string, string>
+}
+
+export interface PacksState {
+  packs: PackInfo[]
+  active: string[]
+  assets: { id: string; name: string; repo: string; revision: string; licence: string; sizeBytes: number; installed: boolean }[]
+}
+
+export interface ModelState {
+  name: string | null
+  loaded: string[]
+  calls: number | null
+  sentences: number | null
+}
+
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -400,6 +494,22 @@ export const api = {
       '/api/tm',
       { src, tgt, source_text, target_text },
     ),
+
+  // Challenge 1
+  translateV2: (text: string, sourceLanguage: string, targetLanguage: string, context: V2Context | null, baseline = false) =>
+    request<V2Result>('POST', '/api/v2/translate', { text, sourceLanguage, targetLanguage, context, baseline }),
+  samples: () => request<EvalSample[]>('GET', '/api/v2/samples'),
+  packs: () => request<PacksState>('GET', '/api/packs'),
+  installPack: (locale: string) => request<unknown>('POST', `/api/packs/${locale}/install`),
+  importPack: (path: string) => request<unknown>('POST', '/api/packs/import', { path }),
+  activatePack: (locale: string, active: boolean) => request<unknown>('POST', `/api/packs/${locale}/activate`, { active }),
+  removePack: (locale: string) =>
+    request<{ removed: string; backup: string; assetsKept: string[]; assetsUnused: string[] }>('DELETE', `/api/packs/${locale}`),
+  packFile: (locale: string, name: string) => request<Record<string, unknown>>('GET', `/api/packs/${locale}/files/${name}`),
+  savePackFile: (locale: string, name: string, body: unknown) =>
+    request<unknown>('PUT', `/api/packs/${locale}/files/${name}`, body),
+  model: () => request<ModelState>('GET', '/api/model'),
+  unloadModel: () => request<ModelState>('POST', '/api/model/unload'),
 }
 
 /** "Something went wrong" text for the UI: never a stack trace. */
