@@ -163,6 +163,12 @@ def format_date(value, lang: str, *, arabic_digits: bool = False, fmt: str = "lo
     return _digits(text, lang, arabic_digits)
 
 
+def format_day_month(value, lang: str) -> str:
+    """A day and month without a year: '1 February' (en), 'ഫെബ്രുവരി 1' (ml), '1 फ़रवरी' (hi) (Babel skeleton MMMMd)."""
+    from babel.dates import format_skeleton
+    return format_skeleton("MMMMd", to_date(value), locale=locale_of(lang))
+
+
 def format_value(value, vtype: str, lang: str, *, currency: str | None = None, arabic_digits: bool = False) -> str:
     """Format one template variable by its type: text, number, money, date, kwh, percent.
 

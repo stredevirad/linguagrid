@@ -18,6 +18,9 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## 13 Dec 2026 autonomous round (U1-I5, newest first)
+- I1 hidden-like stress set (160 new inputs): inputs with a safeguard error 18 -> 0, 0 general leaks; 9 systematic
+  fixes (Indic->en value masking, day-month dates, comma-as-colon, money regex, safeguard cue gaps).
+  evidence/hidden_like_report.md; fast tests 300 pass.
 - U2 glossary/label self-review: evidence/glossary_review.md; 18 term fixes (back-translated), reviewed label seeds,
   kit-template bugs fixed at the cause (® after {{customerName}}, ml "operation" = surgery, Subtotal, Line total ...);
   term_not_used info note; context contrast 33/33; fast tests 297 pass; ui_smoke 45/45.

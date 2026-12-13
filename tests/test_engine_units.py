@@ -404,3 +404,27 @@ def test_safeguard_flags_a_symbol_the_source_does_not_have():
     from engine import safeguards
     w = safeguards.check("Dear Asha, welcome.", "प्रिय Asha® स्वागत है।", "en", "hi")
     assert [x["type"] for x in w] == ["symbol_added"]
+
+
+def test_indic_comma_read_as_colon_is_restored():
+    assert postfix.fix_comma_read_as_colon("ഇൻവെർട്ടർ [0] കാണിക്കുന്നു, grid export.",
+                                           "Inverter [0] shows : Grid export.") == "Inverter [0] shows, grid export."
+    assert postfix.fix_comma_read_as_colon("Battery SOC 35% ആണ്, grid import.", "SOC is 35%: Continues.") \
+        == "SOC is 35%, continues."
+    assert postfix.fix_comma_read_as_colon("സമയം: 7:45", "Time: 7:45") == "Time: 7:45"  # the source has a colon
+    assert postfix.fix_comma_read_as_colon("at 7:45, ok", "at 7:45 ok") == "at 7:45 ok"  # times untouched
+
+
+def test_month_check_ignores_the_verb_may_and_accepts_inflected_malayalam():
+    from engine import safeguards
+    cues = {"months": ["ജനുവരി", "ഫെബ്രുവരി", "മാർച്ച്", "ഏപ്രിൽ", "മെയ്", "ജൂൺ", "ജൂലൈ", "ഓഗസ്റ്റ്", "സെപ്റ്റംബർ",
+                       "ഒക്ടോബർ", "നവംബർ", "ഡിസംബർ"]}
+    assert not safeguards._check_en_to_xx("You may try 3 times.", "നിങ്ങൾക്ക് 3 തവണ ശ്രമിക്കാം.", cues)
+    assert not safeguards._check_en_to_xx("Your bill for November.", "നവംബറിലെ ബിൽ.", cues)
+    assert safeguards._check_en_to_xx("Your bill for November.", "ബിൽ.", cues)[0]["type"] == "date_altered"
+
+
+def test_indic_to_english_hides_only_the_values_the_model_mangles():
+    m = protect.mask("ബിൽ ₹2,450, തീയതി 15/01/2027, E-21, 45 °C, 20%", kinds=protect.XX_EN_KINDS)
+    assert m.tokens == ["₹2,450", "15/01/2027", "E-21", "45 °C"]  # 20% stays visible (copied fine by the model)
+    assert protect.mask("on 1 February and March 3").tokens == ["1 February", "March 3"]

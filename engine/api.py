@@ -31,7 +31,7 @@ from datetime import date
 
 from engine import context as context_mod
 from engine import locale_fmt
-from engine import langs, pipeline, safeguards, segment
+from engine import langs, pipeline, protect, safeguards, segment
 from engine.packs import PackError, manager
 
 
@@ -64,10 +64,13 @@ class _TimedBackend:
 _MONTHS = ("january|february|march|april|may|june|july|august|september|october|november|december")
 _DMY = re.compile(rf"\b(\d{{1,2}}) ({_MONTHS}) (\d{{4}})\b", re.I)
 _MDY = re.compile(rf"\b({_MONTHS}) (\d{{1,2}}),? (\d{{4}})\b", re.I)
+# no year ("1 February", "March 3"): case-sensitive month names, so the verb "may" is never read as a month
+_DM = re.compile(rf"\b(\d{{1,2}}) ({_MONTHS.title()})\b(?! \d{{4}})")
+_MD = re.compile(rf"\b({_MONTHS.title()}) (\d{{1,2}})\b(?!,? \d{{4}})(?![\d:])")
 
 
 def localize_dates(text: str, tgt: str, keep=()) -> str:
-    """English dates with a month NAME ("31 January 2027", "January 31, 2027") that were protected (so the model
+    """English dates with a month NAME ("31 January 2027", "January 31, 2027", "1 February") that were protected (so the model
     could not change them) are written the target language's way: ml "2027 ജനുവരി 31", hi "31 जनवरी 2027".
     Day and year stay digits, so the safeguards still check them; ISO dates (2027-01-31) are left as they are.
     keep: the request's protectedTerms - a date the user protected is kept exactly as written."""
@@ -80,8 +83,19 @@ def localize_dates(text: str, tgt: str, keep=()) -> str:
         n = _MONTHS.split("|").index(month.lower()) + 1
         return locale_fmt.format_date(date(int(year), n, int(day)), tgt)
 
+    def fmt_no_year(m: re.Match, day: str, month: str) -> str:
+        if any(m.group(0) in k or k in m.group(0) for k in keep):
+            return m.group(0)
+        n = _MONTHS.split("|").index(month.lower()) + 1
+        try:  # 2024 is a leap year, so "29 February" is valid; the year is not printed
+            return locale_fmt.format_day_month(date(2024, n, int(day)), tgt)
+        except ValueError:
+            return m.group(0)
+
     text = _DMY.sub(lambda m: fmt(m, m.group(1), m.group(2), m.group(3)), text)
-    return _MDY.sub(lambda m: fmt(m, m.group(2), m.group(1), m.group(3)), text)
+    text = _MDY.sub(lambda m: fmt(m, m.group(2), m.group(1), m.group(3)), text)
+    text = _DM.sub(lambda m: fmt_no_year(m, m.group(1), m.group(2)), text)
+    return _MD.sub(lambda m: fmt_no_year(m, m.group(2), m.group(1)), text)
 
 
 def asset_needed(src: str, tgt: str) -> str:
@@ -136,7 +150,7 @@ def translate(request: dict, *, backend=None, packs=None) -> dict:
     results = (pipeline.localize_batch(prepared, src, tgt, mode="full" if plan.glossary else "no_glossary",
                                        backend=timed, glossary=plan.glossary, memory=False,
                                        extra_protect=plan.protect_patterns if src == "en" else (),
-                                       mask_values=src == "en")
+                                       mask_values=protect.en_kinds(tgt) if src == "en" else protect.XX_EN_KINDS)
                if prepared else [])
     seg_out, retries = [], 0
     for original, r in zip(sentences, results):
@@ -210,7 +224,7 @@ def translate_texts(texts: list[str], src: str, tgt: str, ctx: dict | None = Non
     prepared = [plan.prepare_source(s) for s in flat]
     results = (pipeline.localize_batch(prepared, src, tgt, mode="no_glossary", backend=timed, memory=False,
                                        extra_protect=plan.protect_patterns if src == "en" else (),
-                                       mask_values=src == "en") if prepared else [])
+                                       mask_values=protect.en_kinds(tgt) if src == "en" else protect.XX_EN_KINDS) if prepared else [])
     outs, warns = [], []
     for original, r in zip(flat, results):
         out = localize_dates(plan.finish_target(r["text"], original), tgt, plan.protected_terms)

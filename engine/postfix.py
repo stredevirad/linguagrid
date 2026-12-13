@@ -43,7 +43,7 @@ import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
-RULES_VERSION = "10"
+RULES_VERSION = "11"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -103,6 +103,26 @@ def drop_stray_marker_symbols(masked_source: str, masked_output: str) -> str:
         if sym not in masked_source:
             out = re.sub(r"(\[\d+\])" + re.escape(sym), r"\1", out)
     return out
+
+
+def fix_comma_read_as_colon(masked_source: str, masked_output: str) -> str:
+    """Rule 11 (Indic -> English): IndicTrans2 wrote " : " for a comma ("ഇൻവെർട്ടർ ... കാണിക്കുന്നു, grid export" ->
+    "Inverter ... shows : Grid export", 13 Dec stress set, ml and hi). When the source has commas but no colon, a
+    colon with a space after it becomes a comma again (at most as many as the source has commas). Times (7:45) have
+    no space after the colon and are never touched."""
+    if ":" in masked_source or "," not in masked_source:
+        return masked_output
+    budget = masked_source.count(",")
+
+    def swap(m: re.Match) -> str:
+        nonlocal budget
+        if budget <= 0:
+            return m.group(0)
+        budget -= 1
+        nxt = m.group(1)
+        return ", " + (nxt.lower() if nxt.isupper() and not m.group(2) else nxt) + m.group(2)
+
+    return re.sub(r"\s?:\s+([A-Za-z])([A-Z]?)", swap, masked_output)
 
 
 def tidy_spaces(text: str) -> str:

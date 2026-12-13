@@ -34,8 +34,9 @@ PROTECT_PATTERNS: dict[str, re.Pattern] = {
         r"|\[\d+\]|ZZ\d+ZZ"),                    # text that already looks like one of our markers
     "url": re.compile(r"\b(?:https?://|www\.)[^\s<>\"']*[^\s<>\"'.,;:!?)\]]"),
     "email": re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b"),
-    "money": re.compile(r"[₹$€£]\s?(?:\d[\d,]*(?:\.\d+)?|\{\{[^{}]+\}\})"           # ₹1,250  ₹{{amount}}
-                        r"|\b(?:Rs\.?|INR|KSh|Ksh|AED|USD)\s?\d[\d,]*(?:\.\d+)?"),
+    # (a trailing comma is punctuation, not part of the amount: "₹2,450, due ..." -> "₹2,450")
+    "money": re.compile(r"[₹$€£]\s?(?:\d(?:[\d,]*\d)?(?:\.\d+)?|\{\{[^{}]+\}\})"     # ₹1,250  ₹{{amount}}
+                        r"|\b(?:Rs\.?|INR|KSh|Ksh|AED|USD)\s?\d(?:[\d,]*\d)?(?:\.\d+)?"),
     # a number OR a placeholder together with its unit: 412.5 kWh, 8%, {{percent}}%, {{size}} MB
     # (P3: with only the placeholder hidden, ml wrote the word "percent" instead of "%")
     "number_unit": re.compile(
@@ -47,7 +48,25 @@ PROTECT_PATTERNS: dict[str, re.Pattern] = {
     "code": re.compile(r"\b[A-Z][A-Z0-9]{0,5}(?:-[A-Z0-9]{1,6})*-\d+[A-Z]?\b"),  # INV-02, E-21, DEMO-PV-1001
     "time": re.compile(r"\b\d{1,2}:\d{2}(?:\s?[AaPp][Mm]\b)?"),  # 11:40, 11:40 AM
     "date": re.compile(r"\b\d{4}-\d{2}-\d{2}\b"),                # 2026-12-05
+    "slash_date": re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b"),       # 15/01/2027 (13 Dec: ml/hi -> en wrote "2022.pdf")
+    # a day + month NAME with no year ("1 February", "March 3"): unprotected, ml wrote the day as a word
+    # ("ഫെബ്രുവരി ഒന്നിന്", 13 Dec stress set). engine/api.localize_dates writes it the target language's way.
+    "day_month": re.compile(r"\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|"
+                            r"November|December)\b(?! \d{4})|\b(?:January|February|March|April|May|June|July|"
+                            r"August|September|October|November|December) \d{1,2}\b(?!,? \d{4})(?![\d:])"),
+    "degree": re.compile(r"(?<![\w.])[-−+]?\d+(?:\.\d+)?\s?°C"),   # 45 °C (ml/hi -> en wrote "45 ° C")
 }
+
+# Indic -> English: the model copies plain numbers, percentages and times from an Indic sentence correctly, so only
+# the values it measurably mangled are hidden (13 Dec stress set: E-21 -> E21, 15/01/2027 -> "15 / 01 / 2022.pdf",
+# "₹640" -> "640", "45 °C" -> "45 ° C"). Everything else stays visible to the model, as before.
+XX_EN_KINDS = ("placeholder", "url", "email", "money", "code", "date", "slash_date", "degree")
+
+
+def en_kinds(tgt: str) -> tuple[str, ...] | bool:
+    """The built-in kinds hidden for English -> tgt. Hindi keeps day-month dates visible: Hindi kept the digits anyway
+    and, with the date hidden, wrote "3 मार्च पर" instead of "3 मार्च को" (13 Dec)."""
+    return tuple(k for k in PROTECT_PATTERNS if k != "day_month") if tgt == "hi" else True
 
 # Digits the model sometimes writes inside markers, mapped back to 0-9 (Devanagari, Arabic-Indic, Persian,
 # Malayalam, Tamil). Cheap defence; it was not needed in testing.
@@ -71,14 +90,15 @@ class Masked:
 
 
 def protected_spans(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = (),
-                    builtin: bool = True) -> list[list[int]]:
+                    builtin: bool = True, kinds: tuple[str, ...] | None = None) -> list[list[int]]:
     """Find the [start, end] spans to protect, left to right, without overlaps.
 
     Where two matches overlap, the one that starts first wins, then the longer one. Spans that touch
     ("<b>{{name}}</b>") are merged into one, because every extra marker is another chance for the model to drop one.
     """
     spans: list[tuple[int, int]] = []
-    for pattern in [*(PROTECT_PATTERNS.values() if builtin else ()), *dnt_patterns]:
+    builtins = [p for k, p in PROTECT_PATTERNS.items() if kinds is None or k in kinds] if builtin else []
+    for pattern in [*builtins, *dnt_patterns]:
         spans.extend(m.span() for m in pattern.finditer(text) if m.end() > m.start())
     spans.sort(key=lambda s: (s[0], -(s[1] - s[0])))
     chosen: list[list[int]] = []
@@ -92,14 +112,16 @@ def protected_spans(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pa
     return chosen
 
 
-def mask(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = (), builtin: bool = True) -> Masked:
+def mask(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = (), builtin: bool = True,
+         kinds: tuple[str, ...] | None = None) -> Masked:
     """Replace protected spans with [0], [1], ... from left to right.
 
     dnt_patterns: extra regexes for do-not-translate terms (from the glossary).
-    builtin=False: only dnt_patterns, not the built-in placeholders/numbers/IDs (Indic -> English, see pipeline).
+    builtin=False: only dnt_patterns, not the built-in placeholders/numbers/IDs.
+    kinds: only these built-in patterns (Indic -> English uses XX_EN_KINDS, see pipeline).
     """
     out, tokens, cursor = [], [], 0
-    for start, end in protected_spans(text, dnt_patterns, builtin):
+    for start, end in protected_spans(text, dnt_patterns, builtin, kinds):
         out.append(text[cursor:start])
         out.append(f"[{len(tokens)}]")
         tokens.append(text[start:end])

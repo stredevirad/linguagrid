@@ -1,0 +1,160 @@
+{"id": "en-ml-01", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "Set the export limit to -2.5 kW at night."}
+{"id": "en-ml-02", "src": "en", "tgt": "ml", "category": "battery", "context": {"domain": "battery_management"}, "text": "Battery SOC must stay between 20–80% during the monsoon."}
+{"id": "en-ml-03", "src": "en", "tgt": "ml", "category": "service", "context": {"domain": "service"}, "text": "The technician will arrive at 4:30 PM on 15/01/2027."}
+{"id": "en-ml-04", "src": "en", "tgt": "ml", "category": "billing", "context": {"domain": "billing"}, "text": "Your invoice INV-2027-0042 of ₹12,450.75 is due on 2027-02-05."}
+{"id": "en-ml-05", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "Inverter INV-07 raised alarm E-21 at 06:45 and tripped twice."}
+{"id": "en-ml-06", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "Do not open the DC isolator unless the inverter shows 0 V."}
+{"id": "en-ml-07", "src": "en", "tgt": "ml", "category": "battery", "context": {"domain": "battery_management"}, "text": "Charge the battery only if the grid voltage is above 210 V."}
+{"id": "en-ml-08", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "Keep the breaker off until the earth fault is cleared."}
+{"id": "en-ml-09", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "Generation increased by 12% while grid import decreased by 8%."}
+{"id": "en-ml-10", "src": "en", "tgt": "ml", "category": "battery", "context": {"domain": "battery_management"}, "text": "The battery discharged 4.2 kWh overnight and charged 5.1 kWh by noon."}
+{"id": "en-ml-11", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "Export to the grid fell from 18.6 kWh to 11.2 kWh after the panels were shaded."}
+{"id": "en-ml-12", "src": "en", "tgt": "ml", "category": "billing", "context": {"domain": "billing"}, "text": "A late fee of $25 will be added if payment is not received by 10 March 2027."}
+{"id": "en-ml-13", "src": "en", "tgt": "ml", "category": "billing", "context": {"domain": "billing"}, "text": "A net metering credit of ₹1,830 was applied to your March bill."}
+{"id": "en-ml-14", "src": "en", "tgt": "ml", "category": "service", "context": {"domain": "service"}, "text": "Service ticket SR-4471 was closed on 3 Jan 2027 after the meter was replaced."}
+{"id": "en-ml-15", "src": "en", "tgt": "ml", "category": "service", "context": {"domain": "service"}, "text": "Never clean the panels between 11 AM and 3 PM."}
+{"id": "en-ml-16", "src": "en", "tgt": "ml", "category": "service", "context": {"domain": "service"}, "text": "If the alarm E-07 appears again, restart the inverter once and call support."}
+{"id": "en-ml-17", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "The current on string 3 dropped to 0.8 A, which is below the expected 8–9 A range."}
+{"id": "en-ml-18", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "The temperature reached 47 °C and the output was limited to 4.5 kW."}
+{"id": "en-ml-19", "src": "en", "tgt": "ml", "category": "billing", "context": {"domain": "billing"}, "text": "Please pay €140.00 before 31/12/2026 to avoid disconnection."}
+{"id": "en-ml-20", "src": "en", "tgt": "ml", "category": "battery", "context": {"domain": "battery_management"}, "text": "Cell voltage must not exceed 3.65 V during charging."}
+{"id": "en-ml-21", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "The site DEMO-PV-2204 has a capacity of 75 kWp and a 30 kWh battery."}
+{"id": "en-ml-22", "src": "en", "tgt": "ml", "category": "battery", "context": {"domain": "battery_management"}, "text": "Reduce the charging current by 50% if the battery temperature rises above 45 °C."}
+{"id": "en-ml-23", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "The fault was not caused by the inverter."}
+{"id": "en-ml-24", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "Do not export power unless the meter reading is confirmed."}
+{"id": "en-ml-25", "src": "en", "tgt": "ml", "category": "service", "context": {"domain": "service"}, "text": "Our engineer cannot visit on Sunday, 20 December."}
+{"id": "en-ml-26", "src": "en", "tgt": "ml", "category": "solar", "context": {"domain": "solar"}, "text": "Import from the grid should not exceed 3 kW between 6 PM and 10 PM."}
+{"id": "en-ml-27", "src": "en", "tgt": "ml", "category": "passage", "context": {"domain": "solar"}, "text": "Yesterday the plant produced 412.5 kWh. The inverter INV-02 stopped at 14:10 because of grid overvoltage. It restarted automatically after 15 minutes. Please check the string fuses before Friday."}
+{"id": "en-ml-28", "src": "en", "tgt": "ml", "category": "passage", "context": {"domain": "billing"}, "text": "Your bill for November is ₹3,240. It includes a fixed charge of ₹150 and GST at 18%. If you pay by 5 December, you get a 2% discount. Contact support if any amount looks wrong."}
+{"id": "en-ml-29", "src": "en", "tgt": "ml", "category": "passage", "context": {"domain": "battery_management"}, "text": "The battery bank was discharged to 15% last night. Do not let it go below 10%. Charge it from the solar panels first, and use the grid only if the sky stays cloudy until 2 PM."}
+{"id": "en-ml-30", "src": "en", "tgt": "ml", "category": "passage", "context": {"domain": "service"}, "text": "The service visit is booked for 9:00–11:00 AM on 22/01/2027. The technician will replace meter M-5521 and test the earthing. The power will be off for about 30 minutes."}
+{"id": "en-ml-31", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "The city council approved a new bus route that will start running on 1 February."}
+{"id": "en-ml-32", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "The parcel left the warehouse at 7:15 AM and should arrive within 2–3 days."}
+{"id": "en-ml-33", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "Boil the rice for 12 minutes, then let it rest for 5 minutes before serving."}
+{"id": "en-ml-34", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "Pull the string tight and tie a double knot before cutting the thread."}
+{"id": "en-ml-35", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "The plant on my balcony needs water every two days."}
+{"id": "en-ml-36", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "Our school trip to the museum was cancelled because of heavy rain."}
+{"id": "en-ml-37", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "The charge for the concert ticket is 500 rupees."}
+{"id": "en-ml-38", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "She works at a garment factory near the river."}
+{"id": "en-ml-39", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "Add a pinch of salt and stir until the sugar dissolves."}
+{"id": "en-ml-40", "src": "en", "tgt": "ml", "category": "general", "context": {"domain": "general"}, "text": "The train to Kochi will depart from platform 3 at 18:40."}
+{"id": "en-hi-01", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "Set the export limit to -2.5 kW at night."}
+{"id": "en-hi-02", "src": "en", "tgt": "hi", "category": "battery", "context": {"domain": "battery_management"}, "text": "Battery SOC must stay between 20–80% during the monsoon."}
+{"id": "en-hi-03", "src": "en", "tgt": "hi", "category": "service", "context": {"domain": "service"}, "text": "The technician will arrive at 4:30 PM on 15/01/2027."}
+{"id": "en-hi-04", "src": "en", "tgt": "hi", "category": "billing", "context": {"domain": "billing"}, "text": "Your invoice INV-2027-0042 of ₹12,450.75 is due on 2027-02-05."}
+{"id": "en-hi-05", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "Inverter INV-07 raised alarm E-21 at 06:45 and tripped twice."}
+{"id": "en-hi-06", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "Do not open the DC isolator unless the inverter shows 0 V."}
+{"id": "en-hi-07", "src": "en", "tgt": "hi", "category": "battery", "context": {"domain": "battery_management"}, "text": "Charge the battery only if the grid voltage is above 210 V."}
+{"id": "en-hi-08", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "Keep the breaker off until the earth fault is cleared."}
+{"id": "en-hi-09", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "Generation increased by 12% while grid import decreased by 8%."}
+{"id": "en-hi-10", "src": "en", "tgt": "hi", "category": "battery", "context": {"domain": "battery_management"}, "text": "The battery discharged 4.2 kWh overnight and charged 5.1 kWh by noon."}
+{"id": "en-hi-11", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "Export to the grid fell from 18.6 kWh to 11.2 kWh after the panels were shaded."}
+{"id": "en-hi-12", "src": "en", "tgt": "hi", "category": "billing", "context": {"domain": "billing"}, "text": "A late fee of $25 will be added if payment is not received by 10 March 2027."}
+{"id": "en-hi-13", "src": "en", "tgt": "hi", "category": "billing", "context": {"domain": "billing"}, "text": "A net metering credit of ₹1,830 was applied to your March bill."}
+{"id": "en-hi-14", "src": "en", "tgt": "hi", "category": "service", "context": {"domain": "service"}, "text": "Service ticket SR-4471 was closed on 3 Jan 2027 after the meter was replaced."}
+{"id": "en-hi-15", "src": "en", "tgt": "hi", "category": "service", "context": {"domain": "service"}, "text": "Never clean the panels between 11 AM and 3 PM."}
+{"id": "en-hi-16", "src": "en", "tgt": "hi", "category": "service", "context": {"domain": "service"}, "text": "If the alarm E-07 appears again, restart the inverter once and call support."}
+{"id": "en-hi-17", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "The current on string 3 dropped to 0.8 A, which is below the expected 8–9 A range."}
+{"id": "en-hi-18", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "The temperature reached 47 °C and the output was limited to 4.5 kW."}
+{"id": "en-hi-19", "src": "en", "tgt": "hi", "category": "billing", "context": {"domain": "billing"}, "text": "Please pay €140.00 before 31/12/2026 to avoid disconnection."}
+{"id": "en-hi-20", "src": "en", "tgt": "hi", "category": "battery", "context": {"domain": "battery_management"}, "text": "Cell voltage must not exceed 3.65 V during charging."}
+{"id": "en-hi-21", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "The site DEMO-PV-2204 has a capacity of 75 kWp and a 30 kWh battery."}
+{"id": "en-hi-22", "src": "en", "tgt": "hi", "category": "battery", "context": {"domain": "battery_management"}, "text": "Reduce the charging current by 50% if the battery temperature rises above 45 °C."}
+{"id": "en-hi-23", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "The fault was not caused by the inverter."}
+{"id": "en-hi-24", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "Do not export power unless the meter reading is confirmed."}
+{"id": "en-hi-25", "src": "en", "tgt": "hi", "category": "service", "context": {"domain": "service"}, "text": "Our engineer cannot visit on Sunday, 20 December."}
+{"id": "en-hi-26", "src": "en", "tgt": "hi", "category": "solar", "context": {"domain": "solar"}, "text": "Import from the grid should not exceed 3 kW between 6 PM and 10 PM."}
+{"id": "en-hi-27", "src": "en", "tgt": "hi", "category": "passage", "context": {"domain": "solar"}, "text": "Yesterday the plant produced 412.5 kWh. The inverter INV-02 stopped at 14:10 because of grid overvoltage. It restarted automatically after 15 minutes. Please check the string fuses before Friday."}
+{"id": "en-hi-28", "src": "en", "tgt": "hi", "category": "passage", "context": {"domain": "billing"}, "text": "Your bill for November is ₹3,240. It includes a fixed charge of ₹150 and GST at 18%. If you pay by 5 December, you get a 2% discount. Contact support if any amount looks wrong."}
+{"id": "en-hi-29", "src": "en", "tgt": "hi", "category": "passage", "context": {"domain": "battery_management"}, "text": "The battery bank was discharged to 15% last night. Do not let it go below 10%. Charge it from the solar panels first, and use the grid only if the sky stays cloudy until 2 PM."}
+{"id": "en-hi-30", "src": "en", "tgt": "hi", "category": "passage", "context": {"domain": "service"}, "text": "The service visit is booked for 9:00–11:00 AM on 22/01/2027. The technician will replace meter M-5521 and test the earthing. The power will be off for about 30 minutes."}
+{"id": "en-hi-31", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "The city council approved a new bus route that will start running on 1 February."}
+{"id": "en-hi-32", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "The parcel left the warehouse at 7:15 AM and should arrive within 2–3 days."}
+{"id": "en-hi-33", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "Boil the rice for 12 minutes, then let it rest for 5 minutes before serving."}
+{"id": "en-hi-34", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "Pull the string tight and tie a double knot before cutting the thread."}
+{"id": "en-hi-35", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "The plant on my balcony needs water every two days."}
+{"id": "en-hi-36", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "Our school trip to the museum was cancelled because of heavy rain."}
+{"id": "en-hi-37", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "The charge for the concert ticket is 500 rupees."}
+{"id": "en-hi-38", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "She works at a garment factory near the river."}
+{"id": "en-hi-39", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "Add a pinch of salt and stir until the sugar dissolves."}
+{"id": "en-hi-40", "src": "en", "tgt": "hi", "category": "general", "context": {"domain": "general"}, "text": "The train to Kochi will depart from platform 3 at 18:40."}
+{"id": "ml-en-01", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "ഇൻവെർട്ടർ E-21 കാണിക്കുന്നു, grid export 125.4 kWh."}
+{"id": "ml-en-02", "src": "ml", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "ബാറ്ററി ചാർജ് 20%-ൽ താഴെ പോകരുത്."}
+{"id": "ml-en-03", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "ഇന്നലെ പ്ലാന്റ് 312.6 kWh വൈദ്യുതി ഉൽപ്പാദിപ്പിച്ചു."}
+{"id": "ml-en-04", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "INV-03 ഇൻവെർട്ടർ രാവിലെ 7:45-ന് ഓഫായി."}
+{"id": "ml-en-05", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "ഫോൾട്ട് പരിഹരിക്കുന്നതുവരെ ഇൻവെർട്ടർ റീസ്റ്റാർട്ട് ചെയ്യരുത്."}
+{"id": "ml-en-06", "src": "ml", "tgt": "en", "category": "billing", "context": {"domain": "billing"}, "text": "നിങ്ങളുടെ ബിൽ തുക ₹2,450 ആണ്, അവസാന തീയതി 15/01/2027."}
+{"id": "ml-en-07", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "ഗ്രിഡ് വോൾട്ടേജ് 250 V-ന് മുകളിലാണെങ്കിൽ എക്സ്പോർട്ട് നിർത്തുക."}
+{"id": "ml-en-08", "src": "ml", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "ബാറ്ററി ഡിസ്ചാർജ് ചെയ്യുമ്പോൾ താപനില 45 °C കവിയരുത്."}
+{"id": "ml-en-09", "src": "ml", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "ടെക്നീഷ്യൻ നാളെ ഉച്ചയ്ക്ക് 2 മണിക്ക് വരും."}
+{"id": "ml-en-10", "src": "ml", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "സർവീസ് ടിക്കറ്റ് SR-1029 അടച്ചു."}
+{"id": "ml-en-11", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "ഈ മാസം ഗ്രിഡിൽ നിന്നുള്ള ഇറക്കുമതി 15% കുറഞ്ഞു."}
+{"id": "ml-en-12", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "സോളാർ പാനലുകളിൽ പൊടി ഉള്ളതിനാൽ ഉൽപ്പാദനം കുറഞ്ഞു."}
+{"id": "ml-en-13", "src": "ml", "tgt": "en", "category": "billing", "context": {"domain": "billing"}, "text": "മീറ്റർ റീഡിംഗ് സ്ഥിരീകരിക്കാതെ പണം അടയ്ക്കരുത്."}
+{"id": "ml-en-14", "src": "ml", "tgt": "en", "category": "billing", "context": {"domain": "billing"}, "text": "നെറ്റ് മീറ്ററിംഗ് ക്രെഡിറ്റ് ₹640 നിങ്ങളുടെ അക്കൗണ്ടിൽ ചേർത്തു."}
+{"id": "ml-en-15", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "സ്ട്രിംഗ് 2-ലെ കറന്റ് -0.5 A ആയി രേഖപ്പെടുത്തി."}
+{"id": "ml-en-16", "src": "ml", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "ബാറ്ററി 80% വരെ മാത്രം ചാർജ് ചെയ്യുക."}
+{"id": "ml-en-17", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "മഴയുള്ള ദിവസങ്ങളിൽ ഉൽപ്പാദനം 30–40% വരെ കുറയാം."}
+{"id": "ml-en-18", "src": "ml", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "ബ്രേക്കർ ട്രിപ്പ് ആയാൽ ഉടൻ ഞങ്ങളെ വിളിക്കുക."}
+{"id": "ml-en-19", "src": "ml", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "പാനൽ വൃത്തിയാക്കുന്നതിന് മുമ്പ് DC ഐസൊലേറ്റർ ഓഫ് ചെയ്യുക."}
+{"id": "ml-en-20", "src": "ml", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "2027 മാർച്ച് 3-ന് ഇൻസ്പെക്ഷൻ നടക്കും."}
+{"id": "ml-en-21", "src": "ml", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "ബാറ്ററി ചാർജ് ചെയ്യുന്നില്ല, പക്ഷേ ഡിസ്ചാർജ് ചെയ്യുന്നു."}
+{"id": "ml-en-22", "src": "ml", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "എക്സ്പോർട്ട് കൂടി, ഇമ്പോർട്ട് കുറഞ്ഞു."}
+{"id": "ml-en-23", "src": "ml", "tgt": "en", "category": "billing", "context": {"domain": "billing"}, "text": "നിങ്ങളുടെ ഇൻവോയ്സ് INV-2027-118-ലെ തുക $120.50 ആണ്."}
+{"id": "ml-en-24", "src": "ml", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "എർത്തിംഗ് ഇതുവരെ പരിശോധിച്ചിട്ടില്ല."}
+{"id": "ml-en-25", "src": "ml", "tgt": "en", "category": "passage", "context": {"domain": "solar"}, "text": "ഇന്ന് രാവിലെ 10:15-ന് ഇൻവെർട്ടർ E-07 അലാറം കാണിച്ചു. ഞങ്ങൾ അത് റീസ്റ്റാർട്ട് ചെയ്തു. ഇപ്പോൾ ഉൽപ്പാദനം സാധാരണ നിലയിലാണ്."}
+{"id": "ml-en-26", "src": "ml", "tgt": "en", "category": "passage", "context": {"domain": "billing"}, "text": "നവംബർ മാസത്തെ ബിൽ ₹1,980 ആണ്. ഡിസംബർ 10-ന് മുമ്പ് അടച്ചാൽ 2% ഇളവ് ലഭിക്കും. വൈകിയാൽ ₹50 പിഴ ഈടാക്കും."}
+{"id": "ml-en-27", "src": "ml", "tgt": "en", "category": "passage", "context": {"domain": "battery_management"}, "text": "ബാറ്ററി ഇന്നലെ രാത്രി 12% വരെ ഡിസ്ചാർജ് ആയി. 10%-ൽ താഴെ പോകാൻ അനുവദിക്കരുത്. ആദ്യം സോളാറിൽ നിന്ന് ചാർജ് ചെയ്യുക."}
+{"id": "ml-en-28", "src": "ml", "tgt": "en", "category": "passage", "context": {"domain": "service"}, "text": "സർവീസ് സന്ദർശനം 22/01/2027-ന് രാവിലെ 9 മുതൽ 11 വരെയാണ്. ടെക്നീഷ്യൻ മീറ്റർ M-5521 മാറ്റും. ഏകദേശം 30 മിനിറ്റ് വൈദ്യുതി ഉണ്ടാകില്ല."}
+{"id": "ml-en-29", "src": "ml", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "നാളെ സ്കൂളിന് അവധിയാണ്."}
+{"id": "ml-en-30", "src": "ml", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "ഈ കറി ഉണ്ടാക്കാൻ 20 മിനിറ്റ് എടുക്കും."}
+{"id": "ml-en-31", "src": "ml", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "നൂൽ സൂചിയിൽ കോർത്ത് രണ്ട് തവണ കെട്ടുക."}
+{"id": "ml-en-32", "src": "ml", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "ട്രെയിൻ വൈകുന്നേരം 6:40-ന് എറണാകുളത്ത് എത്തും."}
+{"id": "ml-en-33", "src": "ml", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "നഗരസഭ ഫെബ്രുവരി 1 മുതൽ പുതിയ ബസ് റൂട്ട് ആരംഭിക്കും."}
+{"id": "ml-en-34", "src": "ml", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "എന്റെ വീട്ടിലെ ചെടികൾക്ക് എല്ലാ ദിവസവും വെള്ളം ഒഴിക്കണം."}
+{"id": "ml-en-35", "src": "ml", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "പാർസൽ 2–3 ദിവസത്തിനുള്ളിൽ എത്തും."}
+{"id": "ml-en-36", "src": "ml", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "അരി 12 മിനിറ്റ് വേവിക്കുക."}
+{"id": "ml-en-37", "src": "ml", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "Inverter ഓഫ് ആണ്, please check ചെയ്യുക."}
+{"id": "ml-en-38", "src": "ml", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "Battery SOC 35% ആണ്, grid import തുടരുന്നു."}
+{"id": "ml-en-39", "src": "ml", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "ഗ്രിഡ് ലഭ്യമല്ലെങ്കിൽ ബാറ്ററിയിൽ നിന്ന് മാത്രം വൈദ്യുതി ഉപയോഗിക്കുക."}
+{"id": "ml-en-40", "src": "ml", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "കണക്ഷൻ പരിശോധിക്കുന്നതുവരെ സിസ്റ്റം ഓൺ ചെയ്യരുത്."}
+{"id": "hi-en-01", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "इन्वर्टर E-21 दिखा रहा है, grid export 125.4 kWh है।"}
+{"id": "hi-en-02", "src": "hi", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "बैटरी चार्ज 20% से नीचे नहीं जाना चाहिए।"}
+{"id": "hi-en-03", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "कल प्लांट ने 312.6 kWh बिजली पैदा की।"}
+{"id": "hi-en-04", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "INV-03 इन्वर्टर सुबह 7:45 बजे बंद हो गया।"}
+{"id": "hi-en-05", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "जब तक फॉल्ट ठीक नहीं होता, इन्वर्टर को रीस्टार्ट न करें।"}
+{"id": "hi-en-06", "src": "hi", "tgt": "en", "category": "billing", "context": {"domain": "billing"}, "text": "आपका बिल ₹2,450 है, अंतिम तिथि 15/01/2027 है।"}
+{"id": "hi-en-07", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "अगर ग्रिड वोल्टेज 250 V से ऊपर है तो एक्सपोर्ट बंद करें।"}
+{"id": "hi-en-08", "src": "hi", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "डिस्चार्ज के दौरान बैटरी का तापमान 45 °C से अधिक नहीं होना चाहिए।"}
+{"id": "hi-en-09", "src": "hi", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "तकनीशियन कल दोपहर 2 बजे आएगा।"}
+{"id": "hi-en-10", "src": "hi", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "सर्विस टिकट SR-1029 बंद कर दिया गया है।"}
+{"id": "hi-en-11", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "इस महीने ग्रिड से आयात 15% कम हुआ।"}
+{"id": "hi-en-12", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "सोलर पैनलों पर धूल होने से उत्पादन घट गया।"}
+{"id": "hi-en-13", "src": "hi", "tgt": "en", "category": "billing", "context": {"domain": "billing"}, "text": "मीटर रीडिंग की पुष्टि किए बिना भुगतान न करें।"}
+{"id": "hi-en-14", "src": "hi", "tgt": "en", "category": "billing", "context": {"domain": "billing"}, "text": "नेट मीटरिंग क्रेडिट ₹640 आपके खाते में जोड़ा गया।"}
+{"id": "hi-en-15", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "स्ट्रिंग 2 का करंट -0.5 A दर्ज किया गया।"}
+{"id": "hi-en-16", "src": "hi", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "बैटरी को केवल 80% तक चार्ज करें।"}
+{"id": "hi-en-17", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "बारिश के दिनों में उत्पादन 30–40% तक घट सकता है।"}
+{"id": "hi-en-18", "src": "hi", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "अगर ब्रेकर ट्रिप हो जाए तो तुरंत हमें कॉल करें।"}
+{"id": "hi-en-19", "src": "hi", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "पैनल साफ करने से पहले DC आइसोलेटर बंद करें।"}
+{"id": "hi-en-20", "src": "hi", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "निरीक्षण 3 मार्च 2027 को होगा।"}
+{"id": "hi-en-21", "src": "hi", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "बैटरी चार्ज नहीं हो रही, लेकिन डिस्चार्ज हो रही है।"}
+{"id": "hi-en-22", "src": "hi", "tgt": "en", "category": "solar", "context": {"domain": "solar"}, "text": "एक्सपोर्ट बढ़ा और इंपोर्ट घटा।"}
+{"id": "hi-en-23", "src": "hi", "tgt": "en", "category": "billing", "context": {"domain": "billing"}, "text": "आपके इनवॉइस INV-2027-118 की राशि $120.50 है।"}
+{"id": "hi-en-24", "src": "hi", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "अर्थिंग की जाँच अभी तक नहीं की गई है।"}
+{"id": "hi-en-25", "src": "hi", "tgt": "en", "category": "passage", "context": {"domain": "solar"}, "text": "आज सुबह 10:15 बजे इन्वर्टर ने E-07 अलार्म दिखाया। हमने उसे रीस्टार्ट किया। अब उत्पादन सामान्य है।"}
+{"id": "hi-en-26", "src": "hi", "tgt": "en", "category": "passage", "context": {"domain": "billing"}, "text": "नवंबर का बिल ₹1,980 है। 10 दिसंबर से पहले भुगतान करने पर 2% छूट मिलेगी। देर होने पर ₹50 जुर्माना लगेगा।"}
+{"id": "hi-en-27", "src": "hi", "tgt": "en", "category": "passage", "context": {"domain": "battery_management"}, "text": "बैटरी कल रात 12% तक डिस्चार्ज हो गई। इसे 10% से नीचे न जाने दें। पहले सोलर से चार्ज करें।"}
+{"id": "hi-en-28", "src": "hi", "tgt": "en", "category": "passage", "context": {"domain": "service"}, "text": "सर्विस विज़िट 22/01/2027 को सुबह 9 से 11 बजे तक है। तकनीशियन मीटर M-5521 बदलेगा। लगभग 30 मिनट बिजली नहीं रहेगी।"}
+{"id": "hi-en-29", "src": "hi", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "कल स्कूल की छुट्टी है।"}
+{"id": "hi-en-30", "src": "hi", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "यह सब्ज़ी बनाने में 20 मिनट लगते हैं।"}
+{"id": "hi-en-31", "src": "hi", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "सुई में धागा डालकर दो बार गाँठ लगाएँ।"}
+{"id": "hi-en-32", "src": "hi", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "ट्रेन शाम 6:40 बजे दिल्ली पहुँचेगी।"}
+{"id": "hi-en-33", "src": "hi", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "नगर निगम 1 फरवरी से नया बस रूट शुरू करेगा।"}
+{"id": "hi-en-34", "src": "hi", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "मेरे घर के पौधों को रोज़ पानी देना पड़ता है।"}
+{"id": "hi-en-35", "src": "hi", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "पार्सल 2–3 दिनों में पहुँच जाएगा।"}
+{"id": "hi-en-36", "src": "hi", "tgt": "en", "category": "general", "context": {"domain": "general"}, "text": "चावल को 12 मिनट तक उबालें।"}
+{"id": "hi-en-37", "src": "hi", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "Inverter बंद है, please check करें।"}
+{"id": "hi-en-38", "src": "hi", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "Battery SOC 35% है, grid import जारी है।"}
+{"id": "hi-en-39", "src": "hi", "tgt": "en", "category": "battery", "context": {"domain": "battery_management"}, "text": "अगर ग्रिड उपलब्ध नहीं है तो केवल बैटरी से बिजली इस्तेमाल करें।"}
+{"id": "hi-en-40", "src": "hi", "tgt": "en", "category": "service", "context": {"domain": "service"}, "text": "कनेक्शन जाँचने तक सिस्टम चालू न करें।"}

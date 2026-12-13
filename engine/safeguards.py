@@ -38,7 +38,10 @@ _ID = re.compile(r"\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9]+(?:-[A-Z0-9]+)+
 _MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
            "november", "december"]
 
-EN_NEGATION = r"\b(?:not|no|never|don't|doesn't|didn't|cannot|can't|won't|mustn't|shouldn't|without|nor|neither|none)\b"
+# other spellings of the month names that the app itself writes (Babel, engine/api.localize_dates): ml മേയ് = മെയ്
+_LOCAL_MONTHS = {4: ("മേയ്",)}
+
+EN_NEGATION = r"\b(?:\w+n't|not|no|never|don't|doesn't|didn't|cannot|can't|won't|mustn't|shouldn't|without|nor|neither|none)\b"
 EN_CONDITIONAL = {"if": r"\bif\b", "unless": r"\bunless\b", "until": r"\buntil\b|\btill\b"}
 EN_DIRECTION = {
     "increase": r"\b(?:increas\w*|rise|rose|risen|rising|higher|more|up|grew|grow\w*|gain\w*)\b",
@@ -179,11 +182,17 @@ def _check_en_to_xx(source: str, output: str, cues: dict, domain: str | None = N
             out.append(_w("direction_unverified", "info", f"Could not confirm the direction '{kind}' in the "
                                                           f"translation; please check it.", kind))
     months = cues.get("months") or []
+    plain = output.replace("\u093c", "")  # Hindi nukta: फ़रवरी (Babel) = फरवरी (pack cue)
     for i, name in enumerate(_MONTHS):
-        if re.search(rf"\b{name}\b", low) and len(months) == 12 and months[i] not in output \
-                and name.capitalize() not in output:
-            out.append(_w("date_altered", "error", f"The month '{name.capitalize()}' was not found in the "
-                                                   f"translation.", name.capitalize()))
+        cap = name.capitalize()
+        # capitalised month names only; "May" only next to a day number, so the verb "may" is never a month
+        pattern = r"\bMay\b(?=\s\d)|\d\s+May\b" if name == "may" else rf"\b{cap}\b"
+        if not re.search(pattern, source) or len(months) != 12 or cap in output:
+            continue
+        names = {months[i], *_LOCAL_MONTHS.get(i, ())}
+        stems = {n[:-1] for n in names if n and n[-1] in "ർൽൻൺൾ"}  # ml case endings: നവംബർ -> നവംബറിലെ
+        if not any(n.replace("\u093c", "") in plain for n in names | stems):
+            out.append(_w("date_altered", "error", f"The month '{cap}' was not found in the translation.", cap))
     return out
 
 
@@ -218,8 +227,11 @@ def _check_xx_to_en(source: str, output: str, cues: dict) -> list[dict]:
                                                                       low):
             out.append(_w("conditional_lost", "warning", "The source has a condition ('if'), but the English has no "
                                                          "'if'/'when'.", kind))
+        # വരെ / तक also mean "up to", "so far" and a duration ("12 मिनट तक" = for 12 minutes, "80% വരെ" = to 80%),
+        # so any of those English renderings is accepted (13 Dec stress set: 5 false alarms before)
         if kind == "until" and _cue_in(source, words) and not re.search(
-                EN_CONDITIONAL["until"] + r"|\bbefore\b|\bup to\b|\bby\b|\bunless\b", low):
+                EN_CONDITIONAL["until"] + r"|\bbefore\b|\bup to\b|\bby\b|\bunless\b|\byet\b|\bto\b|\bfor\b"
+                r"|\bthrough\b|\bwithin\b|\bso far\b", low):
             out.append(_w("conditional_lost", "warning", "The source has 'until' (വരെ/तक/வரை), but the English "
                                                          "has no 'until'/'before'.", kind))
     direction = cues.get("direction") or {}

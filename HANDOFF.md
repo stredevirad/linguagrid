@@ -14,7 +14,7 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   Fixed: Packs row of a removed pack said "available" -> "not installed · ready to install"; Playground now names
   every pack that is not installed / inactive / missing model files.
 
-- U2 (10:30-10:55) glossary + label self-review -> evidence/glossary_review.md (term / old / new / back-translation /
+- U2 (10:27-10:40) glossary + label self-review -> evidence/glossary_review.md (term / old / new / back-translation /
   confidence / reason, "For native review after the event"). 9 ml + 9 hi glossary.json terms fixed (soiling = soil,
   derating = temperature drops, commissioning = commission, preventive = defence ...), status `ai-reviewed` / `draft`.
   Reviewed mountingType + serviceFrequency labels are pack seeds (serviceId stays engine-drafted). Kit-template bugs
@@ -23,14 +23,18 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   soiling, temperature derating (domains.json senses, ml + hi, general untouched). New info note `term_not_used`
   (glossary.json preferred translation not used, non-general domains). Context contrast 33/33, fast tests 297.
 
+- I1 (10:40-10:52) stress set: eval/hidden_like.jsonl (160 new inputs, 4 directions, native + code-mixed ml/hi,
+  general texts), scripts/hidden_like.py, evidence/hidden_like_report.md. Inputs with a safeguard error 18 -> 0, no
+  general-text leaks. 9 systematic causes fixed (Indic->en value masking XX_EN_KINDS, day-month dates, comma read as
+  colon, money trailing comma, 5 safeguard cue gaps). Fast tests 300.
+
 ## In progress
-- I1 hidden-text stress set.
+- I2 auto-repair.
 
 ## Next
-- I1 -> I2 -> I3 -> I4 -> I5 -> FREEZE at 17:00.
+- I2 -> I3 -> I4 -> I5 -> FREEZE at 17:00.
 
 ## Broken / known
-- ml->en and hi->en turn "E-21" into "E21" (safeguard ERROR shown) - found by U1, to fix in I1.
 - en->ml "Do not export ... unless the battery is above 20%" flips the condition (safeguard ERROR shown) - I2.
 
 ## Decisions taken without Kirito
@@ -45,4 +49,9 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   variant's approved ഉപമൊത്തം was replaced by it.
 - U2: the glossary is enforced only as an info note (term_not_used), never by forcing the term into the sentence:
   Malayalam/Hindi inflect nouns, so a fixed insert would break grammar.
+- I1: Indic->English now hides codes/money/dates/°C from the model (it mangled them); plain numbers stay visible as
+  before (they were copied fine and hiding them caused retries). Hindi keeps day-month dates visible (digits were
+  kept and hiding hurt the postposition).
+- I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
+  direction is rarer than the false alarms were (5 of 5 flagged were false).
 - U1: Playwright installed into .venv as a dev-only tool (not in requirements.txt), noted in THIRD_PARTY_LICENSES.md.
