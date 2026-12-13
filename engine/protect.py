@@ -62,12 +62,15 @@ PROTECT_PATTERNS: dict[str, re.Pattern] = {
     "phone": re.compile(r"(?<![\w+])\+\d{1,3}(?:[\s-]?\d){6,14}\b"),
     # a CamelCase brand ("SolYield", "WhatsApp") stays in Latin script: en -> ml wrote സോൾഇൽഡ്, en -> hi "SolYild"
     "brand": re.compile(r"\b[A-Z][a-z]+[A-Z][a-z]+[A-Za-z]*\b"),
+    # Indic -> English only (en -> xx already hides dashes as "symbol"): a spaced em/en dash came back as a glued
+    # hyphen ("₹1,23,456.50-payable", "The visit-which is on Monday-has", dash probe 13 Dec)
+    "dash": re.compile(r"(?<=\s)[—–](?=\s)"),
 }
 
 # Indic -> English: the model copies plain numbers, percentages and times from an Indic sentence correctly, so only
 # the values it measurably mangled are hidden (13 Dec stress set: E-21 -> E21, 15/01/2027 -> "15 / 01 / 2022.pdf",
 # "₹640" -> "640", "45 °C" -> "45 ° C"). Everything else stays visible to the model, as before.
-XX_EN_KINDS = ("placeholder", "url", "email", "money", "code", "date", "slash_date", "degree", "phone")
+XX_EN_KINDS = ("placeholder", "url", "email", "money", "code", "date", "slash_date", "degree", "phone", "dash")
 
 
 def en_kinds(tgt: str) -> tuple[str, ...] | bool:

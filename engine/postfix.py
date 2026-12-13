@@ -45,7 +45,7 @@ import re
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
 log = logging.getLogger(__name__)
-RULES_VERSION = "16"
+RULES_VERSION = "17"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -125,6 +125,16 @@ def prime_for_punctuation(masked_source: str, masked_output: str) -> str:
     return re.sub(r"\s*′", ",", masked_output)
 
 
+def glue_signs(masked_source: str, masked_output: str) -> str:
+    """Rule 17: "−5 A" came back as "− 5 A" (hi -> en, 13 Dec, dash probe), which reads as a dash, not a minus. When
+    the source writes a sign glued to a digit (-5, −5, +5), the same sign followed by a space and a digit in the
+    output is glued again. Signs the source spaces itself are left alone."""
+    for sign in "-−+":
+        if re.search(rf"(?<![\w\d]){re.escape(sign)}\d", masked_source):
+            masked_output = re.sub(rf"(?<![\w\d.,]){re.escape(sign)} (?=\d)", sign, masked_output)
+    return masked_output
+
+
 def drop_marker_fragments(masked_source: str, masked_output: str) -> str:
     """Rule 12: remove a leftover "zz" / "ZZ" (a piece of the ZZNZZ marker style) that the model wrote outside any
     marker, when the source has no such letters ("... your March bill.zz", ml -> en with a marker first, 13 Dec)."""
@@ -150,8 +160,10 @@ def drop_stray_latin1(masked_source: str, masked_output: str) -> str:
 def space_after_sentence_end(masked_source: str, masked_output: str) -> str:
     """Rule 13 (-> English): "...the E-21 error.Pay ₹2,450" (ta -> en, 13 Dec) - a full stop, ! or ? glued to the
     next sentence gets its space back. Only between a lower-case word (2+ letters) and a capitalised word, so
-    abbreviations (U.S.), decimals (2.5), codes and hidden values (URLs, e-mails are markers) are never touched."""
-    return re.sub(r"(?<=[a-z]{2})([.!?])(?=[A-Z][a-z])", r"\1 ", masked_output)
+    abbreviations (U.S.), decimals (2.5), codes and hidden values (URLs, e-mails are markers) are never touched.
+    Also after a hidden value or a percentage ("25-45°C.The production", hi -> en, 13 Dec dash probe: "°C" is a marker
+    "[1]" at this point)."""
+    return re.sub(r"(?<=[a-z]{2}|\d\]|\d%)([.!?])(?=[A-Z][a-z])", r"\1 ", masked_output)
 
 
 def fix_comma_read_as_colon(masked_source: str, masked_output: str) -> str:

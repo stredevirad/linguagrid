@@ -89,6 +89,10 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Round 2d (13 Dec ~13:45, "hidden data will contain ₹ and dashes"): Indic -> English hides a spaced em/en dash
+  ("dash" kind; it came back as a glued hyphen "₹1,23,456.50-payable"), rule 17 glues "− 5" back to "−5" when the
+  source glued it (was a sign_changed error), rule 13 also after a hidden value / % ("°C.The"). Dash probe (8
+  inputs, slow test) 0 errors; round 1, round 2 (5 directions), context 64/64 unchanged.
 - Round 2c (13 Dec ~13:20): Tamil (optional) through the 30 English round-2 inputs: 2 false errors fixed at the
   cause - ta negation cue "-ில்லை" (செய்யவில்லை ends in the vowel sign, not இ) and month names ending in a virama
   are matched by their stem (டிசம்பர் -> டிசம்பரில்). 150 inputs, 5 directions, 0 errors. inter_threads 2/3 tried

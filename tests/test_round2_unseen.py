@@ -120,6 +120,15 @@ def test_tamil_negation_suffix_and_inflected_month(packs):
     assert any(x["type"] == "date_altered" for x in w)
 
 
+def test_dash_probe_fixes():
+    from engine import postfix
+    assert protect.mask("ആകെ തുക ₹1,23,456.50 — 7 ദിവസത്തിനകം", kinds=protect.XX_EN_KINDS).tokens == ["₹1,23,456.50", "—"]
+    assert protect.mask("10–20%", kinds=protect.XX_EN_KINDS).tokens == []  # an unspaced range dash stays visible
+    assert postfix.glue_signs("करंट −5 A से +5 A", "Current − 5 A to + 5 A") == "Current −5 A to +5 A"
+    assert postfix.glue_signs("5 - 3 = 2", "5 - 3 = 2") == "5 - 3 = 2"  # the source spaces it: left alone
+    assert postfix.space_after_sentence_end("", "at 25-[1].The production") == "at 25-[1]. The production"
+
+
 @pytest.mark.slow
 def test_real_model_round2_set(model):
     from engine import api
@@ -136,3 +145,28 @@ def test_real_model_round2_set(model):
     assert "64%" in outs["r2-hi-en-07"] and "+91 98470 12345" in outs["r2-hi-en-10"]
     assert "🙏" in outs["r2-ml-en-16"] and "☀️👍" in outs["r2-en-ml-20"]
     assert "SolYield" in outs["r2-en-hi-30"] and "12°" in outs["r2-en-hi-29"]
+
+
+DASH_PROBE = [  # (src, tgt, domain, text) - "hidden test data will contain ₹ and dashes" (Kirito, 13 Dec)
+    ("en", "ml", "billing", "Total due: ₹1,23,456.50 — pay within 7 days."),
+    ("en", "hi", "solar", "Keep the module temperature at 25–45°C; above that, output drops 10–20%."),
+    ("en", "hi", "billing", "Refund of ₹ 640 – minus the ₹50 fee – will be credited."),
+    ("ml", "en", "billing", "ആകെ തുക ₹1,23,456.50 — 7 ദിവസത്തിനകം അടയ്ക്കുക."),
+    ("ml", "en", "solar", "താപനില 25–45°C ആയി നിലനിർത്തുക; ഉൽപ്പാദനം 10–20% കുറയും."),
+    ("hi", "en", "billing", "कुल राशि ₹1,23,456.50 — 7 दिनों के भीतर भुगतान करें।"),
+    ("hi", "en", "service", "विज़िट — जो सोमवार को है — पक्की हो गई है।"),
+    ("hi", "en", "solar", "रेंज: 200-800 V (MPPT), करंट −5 A से +5 A।"),
+]
+
+
+@pytest.mark.slow
+def test_real_model_rupees_and_dashes(model):
+    from engine import api
+    from engine.packs import manager
+    for src, tgt, dom, text in DASH_PROBE:
+        r = api.translate({"text": text, "sourceLanguage": src, "targetLanguage": tgt, "context": {"domain": dom}},
+                          backend=model, packs=manager())
+        assert [w["type"] for w in r["warnings"] if w["severity"] == "error"] == [], (text, r["text"])
+        if " — " in text:
+            assert " — " in r["text"], (text, r["text"])
+        assert "− 5" not in r["text"] and "+ 5" not in r["text"]
