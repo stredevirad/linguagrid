@@ -60,6 +60,89 @@ statements, including offline inference and open-source model requirements, cont
 Hackathon starts 13 Dec 08:30; submission guidelines and other details are shared then.
 
 ---------------------------------------------------------------------------------------------------------------------
-## C. Submission guidelines (13 Dec, 08:30) 
+## C. Official event brief, rubric and submission guide (released 13 Dec 08:30)
 
-(paste here when published)
+Sources (in `event_docs/`, git-ignored): `SolYield_Challenge_1_Content_Localization_Two_Phase.pdf` (brief),
+`SolYield_Hackathon_Submission_Guide.pdf`, `SolYield_Hackathon_Terms_and_IP_Assignment.docx`, starter kit README.
+Key rules quoted or closely summarised. **Section C wins over A and B.**
+
+### C1. Languages and scope
+- "Implement Malayalam plus at least one of Hindi, Tamil or Swahili. Both directions are required for each chosen
+  regional language (at least four directions). A third regional language is optional. Manual source/target
+  selection is sufficient." → LinguaGrid: ml + hi required, ta optional third.
+- "A simple local browser application is sufficient. No AI chatbot, … speech …, forms, authentication, database,
+  tenant management or native mobile app is required."
+
+### C2. Phase 1 — proposal localization (25 marks)
+- Import any of 5 templates + any of 10 customers; ONE renderer for all templates.
+- Translate headings, paragraphs and missing category labels with the local engine; preserve `{{placeholders}}`.
+- Edit at least one paragraph and one category label with a regional keyboard; preview; save/export the translated
+  template and the dictionary separately by locale; reopen them.
+- Render the same saved variant for a different customer without re-translating approved text; keep the original
+  JSON intact; never overwrite manual edits. Render with the model unloaded.
+- "Changing 25.5 kWp to 150 kWp must not trigger new inference."
+- Kit README: line = quantity × unitPrice; subtotal = Σ included lines; discount = subtotal × discountPercent/100;
+  tax = (subtotal − discount) × taxPercent/100; total = subtotal − discount + tax; round line totals, discount, tax to
+  2 dp (half-up recommended); exclude battery_inspection when hasBattery is false; currency is formatting, no
+  conversion. Variants keyed by template ID, source version and locale, separate from customer JSON.
+
+### C3. Phase 2 — free-text translation (50 marks)
+- Playground: paste/import UTF-8 text, choose source/target, select domain context, show translation with measured
+  latency; short messages and multi-sentence passages; same engine as Phase 1.
+- Context-on vs context-off on the same input; "the context must actually influence interpretation".
+- "Preserve numbers, signs, units, percentages, dates, names, site IDs, alarm codes, negation, conditional
+  instructions and energy-flow direction. Flag missing or altered protected values and allow correction or explicit
+  source-text fallback; never silently use cloud inference."
+- §9 examples: "The string is damaged." (solar: PV circuit; sewing: thread/cord) · "The charge is too high."
+  (billing: fee; battery: charge level) · "The plant stopped operating." (solar installation) · "Grid export was
+  125.4 kWh." (energy supplied to grid) · "Do not restart until the fault is resolved." (keep prohibition + condition).
+- "Use editable domain-specific dictionaries for solar/electrical, battery, service, billing and general text. …
+  Do not blindly replace words or apply solar terminology to unrelated content."
+- Public samples T01–T05: use as sources only; "Do not use the parallel sample output as an inference input."
+  Judges use unseen technical and non-technical text. Optional chunk mode (buffer incomplete numbers/units/words).
+
+### C4. Common engineering (25 marks)
+- Separately selectable pack per language (config, glossary, categories, model dependencies); install one, test both
+  directions, repeat; remove one without breaking the other or deleting saved content; shared weights installed once.
+- Module: `translate({text, sourceLanguage, targetLanguage, context}) → {text, warnings, metrics}`; UI, template
+  rendering, model adapters and local storage separate. Pack manifest: language, directions, version, model/tokenizer
+  paths, dependencies, sizes, SHA-256, licences.
+- "All scored inference must run inside the device browser or a native application with internet disabled. A local
+  server may serve static files, not execute inference." No paid API, cloud inference or cloud fallback. All weights,
+  libraries and dependencies must permit commercial use and redistribution in a closed-source app; disclose
+  obligations. AI coding tools allowed with disclosure.
+- Mobile: portable assets (ONNX/GGUF), credible React Native path with Expo development builds + Hermes; verify model,
+  tokenizer, operators, pre/post-processing, decoding; "No claim of proven mobile performance without device testing."
+- §15 measurement: ≥5 short messages + ≥2 multi-sentence passages per required direction; baseline vs customized on
+  identical inputs/hardware/settings; uncached warm median/P95 end-to-end latency (incl. pre-processing and
+  validation), cold init, installed/download size, runtime size, peak incremental memory. No artificial delays or
+  cached outputs. Stretch: <200 ms short, <500 ms paragraph, <500 MB model assets, <1 GB incremental peak memory.
+
+### C5. Rubric (100)
+| Criterion | Marks | How assessed |
+|---|---|---|
+| Phase 1 proposal localization | 25 | translation/edit/preview 8; save/reuse 7; data integrity + rendering 10 |
+| Phase 2 translation quality | 20 | meaning + fluency, all four directions; native review |
+| Phase 2 domain context | 15 | technical accuracy 7; context contrast 6; editable glossary 2 |
+| Phase 2 critical information | 10 | values, units, IDs, semantic safeguards |
+| Phase 2 generalization | 5 | unseen unrelated text without domain distortion |
+| Latency and efficiency | 15 | uncached latency 8; model size 4; memory 3 |
+| Modularity and packs | 10 | independent packs 5; reusable mobile-ready module 4; third language or chunking 1 |
+Not eligible: fabricated outputs, undisclosed remote inference, ineligible licences, late submission. No UI design marks.
+
+### C6. Submission (guide)
+- Deadline 20:30 IST; dev finished by 20:00 (EVENT_PLAN: by 18:30). Google Form: participant info, GitHub repo +
+  final commit SHA, declarations (9). Drive folder `SolYield_Hackathon_FullName` ("Anyone with the link – Viewer"):
+  Source_Code.zip (≤100 MB, same revision as the SHA; no models/node_modules/venv/caches/secrets), Demo_Video.mp4
+  (≤5 min, real inference, offline shown), Custom_Models.zip only if models were modified/converted by us,
+  Written_Assessment.pdf (handwritten 20:00–20:25, own source code only, no AI).
+- Repo must include: source + reusable engine modules, README (install, model download, run), lockfiles,
+  architecture + React Native/Expo/Hermes approach, model names/versions/links/configs/licences, baseline vs
+  customized benchmarks (size, memory, response time, hardware, method), sample data/dictionaries/templates.
+- Public quantized models need no upload: give exact URLs, versions, configs, licences.
+
+### C7. Terms (disclosure duties)
+- Disclose material use of third-party code, AI-generated content, models, datasets and pre-existing work
+  (Background IP stays with its owner; Organiser gets a non-exclusive licence to it). Disclose source, version,
+  licence, notices, attribution and redistribution obligations of third-party materials; nothing non-commercial or
+  copyleft-incompatible without approval. "New IP" created for the event is assigned to the Organiser.
