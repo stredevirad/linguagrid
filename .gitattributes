@@ -1,3 +1,5 @@
 *.sh text eol=lf
 *.bat text eol=crlf
 data/*.csv text eol=lf
+# pack files are SHA-256 checked: keep their exact bytes on every OS
+packs/** -text
