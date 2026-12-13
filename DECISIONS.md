@@ -73,3 +73,16 @@
   IndicTrans2Backend raises a clear error for them. Starter-kit Swahili texts are not copied into sample_content/.
 - 13 Dec 09:12 · setup.bat steps 5/6 changed: prepare_demo (legacy bundles) and export_phone_pack (legacy phone page)
   replaced by "install language packs" and a Phase 1 sample-data check. The legacy scripts still exist.
+
+## 13 Dec (T2, ~09:30) — context engine + safeguards
+- Phase 2 context uses per-pack `domains.json` (senses = English pre-edits measured in evidence/context_probe_it2.txt,
+  hint senses e.g. sewing, ambiguous-word notes, target replaces, safeguard cue lists). The legacy data/glossary.csv
+  rewrites are NOT used in Phase 2 (they were tuned for NLLB/MADLAD and conflict, e.g. "solar power plant" -> "solar site").
+- General text gets no senses at all (generalization rubric line). Without a domain, ambiguous words get an info note.
+- Indic -> English: values are NOT masked (mask_values=False, no extra_protect). Measured: ml/hi -> en baseline kept
+  every number/ID on T01-T05, while masking caused a fallback_split on T01 ml (word salad) and lost the "if" in T05 ml.
+  The safeguards still compare every number/ID/protected term afterwards and warn.
+- Safeguard cue matching is word-level (Hindi न must not match उत्पादन); "-x" suffix cues for ml/ta verb endings,
+  "!w" exclusions (ml അല്ലെങ്കിൽ = "or").
+- max_decoding_length capped at 2x input tokens + 16 (a confused retry cannot run to 256 tokens).
+- Post-fix rule 8: restore a dropped final "?" (measured in ml/hi). detokenise also joins English clitics ("What 's").

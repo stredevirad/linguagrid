@@ -31,6 +31,9 @@
 7. Detokenise (all languages, runs first). IndicTrans2 output is tokenised: a space before punctuation
    ("ആയിരുന്നു .", "है ।", "faulty ?") and inside brackets/quotes ("( INV-03 )"). We remove the space before
    . , ; : ! ? । ) ] and after ( [. Markers are already canonical "[N]" here (protect.canonicalize reads "[ 0 ]").
+8. Question mark (all languages). IndicTrans2 often ends the translation of a question without "?" (measured:
+   "...കുറഞ്ഞു" for "Why did generation decrease...?"). If the source ends with "?" and the output does not, a final
+   "." / "।" is replaced by "?" (or "?" is added).
 """
 from __future__ import annotations
 
@@ -38,7 +41,7 @@ import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
-RULES_VERSION = "7"
+RULES_VERSION = "8"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -155,8 +158,21 @@ _SPACE_AFTER_OPEN = re.compile(r"(?<=[(\[])[ \t]+")
 _DOUBLE_SPACE = re.compile(r"[ \t]{2,}")
 
 
+_SPACE_BEFORE_CLITIC = re.compile(r"(?<=\w)[ \t]+(?=(?:'(?:s|re|ve|ll|d|m|t)|n't)\b)")
+
+
 def detokenize(masked_output: str) -> str:
-    """Remove the spaces a tokenised model output has before closing punctuation and after opening brackets."""
-    text = _SPACE_BEFORE_PUNCT.sub("", masked_output)
+    """Remove the spaces a tokenised model output has before closing punctuation and after opening brackets, and
+    inside English contractions ("What 's" -> "What's", "do n't" -> "don't")."""
+    text = _SPACE_BEFORE_CLITIC.sub("", masked_output)
+    text = _SPACE_BEFORE_PUNCT.sub("", text)
     text = _SPACE_AFTER_OPEN.sub("", text)
     return _DOUBLE_SPACE.sub(" ", text).strip()
+
+
+# ---- 8. Question mark --------------------------------------------------------------------------------------------
+def fix_question_mark(masked_source: str, masked_output: str) -> str:
+    """Keep a question a question: add the '?' the model dropped (rule 8)."""
+    if not masked_source.rstrip().endswith("?") or masked_output.rstrip().endswith("?"):
+        return masked_output
+    return masked_output.rstrip().rstrip(".।").rstrip() + "?"

@@ -43,16 +43,25 @@ class _TimedBackend:
         self.model_ms = 0.0
         self.first_call_at: float | None = None
         self.calls = 0
+        self.cold_start = False  # True when this request had to load the model first (included in inferenceMs)
 
     def translate_batch(self, texts, src, tgt):
         t0 = time.perf_counter()
         if self.first_call_at is None:
             self.first_call_at = t0
+        loaded = getattr(self.inner, "loaded", None)
+        if callable(loaded) and hasattr(self.inner, "load") and asset_needed(src, tgt) not in loaded():
+            self.cold_start = True
         try:
             return self.inner.translate_batch(texts, src, tgt)
         finally:
             self.model_ms += (time.perf_counter() - t0) * 1000
             self.calls += 1
+
+
+def asset_needed(src: str, tgt: str) -> str:
+    """Which model asset a direction uses (en-indic or indic-en)."""
+    return "en-indic" if src == "en" else "indic-en"
 
 
 def regional_side(src: str, tgt: str) -> str:
@@ -98,7 +107,9 @@ def translate(request: dict, *, backend=None, packs=None) -> dict:
     prepared = [plan.prepare_source(s) for s in sentences]
     results = (pipeline.localize_batch(prepared, src, tgt, mode="full" if plan.glossary else "no_glossary",
                                        backend=timed, glossary=plan.glossary, memory=False,
-                                       extra_protect=plan.protect_patterns) if prepared else [])
+                                       extra_protect=plan.protect_patterns if src == "en" else (),
+                                       mask_values=src == "en")
+               if prepared else [])
     seg_out, retries = [], 0
     for original, r in zip(sentences, results):
         out = plan.finish_target(r["text"], original)
@@ -107,6 +118,7 @@ def translate(request: dict, *, backend=None, packs=None) -> dict:
             seg_warnings.append({"type": "fallback_split", "severity": "warning",
                                  "message": "Translated in pieces around protected values; check the word order."})
         seg_warnings += safeguards.check(original, out, src, tgt, plan)
+        seg_warnings += plan.notes_for(original)
         retries += r["rung"] in ("zz_retry", "split", "needs_review")
         seg_out.append({"source": original, "prepared": r["source"], "text": out, "warnings": seg_warnings,
                         "rung": r["rung"], "protected": r["protected_tokens"],
@@ -131,4 +143,5 @@ def _metrics(t_start: float, timed, n_segments: int, retries: int, backend) -> d
     return {"latencyMs": round(total, 1), "preprocessMs": round(pre, 1), "inferenceMs": round(model_ms, 1),
             "postprocessMs": round(max(total - pre - model_ms, 0.0), 1), "segments": n_segments,
             "retries": retries, "modelCalls": timed.calls if timed else 0,
-            "model": backend.name if backend else None, "cached": False}
+            "model": backend.name if backend else None, "cached": False,
+            "coldStart": bool(timed and timed.cold_start)}

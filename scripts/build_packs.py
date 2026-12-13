@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from scripts.domain_seed import domains_file  # noqa: E402
 from scripts.setup_models import ASSETS  # noqa: E402
 
 PACKS = ROOT / "packs"
@@ -70,7 +71,7 @@ def pack_manifest(locale: str) -> dict:
     name, native, tag = LOCALES[locale]
     folder = PACKS / locale
     resources = {}
-    for fname in ("glossary.json", "categories.json"):
+    for fname in ("glossary.json", "categories.json", "domains.json"):
         p = folder / fname
         resources[fname] = {"sizeBytes": p.stat().st_size, "sha256": sha256(p)}
     assets = {a["id"]: a for a in assets_manifest()["assets"]}
@@ -90,6 +91,7 @@ def pack_manifest(locale: str) -> dict:
         "dependencies": ["en-indic", "indic-en"],
         "glossary": "glossary.json",
         "categories": "categories.json",
+        "domains": "domains.json",
         "resources": resources,
         "models": {f"en-{locale}": model(f"en-{locale}", "en-indic", "eng_Latn", tag),
                    f"{locale}-en": model(f"{locale}-en", "indic-en", tag, "eng_Latn")},
@@ -110,6 +112,9 @@ def main() -> int:
         if args.from_kit:
             for fname in ("glossary.json", "categories.json"):
                 shutil.copyfile(args.from_kit / "packs" / locale / fname, PACKS / locale / fname)
+        dom = PACKS / locale / "domains.json"
+        if not dom.exists():  # seed once; later edits in the pack are kept
+            dom.write_bytes((json.dumps(domains_file(locale), ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
         (PACKS / locale / "pack.json").write_text(json.dumps(pack_manifest(locale), ensure_ascii=False, indent=2)
                                                   + "\n", encoding="utf-8")
         print(f"packs/{locale}/pack.json written")

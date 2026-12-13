@@ -81,3 +81,27 @@ def packs(tmp_path):
     pm = PackManager(source_dir=src, install_dir=tmp_path / "installed", models_dir=models)
     pm.ensure_defaults()
     return pm
+
+
+# Legacy features (overnight build: app strings, chat, DOCX/HTML documents, weekly-report templates, Arabic, Swahili,
+# MADLAD-specific raw outputs) are outside Challenge 1's scope (user decision, 13 Dec). Their real-model tests are
+# skipped after the switch to IndicTrans2, not fixed.
+LEGACY_SLOW = {
+    "test_formats.py::test_real_field_app_in_all_five_languages", "test_formats.py::test_real_chat_replay",
+    "test_formats.py::test_real_html_and_markdown[ar]", "test_formats.py::test_real_docx[ar]",
+    "test_pipeline.py::test_raw_model_translates_placeholder_names", "test_pipeline.py::test_full_keeps_every_token[ar]",
+    "test_pipeline.py::test_full_keeps_every_token[sw]", "test_pipeline.py::test_site_name_and_kwh_survive_in_full_mode",
+    "test_pipeline.py::test_tags_kept_and_colon_not_turned_into_visarga[ar]",
+    "test_pipeline.py::test_tags_kept_and_colon_not_turned_into_visarga[sw]",
+    "test_pipeline.py::test_raw_model_gets_solar_jargon_wrong", "test_pipeline.py::test_full_fixes_solar_jargon",
+    "test_pipeline.py::test_full_mode_has_no_crop_or_botanical_words[ar]",
+    "test_pipeline.py::test_full_mode_has_no_crop_or_botanical_words[sw]",
+    "test_pipeline.py::test_reverse_direction_on_chat_sample", "test_server.py::test_real_raw_vs_full_on_the_customer_sentence",
+    "test_templates.py::test_weekly_report_real_model_all_languages",
+}
+
+
+def pytest_collection_modifyitems(config, items):
+    for item in items:
+        if item.nodeid.split("/")[-1] in LEGACY_SLOW:
+            item.add_marker(pytest.mark.skip(reason="legacy, not in Challenge 1 scope"))

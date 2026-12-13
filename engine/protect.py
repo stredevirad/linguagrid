@@ -58,7 +58,7 @@ _D = "0-9" + _LOCAL_DIGITS
 STYLES = {"bracket": "[{}]", "zz": "ZZ{}ZZ", "hash": "#{}"}
 _READ = {
     "bracket": re.compile(rf"\[\s*([{_D}]+)\s*\]"),
-    "zz": re.compile(rf"[Zz]{{2}}\s*([{_D}]+)\s*[Zz]{{2}}"),
+    "zz": re.compile(rf"[Zz]{{2,}}\s*([{_D}]+)\s*[Zz]{{2,}}"),  # IndicTrans2 sometimes writes ZZ0ZZZ
     "hash": re.compile(rf"#\s*([{_D}]+)(?![{_D}])"),
 }
 _CANONICAL = re.compile(r"\[(\d+)\]")
@@ -70,14 +70,15 @@ class Masked:
     tokens: list[str] = field(default_factory=list)  # tokens[N] is what marker [N] stands for
 
 
-def protected_spans(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = ()) -> list[list[int]]:
+def protected_spans(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = (),
+                    builtin: bool = True) -> list[list[int]]:
     """Find the [start, end] spans to protect, left to right, without overlaps.
 
     Where two matches overlap, the one that starts first wins, then the longer one. Spans that touch
     ("<b>{{name}}</b>") are merged into one, because every extra marker is another chance for the model to drop one.
     """
     spans: list[tuple[int, int]] = []
-    for pattern in [*PROTECT_PATTERNS.values(), *dnt_patterns]:
+    for pattern in [*(PROTECT_PATTERNS.values() if builtin else ()), *dnt_patterns]:
         spans.extend(m.span() for m in pattern.finditer(text) if m.end() > m.start())
     spans.sort(key=lambda s: (s[0], -(s[1] - s[0])))
     chosen: list[list[int]] = []
@@ -91,13 +92,14 @@ def protected_spans(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pa
     return chosen
 
 
-def mask(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = ()) -> Masked:
+def mask(text: str, dnt_patterns: tuple[re.Pattern, ...] | list[re.Pattern] = (), builtin: bool = True) -> Masked:
     """Replace protected spans with [0], [1], ... from left to right.
 
     dnt_patterns: extra regexes for do-not-translate terms (from the glossary).
+    builtin=False: only dnt_patterns, not the built-in placeholders/numbers/IDs (Indic -> English, see pipeline).
     """
     out, tokens, cursor = [], [], 0
-    for start, end in protected_spans(text, dnt_patterns):
+    for start, end in protected_spans(text, dnt_patterns, builtin):
         out.append(text[cursor:start])
         out.append(f"[{len(tokens)}]")
         tokens.append(text[start:end])

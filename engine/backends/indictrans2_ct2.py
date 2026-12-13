@@ -181,7 +181,9 @@ class IndicTrans2Backend:
                 text = to_devanagari(self._normalize(texts[i].strip().translate(QUOTE_FOLD), src), src)
                 batch.append([src_tag, tgt_tag] + sp_src.encode(text, out_type=str))
             t0 = time.perf_counter()
-            results = tr.translate_batch(batch, beam_size=self.beam_size, max_decoding_length=MAX_DECODING_LENGTH,
+            # a translation is rarely > 2x the source in tokens; the cap stops a confused retry from looping to 256
+            limit = min(MAX_DECODING_LENGTH, 2 * max(len(b) for b in batch) + 16)
+            results = tr.translate_batch(batch, beam_size=self.beam_size, max_decoding_length=limit,
                                          max_batch_size=MAX_BATCH_SIZE)
             self.last_model_ms = (time.perf_counter() - t0) * 1000
             self.calls += 1

@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "locale": "ta",
+  "note": "Editable domain dictionary. senses = English pre-edits per domain (measured: evidence/context_probe_it2.txt); general gets none. negation/conditional/direction/months = cues the safeguards look for in this language. targetReplace = target-side fixes applied only when the matching English sense was used.",
+  "domains": {
+    "solar": {
+      "label": "Solar / electrical",
+      "senses": [
+        {
+          "term": "string",
+          "pattern": "(?<!PV )(?<!solar )(?<!panel )\\bstrings\\b",
+          "rewrite": "PV strings",
+          "sense": "series-connected PV modules"
+        },
+        {
+          "term": "string",
+          "pattern": "(?<!PV )(?<!solar )(?<!panel )\\bstring\\b",
+          "rewrite": "PV string",
+          "sense": "series-connected PV modules"
+        },
+        {
+          "term": "plant",
+          "pattern": "(?<!power )(?<!solar )\\bplants?\\b",
+          "rewrite": "solar power plant",
+          "sense": "power generation installation"
+        },
+        {
+          "term": "generation",
+          "pattern": "(?<!electricity )(?<!power )(?<!energy )\\bgeneration\\b",
+          "rewrite": "electricity generation",
+          "sense": "electrical energy production"
+        },
+        {
+          "term": "grid export",
+          "pattern": "\\bgrid export\\b",
+          "rewrite": "export of electricity to the grid",
+          "sense": "energy supplied to the grid"
+        },
+        {
+          "term": "grid import",
+          "pattern": "\\bgrid import\\b",
+          "rewrite": "import of electricity from the grid",
+          "sense": "energy received from the grid"
+        },
+        {
+          "term": "trip",
+          "pattern": "\\btripped\\b",
+          "rewrite": "switched off automatically for protection",
+          "sense": "protective electrical interruption"
+        }
+      ]
+    },
+    "battery_management": {
+      "label": "Battery management",
+      "senses": [
+        {
+          "term": "charge",
+          "pattern": "\\b(?:the|its|battery) charge\\b(?! level)",
+          "rewrite": "the battery charge level",
+          "sense": "battery state of charge"
+        },
+        {
+          "term": "cell",
+          "pattern": "(?<!battery )\\bcells\\b",
+          "rewrite": "battery cells",
+          "sense": "electrochemical unit"
+        },
+        {
+          "term": "cell",
+          "pattern": "(?<!battery )\\bcell\\b",
+          "rewrite": "battery cell",
+          "sense": "electrochemical unit"
+        },
+        {
+          "term": "grid export",
+          "pattern": "\\bgrid export\\b",
+          "rewrite": "export of electricity to the grid",
+          "sense": "energy supplied to the grid"
+        },
+        {
+          "term": "grid import",
+          "pattern": "\\bgrid import\\b",
+          "rewrite": "import of electricity from the grid",
+          "sense": "energy received from the grid"
+        },
+        {
+          "term": "string",
+          "pattern": "(?<!PV )(?<!solar )(?<!panel )\\bstring\\b",
+          "rewrite": "PV string",
+          "sense": "series-connected PV modules"
+        }
+      ]
+    },
+    "service": {
+      "label": "Service",
+      "senses": [
+        {
+          "term": "string",
+          "pattern": "(?<!PV )(?<!solar )(?<!panel )\\bstring\\b",
+          "rewrite": "PV string",
+          "sense": "series-connected PV modules"
+        },
+        {
+          "term": "plant",
+          "pattern": "(?<!power )(?<!solar )\\bplants?\\b",
+          "rewrite": "solar power plant",
+          "sense": "power generation installation"
+        },
+        {
+          "term": "generation",
+          "pattern": "(?<!electricity )(?<!power )(?<!energy )\\bgeneration\\b",
+          "rewrite": "electricity generation",
+          "sense": "electrical energy production"
+        },
+        {
+          "term": "trip",
+          "pattern": "\\btripped\\b",
+          "rewrite": "switched off automatically for protection",
+          "sense": "protective electrical interruption"
+        }
+      ]
+    },
+    "billing": {
+      "label": "Billing",
+      "senses": [
+        {
+          "term": "charge",
+          "pattern": "\\bcharges\\b(?!\\s+(?:the|to|your|it|a|an)\\b)",
+          "rewrite": "fees",
+          "sense": "fees or financial amounts"
+        },
+        {
+          "term": "charge",
+          "pattern": "\\bcharge\\b(?!\\s+(?:the|to|your|it|a|an)\\b)",
+          "rewrite": "fee",
+          "sense": "fee or financial amount"
+        }
+      ]
+    },
+    "general": {
+      "label": "General text",
+      "senses": []
+    }
+  },
+  "hints": {
+    "sewing": {
+      "keywords": [
+        "sewing",
+        "thread",
+        "stitch",
+        "tailor",
+        "textile",
+        "fabric",
+        "cloth"
+      ],
+      "senses": [
+        {
+          "term": "string",
+          "pattern": "\\bstrings\\b",
+          "rewrite": "threads",
+          "sense": "thread or cord"
+        },
+        {
+          "term": "string",
+          "pattern": "\\bstring\\b",
+          "rewrite": "thread",
+          "sense": "thread or cord"
+        }
+      ]
+    }
+  },
+  "ambiguous": {
+    "string": "a PV string (solar) or a thread/cord (general)",
+    "plant": "a power plant (solar) or a living plant / factory",
+    "charge": "battery charge (battery) or a fee (billing)",
+    "export": "electricity supplied to the grid (solar) or goods/files",
+    "trip": "a protective electrical trip (solar) or a journey",
+    "generation": "electricity production (solar) or a group of people",
+    "cell": "a battery cell or a spreadsheet/biological cell"
+  },
+  "negation": [
+    "வேண்டாம்",
+    "-வேண்டாம்",
+    "இல்லை",
+    "-இல்லை",
+    "அல்ல",
+    "-ாதே",
+    "-ாமல்",
+    "கூடாது",
+    "-கூடாது",
+    "-ாது"
+  ],
+  "conditional": {
+    "if": [
+      "என்றால்",
+      "-ந்தால்",
+      "-னால்",
+      "-ால்",
+      "!அதனால்",
+      "!எனவே"
+    ],
+    "unless": [
+      "தவிர",
+      "-ாவிட்டால்",
+      "-ில்லையென்றால்"
+    ],
+    "until": [
+      "வரை",
+      "-வரை"
+    ]
+  },
+  "direction": {
+    "increase": [
+      "அதிகரி",
+      "உயர்",
+      "கூடு",
+      "அதிக"
+    ],
+    "decrease": [
+      "குறை",
+      "குறைந்",
+      "சரிவு",
+      "வீழ்"
+    ],
+    "export": [
+      "ஏற்றுமதி",
+      "தொகுப்புக்கு",
+      "வழங்க"
+    ],
+    "import": [
+      "இறக்குமதி",
+      "தொகுப்பிலிருந்து"
+    ],
+    "charge": [
+      "சார்ஜ்"
+    ],
+    "discharge": [
+      "டிஸ்சார்ஜ்"
+    ]
+  },
+  "months": [
+    "ஜனவரி",
+    "பிப்ரவரி",
+    "மார்ச்",
+    "ஏப்ரல்",
+    "மே",
+    "ஜூன்",
+    "ஜூலை",
+    "ஆகஸ்ட்",
+    "செப்டம்பர்",
+    "அக்டோபர்",
+    "நவம்பர்",
+    "டிசம்பர்"
+  ],
+  "targetReplace": [
+    {
+      "domain": "solar",
+      "whenSense": "string",
+      "find": "சரம்",
+      "replace": "ஸ்ட்ரிங்"
+    },
+    {
+      "domain": "service",
+      "whenSense": "string",
+      "find": "சரம்",
+      "replace": "ஸ்ட்ரிங்"
+    },
+    {
+      "domain": "battery_management",
+      "whenSense": "string",
+      "find": "சரம்",
+      "replace": "ஸ்ட்ரிங்"
+    }
+  ]
+}

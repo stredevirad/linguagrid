@@ -88,6 +88,7 @@ def finish(source: str, masked: protect.Masked, output: str, style: str, rung: s
         text = protect.restore(canonical, masked.tokens)
         return Attempt(rung, canonical, text, validate.validate(source, text, counts, masked.tokens))
     canonical = postfix.detokenize(canonical)
+    canonical = postfix.fix_question_mark(masked.text, canonical)
     canonical = postfix.fix_tag_spacing(masked.text, canonical, masked.tokens)
     canonical = postfix.fix_colons(masked.text, canonical)
     if tgt == "hi":
@@ -193,7 +194,7 @@ def _segment_result(source: str, text: str, *, issues=None, from_memory=False, f
 def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
                    backend: TranslationBackend | None = None, tm: TranslationMemory | None = None,
                    glossary: Glossary | None = None, confidence: bool = False, memory: bool = True,
-                   extra_protect: tuple = ()) -> list[dict]:
+                   extra_protect: tuple = (), mask_values: bool = True) -> list[dict]:
     """Translate each text (one segment each) from src to tgt.
 
     Returns, per input, {source, text, issues, from_memory, memory_origin, fallback_split, needs_review,
@@ -205,6 +206,10 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
     memory=False: no translation-memory lookup and no store at all (steps 1, 3b and 7 skipped), even in full mode.
     Phase 2 scoring (engine/api.py) and the benchmarks use this: scored inference must be uncached.
     extra_protect: more compiled regexes to hide behind markers (context protected terms), in full and no_glossary.
+    mask_values=False: hide only extra_protect, not the built-in numbers/units/IDs. engine/api.py uses it for
+    Indic -> English, where Latin-script values in an Indic sentence are copied by the model as they are (measured:
+    T01-T05 ml/hi -> en baseline kept every number and ID) and masking them only caused retries; the safeguards
+    still check every value afterwards.
     """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
@@ -242,7 +247,7 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
     todo = [t for t in unique if t not in done]
     maskeds = {}
     for text in todo:
-        maskeds[text] = protect.mask(pre[text], dnt)  # step 3
+        maskeds[text] = protect.mask(pre[text], dnt, builtin=mask_values)  # step 3
         if not any(ch.isalpha() for ch in maskeds[text].text):  # only protected tokens, e.g. "412.5 kWh"
             done[text] = _segment_result(text, text, tokens=maskeds[text].tokens, rung="unchanged")
     todo = [t for t in todo if t not in done]

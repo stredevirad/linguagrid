@@ -133,13 +133,13 @@ def test_reimport_after_remove_and_defaults_are_not_reinstalled(packs):
 def test_import_from_zip_checks_sha256(packs, tmp_path):
     z = tmp_path / "ml.zip"
     with zipfile.ZipFile(z, "w") as f:
-        for name in ("pack.json", "glossary.json", "categories.json"):
+        for name in ("pack.json", "glossary.json", "categories.json", "domains.json"):
             f.write(packs.source_dir / "ml" / name, f"ml/{name}")
     packs.remove("ml")
     assert packs.import_pack(z)["locale"] == "ml"
     bad = tmp_path / "bad"
     bad.mkdir()
-    for name in ("pack.json", "categories.json"):
+    for name in ("pack.json", "categories.json", "domains.json"):
         (bad / name).write_bytes((packs.source_dir / "ml" / name).read_bytes())
     (bad / "glossary.json").write_text("{}", encoding="utf-8")
     with pytest.raises(PackError, match="SHA-256"):

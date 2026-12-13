@@ -14,6 +14,7 @@
   ],
   "glossary": "glossary.json",
   "categories": "categories.json",
+  "domains": "domains.json",
   "resources": {
     "glossary.json": {
       "sizeBytes": 8607,
@@ -22,6 +23,10 @@
     "categories.json": {
       "sizeBytes": 299,
       "sha256": "401224fd8e18fcb4a145e0c25335b7052434fb93ff6d341f113b53ac11402c71"
+    },
+    "domains.json": {
+      "sizeBytes": 6911,
+      "sha256": "d412f03dbab8ad7b573f37efd2aaa44d306f9d76cf02a4a7caeca456c3692c4b"
     }
   },
   "models": {
@@ -49,7 +54,7 @@
     }
   },
   "sizes": {
-    "packFilesBytes": 8906,
+    "packFilesBytes": 15817,
     "sharedModelAssetsBytes": 1712502545
   },
   "licences": {
