@@ -1,0 +1,86 @@
+{
+ "long": [
+  {
+   "id": "r2-en-ml-30",
+   "direction": "en-ml",
+   "words": 259,
+   "sentences": 13,
+   "medianMs": 2550.0,
+   "minMs": 2247.2,
+   "modelMedianMs": 2528.1,
+   "msPerWord": 9.85,
+   "chunkTimeToFirstSegmentMs": 277.0
+  },
+  {
+   "id": "r2-en-hi-30",
+   "direction": "en-hi",
+   "words": 259,
+   "sentences": 13,
+   "medianMs": 2126.3,
+   "minMs": 1977.7,
+   "modelMedianMs": 2093.7,
+   "msPerWord": 8.21,
+   "chunkTimeToFirstSegmentMs": 268.0
+  },
+  {
+   "id": "r2-ml-en-30",
+   "direction": "ml-en",
+   "words": 87,
+   "sentences": 9,
+   "medianMs": 589.4,
+   "minMs": 472.2,
+   "modelMedianMs": 582.6,
+   "msPerWord": 6.77,
+   "chunkTimeToFirstSegmentMs": 171.0
+  },
+  {
+   "id": "r2-hi-en-30",
+   "direction": "hi-en",
+   "words": 162,
+   "sentences": 10,
+   "medianMs": 792.1,
+   "minMs": 622.7,
+   "modelMedianMs": 785.1,
+   "msPerWord": 4.89,
+   "chunkTimeToFirstSegmentMs": 160.1
+  }
+ ],
+ "typical": [
+  {
+   "direction": "en-ml",
+   "paragraphs": 5,
+   "words": "60-66",
+   "medianMs": 1110.1,
+   "maxMs": 2437.8,
+   "modelMedianMs": 1098.0,
+   "chunkFirstSentenceMedianMs": 401.3
+  },
+  {
+   "direction": "en-hi",
+   "paragraphs": 5,
+   "words": "60-66",
+   "medianMs": 540.1,
+   "maxMs": 679.1,
+   "modelMedianMs": 528.0,
+   "chunkFirstSentenceMedianMs": 240.1
+  },
+  {
+   "direction": "ml-en",
+   "paragraphs": 5,
+   "words": "37-49",
+   "medianMs": 361.8,
+   "maxMs": 621.8,
+   "modelMedianMs": 352.9,
+   "chunkFirstSentenceMedianMs": 148.3
+  },
+  {
+   "direction": "hi-en",
+   "paragraphs": 5,
+   "words": "57-84",
+   "medianMs": 368.6,
+   "maxMs": 424.1,
+   "modelMedianMs": 362.6,
+   "chunkFirstSentenceMedianMs": 160.8
+  }
+ ]
+}

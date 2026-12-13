@@ -60,7 +60,7 @@ run on the submitted build on 13 Dec 2026; the outputs are what you should see. 
 3. Packs → **Import a pack** path `packs\ml` → **Import**: ml is active again; en → ml works.
 > "The models stay because Hindi still needs them, and the saved Malayalam proposals are kept."
 
-**4:40 – 5:00 · Numbers.** Show `evidence/benchmark.md`: 72–146 ms median per short message (warm, uncached),
+**4:40 – 5:00 · Numbers.** Show `evidence/benchmark.md`: 82–170 ms median per short message (warm, uncached),
 +523 MB RAM, 1.17 GB peak, 33/33 context checks, safeguard errors 32 → 0.
 > "Desktop numbers only. The mobile path is documented, not claimed."
 

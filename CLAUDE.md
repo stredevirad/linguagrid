@@ -35,7 +35,7 @@ holds the task list T1-T7 and time gates. notes/ (git-ignored) holds the obsolet
   (ml/ta are transliterated to Devanagari for the model and back; atomic chillus expanded first; danda -> "." for
   ml/ta). Beam 2, 6 threads (evidence/it2_tuning.md), decode length capped at 2x input + 16.
 - Measured (evidence/benchmark.md): cold load 4.5-6.4 s for both after a reboot, +523 MB RSS, peak 1.17 GB;
-  warm ~70-150 ms median per short sentence.
+  warm ~80-170 ms median per short sentence (final build, median of 3 runs).
 - Rejected: NLLB-200 (CC-BY-NC licence), MADLAD-400 3B (5.2 GB peak RSS, ~1.2 s/sentence), M2M100 1.2B
   (21/85 placeholder markers survived; Malayalam/Tamil nonsense). Old weights are in _to_delete/.
 

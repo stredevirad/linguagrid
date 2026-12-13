@@ -644,3 +644,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review 2: 10 ml seeds, noun-only quote rules, solar system rule; 184 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | template review: 5 ml seeds, glossary quote -> price quotation; 183 pass |
 | 2026-12-05 | Claude Code (Opus 5.5) | P4 | ml review round 2 (24 seed rows, ZWNJ rule, TM key + post-fix version); templates + locale_fmt; 182 pass; next P5a |
+
+### 13 Dec 15:40 - final checks + numbers
+- All suites green (554 fast, 96 slow, verify_offline, ui_smoke 47/47); benchmark = median of 3 runs, paragraph case.
+- Docs updated to the final numbers (README, SUBMISSION, DEMO, cram sheet, CLAUDE.md); AI-voice disclosure added.
+- Next: final freeze (zip, verify in C:\hack\verify_final, tag), then the demo video outside the repo.

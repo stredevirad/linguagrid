@@ -89,6 +89,17 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- FINAL CHECKS (13 Dec 15:13-15:40): fast 554, slow 96 + 17 legacy skips, verify_offline OK, ui_smoke 47/47
+  (screenshots refreshed). Benchmark x3 (benchmark_final_r1..r3) -> evidence/benchmark.md = median of the 3 runs:
+  short medians en-ml 153, ml-en 87, en-hi 170, hi-en 82 ms (1.06-1.21x the morning; model-only slowed the same,
+  engine overhead 3.5-7 ms unchanged; morning file kept as benchmark_before_13dec.md), errors 0, contrast 33/33,
+  peak 1173 MB. paragraph_latency_final: typical 60-66-word paragraph ml-en 362, hi-en 369, en-hi 540, en-ml 1110 ms;
+  259 words 2.1-2.6 s; chunk mode first sentence 0.15-0.4 s. DEMO.md outputs re-run: unchanged.
+  Decisions taken without Kirito: (1) the short medians are not > 1.5x the morning, so today's median-of-3 is the
+  main table (with the machine note and the overhead column) instead of keeping the morning table; (2) the typical
+  paragraph Indic sources are the engine's own translations of the 5 English paragraphs (no native paragraphs of
+  that length exist in the repo); (3) the demo recorder lives in C:\hack\deliverables (outside the repo, as asked),
+  edge-tts in a separate venv C:\hack\_ttsvenv so it never enters the product.
 - Round 2f (13 Dec ~13:40): sentence-casing of ALL-CAPS input and the SMS expansion never touch placeholders, tags,
   URLs or e-mails ({{SITE_ID}}, {AMOUNT}, https://x.in/pls). Round 2 (165 inputs, 6 directions) 0 errors.
   NEXT: 17:00 final re-freeze (see the plan below; use a NEW zip-check folder, remove junctions with cmd /c rmdir).

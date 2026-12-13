@@ -33,7 +33,7 @@ Start with [README.md](README.md) "For judges". Measurements are in [evidence/be
 | Phase 2 context (15) | `engine/context.py`, `packs/<l>/domains.json`; 33/33 contrast checks (`evidence/benchmark.md`), 64/64 cases for 17 terms in both directions (`evidence/context_terms.md`), 0/102 false fires (`evidence/context_false_positives.md`) |
 | Critical information (10) | `engine/safeguards.py` + `engine/repair.py`; Playground Edit / Use-source fallback; 0 safeguard errors customized vs 10–32 baseline |
 | Generalization (5) | General domain gets no rewrites (0 leaks in the stress set); protected terms and IDs are kept in any text |
-| Latency / size / memory (15) | `evidence/benchmark.md`: 72–146 ms median per short message, +523 MB, peak 1.17 GB |
+| Latency / size / memory (15) | `evidence/benchmark.md`: 82–170 ms median per short message (en/ml/hi, median of 3 runs), +523 MB, peak 1.17 GB |
 | Packs / module (10) | `engine/packs.py`, `packs/`, Packs tab; `from engine.api import translate` |
 
 ## Background IP (built before the event start, 13 Dec 2026 08:30 IST)
@@ -55,6 +55,8 @@ README "Background IP & AI-use disclosure".
   during the event.
 - **Gemini CLI** (Google): used in the pre-event build (`GEMINI.md` is its context file).
 - No AI service is used at runtime. The only model in the product is IndicTrans2 200M, running locally.
+- **Demo video:** Demo narration uses an AI-generated voice; UI actions in the demo are scripted for a steady
+  recording; all translations shown are live model output.
 
 ## Third-party models and libraries (full list with versions: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md))
 

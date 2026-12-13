@@ -3,7 +3,7 @@
 ## Cram sheet (read this last, just before the test)
 
 1. **Pipeline (engine/api.translate):** 1 pack check (`pack_missing`, never a download) → 2 sentence split → 3 context (English pre-edit "string"→"PV string"; xx→en: English post-edit only with a cue word) → 4 protect values behind `ZZ0ZZ` markers → 5 one batched model call → 6 restore + 17 post-fix rules + dates → 7 validate + retry ladder → safeguards → auto-repair.
-2. **Why IndicTrans2 200M (MIT):** built for Indic; 0.82 GB per direction; ~70–150 ms/sentence; +523 MB RAM. NLLB-200 = CC-BY-NC (non-commercial, banned). M2M100 1.2B = 21/85 markers survived, ml/ta nonsense. MADLAD-400 3B = 5.2 GB peak RAM, ~1.2 s/sentence.
+2. **Why IndicTrans2 200M (MIT):** built for Indic; 0.82 GB per direction; ~80–170 ms/sentence; +523 MB RAM. NLLB-200 = CC-BY-NC (non-commercial, banned). M2M100 1.2B = 21/85 markers survived, ml/ta nonsense. MADLAD-400 3B = 5.2 GB peak RAM, ~1.2 s/sentence.
 3. **Script unification:** IndicTrans2 sees every Indic language in Devanagari. ml/ta are transliterated to Devanagari (chillus expanded to consonant + virama first) and back; danda → "." for ml/ta.
 4. **Retry ladder:** marker lost → retry with the other marker style (`#0`) → split around the value (amber) → `needs_review` (red). A value is never dropped silently.
 5. **Safeguards:** numbers + sign, units, IDs, protected terms, negation, conditions (if/unless/until), direction (import/export, charge/discharge), dates → error / warning / info, each with Edit / Use source.
@@ -11,7 +11,7 @@
 7. **Context precision:** 17 terms both directions, 64/64 cases; 0 false fires on 102 "must not fire" sentences; general domain gets no rules. Rules with no measured benefit (meter, English bill) were dropped.
 8. **Phase 1 money:** Decimal from the JSON text, never float. line = qty × unitPrice (round); subtotal = Σ included lines; discount = subtotal × % / 100 (round); tax = (subtotal − discount) × % / 100 (round); total = subtotal − discount + tax. ROUND_HALF_UP to 2 places (2.675 → 2.68). Indian grouping ₹1,57,394.30 (Babel).
 9. **Phase 1 store:** variant per template+locale+source version; edits are `approved` and never overwritten; labels by canonical ID; render = 0 model calls, works after Unload model.
-10. **Headline numbers (evidence/benchmark.md):** short median en→ml 137 ms, ml→en 72, en→hi 146, hi→en 78; peak 1.17 GB; safeguard errors baseline 10–32 → 0; contrast 33/33; 532 fast tests.
+10. **Headline numbers (evidence/benchmark.md):** short median en→ml 153 ms, ml→en 87, en→hi 170, hi→en 82 (median of 3 runs; engine overhead 3.5–7 ms); typical paragraph 0.36–1.1 s; peak 1.17 GB; safeguard errors baseline 10–32 → 0; contrast 33/33; 554 fast + 96 slow tests; 325 unseen-style inputs, 0 errors.
 11. **Offline proof:** scripts/verify_offline.py blocks the network, runs every flow: 0 blocked attempts, 0 server sockets; the UI reaches the engine via pywebview's JS bridge in memory (no HTTP server).
 
 Each answer below names the file and function to open. Read the function once while reading the answer.
@@ -23,7 +23,7 @@ IndicTrans2 distilled 200M (AI4Bharat, MIT licence), in two directions: `en-indi
 conversions with int8 quantisation on the CPU. Why:
 - It is trained for Indian languages.
 - It is 0.82 GB per direction.
-- It takes about 70–150 ms per sentence warm, and loading both models adds about 523 MB of RAM.
+- It takes about 80–170 ms per sentence warm, and loading both models adds about 523 MB of RAM.
 What we rejected:
 - NLLB-200: non-commercial licence (CC-BY-NC).
 - MADLAD-400 3B: 5.2 GB peak RAM and about 1.2 s per sentence.

@@ -1,0 +1,2529 @@
+{
+  "date": "2026-12-13 15:20",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) Ultra 5 125H",
+    "logicalCores": "18",
+    "ramGB": "15.6",
+    "os": "Windows 11 (build 10.0.26300)",
+    "python": "3.11.16",
+    "packages": {
+      "ctranslate2": "4.9.2",
+      "sentencepiece": "0.2.3",
+      "indic-nlp-library": "0.92",
+      "pysbd": "0.3.4",
+      "Babel": "2.19.0",
+      "fastapi": "0.165.1",
+      "pywebview": "6.2.1"
+    }
+  },
+  "sizes": {
+    "modelAssetsBytes": {
+      "en-indic": 856243007,
+      "indic-en": 856259538
+    },
+    "packFilesBytes": {
+      "ml": 53413,
+      "hi": 50590,
+      "ta": 21260
+    },
+    "runtimePackagesBytes": {
+      "ctranslate2": 68610465,
+      "sentencepiece": 2872407,
+      "indicnlp": 237295,
+      "pysbd": 305354,
+      "babel": 33677369
+    },
+    "venvBytes": 435100766,
+    "webDistBytes": 2266212
+  },
+  "coldInit": {
+    "loadSeconds": {
+      "en-indic": 1.13,
+      "indic-en": 1.01
+    },
+    "rssBeforeMB": 95.0,
+    "rssAfterLoadMB": 616.0,
+    "incrementalMB": 521.0,
+    "beam": 2,
+    "threads": 6
+  },
+  "directions": {
+    "en-ml": {
+      "short:baseline": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 128.1,
+        "p95Ms": 203.3,
+        "modelMedianMs": 124.0,
+        "cleanMedianMs": 128.1,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 16,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today?",
+            "output": "എന്തുകൊണ്ട് ഇൻവെർട്ടർ INV - 03 ൽ നിന്നുള്ള വൈദ്യുതി ഉത്പാദനം ഇന്ന് 20 % കുറഞ്ഞു",
+            "warnings": [
+              "id_altered",
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T01",
+            "source": "The plant generated 125.4 kWh less than expected.",
+            "output": "പ്ലാൻറ് പ്രതീക്ഷിച്ചതിലും 125.4 കിലോവാട്ട് മണിക്കൂർ കുറവ് ഉൽപ്പാദിപ്പിച്ചു .",
+            "warnings": [
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T01",
+            "source": "Check whether the solar string is faulty or the inverter was offline.",
+            "output": "സോളാർ സ്ട്രിംഗ് തകരാറിലാണോ അതോ ഇൻവെർട്ടർ ഓഫ്ലൈനാണോ എന്ന് പരിശോധിക്കുക .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%.",
+            "output": "ബാറ്ററി എസ് . ഒ . സി . 85% ൽ നിന്ന് 20 % ആയി കുറഞ്ഞു .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "The meter showed -2.5 kW during grid export.",
+            "output": "ഗ്രിഡ് കയറ്റുമതി സമയത്ത് മീറ്റർ - 2.5 കിലോവാട്ട് കാണിച്ചു .",
+            "warnings": [
+              "sign_changed",
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "Alarm 039 is still active.",
+            "output": "അലാറം 039 ഇപ്പോഴും സജീവമാണ് .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Do not restart the equipment until the insulation fault is resolved.",
+            "output": "ഇൻസുലേഷൻ തകരാർ പരിഹരിക്കുന്നതുവരെ ഉപകരണങ്ങൾ പുനരാരംഭിക്കരുത് .",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500.",
+            "output": "12500 രൂപയാണ് സർവീസ് ചാർജ് .",
+            "warnings": [
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "Apply the 7.5% discount to the service subtotal, not to the tax amount.",
+            "output": "നികുതി തുകയല്ല , സർവീസ് സബ്ടോടലിലേക്ക് 7.5 % കിഴിവ് പ്രയോഗിക്കുക .",
+            "warnings": [
+              "protected_missing",
+              "negation_lost"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "The quotation is valid until 31 January 2027.",
+            "output": "2027 ജനുവരി 31 വരെ ഈ ഉദ്ധരണിയുടെ സാധുതയുണ്ട് .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "Do not change the agreed service frequency.",
+            "output": "അംഗീകരിച്ച സേവന ആവൃത്തി മാറ്റരുത് .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged.",
+            "output": "സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട് .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "Inspect it before continuing.",
+            "output": "തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception.",
+            "output": "വൈകുന്നേരം 4:30 ന് ശേഷം ഡെലിവറി എത്തുകയാണെങ്കിൽ സീൽ ചെയ്ത പാക്കേജ് സ്വീകരണത്തോടൊപ്പം ഉപേക്ഷിക്കുക .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T05",
+            "source": "Do not open it before the recipient confirms.",
+            "output": "സ്വീകർത്താവ് സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് അത് തുറക്കരുത് .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "The recipient will collect it the next morning.",
+            "output": "സ്വീകർത്താവ് പിറ്റേന്ന് രാവിലെ അത് ശേഖരിക്കും .",
+            "warnings": []
+          }
+        ]
+      },
+      "short:customized": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 141.7,
+        "p95Ms": 386.8,
+        "modelMedianMs": 136.7,
+        "cleanMedianMs": 141.7,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today?",
+            "output": "എന്തുകൊണ്ട് ഇൻവെർട്ടർ INV-03 ൽ നിന്നുള്ള വൈദ്യുതി ഉൽപ്പാദനം ഇന്ന് 20% ആയി കുറഞ്ഞു?",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "The plant generated 125.4 kWh less than expected.",
+            "output": "സോളാർ പവർ പ്ലാന്റ് പ്രതീക്ഷിച്ചതിലും കുറവ് 125.4 kWh ഉത്പാദിപ്പിച്ചു.",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "Check whether the solar string is faulty or the inverter was offline.",
+            "output": "സോളാർ സ്ട്രിംഗ് തകരാറിലാണോ അതോ ഇൻവെർട്ടർ ഓഫ്‌ലൈനാണോ എന്ന് പരിശോധിക്കുക.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%.",
+            "output": "ബാറ്ററി SOC 85% ൽ നിന്ന് 20% ലേക്ക് വീണു.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "The meter showed -2.5 kW during grid export.",
+            "output": "ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി ചെയ്യുമ്പോൾ മീറ്റർ -2.5 kW കാണിച്ചു.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Alarm 039 is still active.",
+            "output": "അലാറം 039 ഇപ്പോഴും സജീവമാണ്.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Do not restart the equipment until the insulation fault is resolved.",
+            "output": "ഇൻസുലേഷൻ തകരാർ പരിഹരിക്കുന്നതുവരെ ഉപകരണങ്ങൾ പുനരാരംഭിക്കരുത്.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500.",
+            "output": "സേവന ചാർജ് INR 12500 ആണ്.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "Apply the 7.5% discount to the service subtotal, not to the tax amount.",
+            "output": "7.5% ഡിസ്കൌണ്ട് സേവന സബ് ടോട്ടലിലേക്ക് പ്രയോഗിക്കുക, നികുതി തുകയിലേക്ക് അല്ല.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The quotation is valid until 31 January 2027.",
+            "output": "ഈ ഉദ്ധരണി 31 January 2027 വരെ സാധുതയുള്ളതാണ്.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "Do not change the agreed service frequency.",
+            "output": "അംഗീകരിച്ച സേവന ആവൃത്തി മാറ്റരുത്.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged.",
+            "output": "പി. വി. സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട്.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "Inspect it before continuing.",
+            "output": "തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception.",
+            "output": "4:30 PM-ന് ശേഷം ഡെലിവറി എത്തുകയാണെങ്കിൽ, സീൽ ചെയ്ത പാക്കേജ് റിസപ്ഷനോടൊപ്പം വയ്ക്കുക.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "Do not open it before the recipient confirms.",
+            "output": "സ്വീകർത്താവ് സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് അത് തുറക്കരുത്.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "The recipient will collect it the next morning.",
+            "output": "സ്വീകർത്താവ് പിറ്റേന്ന് രാവിലെ അത് ശേഖരിക്കും.",
+            "warnings": []
+          }
+        ]
+      },
+      "passage:baseline": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 324.1,
+        "p95Ms": 378.0,
+        "modelMedianMs": 316.0,
+        "cleanMedianMs": 324.1,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 16,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today? The plant generated 125.4 kWh less than expected. Check whether the solar string is faulty or the inverter was offline.",
+            "output": "എന്തുകൊണ്ട് ഇൻവെർട്ടർ INV - 03 ൽ നിന്നുള്ള വൈദ്യുതി ഉത്പാദനം ഇന്ന് 20 % കുറഞ്ഞു പ്ലാൻറ് പ്രതീക്ഷിച്ചതിലും 125.4 കിലോവാട്ട് മണിക്കൂർ കുറവ് ഉൽപ്പാദിപ്പിച്ചു . സോളാർ സ്ട്രിംഗ് തകരാറിലാണോ അതോ ഇൻവെർട്ടർ ഓഫ്ലൈനാണോ എന്ന് പരിശോധിക്കുക .",
+            "warnings": [
+              "id_altered",
+              "protected_missing",
+              "protected_missing",
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%. The meter showed -2.5 kW during grid export. Alarm 039 is still active. Do not restart the equipment until the insulation fault is resolved.",
+            "output": "ബാറ്ററി എസ് . ഒ . സി . 85% ൽ നിന്ന് 20 % ആയി കുറഞ്ഞു . ഗ്രിഡ് കയറ്റുമതി സമയത്ത് മീറ്റർ - 2.5 കിലോവാട്ട് കാണിച്ചു . അലാറം 039 ഇപ്പോഴും സജീവമാണ് . ഇൻസുലേഷൻ തകരാർ പരിഹരിക്കുന്നതുവരെ ഉപകരണങ്ങൾ പുനരാരംഭിക്കരുത് .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing",
+              "sign_changed",
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500. Apply the 7.5% discount to the service subtotal, not to the tax amount. The quotation is valid until 31 January 2027. Do not change the agreed service frequency.",
+            "output": "12500 രൂപയാണ് സർവീസ് ചാർജ് . നികുതി തുകയല്ല , സർവീസ് സബ്ടോടലിലേക്ക് 7.5 % കിഴിവ് പ്രയോഗിക്കുക . 2027 ജനുവരി 31 വരെ ഈ ഉദ്ധരണിയുടെ സാധുതയുണ്ട് . അംഗീകരിച്ച സേവന ആവൃത്തി മാറ്റരുത് .",
+            "warnings": [
+              "unit_missing",
+              "protected_missing",
+              "protected_missing",
+              "negation_lost",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged. Inspect it before continuing.",
+            "output": "സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട് . തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception. Do not open it before the recipient confirms. The recipient will collect it the next morning.",
+            "output": "വൈകുന്നേരം 4:30 ന് ശേഷം ഡെലിവറി എത്തുകയാണെങ്കിൽ സീൽ ചെയ്ത പാക്കേജ് സ്വീകരണത്തോടൊപ്പം ഉപേക്ഷിക്കുക . സ്വീകർത്താവ് സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് അത് തുറക്കരുത് . സ്വീകർത്താവ് പിറ്റേന്ന് രാവിലെ അത് ശേഖരിക്കും .",
+            "warnings": [
+              "protected_missing"
+            ]
+          }
+        ]
+      },
+      "passage:customized": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 451.3,
+        "p95Ms": 929.2,
+        "modelMedianMs": 439.8,
+        "cleanMedianMs": 451.3,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today? The plant generated 125.4 kWh less than expected. Check whether the solar string is faulty or the inverter was offline.",
+            "output": "എന്തുകൊണ്ട് ഇൻവെർട്ടർ INV-03 ൽ നിന്നുള്ള വൈദ്യുതി ഉൽപ്പാദനം ഇന്ന് 20% ആയി കുറഞ്ഞു? സോളാർ പവർ പ്ലാന്റ് പ്രതീക്ഷിച്ചതിലും കുറവ് 125.4 kWh ഉത്പാദിപ്പിച്ചു. സോളാർ സ്ട്രിംഗ് തകരാറിലാണോ അതോ ഇൻവെർട്ടർ ഓഫ്‌ലൈനാണോ എന്ന് പരിശോധിക്കുക.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%. The meter showed -2.5 kW during grid export. Alarm 039 is still active. Do not restart the equipment until the insulation fault is resolved.",
+            "output": "ബാറ്ററി SOC 85% ൽ നിന്ന് 20% ലേക്ക് വീണു. ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി ചെയ്യുമ്പോൾ മീറ്റർ -2.5 kW കാണിച്ചു. അലാറം 039 ഇപ്പോഴും സജീവമാണ്. ഇൻസുലേഷൻ തകരാർ പരിഹരിക്കുന്നതുവരെ ഉപകരണങ്ങൾ പുനരാരംഭിക്കരുത്.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500. Apply the 7.5% discount to the service subtotal, not to the tax amount. The quotation is valid until 31 January 2027. Do not change the agreed service frequency.",
+            "output": "സേവന ചാർജ് INR 12500 ആണ്. 7.5% ഡിസ്കൌണ്ട് സേവന സബ് ടോട്ടലിലേക്ക് പ്രയോഗിക്കുക, നികുതി തുകയിലേക്ക് അല്ല. ഈ ഉദ്ധരണി 31 January 2027 വരെ സാധുതയുള്ളതാണ്. അംഗീകരിച്ച സേവന ആവൃത്തി മാറ്റരുത്.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged. Inspect it before continuing.",
+            "output": "പി. വി. സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട്. തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception. Do not open it before the recipient confirms. The recipient will collect it the next morning.",
+            "output": "4:30 PM-ന് ശേഷം ഡെലിവറി എത്തുകയാണെങ്കിൽ, സീൽ ചെയ്ത പാക്കേജ് റിസപ്ഷനോടൊപ്പം വയ്ക്കുക. സ്വീകർത്താവ് സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് അത് തുറക്കരുത്. സ്വീകർത്താവ് പിറ്റേന്ന് രാവിലെ അത് ശേഖരിക്കും.",
+            "warnings": []
+          }
+        ]
+      }
+    },
+    "ml-en": {
+      "short:baseline": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 86.3,
+        "p95Ms": 190.4,
+        "modelMedianMs": 82.8,
+        "cleanMedianMs": 86.3,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 5,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "INV-03 ഇൻവെർട്ടറിന്റെ വൈദ്യുതി ഉൽപ്പാദനം ഇന്ന് 20% കുറഞ്ഞത് എന്തുകൊണ്ടാണ്?",
+            "output": "Why the power output of the INV-03 inverter is down by 20 % today ?",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T01",
+            "source": "പ്രതീക്ഷിച്ചതിനേക്കാൾ 125.4 kWh കുറവാണ് പ്ലാന്റ് ഉൽപ്പാദിപ്പിച്ചത്.",
+            "output": "The plant produced 125.4 kWh less than expected .",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "സോളാർ സ്ട്രിംഗിൽ തകരാറുണ്ടോ അല്ലെങ്കിൽ ഇൻവെർട്ടർ ഓഫ്‌ലൈനായിരുന്നോ എന്ന് പരിശോധിക്കുക.",
+            "output": "Check if the solar string is faulty or if the inverter was offline .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "ബാറ്ററിയുടെ SOC 85% ൽ നിന്ന് 20% ആയി കുറഞ്ഞു.",
+            "output": "The SOC of the battery has been reduced from 85 % to 20 % .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി ചെയ്തപ്പോൾ മീറ്ററിൽ -2.5 kW രേഖപ്പെടുത്തി.",
+            "output": "When electricity was exported to the grid -2.5 kW was recorded in meters.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "അലാറം 039 ഇപ്പോഴും സജീവമാണ്.",
+            "output": "Alarm 039 is still active. at the moment .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "ഇൻസുലേഷൻ തകരാർ പരിഹരിക്കുന്നതുവരെ ഉപകരണം പുനരാരംഭിക്കരുത്.",
+            "output": "Do not restart the device until the insulation has fixed the defect .",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "സേവന നിരക്ക് INR 12500 ആണ്.",
+            "output": "The service rate is INR 12500.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "7.5% കിഴിവ് സേവനങ്ങളുടെ ഉപമൊത്ത തുകയ്ക്ക് ബാധകമാക്കുക, നികുതി തുകയ്ക്കല്ല.",
+            "output": "The 7.5 % deduction will be applied to the sub-total amount of services and not the tax amount .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "ക്വട്ടേഷൻ 31 January 2027 വരെ സാധുവാണ്.",
+            "output": "The quotation is valid until 31 January 2027 .",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "സമ്മതിച്ച സേവന ഇടവേള മാറ്റരുത്.",
+            "output": "Do not change the agreed service interval .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "സോളാർ സ്ട്രിംഗിൽ കേടുപാടുണ്ട്.",
+            "output": "There is damage to the solar string .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക.",
+            "output": "Check it out before you continue .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "ഡെലിവറി 4:30 PM കഴിഞ്ഞ് എത്തിയാൽ സീൽ ചെയ്ത പാക്കറ്റ് റിസപ്ഷനിൽ ഏൽപ്പിക്കുക.",
+            "output": "If delivery arrives after 4 : 30 PM , hand over the sealed packet at reception .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T05",
+            "source": "സ്വീകർത്താവ് സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് അത് തുറക്കരുത്.",
+            "output": "Do not open it before it is confirmed by the recipient .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "അടുത്ത ദിവസം രാവിലെ സ്വീകർത്താവ് അത് വാങ്ങും.",
+            "output": "The recipient will purchase it the next morning .",
+            "warnings": []
+          }
+        ]
+      },
+      "short:customized": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 81.6,
+        "p95Ms": 130.4,
+        "modelMedianMs": 77.3,
+        "cleanMedianMs": 81.6,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "INV-03 ഇൻവെർട്ടറിന്റെ വൈദ്യുതി ഉൽപ്പാദനം ഇന്ന് 20% കുറഞ്ഞത് എന്തുകൊണ്ടാണ്?",
+            "output": "Why the power output of the INV-03 inverter is down by 20% today?",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "പ്രതീക്ഷിച്ചതിനേക്കാൾ 125.4 kWh കുറവാണ് പ്ലാന്റ് ഉൽപ്പാദിപ്പിച്ചത്.",
+            "output": "The plant produced 125.4 kWh less than expected.",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "സോളാർ സ്ട്രിംഗിൽ തകരാറുണ്ടോ അല്ലെങ്കിൽ ഇൻവെർട്ടർ ഓഫ്‌ലൈനായിരുന്നോ എന്ന് പരിശോധിക്കുക.",
+            "output": "Check if the solar PV string is faulty or if the inverter was offline.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "ബാറ്ററിയുടെ SOC 85% ൽ നിന്ന് 20% ആയി കുറഞ്ഞു.",
+            "output": "The SOC of the battery has been reduced from 85% to 20%.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി ചെയ്തപ്പോൾ മീറ്ററിൽ -2.5 kW രേഖപ്പെടുത്തി.",
+            "output": "When electricity was exported to the grid -2.5 kW was recorded in meters.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "അലാറം 039 ഇപ്പോഴും സജീവമാണ്.",
+            "output": "Alarm 039 is still active. at the moment.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "ഇൻസുലേഷൻ തകരാർ പരിഹരിക്കുന്നതുവരെ ഉപകരണം പുനരാരംഭിക്കരുത്.",
+            "output": "Do not restart the device until the insulation has fixed the fault.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "സേവന നിരക്ക് INR 12500 ആണ്.",
+            "output": "The service rate is INR 12500.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "7.5% കിഴിവ് സേവനങ്ങളുടെ ഉപമൊത്ത തുകയ്ക്ക് ബാധകമാക്കുക, നികുതി തുകയ്ക്കല്ല.",
+            "output": "The 7.5% deduction will be applied to the sub-total amount of services and not the tax amount.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "ക്വട്ടേഷൻ 31 January 2027 വരെ സാധുവാണ്.",
+            "output": "The quotation is valid until 31 January 2027.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "സമ്മതിച്ച സേവന ഇടവേള മാറ്റരുത്.",
+            "output": "Do not change the agreed service interval.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "സോളാർ സ്ട്രിംഗിൽ കേടുപാടുണ്ട്.",
+            "output": "There is damage to the solar PV string.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക.",
+            "output": "Check it out before you continue.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "ഡെലിവറി 4:30 PM കഴിഞ്ഞ് എത്തിയാൽ സീൽ ചെയ്ത പാക്കറ്റ് റിസപ്ഷനിൽ ഏൽപ്പിക്കുക.",
+            "output": "If delivery arrives after 4:30 PM, hand over the sealed packet at reception.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "സ്വീകർത്താവ് സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് അത് തുറക്കരുത്.",
+            "output": "Do not open it before it is confirmed by the recipient.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "അടുത്ത ദിവസം രാവിലെ സ്വീകർത്താവ് അത് വാങ്ങും.",
+            "output": "The recipient will purchase it the next morning.",
+            "warnings": []
+          }
+        ]
+      },
+      "passage:baseline": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 179.7,
+        "p95Ms": 211.3,
+        "modelMedianMs": 175.4,
+        "cleanMedianMs": 179.7,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 5,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "INV-03 ഇൻവെർട്ടറിന്റെ വൈദ്യുതി ഉൽപ്പാദനം ഇന്ന് 20% കുറഞ്ഞത് എന്തുകൊണ്ടാണ്? പ്രതീക്ഷിച്ചതിനേക്കാൾ 125.4 kWh കുറവാണ് പ്ലാന്റ് ഉൽപ്പാദിപ്പിച്ചത്. സോളാർ സ്ട്രിംഗിൽ തകരാറുണ്ടോ അല്ലെങ്കിൽ ഇൻവെർട്ടർ ഓഫ്‌ലൈനായിരുന്നോ എന്ന് പരിശോധിക്കുക.",
+            "output": "Why the power output of the INV-03 inverter is down by 20 % today ? The plant produced 125.4 kWh less than expected . Check if the solar string is faulty or if the inverter was offline .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "ബാറ്ററിയുടെ SOC 85% ൽ നിന്ന് 20% ആയി കുറഞ്ഞു. ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി ചെയ്തപ്പോൾ മീറ്ററിൽ -2.5 kW രേഖപ്പെടുത്തി. അലാറം 039 ഇപ്പോഴും സജീവമാണ്. ഇൻസുലേഷൻ തകരാർ പരിഹരിക്കുന്നതുവരെ ഉപകരണം പുനരാരംഭിക്കരുത്.",
+            "output": "The SOC of the battery has been reduced from 85 % to 20 % . When electricity was exported to the grid -2.5 kW was recorded in meters. Alarm 039 is still active. at the moment . Do not restart the device until the insulation has fixed the defect .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "സേവന നിരക്ക് INR 12500 ആണ്. 7.5% കിഴിവ് സേവനങ്ങളുടെ ഉപമൊത്ത തുകയ്ക്ക് ബാധകമാക്കുക, നികുതി തുകയ്ക്കല്ല. ക്വട്ടേഷൻ 31 January 2027 വരെ സാധുവാണ്. സമ്മതിച്ച സേവന ഇടവേള മാറ്റരുത്.",
+            "output": "The service rate is INR 12500. The 7.5 % deduction will be applied to the sub-total amount of services and not the tax amount . The quotation is valid until 31 January 2027 . Do not change the agreed service interval .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T04",
+            "source": "സോളാർ സ്ട്രിംഗിൽ കേടുപാടുണ്ട്. തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക.",
+            "output": "There is damage to the solar string . Check it out before you continue .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "ഡെലിവറി 4:30 PM കഴിഞ്ഞ് എത്തിയാൽ സീൽ ചെയ്ത പാക്കറ്റ് റിസപ്ഷനിൽ ഏൽപ്പിക്കുക. സ്വീകർത്താവ് സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് അത് തുറക്കരുത്. അടുത്ത ദിവസം രാവിലെ സ്വീകർത്താവ് അത് വാങ്ങും.",
+            "output": "If delivery arrives after 4 : 30 PM , hand over the sealed packet at reception . Do not open it before it is confirmed by the recipient . The recipient will purchase it the next morning .",
+            "warnings": [
+              "protected_missing"
+            ]
+          }
+        ]
+      },
+      "passage:customized": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 190.6,
+        "p95Ms": 209.1,
+        "modelMedianMs": 185.7,
+        "cleanMedianMs": 190.6,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "INV-03 ഇൻവെർട്ടറിന്റെ വൈദ്യുതി ഉൽപ്പാദനം ഇന്ന് 20% കുറഞ്ഞത് എന്തുകൊണ്ടാണ്? പ്രതീക്ഷിച്ചതിനേക്കാൾ 125.4 kWh കുറവാണ് പ്ലാന്റ് ഉൽപ്പാദിപ്പിച്ചത്. സോളാർ സ്ട്രിംഗിൽ തകരാറുണ്ടോ അല്ലെങ്കിൽ ഇൻവെർട്ടർ ഓഫ്‌ലൈനായിരുന്നോ എന്ന് പരിശോധിക്കുക.",
+            "output": "Why the power output of the INV-03 inverter is down by 20% today? The plant produced 125.4 kWh less than expected. Check if the solar PV string is faulty or if the inverter was offline.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "ബാറ്ററിയുടെ SOC 85% ൽ നിന്ന് 20% ആയി കുറഞ്ഞു. ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി ചെയ്തപ്പോൾ മീറ്ററിൽ -2.5 kW രേഖപ്പെടുത്തി. അലാറം 039 ഇപ്പോഴും സജീവമാണ്. ഇൻസുലേഷൻ തകരാർ പരിഹരിക്കുന്നതുവരെ ഉപകരണം പുനരാരംഭിക്കരുത്.",
+            "output": "The SOC of the battery has been reduced from 85% to 20%. When electricity was exported to the grid -2.5 kW was recorded in meters. Alarm 039 is still active. at the moment. Do not restart the device until the insulation has fixed the fault.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "സേവന നിരക്ക് INR 12500 ആണ്. 7.5% കിഴിവ് സേവനങ്ങളുടെ ഉപമൊത്ത തുകയ്ക്ക് ബാധകമാക്കുക, നികുതി തുകയ്ക്കല്ല. ക്വട്ടേഷൻ 31 January 2027 വരെ സാധുവാണ്. സമ്മതിച്ച സേവന ഇടവേള മാറ്റരുത്.",
+            "output": "The service rate is INR 12500. The 7.5% deduction will be applied to the sub-total amount of services and not the tax amount. The quotation is valid until 31 January 2027. Do not change the agreed service interval.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "സോളാർ സ്ട്രിംഗിൽ കേടുപാടുണ്ട്. തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക.",
+            "output": "There is damage to the solar PV string. Check it out before you continue.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "ഡെലിവറി 4:30 PM കഴിഞ്ഞ് എത്തിയാൽ സീൽ ചെയ്ത പാക്കറ്റ് റിസപ്ഷനിൽ ഏൽപ്പിക്കുക. സ്വീകർത്താവ് സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് അത് തുറക്കരുത്. അടുത്ത ദിവസം രാവിലെ സ്വീകർത്താവ് അത് വാങ്ങും.",
+            "output": "If delivery arrives after 4:30 PM, hand over the sealed packet at reception. Do not open it before it is confirmed by the recipient. The recipient will purchase it the next morning.",
+            "warnings": []
+          }
+        ]
+      }
+    },
+    "en-hi": {
+      "short:baseline": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 117.1,
+        "p95Ms": 211.4,
+        "modelMedianMs": 112.3,
+        "cleanMedianMs": 117.1,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 16,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today?",
+            "output": "इनवर्टर आईएनवी - 03 से बिजली उत्पादन में आज 20 % की कमी क्यों आई",
+            "warnings": [
+              "id_altered",
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T01",
+            "source": "The plant generated 125.4 kWh less than expected.",
+            "output": "इस संयंत्र ने उम्मीद से 125.4 किलोवाट घंटे कम उत्पादन किया ।",
+            "warnings": [
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T01",
+            "source": "Check whether the solar string is faulty or the inverter was offline.",
+            "output": "जाँच करें कि क्या सौर तार दोषपूर्ण है या इन्वर्टर ऑफ़लाइन था ।",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%.",
+            "output": "बैटरी एस . ओ . सी . 85 % से गिरकर 20 % हो गया ।",
+            "warnings": [
+              "protected_missing",
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "The meter showed -2.5 kW during grid export.",
+            "output": "ग्रिड निर्यात के दौरान मीटर ने - 2.5 किलोवाट दिखाया ।",
+            "warnings": [
+              "sign_changed",
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "Alarm 039 is still active.",
+            "output": "अलार्म 039 अभी भी सक्रिय है ।",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Do not restart the equipment until the insulation fault is resolved.",
+            "output": "जब तक इन्सुलेशन फॉल्ट का समाधान नहीं हो जाता , तब तक उपकरण को फिर से शुरू न करें ।",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500.",
+            "output": "सेवा शुल्क 12500 रुपये है ।",
+            "warnings": [
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "Apply the 7.5% discount to the service subtotal, not to the tax amount.",
+            "output": "सेवा उप - कुल पर 7.5 % छूट लागू करें , कर राशि पर नहीं ।",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "The quotation is valid until 31 January 2027.",
+            "output": "उद्धरण 31 जनवरी 2027 तक वैध है ।",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "Do not change the agreed service frequency.",
+            "output": "सहमत सेवा आवृत्ति को न बदलें ।",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged.",
+            "output": "डोरी क्षतिग्रस्त हो गई है ।",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "Inspect it before continuing.",
+            "output": "आगे बढ़ने से पहले इसका निरीक्षण करें ।",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception.",
+            "output": "यदि डिलीवरी शाम 4:30 बजे के बाद आती है तो सीलबंद पैकेज को स्वागत के साथ छोड़ दें ।",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T05",
+            "source": "Do not open it before the recipient confirms.",
+            "output": "प्राप्तकर्ता द्वारा पुष्टि करने से पहले इसे न खोलें ।",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "The recipient will collect it the next morning.",
+            "output": "प्राप्तकर्ता इसे अगली सुबह एकत्र करेगा ।",
+            "warnings": []
+          }
+        ]
+      },
+      "short:customized": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 130.2,
+        "p95Ms": 256.4,
+        "modelMedianMs": 125.3,
+        "cleanMedianMs": 130.2,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today?",
+            "output": "इन्वर्टर INV-03 से बिजली उत्पादन में आज 20% की कमी क्यों हुई?",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "The plant generated 125.4 kWh less than expected.",
+            "output": "सौर ऊर्जा संयंत्र ने उम्मीद से 125.4 kWh कम उत्पादन किया।",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "Check whether the solar string is faulty or the inverter was offline.",
+            "output": "जाँच करें कि क्या सौर तार दोषपूर्ण है या इन्वर्टर ऑफ़लाइन था।",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%.",
+            "output": "बैटरी SOC, 85% से गिरकर 20% हो गई।",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "The meter showed -2.5 kW during grid export.",
+            "output": "मीटर ने ग्रिड में बिजली के निर्यात के दौरान -2.5 kW दिखाया।",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Alarm 039 is still active.",
+            "output": "अलार्म 039 अभी भी सक्रिय है।",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Do not restart the equipment until the insulation fault is resolved.",
+            "output": "जब तक इन्सुलेशन फॉल्ट का समाधान नहीं हो जाता, तब तक उपकरण को फिर से शुरू न करें।",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500.",
+            "output": "सेवा शुल्क INR 12500 है।",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "Apply the 7.5% discount to the service subtotal, not to the tax amount.",
+            "output": "7.5% छूट सेवा उप-कुल पर लागू करें, कर राशि पर नहीं।",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The quotation is valid until 31 January 2027.",
+            "output": "उद्धरण 31 January 2027 तक मान्य है।",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "Do not change the agreed service frequency.",
+            "output": "सहमत सेवा आवृत्ति को न बदलें।",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged.",
+            "output": "पी. वी. स्ट्रिंग क्षतिग्रस्त हो गई है।",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "Inspect it before continuing.",
+            "output": "आगे बढ़ने से पहले इसका निरीक्षण करें।",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception.",
+            "output": "यदि डिलीवरी 4:30 PM के बाद आती है, तो मुहरबंद पैकेज को स्वागत के साथ छोड़ दें।",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "Do not open it before the recipient confirms.",
+            "output": "प्राप्तकर्ता द्वारा पुष्टि करने से पहले इसे न खोलें।",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "The recipient will collect it the next morning.",
+            "output": "प्राप्तकर्ता इसे अगली सुबह एकत्र करेगा।",
+            "warnings": []
+          }
+        ]
+      },
+      "passage:baseline": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 258.1,
+        "p95Ms": 312.5,
+        "modelMedianMs": 253.0,
+        "cleanMedianMs": 258.1,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 16,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today? The plant generated 125.4 kWh less than expected. Check whether the solar string is faulty or the inverter was offline.",
+            "output": "इनवर्टर आईएनवी - 03 से बिजली उत्पादन में आज 20 % की कमी क्यों आई संयंत्र ने उम्मीद से 125.4 किलोवाट प्रति घंटे कम उत्पादन किया । जाँच करें कि क्या सौर तार दोषपूर्ण है या इन्वर्टर ऑफ़लाइन था ।",
+            "warnings": [
+              "id_altered",
+              "protected_missing",
+              "protected_missing",
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%. The meter showed -2.5 kW during grid export. Alarm 039 is still active. Do not restart the equipment until the insulation fault is resolved.",
+            "output": "बैटरी एस . ओ . सी . 85 % से गिरकर 20 % हो गया । ग्रिड निर्यात के दौरान मीटर ने - 2.5 किलोवाट दिखाया । अलार्म 039 अभी भी सक्रिय है । जब तक इन्सुलेशन फॉल्ट का समाधान नहीं हो जाता , तब तक उपकरण को फिर से शुरू न करें ।",
+            "warnings": [
+              "protected_missing",
+              "protected_missing",
+              "protected_missing",
+              "sign_changed",
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500. Apply the 7.5% discount to the service subtotal, not to the tax amount. The quotation is valid until 31 January 2027. Do not change the agreed service frequency.",
+            "output": "सेवा शुल्क 12500 रुपये है । सेवा उप - कुल पर 7.5 % छूट लागू करें , कर राशि पर नहीं । उद्धरण 31 जनवरी 2027 तक वैध है । सहमत सेवा आवृत्ति को न बदलें ।",
+            "warnings": [
+              "unit_missing",
+              "protected_missing",
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged. Inspect it before continuing.",
+            "output": "डोरी क्षतिग्रस्त हो गई है । आगे बढ़ने से पहले इसका निरीक्षण करें ।",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception. Do not open it before the recipient confirms. The recipient will collect it the next morning.",
+            "output": "यदि डिलीवरी शाम 4:30 बजे के बाद आती है तो सीलबंद पैकेज को स्वागत के साथ छोड़ दें । प्राप्तकर्ता द्वारा पुष्टि करने से पहले इसे न खोलें । प्राप्तकर्ता इसे अगली सुबह एकत्र करेगा ।",
+            "warnings": [
+              "protected_missing"
+            ]
+          }
+        ]
+      },
+      "passage:customized": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 309.9,
+        "p95Ms": 473.6,
+        "modelMedianMs": 303.8,
+        "cleanMedianMs": 309.9,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today? The plant generated 125.4 kWh less than expected. Check whether the solar string is faulty or the inverter was offline.",
+            "output": "इन्वर्टर INV-03 से बिजली उत्पादन में आज 20% की कमी क्यों हुई? सौर ऊर्जा संयंत्र ने उम्मीद से 125.4 kWh कम उत्पादन किया। जाँच करें कि क्या सौर तार दोषपूर्ण है या इन्वर्टर ऑफ़लाइन था।",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%. The meter showed -2.5 kW during grid export. Alarm 039 is still active. Do not restart the equipment until the insulation fault is resolved.",
+            "output": "बैटरी SOC, 85% से गिरकर 20% हो गई। मीटर ने ग्रिड में बिजली के निर्यात के दौरान -2.5 kW दिखाया। अलार्म 039 अभी भी सक्रिय है। जब तक इन्सुलेशन फॉल्ट का समाधान नहीं हो जाता, तब तक उपकरण को फिर से शुरू न करें।",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500. Apply the 7.5% discount to the service subtotal, not to the tax amount. The quotation is valid until 31 January 2027. Do not change the agreed service frequency.",
+            "output": "सेवा शुल्क INR 12500 है। 7.5% छूट सेवा उप-कुल पर लागू करें, कर राशि पर नहीं। उद्धरण 31 January 2027 तक मान्य है। सहमत सेवा आवृत्ति को न बदलें।",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged. Inspect it before continuing.",
+            "output": "पी. वी. स्ट्रिंग क्षतिग्रस्त हो गई है। आगे बढ़ने से पहले इसका निरीक्षण करें।",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception. Do not open it before the recipient confirms. The recipient will collect it the next morning.",
+            "output": "यदि डिलीवरी 4:30 PM के बाद आती है, तो मुहरबंद पैकेज को स्वागत के साथ छोड़ दें। प्राप्तकर्ता द्वारा पुष्टि करने से पहले इसे न खोलें। प्राप्तकर्ता इसे अगली सुबह एकत्र करेगा।",
+            "warnings": []
+          }
+        ]
+      }
+    },
+    "hi-en": {
+      "short:baseline": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 88.7,
+        "p95Ms": 131.0,
+        "modelMedianMs": 84.0,
+        "cleanMedianMs": 88.7,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 6,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "इन्वर्टर INV-03 से आज बिजली का उत्पादन 20% क्यों घटा?",
+            "output": "Why electricity generation from inverter INV-03 reduced by 20 % today?",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T01",
+            "source": "संयंत्र ने अपेक्षा से 125.4 kWh कम ऊर्जा उत्पन्न की।",
+            "output": "The plant generated 125.4 kWh less energy than expected .",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "जाँचें कि सोलर स्ट्रिंग में खराबी थी या इन्वर्टर ऑफलाइन था।",
+            "output": "Check if the solar string is faulty or the inverter is offline .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "बैटरी का SOC 85% से घटकर 20% हो गया।",
+            "output": "The battery 's SOC dropped from 85 % to 20 % .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "ग्रिड में बिजली निर्यात करते समय मीटर ने -2.5 kW दिखाया।",
+            "output": "The meter showed -2.5 kW when exporting power to the grid .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "अलार्म 039 अभी भी सक्रिय है।",
+            "output": "The alarm 039 is still active .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "इंसुलेशन की खराबी दूर होने तक उपकरण को दोबारा चालू न करें।",
+            "output": "Do not restart the device until the insulation malfunction is gone .",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "सेवा शुल्क INR 12500 है।",
+            "output": "The service charge is INR 12500 .",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "7.5% की छूट सेवा के उप-योग पर लागू करें, कर की राशि पर नहीं।",
+            "output": "Apply the 7.5 % rebate to the sub-use of the service , not the amount of the tax .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "कोटेशन 31 January 2027 तक मान्य है।",
+            "output": "The quotation is valid until 31 January 2027 .",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "तय की गई सेवा आवृत्ति न बदलें।",
+            "output": "Do not change the service frequency that is set .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "सोलर स्ट्रिंग क्षतिग्रस्त है।",
+            "output": "The solar string has been damaged .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "आगे बढ़ने से पहले उसकी जाँच करें।",
+            "output": "Check it out before you go any further .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "यदि डिलीवरी 4:30 PM के बाद पहुँचे, तो सीलबंद पैकेट रिसेप्शन पर छोड़ दें।",
+            "output": "If delivery arrives after 4 : 30 PM , leave the sealed packet at reception .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T05",
+            "source": "प्राप्तकर्ता की पुष्टि से पहले उसे न खोलें।",
+            "output": "Don 't open the recipient before they are confirmed .",
+            "warnings": [
+              "negation_lost"
+            ]
+          },
+          {
+            "id": "T05",
+            "source": "प्राप्तकर्ता अगली सुबह उसे ले जाएगा।",
+            "output": "The recipient will pick it up the next morning .",
+            "warnings": []
+          }
+        ]
+      },
+      "short:customized": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 78.0,
+        "p95Ms": 126.0,
+        "modelMedianMs": 73.9,
+        "cleanMedianMs": 78.0,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "इन्वर्टर INV-03 से आज बिजली का उत्पादन 20% क्यों घटा?",
+            "output": "Why electricity generation from inverter INV-03 decreased by 20% today?",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "संयंत्र ने अपेक्षा से 125.4 kWh कम ऊर्जा उत्पन्न की।",
+            "output": "The plant generated 125.4 kWh less energy than expected.",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "जाँचें कि सोलर स्ट्रिंग में खराबी थी या इन्वर्टर ऑफलाइन था।",
+            "output": "Check if the solar PV string is faulty or the inverter is offline.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "बैटरी का SOC 85% से घटकर 20% हो गया।",
+            "output": "The battery's SOC dropped from 85% to 20%.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "ग्रिड में बिजली निर्यात करते समय मीटर ने -2.5 kW दिखाया।",
+            "output": "The meter showed -2.5 kW when exporting power to the grid.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "अलार्म 039 अभी भी सक्रिय है।",
+            "output": "The alarm 039 is still active.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "इंसुलेशन की खराबी दूर होने तक उपकरण को दोबारा चालू न करें।",
+            "output": "Do not restart the device until the insulation fault is gone.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "सेवा शुल्क INR 12500 है।",
+            "output": "The service charge is INR 12500.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "7.5% की छूट सेवा के उप-योग पर लागू करें, कर की राशि पर नहीं।",
+            "output": "Apply the 7.5% rebate to the sub-use of the service, not the amount of the tax.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "कोटेशन 31 January 2027 तक मान्य है।",
+            "output": "The quotation is valid until 31 January 2027.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "तय की गई सेवा आवृत्ति न बदलें।",
+            "output": "Do not change the service frequency that is set.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "सोलर स्ट्रिंग क्षतिग्रस्त है।",
+            "output": "The solar PV string has been damaged.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "आगे बढ़ने से पहले उसकी जाँच करें।",
+            "output": "Check it out before you go any further.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "यदि डिलीवरी 4:30 PM के बाद पहुँचे, तो सीलबंद पैकेट रिसेप्शन पर छोड़ दें।",
+            "output": "If delivery arrives after 4:30 PM, leave the sealed packet at reception.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "प्राप्तकर्ता की पुष्टि से पहले उसे न खोलें।",
+            "output": "Don't open the recipient before they are confirmed.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "प्राप्तकर्ता अगली सुबह उसे ले जाएगा।",
+            "output": "The recipient will pick it up the next morning.",
+            "warnings": []
+          }
+        ]
+      },
+      "passage:baseline": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 160.8,
+        "p95Ms": 202.0,
+        "modelMedianMs": 155.9,
+        "cleanMedianMs": 160.8,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 6,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "इन्वर्टर INV-03 से आज बिजली का उत्पादन 20% क्यों घटा? संयंत्र ने अपेक्षा से 125.4 kWh कम ऊर्जा उत्पन्न की। जाँचें कि सोलर स्ट्रिंग में खराबी थी या इन्वर्टर ऑफलाइन था।",
+            "output": "Why electricity generation from inverter INV-03 reduced by 20 % today? The plant generated 125.4 kWh less energy than expected . Check if the solar string is faulty or the inverter is offline .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "बैटरी का SOC 85% से घटकर 20% हो गया। ग्रिड में बिजली निर्यात करते समय मीटर ने -2.5 kW दिखाया। अलार्म 039 अभी भी सक्रिय है। इंसुलेशन की खराबी दूर होने तक उपकरण को दोबारा चालू न करें।",
+            "output": "The battery 's SOC dropped from 85 % to 20 % . The meter showed -2.5 kW when exporting power to the grid . The alarm 039 is still active . Do not restart the device until the insulation malfunction is gone .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "सेवा शुल्क INR 12500 है। 7.5% की छूट सेवा के उप-योग पर लागू करें, कर की राशि पर नहीं। कोटेशन 31 January 2027 तक मान्य है। तय की गई सेवा आवृत्ति न बदलें।",
+            "output": "The service charge is INR 12500 . Apply the 7.5 % rebate to the sub-use of the service , not the amount of the tax . The quotation is valid until 31 January 2027 . Do not change the service frequency that is set .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T04",
+            "source": "सोलर स्ट्रिंग क्षतिग्रस्त है। आगे बढ़ने से पहले उसकी जाँच करें।",
+            "output": "The solar string has been damaged . Check it out before you go any further .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "यदि डिलीवरी 4:30 PM के बाद पहुँचे, तो सीलबंद पैकेट रिसेप्शन पर छोड़ दें। प्राप्तकर्ता की पुष्टि से पहले उसे न खोलें। प्राप्तकर्ता अगली सुबह उसे ले जाएगा।",
+            "output": "If delivery arrives after 4 : 30 PM , leave the sealed packet at reception . Don 't open the recipient before they are confirmed . The recipient will pick it up the next morning .",
+            "warnings": [
+              "protected_missing",
+              "negation_lost"
+            ]
+          }
+        ]
+      },
+      "passage:customized": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 172.8,
+        "p95Ms": 209.0,
+        "modelMedianMs": 167.9,
+        "cleanMedianMs": 172.8,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "इन्वर्टर INV-03 से आज बिजली का उत्पादन 20% क्यों घटा? संयंत्र ने अपेक्षा से 125.4 kWh कम ऊर्जा उत्पन्न की। जाँचें कि सोलर स्ट्रिंग में खराबी थी या इन्वर्टर ऑफलाइन था।",
+            "output": "Why electricity generation from inverter INV-03 decreased by 20% today? The plant generated 125.4 kWh less energy than expected. Check if the solar PV string is faulty or the inverter is offline.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "बैटरी का SOC 85% से घटकर 20% हो गया। ग्रिड में बिजली निर्यात करते समय मीटर ने -2.5 kW दिखाया। अलार्म 039 अभी भी सक्रिय है। इंसुलेशन की खराबी दूर होने तक उपकरण को दोबारा चालू न करें।",
+            "output": "The battery's SOC dropped from 85% to 20%. The meter showed -2.5 kW when exporting power to the grid. The alarm 039 is still active. Do not restart the device until the insulation fault is gone.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "सेवा शुल्क INR 12500 है। 7.5% की छूट सेवा के उप-योग पर लागू करें, कर की राशि पर नहीं। कोटेशन 31 January 2027 तक मान्य है। तय की गई सेवा आवृत्ति न बदलें।",
+            "output": "The service charge is INR 12500. Apply the 7.5% rebate to the sub-use of the service, not the amount of the tax. The quotation is valid until 31 January 2027. Do not change the service frequency that is set.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "सोलर स्ट्रिंग क्षतिग्रस्त है। आगे बढ़ने से पहले उसकी जाँच करें।",
+            "output": "The solar PV string has been damaged. Check it out before you go any further.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "यदि डिलीवरी 4:30 PM के बाद पहुँचे, तो सीलबंद पैकेट रिसेप्शन पर छोड़ दें। प्राप्तकर्ता की पुष्टि से पहले उसे न खोलें। प्राप्तकर्ता अगली सुबह उसे ले जाएगा।",
+            "output": "If delivery arrives after 4:30 PM, leave the sealed packet at reception. Don't open the recipient before they are confirmed. The recipient will pick it up the next morning.",
+            "warnings": []
+          }
+        ]
+      }
+    },
+    "en-ta": {
+      "short:baseline": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 128.4,
+        "p95Ms": 222.6,
+        "modelMedianMs": 124.6,
+        "cleanMedianMs": 128.4,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 16,
+        "warnings": 2,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today?",
+            "output": "இன்வெர்ட்டர் INV - 03 இலிருந்து மின்சாரம் உற்பத்தி இன்று 20 % குறைந்துள்ளது ஏன்",
+            "warnings": [
+              "id_altered",
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T01",
+            "source": "The plant generated 125.4 kWh less than expected.",
+            "output": "இந்த ஆலை எதிர்பார்த்ததை விட 125.4 கிலோவாட் மணி நேரத்தை குறைவாக உற்பத்தி செய்தது .",
+            "warnings": [
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T01",
+            "source": "Check whether the solar string is faulty or the inverter was offline.",
+            "output": "சோலார் ஸ்ட்ரிங் தவறாக உள்ளதா அல்லது இன்வெர்ட்டர் ஆஃப்லைனில் உள்ளதா என்பதைச் சரிபார்க்கவும் .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%.",
+            "output": "பேட்டரி எஸ் . ஓ . சி . 85% இலிருந்து 20 % ஆகக் குறைந்தது .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "The meter showed -2.5 kW during grid export.",
+            "output": "கட்டம் ஏற்றுமதியில் மீட்டர் - 2.5 கிலோவாட் அளவைக் காட்டியது .",
+            "warnings": [
+              "sign_changed",
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "Alarm 039 is still active.",
+            "output": "அலாரம் 039 இன்னும் செயலில் உள்ளது .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Do not restart the equipment until the insulation fault is resolved.",
+            "output": "காப்பு கோளாறு தீர்க்கப்படும் வரை உபகரணங்களை மீண்டும் இயக்க வேண்டாம் .",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500.",
+            "output": "சேவை கட்டணம் 12500 ரூபாய் .",
+            "warnings": [
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "Apply the 7.5% discount to the service subtotal, not to the tax amount.",
+            "output": "7 . 5 % தள்ளுபடியை சேவை துணை தொகைக்கு பொருத்துங்கள் , வரி தொகைக்கு அல்ல .",
+            "warnings": [
+              "number_missing",
+              "number_added",
+              "number_added",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "The quotation is valid until 31 January 2027.",
+            "output": "மேற்கோள் 31 ஜனவரி 2027 வரை செல்லுபடியாகும் .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "Do not change the agreed service frequency.",
+            "output": "ஒப்புக்கொள்ளப்பட்ட சேவை அதிர்வெண்ணை மாற்ற வேண்டாம் .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged.",
+            "output": "சரம் சேதமடைந்தது .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "Inspect it before continuing.",
+            "output": "தொடர்வதற்கு முன் அதை ஆய்வு செய்யுங்கள் .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception.",
+            "output": "மாலை 4:30 மணிக்குப் பிறகு டெலிவரி வந்தால் , சீல் வைக்கப்பட்ட பேக்கேஜை வரவேற்புடன் விட்டுச் செல்லுங்கள் .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T05",
+            "source": "Do not open it before the recipient confirms.",
+            "output": "பெறுநர் உறுதி செய்வதற்கு முன்பு அதைத் திறக்க வேண்டாம் .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "The recipient will collect it the next morning.",
+            "output": "அதைப் பெறுபவர் மறுநாள் காலை அதை சேகரிப்பார் .",
+            "warnings": []
+          }
+        ]
+      },
+      "short:customized": {
+        "n": 16,
+        "runs": 48,
+        "medianMs": 132.3,
+        "p95Ms": 338.3,
+        "modelMedianMs": 128.3,
+        "cleanMedianMs": 132.3,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today?",
+            "output": "இன்வெர்ட்டர் INV-03 இலிருந்து மின்சாரம் உற்பத்தி ஏன் இன்று 20% ஆக குறைந்தது?",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "The plant generated 125.4 kWh less than expected.",
+            "output": "இந்த சூரிய மின்சக்தி நிலையம் எதிர்பார்த்ததை விட 125.4 kWh குறைவாகவே உற்பத்தி செய்தது.",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "Check whether the solar string is faulty or the inverter was offline.",
+            "output": "சோலார் ஸ்ட்ரிங் தவறாக உள்ளதா அல்லது இன்வெர்ட்டர் ஆஃப்லைனில் உள்ளதா என்பதைச் சரிபார்க்கவும்.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%.",
+            "output": "பேட்டரி SOC 85% இலிருந்து 20% க்கு சரிந்தது.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "The meter showed -2.5 kW during grid export.",
+            "output": "மின் தொகுப்புக்கு மின்சாரத்தை ஏற்றுமதி செய்யும் போது மீட்டர் -2.5 kW ஐக் காட்டியது.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Alarm 039 is still active.",
+            "output": "அலாரம் 039 இன்னும் செயலில் உள்ளது.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Do not restart the equipment until the insulation fault is resolved.",
+            "output": "காப்பு கோளாறு தீர்க்கப்படும் வரை உபகரணங்களை மீண்டும் இயக்க வேண்டாம்.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500.",
+            "output": "சேவைக் கட்டணம் INR 12500 ஆகும்.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "Apply the 7.5% discount to the service subtotal, not to the tax amount.",
+            "output": "7.5% தள்ளுபடியை சேவை துணை தொகைக்கு பொருத்துங்கள், வரி தொகைக்கு அல்ல.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The quotation is valid until 31 January 2027.",
+            "output": "மேற்கோள் 31 January 2027 வரை செல்லுபடியாகும்.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "Do not change the agreed service frequency.",
+            "output": "ஒப்புக்கொள்ளப்பட்ட சேவை அதிர்வெண்ணை மாற்ற வேண்டாம்.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged.",
+            "output": "பி. வி. ஸ்ட்ரிங் சேதமடைந்தது.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "Inspect it before continuing.",
+            "output": "தொடர்வதற்கு முன் அதை ஆய்வு செய்யுங்கள்.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception.",
+            "output": "4:30 PM-க்குப் பிறகு டெலிவரி வந்தால், சீல் செய்யப்பட்ட பேக்கேஜை வரவேற்புடன் விட்டுச் செல்லுங்கள்.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "Do not open it before the recipient confirms.",
+            "output": "பெறுநர் உறுதி செய்வதற்கு முன்பு அதைத் திறக்க வேண்டாம்.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "The recipient will collect it the next morning.",
+            "output": "அதைப் பெறுபவர் மறுநாள் காலை அதை சேகரிப்பார்.",
+            "warnings": []
+          }
+        ]
+      },
+      "passage:baseline": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 288.5,
+        "p95Ms": 337.4,
+        "modelMedianMs": 283.3,
+        "cleanMedianMs": 288.5,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 16,
+        "warnings": 2,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today? The plant generated 125.4 kWh less than expected. Check whether the solar string is faulty or the inverter was offline.",
+            "output": "இன்வெர்ட்டர் INV - 03 இலிருந்து மின்சாரம் உற்பத்தி இன்று 20 % குறைந்துள்ளது ஏன் இந்த ஆலை எதிர்பார்த்ததை விட 125.4 கிலோவாட் மணி நேரத்தை குறைவாக உற்பத்தி செய்தது . சோலார் ஸ்ட்ரிங் தவறாக உள்ளதா அல்லது இன்வெர்ட்டர் ஆஃப்லைனில் உள்ளதா என்பதைச் சரிபார்க்கவும் .",
+            "warnings": [
+              "id_altered",
+              "protected_missing",
+              "protected_missing",
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%. The meter showed -2.5 kW during grid export. Alarm 039 is still active. Do not restart the equipment until the insulation fault is resolved.",
+            "output": "பேட்டரி எஸ் . ஓ . சி . 85% இலிருந்து 20 % ஆகக் குறைந்தது . கட்டம் ஏற்றுமதியின் போது மீட்டர் - 2.5 கிலோவாட் என்பதைக் காட்டியது . அலாரம் 039 இன்னும் செயலில் உள்ளது . காப்பு கோளாறு தீர்க்கப்படும் வரை உபகரணங்களை மீண்டும் இயக்க வேண்டாம் .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing",
+              "sign_changed",
+              "unit_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500. Apply the 7.5% discount to the service subtotal, not to the tax amount. The quotation is valid until 31 January 2027. Do not change the agreed service frequency.",
+            "output": "சேவை கட்டணம் 12500 ரூபாய் . 7 . 5 % தள்ளுபடியை சேவை துணை தொகைக்கு பொருத்துங்கள் , வரி தொகைக்கு அல்ல . மேற்கோள் 31 ஜனவரி 2027 வரை செல்லுபடியாகும் . ஒப்புக்கொள்ளப்பட்ட சேவை அதிர்வெண்ணை மாற்ற வேண்டாம் .",
+            "warnings": [
+              "unit_missing",
+              "protected_missing",
+              "number_missing",
+              "number_added",
+              "number_added",
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged. Inspect it before continuing.",
+            "output": "சரம் சேதமடைந்தது . தொடர்வதற்கு முன் அதை ஆய்வு செய்யுங்கள் .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception. Do not open it before the recipient confirms. The recipient will collect it the next morning.",
+            "output": "மாலை 4:30 மணிக்குப் பிறகு டெலிவரி வந்தால் , சீல் வைக்கப்பட்ட பேக்கேஜை வரவேற்புடன் விட்டுச் செல்லுங்கள் . பெறுநர் உறுதி செய்வதற்கு முன்பு அதைத் திறக்க வேண்டாம் . அதைப் பெறுபவர் மறுநாள் காலை அதை சேகரிப்பார் .",
+            "warnings": [
+              "protected_missing"
+            ]
+          }
+        ]
+      },
+      "passage:customized": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 315.5,
+        "p95Ms": 501.3,
+        "modelMedianMs": 309.8,
+        "cleanMedianMs": 315.5,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "Why did electricity generation from inverter INV-03 decrease by 20% today? The plant generated 125.4 kWh less than expected. Check whether the solar string is faulty or the inverter was offline.",
+            "output": "இன்வெர்ட்டர் INV-03 இலிருந்து மின்சாரம் உற்பத்தி ஏன் இன்று 20% ஆக குறைந்தது? இந்த சூரிய மின்சக்தி நிலையம் எதிர்பார்த்ததை விட 125.4 kWh குறைவாகவே உற்பத்தி செய்தது. சோலார் ஸ்ட்ரிங் தவறாக உள்ளதா அல்லது இன்வெர்ட்டர் ஆஃப்லைனில் உள்ளதா என்பதைச் சரிபார்க்கவும்.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "Battery SOC fell from 85% to 20%. The meter showed -2.5 kW during grid export. Alarm 039 is still active. Do not restart the equipment until the insulation fault is resolved.",
+            "output": "பேட்டரி SOC 85% இலிருந்து 20% க்கு சரிந்தது. மின் தொகுப்புக்கு மின்சாரத்தை ஏற்றுமதி செய்யும் போது மீட்டர் -2.5 kW ஐக் காட்டியது. அலாரம் 039 இன்னும் செயலில் உள்ளது. காப்பு கோளாறு தீர்க்கப்படும் வரை உபகரணங்களை மீண்டும் இயக்க வேண்டாம்.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "The service charge is INR 12500. Apply the 7.5% discount to the service subtotal, not to the tax amount. The quotation is valid until 31 January 2027. Do not change the agreed service frequency.",
+            "output": "சேவைக் கட்டணம் INR 12500 ஆகும். 7.5% தள்ளுபடியை சேவை துணை தொகைக்கு பொருத்துங்கள், வரி தொகைக்கு அல்ல. மேற்கோள் 31 January 2027 வரை செல்லுபடியாகும். ஒப்புக்கொள்ளப்பட்ட சேவை அதிர்வெண்ணை மாற்ற வேண்டாம்.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "The string is damaged. Inspect it before continuing.",
+            "output": "பி. வி. ஸ்ட்ரிங் சேதமடைந்தது. தொடர்வதற்கு முன் அதை ஆய்வு செய்யுங்கள்.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "If the delivery arrives after 4:30 PM, leave the sealed package with reception. Do not open it before the recipient confirms. The recipient will collect it the next morning.",
+            "output": "4:30 PM-க்குப் பிறகு டெலிவரி வந்தால், சீல் செய்யப்பட்ட பேக்கேஜை வரவேற்புடன் விட்டுச் செல்லுங்கள். பெறுநர் உறுதி செய்வதற்கு முன்பு அதைத் திறக்க வேண்டாம். அதைப் பெறுபவர் மறுநாள் காலை அதை சேகரிப்பார்.",
+            "warnings": []
+          }
+        ]
+      }
+    },
+    "ta-en": {
+      "short:baseline": {
+        "n": 15,
+        "runs": 45,
+        "medianMs": 98.5,
+        "p95Ms": 172.5,
+        "modelMedianMs": 94.0,
+        "cleanMedianMs": 98.5,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 5,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "INV-03 இன்வெர்ட்டரின் மின் உற்பத்தி இன்று 20% குறைந்தது ஏன்?",
+            "output": "Why the power output of the INV-03 inverter fell by 20 % today ?",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T01",
+            "source": "எதிர்பார்த்ததை விட மின் நிலையம் 125.4 kWh குறைவாக உற்பத்தி செய்தது.",
+            "output": "The power plant produced 125.4 kWh less than expected.",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "சோலார் ஸ்ட்ரிங்கில் கோளாறு உள்ளதா அல்லது இன்வெர்ட்டர் ஆஃப்லைனில் இருந்ததா எனச் சரிபார்க்கவும்.",
+            "output": "Check if the solar string is faulty or the inverter was offline .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "பேட்டரியின் SOC 85% இலிருந்து 20% ஆகக் குறைந்தது.",
+            "output": "The battery 's SOC went down from 85 % to 20 % .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "கிரிட்டுக்கு மின்சாரம் ஏற்றுமதி செய்தபோது மீட்டரில் -2.5 kW காட்டப்பட்டது.",
+            "output": "-2.5 kW was shown in meters when power was exported to the grid.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "அலாரம் 039 இன்னும் செயலில் உள்ளது.",
+            "output": "Alarm 039 is still active .",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "இன்சுலேஷன் கோளாறு சரிசெய்யப்படும் வரை சாதனத்தை மீண்டும் இயக்க வேண்டாம்.",
+            "output": "Do not restart the device until the insulation defect is corrected .",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "சேவைக் கட்டணம் INR 12500. 7.5% தள்ளுபடியை சேவைகளின் துணை மொத்தத் தொகைக்கு மட்டும் வழங்கவும், வரித் தொகைக்கு அல்ல.",
+            "output": "Pay Service Fee INR 12500. 7.5 % discount only on Sub-Total of Services and not on Tax .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "விலைப்புள்ளி 31 January 2027 வரை செல்லுபடியாகும்.",
+            "output": "The bid is valid until 31 January 2027 .",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "ஒப்புக்கொண்ட சேவை இடைவெளியை மாற்ற வேண்டாம்.",
+            "output": "Do not change the agreed service interval .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "சோலார் ஸ்ட்ரிங் சேதமடைந்துள்ளது.",
+            "output": "The solar string has been damaged .",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "தொடர்வதற்கு முன் அதைச் சரிபார்க்கவும்.",
+            "output": "Be sure to check it out before continuing .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "டெலிவரி 4:30 PM க்குப் பிறகு வந்தால், சீலிடப்பட்ட பொதியை வரவேற்பு மையத்தில் விட்டுச் செல்லுங்கள்.",
+            "output": "If the delivery comes after 4 : 30 PM : Leave the sealed package at the reception centre .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T05",
+            "source": "பெறுநர் உறுதிப்படுத்தும் முன் அதைத் திறக்க வேண்டாம்.",
+            "output": "Do not open it before the recipient confirms .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "மறுநாள் காலை பெறுநர் அதைப் பெற்றுக்கொள்வார்.",
+            "output": "The next morning the recipient will receive it .",
+            "warnings": []
+          }
+        ]
+      },
+      "short:customized": {
+        "n": 15,
+        "runs": 45,
+        "medianMs": 89.4,
+        "p95Ms": 184.3,
+        "modelMedianMs": 85.9,
+        "cleanMedianMs": 89.4,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "INV-03 இன்வெர்ட்டரின் மின் உற்பத்தி இன்று 20% குறைந்தது ஏன்?",
+            "output": "Why the power output of the INV-03 inverter decreased by 20% today?",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "எதிர்பார்த்ததை விட மின் நிலையம் 125.4 kWh குறைவாக உற்பத்தி செய்தது.",
+            "output": "The power plant produced 125.4 kWh less than expected.",
+            "warnings": []
+          },
+          {
+            "id": "T01",
+            "source": "சோலார் ஸ்ட்ரிங்கில் கோளாறு உள்ளதா அல்லது இன்வெர்ட்டர் ஆஃப்லைனில் இருந்ததா எனச் சரிபார்க்கவும்.",
+            "output": "Check if the solar string is faulty or the inverter was offline.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "பேட்டரியின் SOC 85% இலிருந்து 20% ஆகக் குறைந்தது.",
+            "output": "The battery's SOC went down from 85% to 20%.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "கிரிட்டுக்கு மின்சாரம் ஏற்றுமதி செய்தபோது மீட்டரில் -2.5 kW காட்டப்பட்டது.",
+            "output": "-2.5 kW was shown in meters when power was exported to the grid.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "அலாரம் 039 இன்னும் செயலில் உள்ளது.",
+            "output": "Alarm 039 is still active.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "இன்சுலேஷன் கோளாறு சரிசெய்யப்படும் வரை சாதனத்தை மீண்டும் இயக்க வேண்டாம்.",
+            "output": "Do not restart the device until the insulation defect is corrected.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "சேவைக் கட்டணம் INR 12500. 7.5% தள்ளுபடியை சேவைகளின் துணை மொத்தத் தொகைக்கு மட்டும் வழங்கவும், வரித் தொகைக்கு அல்ல.",
+            "output": "Service fee INR 12500. offer 7.5% discount only for the sub-total of services and not for the tax amount.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "விலைப்புள்ளி 31 January 2027 வரை செல்லுபடியாகும்.",
+            "output": "The bid is valid until 31 January 2027.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "ஒப்புக்கொண்ட சேவை இடைவெளியை மாற்ற வேண்டாம்.",
+            "output": "Do not change the agreed service interval.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "சோலார் ஸ்ட்ரிங் சேதமடைந்துள்ளது.",
+            "output": "The solar string has been damaged.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "தொடர்வதற்கு முன் அதைச் சரிபார்க்கவும்.",
+            "output": "Be sure to check it out before continuing.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "டெலிவரி 4:30 PM க்குப் பிறகு வந்தால், சீலிடப்பட்ட பொதியை வரவேற்பு மையத்தில் விட்டுச் செல்லுங்கள்.",
+            "output": "If the delivery comes after 4:30 PM, leave the sealed package at the reception centre.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "பெறுநர் உறுதிப்படுத்தும் முன் அதைத் திறக்க வேண்டாம்.",
+            "output": "Do not open it before the recipient confirms.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "மறுநாள் காலை பெறுநர் அதைப் பெற்றுக்கொள்வார்.",
+            "output": "The next morning the recipient will receive it.",
+            "warnings": []
+          }
+        ]
+      },
+      "passage:baseline": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 178.0,
+        "p95Ms": 207.1,
+        "modelMedianMs": 173.7,
+        "cleanMedianMs": 178.0,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 5,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "INV-03 இன்வெர்ட்டரின் மின் உற்பத்தி இன்று 20% குறைந்தது ஏன்? எதிர்பார்த்ததை விட மின் நிலையம் 125.4 kWh குறைவாக உற்பத்தி செய்தது. சோலார் ஸ்ட்ரிங்கில் கோளாறு உள்ளதா அல்லது இன்வெர்ட்டர் ஆஃப்லைனில் இருந்ததா எனச் சரிபார்க்கவும்.",
+            "output": "Why the power output of the INV-03 inverter fell by 20 % today ? The power plant produced 125.4 kWh less than expected. Check if the solar string is faulty or the inverter was offline .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T02",
+            "source": "பேட்டரியின் SOC 85% இலிருந்து 20% ஆகக் குறைந்தது. கிரிட்டுக்கு மின்சாரம் ஏற்றுமதி செய்தபோது மீட்டரில் -2.5 kW காட்டப்பட்டது. அலாரம் 039 இன்னும் செயலில் உள்ளது. இன்சுலேஷன் கோளாறு சரிசெய்யப்படும் வரை சாதனத்தை மீண்டும் இயக்க வேண்டாம்.",
+            "output": "The battery 's SOC went down from 85 % to 20 % . -2.5 kW was shown on the meter when power was exported to the grid . Alarm 039 is still active . Do not restart the device until the insulation defect is corrected .",
+            "warnings": [
+              "protected_missing",
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T03",
+            "source": "சேவைக் கட்டணம் INR 12500. 7.5% தள்ளுபடியை சேவைகளின் துணை மொத்தத் தொகைக்கு மட்டும் வழங்கவும், வரித் தொகைக்கு அல்ல. விலைப்புள்ளி 31 January 2027 வரை செல்லுபடியாகும். ஒப்புக்கொண்ட சேவை இடைவெளியை மாற்ற வேண்டாம்.",
+            "output": "Pay Service Fee INR 12500. 7.5 % discount only on Sub-Total of Services and not on Tax . The bid is valid until 31 January 2027 . Do not change the agreed service interval .",
+            "warnings": [
+              "protected_missing"
+            ]
+          },
+          {
+            "id": "T04",
+            "source": "சோலார் ஸ்ட்ரிங் சேதமடைந்துள்ளது. தொடர்வதற்கு முன் அதைச் சரிபார்க்கவும்.",
+            "output": "The solar string has been damaged . Be sure to check it out before continuing .",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "டெலிவரி 4:30 PM க்குப் பிறகு வந்தால், சீலிடப்பட்ட பொதியை வரவேற்பு மையத்தில் விட்டுச் செல்லுங்கள். பெறுநர் உறுதிப்படுத்தும் முன் அதைத் திறக்க வேண்டாம். மறுநாள் காலை பெறுநர் அதைப் பெற்றுக்கொள்வார்.",
+            "output": "If the delivery comes after 4 : 30 PM : Leave the sealed package at the reception centre . Do not open it before the recipient confirms . The next morning the recipient will receive it .",
+            "warnings": [
+              "protected_missing"
+            ]
+          }
+        ]
+      },
+      "passage:customized": {
+        "n": 5,
+        "runs": 15,
+        "medianMs": 193.9,
+        "p95Ms": 263.6,
+        "modelMedianMs": 188.7,
+        "cleanMedianMs": 193.9,
+        "autoRepaired": 0,
+        "repairAttempts": 0,
+        "errors": 0,
+        "warnings": 0,
+        "outputs": [
+          {
+            "id": "T01",
+            "source": "INV-03 இன்வெர்ட்டரின் மின் உற்பத்தி இன்று 20% குறைந்தது ஏன்? எதிர்பார்த்ததை விட மின் நிலையம் 125.4 kWh குறைவாக உற்பத்தி செய்தது. சோலார் ஸ்ட்ரிங்கில் கோளாறு உள்ளதா அல்லது இன்வெர்ட்டர் ஆஃப்லைனில் இருந்ததா எனச் சரிபார்க்கவும்.",
+            "output": "Why the power output of the INV-03 inverter decreased by 20% today? The power plant produced 125.4 kWh less than expected. Check if the solar string is faulty or the inverter was offline.",
+            "warnings": []
+          },
+          {
+            "id": "T02",
+            "source": "பேட்டரியின் SOC 85% இலிருந்து 20% ஆகக் குறைந்தது. கிரிட்டுக்கு மின்சாரம் ஏற்றுமதி செய்தபோது மீட்டரில் -2.5 kW காட்டப்பட்டது. அலாரம் 039 இன்னும் செயலில் உள்ளது. இன்சுலேஷன் கோளாறு சரிசெய்யப்படும் வரை சாதனத்தை மீண்டும் இயக்க வேண்டாம்.",
+            "output": "The battery's SOC went down from 85% to 20%. -2.5 kW was shown on the meter when power was exported to the grid. Alarm 039 is still active. Do not restart the device until the insulation defect is corrected.",
+            "warnings": []
+          },
+          {
+            "id": "T03",
+            "source": "சேவைக் கட்டணம் INR 12500. 7.5% தள்ளுபடியை சேவைகளின் துணை மொத்தத் தொகைக்கு மட்டும் வழங்கவும், வரித் தொகைக்கு அல்ல. விலைப்புள்ளி 31 January 2027 வரை செல்லுபடியாகும். ஒப்புக்கொண்ட சேவை இடைவெளியை மாற்ற வேண்டாம்.",
+            "output": "Service fee INR 12500. offer 7.5% discount only for the sub-total of services and not for the tax amount. The bid is valid until 31 January 2027. Do not change the agreed service interval.",
+            "warnings": []
+          },
+          {
+            "id": "T04",
+            "source": "சோலார் ஸ்ட்ரிங் சேதமடைந்துள்ளது. தொடர்வதற்கு முன் அதைச் சரிபார்க்கவும்.",
+            "output": "The solar string has been damaged. Be sure to check it out before continuing.",
+            "warnings": []
+          },
+          {
+            "id": "T05",
+            "source": "டெலிவரி 4:30 PM க்குப் பிறகு வந்தால், சீலிடப்பட்ட பொதியை வரவேற்பு மையத்தில் விட்டுச் செல்லுங்கள். பெறுநர் உறுதிப்படுத்தும் முன் அதைத் திறக்க வேண்டாம். மறுநாள் காலை பெறுநர் அதைப் பெற்றுக்கொள்வார்.",
+            "output": "If the delivery comes after 4:30 PM, leave the sealed package at the reception centre. Do not open it before the recipient confirms. The next morning the recipient will receive it.",
+            "warnings": []
+          }
+        ]
+      }
+    }
+  },
+  "contextContrast": {
+    "passed": 33,
+    "total": 33,
+    "rows": [
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "ml",
+        "context": "solar",
+        "output": "പി. വി. സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട്. തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "ml",
+        "context": "sewing",
+        "output": "നൂലിന് കേടുപാടുകൾ സംഭവിച്ചു. തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "ml",
+        "context": "none",
+        "output": "സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട്. തുടരുന്നതിന് മുമ്പ് അത് പരിശോധിക്കുക.",
+        "checks": [
+          {
+            "check": "ambiguity note",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "ml",
+        "context": "solar vs sewing",
+        "output": "",
+        "checks": [
+          {
+            "check": "different",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "hi",
+        "context": "solar",
+        "output": "पी. वी. स्ट्रिंग क्षतिग्रस्त हो गई है। आगे बढ़ने से पहले इसका निरीक्षण करें।",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "hi",
+        "context": "sewing",
+        "output": "धागा क्षतिग्रस्त हो गया है। आगे बढ़ने से पहले इसका निरीक्षण करें।",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "hi",
+        "context": "none",
+        "output": "डोरी क्षतिग्रस्त हो गई है। आगे बढ़ने से पहले इसका निरीक्षण करें।",
+        "checks": [
+          {
+            "check": "ambiguity note",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "hi",
+        "context": "solar vs sewing",
+        "output": "",
+        "checks": [
+          {
+            "check": "different",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "ta",
+        "context": "solar",
+        "output": "பி. வி. ஸ்ட்ரிங் சேதமடைந்தது. தொடர்வதற்கு முன் அதை ஆய்வு செய்யுங்கள்.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "ta",
+        "context": "sewing",
+        "output": "நூல் சேதமடைந்தது. தொடர்வதற்கு முன் அதை ஆய்வு செய்யுங்கள்.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "ta",
+        "context": "none",
+        "output": "சரம் சேதமடைந்தது. தொடர்வதற்கு முன் அதை ஆய்வு செய்யுங்கள்.",
+        "checks": [
+          {
+            "check": "ambiguity note",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The string is damaged. Inspect it before continuing.",
+        "lang": "ta",
+        "context": "solar vs sewing",
+        "output": "",
+        "checks": [
+          {
+            "check": "different",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The charge is too high.",
+        "lang": "ml",
+        "context": "battery",
+        "output": "ബാറ്ററി ചാർജ് ലെവൽ വളരെ ഉയർന്നതാണ്.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The charge is too high.",
+        "lang": "ml",
+        "context": "billing",
+        "output": "ഫീസ് വളരെ കൂടുതലാണ്.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The charge is too high.",
+        "lang": "hi",
+        "context": "battery",
+        "output": "बैटरी चार्ज का स्तर बहुत अधिक है।",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The charge is too high.",
+        "lang": "hi",
+        "context": "billing",
+        "output": "शुल्क बहुत अधिक है।",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The charge is too high.",
+        "lang": "ta",
+        "context": "battery",
+        "output": "இதன் பேட்டரி சார்ஜ் அளவு மிக அதிகமாக உள்ளது.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The charge is too high.",
+        "lang": "ta",
+        "context": "billing",
+        "output": "கட்டணம் மிக அதிகமாக உள்ளது.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The plant stopped operating.",
+        "lang": "ml",
+        "context": "solar",
+        "output": "സോളാർ പവർ പ്ലാന്റ് പ്രവർത്തനം നിർത്തി.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The plant stopped operating.",
+        "lang": "ml",
+        "context": "none",
+        "output": "പ്ലാന്റ് പ്രവർത്തനം നിർത്തി.",
+        "checks": [
+          {
+            "check": "ambiguity note",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The plant stopped operating.",
+        "lang": "hi",
+        "context": "solar",
+        "output": "सौर ऊर्जा संयंत्र ने काम करना बंद कर दिया।",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The plant stopped operating.",
+        "lang": "hi",
+        "context": "none",
+        "output": "संयंत्र ने काम करना बंद कर दिया।",
+        "checks": [
+          {
+            "check": "ambiguity note",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The plant stopped operating.",
+        "lang": "ta",
+        "context": "solar",
+        "output": "சூரிய மின்சக்தி நிலையம் செயல்படுவதை நிறுத்தியது.",
+        "checks": [
+          {
+            "check": "sense",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "The plant stopped operating.",
+        "lang": "ta",
+        "context": "none",
+        "output": "ஆலை செயல்படுவதை நிறுத்தியது.",
+        "checks": [
+          {
+            "check": "ambiguity note",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "Grid export was 125.4 kWh.",
+        "lang": "ml",
+        "context": "solar",
+        "output": "ഗ്രിഡിലേക്കുള്ള വൈദ്യുതി കയറ്റുമതി 125.4 kWh ആയിരുന്നു.",
+        "checks": [
+          {
+            "check": "value kept",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "Grid export was 125.4 kWh.",
+        "lang": "ml",
+        "context": "none",
+        "output": "ഗ്രിഡ് കയറ്റുമതി 125.4 kWh ആയിരുന്നു.",
+        "checks": [
+          {
+            "check": "value kept",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "Grid export was 125.4 kWh.",
+        "lang": "hi",
+        "context": "solar",
+        "output": "ग्रिड में बिजली का निर्यात 125.4 kWh था।",
+        "checks": [
+          {
+            "check": "value kept",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "Grid export was 125.4 kWh.",
+        "lang": "hi",
+        "context": "none",
+        "output": "ग्रिड निर्यात 125.4 kWh था।",
+        "checks": [
+          {
+            "check": "value kept",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "Grid export was 125.4 kWh.",
+        "lang": "ta",
+        "context": "solar",
+        "output": "மின் தொகுப்புக்கு மின்சார ஏற்றுமதி 125.4 kWh ஆக இருந்தது.",
+        "checks": [
+          {
+            "check": "value kept",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "Grid export was 125.4 kWh.",
+        "lang": "ta",
+        "context": "none",
+        "output": "கிரிட் ஏற்றுமதி 125.4 kWh ஆக இருந்தது.",
+        "checks": [
+          {
+            "check": "value kept",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "Do not restart until the fault is resolved.",
+        "lang": "ml",
+        "context": "solar",
+        "output": "വൈദ്യുത തകരാർ പരിഹരിക്കപ്പെടുന്നതുവരെ പുനരാരംഭിക്കരുത്.",
+        "checks": [
+          {
+            "check": "no safeguard error",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "Do not restart until the fault is resolved.",
+        "lang": "hi",
+        "context": "solar",
+        "output": "जब तक बिजली की खराबी का समाधान नहीं हो जाता तब तक फिर से शुरू न करें।",
+        "checks": [
+          {
+            "check": "no safeguard error",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "text": "Do not restart until the fault is resolved.",
+        "lang": "ta",
+        "context": "solar",
+        "output": "பிழை தீர்க்கப்படும் வரை மீண்டும் தொடங்க வேண்டாம்.",
+        "checks": [
+          {
+            "check": "no safeguard error",
+            "ok": true
+          }
+        ]
+      }
+    ]
+  },
+  "repairPath": {
+    "rows": [
+      {
+        "direction": "en-ml",
+        "text": "Do not export power to the grid unless the battery is above 20%.",
+        "output": "ബാറ്ററി 20%-ന് മുകളിലല്ലാതെ ഗ്രിഡിലേക്ക് വൈദ്യുതി കയറ്റുമതി ചെയ്യരുത്.",
+        "runs": 3,
+        "autoRepaired": 3,
+        "medianMs": 537.7,
+        "repairMedianMs": 297.9,
+        "method": [
+          "n-best"
+        ],
+        "finalWarnings": []
+      },
+      {
+        "direction": "ml-en",
+        "text": "ബ്രേക്കർ ട്രിപ്പ് ആയാൽ ഉടൻ ഞങ്ങളെ വിളിക്കുക.",
+        "output": "Give us a call soon if you have a circuit breaker trip.",
+        "runs": 3,
+        "autoRepaired": 3,
+        "medianMs": 273.0,
+        "repairMedianMs": 128.8,
+        "method": [
+          "n-best"
+        ],
+        "finalWarnings": []
+      }
+    ]
+  },
+  "memory": {
+    "peakRssMB": 1169.0,
+    "peakIncrementalMB": 1074.0
+  }
+}

@@ -43,8 +43,8 @@ Other checks:
 - `.venv\Scripts\python scripts\verify_offline.py`: every flow runs with the network blocked; it ends with
   "OFFLINE OK - no inference server".
 - `.venv\Scripts\python scripts\benchmark.py` → [evidence/benchmark.md](evidence/benchmark.md).
-- `.venv\Scripts\python -m pytest -m "not slow"` runs 532 tests in about 70 s without the model. `-m slow` runs
-  the real-model tests (94 pass; 17 legacy tests are skipped).
+- `.venv\Scripts\python -m pytest -m "not slow"` runs 554 tests in about 80-130 s without the model. `-m slow`
+  runs the real-model tests (96 pass; 17 legacy tests are skipped).
 - `.venv\Scripts\python app_desktop.py --check` is a headless self-test.
 
 ### Model download: exact sources (`scripts/setup_models.py`, every file SHA-256 checked)
@@ -62,20 +62,27 @@ when loading (`compute_type="int8"`), so there is **no custom model artifact** t
 
 Warm, **uncached**, end-to-end (`engine/api.translate`: split, context, protection, model, post-fixes, retries,
 safeguards). Inputs are every sentence and every passage of the starter kit's T01–T05 **source** files. Baseline =
-the bare model on identical inputs. Intel Core Ultra 5 125H, 16 GB, Windows 11, beam 2, 6 threads.
+the bare model on identical inputs. Intel Core Ultra 5 125H, 16 GB, Windows 11, beam 2, 6 threads. Final build,
+median of 3 benchmark runs on a warm laptop with Windows Defender active: the bare model was 6-21% slower than in
+the morning run ([evidence/benchmark_before_13dec.md](evidence/benchmark_before_13dec.md)); the engine's own overhead
+stayed at 3.5-7 ms per message.
 
 | Direction | short message median / P95 | passage median | safeguard errors baseline → LinguaGrid (sentences run; passages run) |
 |---|---|---|---|
-| en → ml | 137 / 384 ms | 255 ms | 16 → 0; 16 → 0 |
-| ml → en | 72 / 111 ms | 198 ms | 5 → 0; 5 → 0 |
-| en → hi | 146 / 273 ms | 294 ms | 16 → 0; 16 → 0 |
-| hi → en | 78 / 129 ms | 163 ms | 6 → 0; 6 → 0 |
-| en → ta (optional) | 140 / 345 ms | 318 ms | 16 → 0; 16 → 0 |
-| ta → en (optional) | 81 / 143 ms | 184 ms | 5 → 0; 5 → 0 |
+| en → ml | 153 / 417 ms | 370 ms | 16 → 0; 16 → 0 |
+| ml → en | 87 / 144 ms | 191 ms | 5 → 0; 5 → 0 |
+| en → hi | 170 / 304 ms | 310 ms | 16 → 0; 16 → 0 |
+| hi → en | 82 / 170 ms | 173 ms | 6 → 0; 6 → 0 |
+| en → ta (optional) | 155 / 352 ms | 334 ms | 16 → 0; 16 → 0 |
+| ta → en (optional) | 89 / 184 ms | 194 ms | 5 → 0; 5 → 0 |
 
-- **Cold init:** 1.2 s per model with the OS file cache warm, 4.5–6.4 s for both after a reboot. +523 MB RSS after
-  loading both; peak process 1.17 GB during the whole benchmark.
-- **Size:** two shared model assets of 817 MB each, downloaded once. A language pack is about 20 KB (manifest +
+- **Paragraphs** ([evidence/paragraph_latency_final.md](evidence/paragraph_latency_final.md)): a typical 3–4 sentence
+  paragraph (60–66 English words) takes 362–369 ms median Indic → English, 540 ms en → hi and 1.1 s en → ml; the
+  259-word paragraph 2.1–2.6 s. The < 500 ms paragraph target is **not** met for English → Indic. In chunk mode
+  the first translated sentence appears after 0.15–0.4 s.
+- **Cold init:** 1.0–1.1 s per model with the OS file cache warm, 4.5–6.4 s for both after a reboot. +521–524 MB RSS
+  after loading both; peak process 1.17 GB during the whole benchmark.
+- **Size:** two shared model assets of 817 MB each, downloaded once. A language pack is 21–52 KB (manifest +
   dictionaries). The inference runtime (ctranslate2 + sentencepiece + indic-nlp + pysbd + babel) is 101 MB.
 - **Context contrast:** 33/33 checks pass (brief §9 sentences), plus 64/64 per-term cases for 17 ambiguous terms
   in both directions ([evidence/context_terms.md](evidence/context_terms.md)) and **0 false fires** on 102
@@ -83,10 +90,10 @@ the bare model on identical inputs. Intel Core Ultra 5 125H, 16 GB, Windows 11, 
   ticket" ([evidence/context_false_positives.md](evidence/context_false_positives.md)).
 - **Unseen-style text:** 160 sentences written today in the 4 required directions (not from the starter kit): 0
   inputs with a safeguard error, 0 solar terms leaked into general text
-  ([evidence/hidden_like_after_precision.md](evidence/hidden_like_after_precision.md)).
+  ([evidence/hidden_like_after_rule11.md](evidence/hidden_like_after_rule11.md), final engine).
 - **Auto-repair:** "Do not export power to the grid unless the battery is above 20%." (en → ml; the first
-  translation said "if … do not export") is fixed by the n-best step in 3/3 runs, 0.49 s median for the whole call
-  ([evidence/benchmark_candidate1_run2.md](evidence/benchmark_candidate1_run2.md), "Auto-repair path").
+  translation said "if … do not export") is fixed by the n-best step in 3/3 calls in each of the 3 final benchmark runs, 0.46–0.55 s median for the whole
+  call ([evidence/benchmark_final_r2.md](evidence/benchmark_final_r2.md), "Auto-repair path").
 - **T04** "The string is damaged." gives a PV string under solar
   (ml പി. വി. സ്ട്രിങ്, hi पी. वी. स्ट्रिंग, ta பி. வி. ஸ்ட்ரிங்) and a thread under sewing (നൂൽ / धागा / நூல்). With no
   context it gets an "ambiguous term" note. The other sentences from brief §9 are in the same file.
@@ -141,7 +148,7 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
 
 | Model | Licence | Why |
 |---|---|---|
-| **IndicTrans2 distilled 200M** (chosen) | MIT | Built for Indian languages; 0.82 GB per direction; ~70–150 ms per sentence warm on CPU; +523 MB RAM |
+| **IndicTrans2 distilled 200M** (chosen) | MIT | Built for Indian languages; 0.82 GB per direction; ~80–170 ms per sentence warm on CPU; +523 MB RAM |
 | NLLB-200 distilled 600M | CC-BY-NC 4.0 | Rejected: non-commercial licence (the rules require commercial use + redistribution) |
 | MADLAD-400 3B MT (int8) | Apache-2.0 | Used before the brief, then replaced: 2.97 GB download, 5.2 GB peak RAM while loading, ~1.2 s per sentence batched |
 | M2M100 1.2B | MIT | Rejected: only 21/85 placeholder markers survived; Malayalam and Tamil output was nonsense |
@@ -164,7 +171,7 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
    Malayalam digits are read as 0–9, an ALL-CAPS English sentence is sentence-cased for the model, list markers and
    emojis are kept out of the sentence, a dot inside an e-mail/URL/decimal never ends a sentence, and phone numbers,
    dd-mm-yyyy dates, degrees, ohms and CamelCase brands ("SolYield") are protected
-   ([evidence/hidden_like_2_after_rule11.md](evidence/hidden_like_2_after_rule11.md): 165 SMS-style, caps, typo,
+   ([evidence/hidden_like_2_after_caps_guard.md](evidence/hidden_like_2_after_caps_guard.md): 165 SMS-style, caps, typo,
    list, emoji, URL/e-mail/phone, Urdu-origin and Devanagari-digit inputs in 6 directions incl. Tamil, 0 safeguard
    errors).
 8. **Localized dates**: a protected "31 January 2027" is written "2027 ജനുവരി 31" in Malayalam (kept verbatim if
