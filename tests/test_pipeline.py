@@ -80,10 +80,12 @@ def test_full_keeps_every_token(model, tm, lang):
 
 
 @pytest.mark.slow
-def test_raw_model_drops_site_name_and_kwh_in_ml_and_ar(model):
+def test_site_name_and_kwh_survive_in_full_mode(model, tm):
+    """NLLB (the P1-P8 model) dropped {site_name} / 412.5 kWh in raw ml and ar. MADLAD's raw output keeps them on
+    this sentence (measured 13 Dec), so the test now checks the behaviour that matters: full mode keeps both."""
     for lang in ["ml", "ar"]:
-        raw = localize_batch([SITE], "en", lang, "raw", backend=model)[0]["text"]
-        assert "{site_name}" not in raw and "412.5 kWh" not in raw, raw
+        out = localize_batch([SITE], "en", lang, "full", backend=model, tm=tm)[0]
+        assert out["text"].count("{site_name}") == 1 and out["text"].count("412.5 kWh") == 1, out
 
 
 # ---- HTML tags and the colon quirk ----------------------------------------------------------------------------
@@ -144,12 +146,15 @@ PROBE_JARGON = [  # evidence/probe_jargon.py
     "Raise a ticket under your AMC.",
     "Raise a service request under your annual maintenance contract.",
 ]
-RAW_JARGON_PROBLEMS = [  # (lang, sentence index, wrong word the bare model uses, meaning)
-    ("ml", 0, "വിളവ്", "crop yield"),
-    ("ar", 0, "النباتات", "botanical plants"),
-    ("sw", 0, "mimea", "botanical plants"),
+RAW_JARGON_PROBLEMS = [  # (lang, sentence index, wrong word the bare MADLAD model uses, meaning) - measured 13 Dec
+    ("hi", 0, "उपज", "crop yield"),
+    ("ar", 0, "نبات", "botanical plant"),
+    ("sw", 0, "mazao", "crops"),
+    ("ta", 0, "மலம்", "faeces (for 'soiling')"),
     ("hi", 2, "पीढ़ी", "a human generation"),
-    ("ar", 2, "الجيل", "a human generation"),
+    ("ml", 2, "തലമുറ", "a human generation"),
+    ("ta", 2, "தலைமுறை", "a human generation"),
+    ("sw", 2, "kizazi", "a human generation"),
 ]
 
 

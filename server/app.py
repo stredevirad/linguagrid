@@ -517,7 +517,7 @@ def _load_backend():
 
 
 def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | None = None) -> FastAPI:
-    """Build the app. Tests pass a fake backend and a temporary database; run.bat uses the defaults
+    """Build the app. Tests pass a fake backend and a temporary database; app_desktop.py and dev_server.bat use the defaults
     (the MADLAD model, data/linguagrid.db, data/seed_tm.csv)."""
 
     @asynccontextmanager

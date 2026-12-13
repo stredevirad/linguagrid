@@ -188,7 +188,7 @@ export class ApiError extends Error {
 // ---- Desktop bridge ------------------------------------------------------------------------------------------
 // In the desktop app (app_desktop.py) there is NO API server: the page is served as static files by pywebview on
 // 127.0.0.1 (a random port), and every API call goes through window.pywebview.api.request(...) - a direct Python
-// call into the same FastAPI app, in-process. In a browser (dev server, run.bat) we use fetch as before.
+// call into the same FastAPI app, in-process. In a browser (dev server, dev_server.bat) we use fetch as before.
 interface BridgeAnswer {
   status: number
   json?: unknown
@@ -308,7 +308,7 @@ async function request<T>(method: string, url: string, body?: unknown, signal?: 
   try {
     res = await fetch(url, init)
   } catch {
-    throw new ApiError(0, 'Cannot reach the LinguaGrid server. Is run.bat still running?')
+    throw new ApiError(0, 'Cannot reach the LinguaGrid server. Is dev_server.bat still running?')
   }
   if (!res.ok) {
     let detail = res.statusText

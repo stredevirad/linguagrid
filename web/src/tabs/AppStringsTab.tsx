@@ -45,6 +45,7 @@ export default function AppStringsTab() {
   const [saving, setSaving] = useState(false)
   const [savedCell, setSavedCell] = useState('')
   const [phoneLang, setPhoneLang] = useState<Lang>('ar')
+  const [packNote, setPackNote] = useState('')
   const [newKey, setNewKey] = useState('')
   const [newText, setNewText] = useState('')
 
@@ -276,6 +277,27 @@ export default function AppStringsTab() {
       {source && (
         <Card title="Phone preview" actions={<LangSelect label="" value={phoneLang} onChange={(v) => setPhoneLang(v as Lang)} />}>
           <PhoneMock bundle={phoneLang === 'en' ? source : bundles[phoneLang]} lang={phoneLang} />
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Button
+              title="Writes every localized bundle and template as static JSON for the phone (no model call)"
+              onClick={async () => {
+                setPackNote('Exporting…')
+                try {
+                  const r = await api.exportPhonePack()
+                  setPackNote(
+                    r
+                      ? `Phone pack ready: ${r.bundles} bundles, ${r.templates} templates (build ${r.build}). Start PhoneServer.bat.`
+                      : 'Only in the desktop app (LinguaGrid.bat). Or run scripts/export_phone_pack.py.',
+                  )
+                } catch (e) {
+                  setPackNote(errorText(e))
+                }
+              }}
+            >
+              Export phone pack
+            </Button>
+            {packNote && <span className="text-xs text-slate-600">{packNote}</span>}
+          </div>
         </Card>
       )}
     </div>

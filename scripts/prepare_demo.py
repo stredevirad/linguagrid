@@ -112,7 +112,7 @@ def prepare(db_path: Path | str = DEFAULT_DB, backend=None, *, seed_csv: Path | 
         log(f"     {t.name}: {done} ({time.perf_counter() - start:.1f} s, {issues} issues)")
 
     summary["model_calls"] = getattr(backend, "calls", None)
-    log(f"Done. model calls: {summary['model_calls']}. Start the server with run.bat.")
+    log(f"Done. model calls: {summary['model_calls']}. Start the app with LinguaGrid.bat.")
     return summary
 
 
