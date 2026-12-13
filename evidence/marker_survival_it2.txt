@@ -1,0 +1,6 @@
+IndicTrans2 200M (beam 4), 12 sentences, markers kept exactly once (spacing ignored):
+bracket  ml 21/28  hi 22/28  ta 25/28
+zz       ml 27/28  hi 27/28  ta 27/28
+id       ml 0/28  hi 0/28  ta 0/28
+hash     ml 26/28  hi 26/28  ta 26/28
+brace    ml 4/28  hi 6/28  ta 8/28

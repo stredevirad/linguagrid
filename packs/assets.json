@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "note": "Shared model assets, installed once and reused by every Indic pack. A pack lists the asset ids it needs in 'dependencies'.",
+  "assets": [
+    {
+      "id": "en-indic",
+      "name": "IndicTrans2 distilled 200M (en-indic), CTranslate2",
+      "upstream": "ai4bharat/indictrans2-en-indic-dist-200M",
+      "repo": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M",
+      "revision": "ee04de9a86e42920ac310a0fe5a1505c85671b68",
+      "licence": "MIT",
+      "format": "CTranslate2 (float weights on disk; int8 quantisation applied in memory at load time)",
+      "installDir": "models/indictrans2-en-indic-dist-200M-ct2",
+      "model": "models/indictrans2-en-indic-dist-200M-ct2/model.bin",
+      "tokenizer": {
+        "source": "models/indictrans2-en-indic-dist-200M-ct2/vocab/model.SRC",
+        "target": "models/indictrans2-en-indic-dist-200M-ct2/vocab/model.TGT"
+      },
+      "sizeBytes": 856243007,
+      "files": [
+        {
+          "path": "indictrans2-en-indic-dist-200M-ct2/config.json",
+          "sizeBytes": 197,
+          "sha256": "10874b31f398169314575b99a04560b6d8944fba1c7a0d96eb89f7676bf08979",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M/resolve/ee04de9a86e42920ac310a0fe5a1505c85671b68/en-indic-200m-ct2/ctranslate2_model/config.json"
+        },
+        {
+          "path": "indictrans2-en-indic-dist-200M-ct2/model.bin",
+          "sizeBytes": 847151318,
+          "sha256": "2b4b4c195008f27e97f39be503f470b583c22fd670e67a9a886431df61348eba",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M/resolve/ee04de9a86e42920ac310a0fe5a1505c85671b68/en-indic-200m-ct2/ctranslate2_model/model.bin"
+        },
+        {
+          "path": "indictrans2-en-indic-dist-200M-ct2/source_vocabulary.json",
+          "sizeBytes": 543560,
+          "sha256": "66919522447d51be41250cc780c656e2ef495c403f96a7e4294dc36472524b8d",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M/resolve/ee04de9a86e42920ac310a0fe5a1505c85671b68/en-indic-200m-ct2/ctranslate2_model/source_vocabulary.json"
+        },
+        {
+          "path": "indictrans2-en-indic-dist-200M-ct2/target_vocabulary.json",
+          "sizeBytes": 4531604,
+          "sha256": "7f28e3f24fcd0a203eb307e8c56ac0b99350a6a1562c25b6e8ffd97d6016878c",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M/resolve/ee04de9a86e42920ac310a0fe5a1505c85671b68/en-indic-200m-ct2/ctranslate2_model/target_vocabulary.json"
+        },
+        {
+          "path": "indictrans2-en-indic-dist-200M-ct2/vocab/model.SRC",
+          "sizeBytes": 759425,
+          "sha256": "3cedc5cbcc740369b76201942a0f096fec7287fee039b55bdb956f301235b914",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M/resolve/ee04de9a86e42920ac310a0fe5a1505c85671b68/en-indic-200m-ct2/ctranslate2_model/vocab/model.SRC"
+        },
+        {
+          "path": "indictrans2-en-indic-dist-200M-ct2/vocab/model.TGT",
+          "sizeBytes": 3256903,
+          "sha256": "ac9257c8e76b8b607705b959cc3d075656ea33032f7a974e467b8941df6e98d4",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M/resolve/ee04de9a86e42920ac310a0fe5a1505c85671b68/en-indic-200m-ct2/ctranslate2_model/vocab/model.TGT"
+        }
+      ]
+    },
+    {
+      "id": "indic-en",
+      "name": "IndicTrans2 distilled 200M (indic-en), CTranslate2",
+      "upstream": "ai4bharat/indictrans2-indic-en-dist-200M",
+      "repo": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M",
+      "revision": "524aade4f724dccbc6cd5ffb5e3c5c832a2baee4",
+      "licence": "MIT",
+      "format": "CTranslate2 (float weights on disk; int8 quantisation applied in memory at load time)",
+      "installDir": "models/indictrans2-indic-en-dist-200M-ct2",
+      "model": "models/indictrans2-indic-en-dist-200M-ct2/model.bin",
+      "tokenizer": {
+        "source": "models/indictrans2-indic-en-dist-200M-ct2/vocab/model.SRC",
+        "target": "models/indictrans2-indic-en-dist-200M-ct2/vocab/model.TGT"
+      },
+      "sizeBytes": 856259538,
+      "files": [
+        {
+          "path": "indictrans2-indic-en-dist-200M-ct2/config.json",
+          "sizeBytes": 197,
+          "sha256": "10874b31f398169314575b99a04560b6d8944fba1c7a0d96eb89f7676bf08979",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M/resolve/524aade4f724dccbc6cd5ffb5e3c5c832a2baee4/indic-en-200m-ct2/ctranslate2_model/config.json"
+        },
+        {
+          "path": "indictrans2-indic-en-dist-200M-ct2/model.bin",
+          "sizeBytes": 847167702,
+          "sha256": "a88c1c56918d267c4003279b2b3d4ed47f7e18a859d38ebb8491da6c422e4de8",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M/resolve/524aade4f724dccbc6cd5ffb5e3c5c832a2baee4/indic-en-200m-ct2/ctranslate2_model/model.bin"
+        },
+        {
+          "path": "indictrans2-indic-en-dist-200M-ct2/source_vocabulary.json",
+          "sizeBytes": 4532115,
+          "sha256": "26d1ba4b6e918bef2bdccf1e0370130a3d641d30f7a945898a00f56043a9d8ad",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M/resolve/524aade4f724dccbc6cd5ffb5e3c5c832a2baee4/indic-en-200m-ct2/ctranslate2_model/source_vocabulary.json"
+        },
+        {
+          "path": "indictrans2-indic-en-dist-200M-ct2/target_vocabulary.json",
+          "sizeBytes": 543196,
+          "sha256": "debadde275c3afb460bf97913d02959537a4e24350376b93f1cba878e3661453",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M/resolve/524aade4f724dccbc6cd5ffb5e3c5c832a2baee4/indic-en-200m-ct2/ctranslate2_model/target_vocabulary.json"
+        },
+        {
+          "path": "indictrans2-indic-en-dist-200M-ct2/vocab/model.SRC",
+          "sizeBytes": 3256903,
+          "sha256": "ac9257c8e76b8b607705b959cc3d075656ea33032f7a974e467b8941df6e98d4",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M/resolve/524aade4f724dccbc6cd5ffb5e3c5c832a2baee4/indic-en-200m-ct2/ctranslate2_model/vocab/model.SRC"
+        },
+        {
+          "path": "indictrans2-indic-en-dist-200M-ct2/vocab/model.TGT",
+          "sizeBytes": 759425,
+          "sha256": "3cedc5cbcc740369b76201942a0f096fec7287fee039b55bdb956f301235b914",
+          "url": "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M/resolve/524aade4f724dccbc6cd5ffb5e3c5c832a2baee4/indic-en-200m-ct2/ctranslate2_model/vocab/model.TGT"
+        }
+      ]
+    }
+  ]
+}

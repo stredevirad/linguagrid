@@ -38,7 +38,7 @@ BENCH_SENTENCES = [
 
 
 def smoke(text: str, threads: int) -> None:
-    from engine.backends.madlad_ct2 import MadladCt2Backend
+    from engine.backends.indictrans2_ct2 import IndicTrans2Backend as MadladCt2Backend
     t0 = time.perf_counter()
     b = MadladCt2Backend(intra_threads=threads)
     print(f"Model loaded + warmed up in {time.perf_counter() - t0:.1f}s (intra_threads={threads}), "
@@ -54,7 +54,7 @@ def smoke(text: str, threads: int) -> None:
 
 def bench_one(threads: int, inter: int = 1) -> dict:
     """Load with one setting, then time single sentences and one batch per language. Returns a dict."""
-    from engine.backends.madlad_ct2 import MadladCt2Backend
+    from engine.backends.indictrans2_ct2 import IndicTrans2Backend as MadladCt2Backend
     t0 = time.perf_counter()
     b = MadladCt2Backend(intra_threads=threads, inter_threads=inter, warm_up=False)
     load_s = time.perf_counter() - t0

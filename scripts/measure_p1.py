@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine import protect  # noqa: E402
-from engine.backends.madlad_ct2 import MadladCt2Backend  # noqa: E402
+from engine.backends.indictrans2_ct2 import IndicTrans2Backend as MadladCt2Backend  # noqa: E402
 from engine.pipeline import localize_batch  # noqa: E402
 
 TARGETS = ["hi", "ml", "ta", "ar", "sw"]

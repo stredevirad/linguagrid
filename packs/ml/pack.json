@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "locale": "ml",
+  "name": "Malayalam",
+  "nativeName": "മലയാളം",
+  "version": "1.0.0",
+  "directions": [
+    "en-ml",
+    "ml-en"
+  ],
+  "dependencies": [
+    "en-indic",
+    "indic-en"
+  ],
+  "glossary": "glossary.json",
+  "categories": "categories.json",
+  "resources": {
+    "glossary.json": {
+      "sizeBytes": 8607,
+      "sha256": "b1a9bf30826e98a8c75ab325e0f20a833b157de34ad17c5d9faf8a1acbaa85da"
+    },
+    "categories.json": {
+      "sizeBytes": 296,
+      "sha256": "77c645892ccf823e6e05b02165d30d652e17cf99dab3e7f5c19645aedbce2210"
+    }
+  },
+  "models": {
+    "en-ml": {
+      "asset": "en-indic",
+      "model": "models/indictrans2-en-indic-dist-200M-ct2/model.bin",
+      "tokenizer": {
+        "source": "models/indictrans2-en-indic-dist-200M-ct2/vocab/model.SRC",
+        "target": "models/indictrans2-en-indic-dist-200M-ct2/vocab/model.TGT"
+      },
+      "sourceTag": "eng_Latn",
+      "targetTag": "mal_Mlym",
+      "scriptUnification": true
+    },
+    "ml-en": {
+      "asset": "indic-en",
+      "model": "models/indictrans2-indic-en-dist-200M-ct2/model.bin",
+      "tokenizer": {
+        "source": "models/indictrans2-indic-en-dist-200M-ct2/vocab/model.SRC",
+        "target": "models/indictrans2-indic-en-dist-200M-ct2/vocab/model.TGT"
+      },
+      "sourceTag": "mal_Mlym",
+      "targetTag": "eng_Latn",
+      "scriptUnification": true
+    }
+  },
+  "sizes": {
+    "packFilesBytes": 8903,
+    "sharedModelAssetsBytes": 1712502545
+  },
+  "licences": {
+    "pack data": "Starter-kit seed terms + LinguaGrid drafts (fictional sample data)",
+    "models": "MIT (IndicTrans2, AI4Bharat; CTranslate2 conversion by adalat-ai)"
+  }
+}

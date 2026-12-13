@@ -43,12 +43,12 @@ _defaults_lock = threading.Lock()
 
 
 def get_backend() -> TranslationBackend:
-    """The shared MADLAD-400 backend, loaded (and warmed up) on first use."""
+    """The shared IndicTrans2 backend (two models, each loaded lazily on first use; see backends/indictrans2_ct2.py)."""
     global _default_backend
     with _defaults_lock:
         if _default_backend is None:
-            from engine.backends.madlad_ct2 import MadladCt2Backend
-            _default_backend = MadladCt2Backend()
+            from engine.backends.indictrans2_ct2 import IndicTrans2Backend
+            _default_backend = IndicTrans2Backend()
         return _default_backend
 
 
@@ -64,7 +64,7 @@ def get_tm() -> TranslationMemory:
 
 def machine_tm_version(gloss: Glossary, backend: TranslationBackend) -> str:
     """The version part of every machine TM key: glossary hash + post-fix rules version + model id.
-    Example: "e2534729af+pf6+madlad400-3b@9e4271d"."""
+    Example: "e2534729af+pf7+indictrans2-200m@ee04de9+524aade"."""
     model_id = getattr(backend, "cache_id", None) or backend.name
     return f"{gloss.version}+pf{postfix.RULES_VERSION}+{model_id}"
 
@@ -87,6 +87,7 @@ def finish(source: str, masked: protect.Masked, output: str, style: str, rung: s
     if as_written:
         text = protect.restore(canonical, masked.tokens)
         return Attempt(rung, canonical, text, validate.validate(source, text, counts, masked.tokens))
+    canonical = postfix.detokenize(canonical)
     canonical = postfix.fix_tag_spacing(masked.text, canonical, masked.tokens)
     canonical = postfix.fix_colons(masked.text, canonical)
     if tgt == "hi":
@@ -139,19 +140,25 @@ def _translate_split(maskeds: list[protect.Masked], backend: TranslationBackend,
     return outputs
 
 
+def marker_styles(backend) -> tuple[str, str]:
+    """(primary, retry) marker styles: measured per model. Default [N] then ZZNZZ; IndicTrans2 ZZNZZ then #N."""
+    return tuple(getattr(backend, "marker_styles", ("bracket", "zz")))
+
+
 def translate_with_ladder(sources: list[str], maskeds: list[protect.Masked], backend: TranslationBackend,
                           src: str, tgt: str, glossary: Glossary | None) -> list[Attempt]:
     """Steps 4-6 for many segments: one batched model call per rung, only failing segments go to the next rung."""
     attempts: list[list[Attempt]] = [[] for _ in sources]
-    primary = backend.translate_batch([m.text for m in maskeds], src, tgt)
+    first, second = marker_styles(backend)
+    primary = backend.translate_batch([protect.with_style(m.text, first) for m in maskeds], src, tgt)
     for i, out in enumerate(primary):
-        attempts[i].append(finish(sources[i], maskeds[i], out, "bracket", "primary", src, tgt, glossary))
+        attempts[i].append(finish(sources[i], maskeds[i], out, first, "primary", src, tgt, glossary))
 
     failing = [i for i, a in enumerate(attempts) if a[-1].issues]
-    if failing:  # rung 2: ZZNZZ markers
-        outs = backend.translate_batch([protect.with_style(maskeds[i].text, "zz") for i in failing], src, tgt)
+    if failing:  # rung 2: the other marker style
+        outs = backend.translate_batch([protect.with_style(maskeds[i].text, second) for i in failing], src, tgt)
         for i, out in zip(failing, outs):
-            attempts[i].append(finish(sources[i], maskeds[i], out, "zz", "zz_retry", src, tgt, glossary))
+            attempts[i].append(finish(sources[i], maskeds[i], out, second, "zz_retry", src, tgt, glossary))
 
     failing = [i for i, a in enumerate(attempts) if a[-1].issues]
     if failing:  # rung 3: split around the markers
@@ -185,7 +192,8 @@ def _segment_result(source: str, text: str, *, issues=None, from_memory=False, f
 
 def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
                    backend: TranslationBackend | None = None, tm: TranslationMemory | None = None,
-                   glossary: Glossary | None = None, confidence: bool = False) -> list[dict]:
+                   glossary: Glossary | None = None, confidence: bool = False, memory: bool = True,
+                   extra_protect: tuple = ()) -> list[dict]:
     """Translate each text (one segment each) from src to tgt.
 
     Returns, per input, {source, text, issues, from_memory, memory_origin, fallback_split, needs_review,
@@ -194,6 +202,9 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
     unchanged (nothing to translate) or raw. memory_origin is "human" or "machine" for memory hits, else None.
     confidence is None unless confidence=True (then 0-100, see engine/quality.py; costs one more model call).
     glossary and tm default to the shared ones (data/glossary.csv, data/linguagrid.db); tests pass their own.
+    memory=False: no translation-memory lookup and no store at all (steps 1, 3b and 7 skipped), even in full mode.
+    Phase 2 scoring (engine/api.py) and the benchmarks use this: scored inference must be uncached.
+    extra_protect: more compiled regexes to hide behind markers (context protected terms), in full and no_glossary.
     """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
@@ -210,11 +221,11 @@ def localize_batch(texts: list[str], src: str, tgt: str, mode: str = "full", *,
 
     full = mode == "full"  # only full mode uses the glossary and the TM
     gloss = (glossary or get_glossary()) if full else None
-    tm = (tm or get_tm()) if full else None
+    tm = (tm or get_tm()) if (full and memory) else None
     # machine TM key: a new glossary.csv, new post-fix rules or a different model all mean old machine answers
     # are not reused (human entries ignore this key)
     version = machine_tm_version(gloss, backend) if gloss else ""
-    dnt = gloss.dnt_patterns(tgt) if gloss else ()
+    dnt = (gloss.dnt_patterns(tgt) if gloss else ()) + tuple(extra_protect)
 
     unique = list(dict.fromkeys(texts))  # identical segments are translated once
     pre = {t: gloss.rewrite(t, src, tgt) if gloss else t for t in unique}  # step 2 (English pre-edit)

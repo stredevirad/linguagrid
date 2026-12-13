@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "locale": "hi",
+  "name": "Hindi",
+  "nativeName": "हिन्दी",
+  "version": "1.0.0",
+  "directions": [
+    "en-hi",
+    "hi-en"
+  ],
+  "dependencies": [
+    "en-indic",
+    "indic-en"
+  ],
+  "glossary": "glossary.json",
+  "categories": "categories.json",
+  "resources": {
+    "glossary.json": {
+      "sizeBytes": 8607,
+      "sha256": "8f3af4128e9f078760b30fd2ac36acd0069e5e5f8a0966826eeced19c14e6343"
+    },
+    "categories.json": {
+      "sizeBytes": 299,
+      "sha256": "401224fd8e18fcb4a145e0c25335b7052434fb93ff6d341f113b53ac11402c71"
+    }
+  },
+  "models": {
+    "en-hi": {
+      "asset": "en-indic",
+      "model": "models/indictrans2-en-indic-dist-200M-ct2/model.bin",
+      "tokenizer": {
+        "source": "models/indictrans2-en-indic-dist-200M-ct2/vocab/model.SRC",
+        "target": "models/indictrans2-en-indic-dist-200M-ct2/vocab/model.TGT"
+      },
+      "sourceTag": "eng_Latn",
+      "targetTag": "hin_Deva",
+      "scriptUnification": false
+    },
+    "hi-en": {
+      "asset": "indic-en",
+      "model": "models/indictrans2-indic-en-dist-200M-ct2/model.bin",
+      "tokenizer": {
+        "source": "models/indictrans2-indic-en-dist-200M-ct2/vocab/model.SRC",
+        "target": "models/indictrans2-indic-en-dist-200M-ct2/vocab/model.TGT"
+      },
+      "sourceTag": "hin_Deva",
+      "targetTag": "eng_Latn",
+      "scriptUnification": false
+    }
+  },
+  "sizes": {
+    "packFilesBytes": 8906,
+    "sharedModelAssetsBytes": 1712502545
+  },
+  "licences": {
+    "pack data": "Starter-kit seed terms + LinguaGrid drafts (fictional sample data)",
+    "models": "MIT (IndicTrans2, AI4Bharat; CTranslate2 conversion by adalat-ai)"
+  }
+}

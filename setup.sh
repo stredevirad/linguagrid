@@ -2,7 +2,7 @@
 # LinguaGrid one-time setup (Linux / macOS / Git Bash). Needs internet ONCE, unless --offline-models <folder>.
 # Safe to run again: every step skips what is already done.
 #   ./setup.sh                                   download everything
-#   ./setup.sh --offline-models /media/usb/madlad400-3b-mt-ct2-int8
+#   ./setup.sh --offline-models /media/usb/models   (folder holding the two indictrans2-*-ct2 folders)
 #   ./setup.sh --skip-verify
 # Needs: Python 3.11 (python3.11, uv, or py -3.11), Node.js 20+ with npm, ~8 GB free disk.
 # Note: the desktop window (pywebview) needs a GUI toolkit on Linux (GTK or Qt; see pywebview's docs). On Windows,
@@ -42,15 +42,15 @@ command -v npm >/dev/null 2>&1 || fail "Node.js/npm not found (install Node.js 2
 [ -f web/node_modules/.package-lock.json ] || (cd web && npm ci --no-audit --no-fund) || fail "npm ci"
 [ -f web/dist/index.html ] || (cd web && npm run build) || fail "npm run build"
 
-echo "[4/7] Translation model (MADLAD-400 3B, ~2.97 GB, SHA-256 checked)"
+echo "[4/7] Translation models (IndicTrans2 200M en-indic + indic-en, ~1.7 GB, SHA-256 checked)"
 if [ -n "$OFFLINE_MODELS" ]; then "$PY" scripts/setup_models.py --offline-models "$OFFLINE_MODELS" || fail "model copy"
 else "$PY" scripts/setup_models.py || fail "model download"; fi
 
-echo "[5/7] Demo data (first run: ~10-15 min on a laptop CPU)"
-"$PY" scripts/prepare_demo.py || fail "prepare_demo"
+echo "[5/7] Language packs (ml, hi, ta) - first run only"
+"$PY" -m engine.packs install-defaults || fail "language packs"
 
-echo "[6/7] Phone pack"
-"$PY" scripts/export_phone_pack.py || fail "export_phone_pack"
+echo "[6/7] Phase 1 sample data check"
+test -f sample_content/proposals/templates/annual_maintenance.json || fail "sample_content/proposals missing"
 
 if [ -n "$SKIP_VERIFY" ]; then echo "[7/7] Offline verification skipped"
 else echo "[7/7] Offline verification"; "$PY" scripts/verify_offline.py || fail "verify_offline"; fi

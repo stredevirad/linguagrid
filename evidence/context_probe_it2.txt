@@ -1,0 +1,222 @@
+## The string is damaged.
+  ml | The string is damaged.
+       -> സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട് .
+       <- There has been damage to the string .
+  ml | The solar panel string is damaged.
+       -> സോളാർ പാനൽ സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട് .
+       <- There has been damage to the solar panel string .
+  ml | The PV string is damaged.
+       -> പി . വി . സ്ട്രിങ്ങിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട് .
+       <- There has been damage to the PV string .
+  ml | The PV module string is damaged.
+       -> പി . വി . മൊഡ്യൂൾ സ്ട്രിംഗിന് കേടുപാടുകൾ സംഭവിച്ചു .
+       <- There was damage to the PV module string .
+  ml | The thread is damaged.
+       -> നൂലിന് കേടുപാടുകൾ സംഭവിച്ചു .
+       <- There was damage to the line that was being done .
+  ml | The sewing thread is damaged.
+       -> തയ്യൽ നൂലിന് കേടുപാടുകൾ സംഭവിച്ചിട്ടുണ്ട് .
+       <- There has been damage to the sewing yarn .
+  hi | The string is damaged.
+       -> डोरी क्षतिग्रस्त हो गई है ।
+       <- The rope has been damaged .
+  hi | The solar panel string is damaged.
+       -> सौर पैनल की डोरी क्षतिग्रस्त हो गई है ।
+       <- The string on the solar panel has been damaged .
+  hi | The PV string is damaged.
+       -> पी . वी . स्ट्रिंग क्षतिग्रस्त हो गई है ।
+       <- The PV string has been damaged .
+  hi | The PV module string is damaged.
+       -> पी . वी . मॉड्यूल स्ट्रिंग क्षतिग्रस्त हो गई है ।
+       <- The PV module string has been damaged .
+  hi | The thread is damaged.
+       -> धागा क्षतिग्रस्त हो गया है ।
+       <- The thread has been damaged .
+  hi | The sewing thread is damaged.
+       -> सिलाई का धागा क्षतिग्रस्त हो गया है ।
+       <- The sewing thread has been damaged .
+  ta | The string is damaged.
+       -> சரம் சேதமடைந்தது .
+       <- The string has been damaged .
+  ta | The solar panel string is damaged.
+       -> சோலார் பேனலின் சரம் சேதமடைந்துள்ளது .
+       <- The string of the solar panel is damaged .
+  ta | The PV string is damaged.
+       -> பி . வி . சரம் சேதமடைந்தது .
+       <- The string of the PV was damaged .
+  ta | The PV module string is damaged.
+       -> பிவி தொகுதி சரம் சேதமடைந்தது .
+       <- The PV block string was damaged .
+  ta | The thread is damaged.
+       -> நூல் சேதமடைந்தது .
+       <- The thread was also damaged .
+  ta | The sewing thread is damaged.
+       -> தையல் நூல் சேதமடைந்தது .
+       <- The sewing line was damaged .
+## The charge is too high.
+  ml | The charge is too high.
+       -> ചാർജ് വളരെ കൂടുതലാണ് .
+       <- The charge is a lot of money .
+  ml | The battery charge level is too high.
+       -> ബാറ്ററി ചാർജ് ലെവൽ വളരെ ഉയർന്നതാണ് .
+       <- The battery charge level is very high .
+  ml | The state of charge is too high.
+       -> ചാർജ് നില വളരെ കൂടുതലാണ് .
+       <- The level of charge is very high .
+  ml | The fee is too high.
+       -> ഫീസ് വളരെ കൂടുതലാണ് .
+       <- The fee is very high .
+  ml | The service fee is too high.
+       -> സർവീസ് ഫീസ് വളരെ കൂടുതലാണ് .
+       <- The service fee is very high .
+  hi | The charge is too high.
+       -> शुल्क बहुत अधिक है ।
+       <- The fee is very high .
+  hi | The battery charge level is too high.
+       -> बैटरी चार्ज का स्तर बहुत अधिक है ।
+       <- The level of battery charge is very high .
+  hi | The state of charge is too high.
+       -> शुल्क की स्थिति बहुत अधिक है ।
+       <- The state of the fee is very high .
+  hi | The fee is too high.
+       -> शुल्क बहुत अधिक है ।
+       <- The fee is very high .
+  hi | The service fee is too high.
+       -> सेवा शुल्क बहुत अधिक है ।
+       <- The service charge is very high .
+  ta | The charge is too high.
+       -> கட்டணம் மிக அதிகமாக உள்ளது .
+       <- The cost is very high .
+  ta | The battery charge level is too high.
+       -> இதன் பேட்டரி சார்ஜ் அளவு மிக அதிகமாக உள்ளது .
+       <- The battery has a very high charge .
+  ta | The state of charge is too high.
+       -> கட்டணம் செலுத்தும் நிலை மிக அதிகமாக உள்ளது .
+       <- The level of payment is very high .
+  ta | The fee is too high.
+       -> கட்டணம் மிக அதிகமாக உள்ளது .
+       <- The cost is very high .
+  ta | The service fee is too high.
+       -> சேவை கட்டணம் மிக அதிகமாக உள்ளது .
+       <- The cost of the service is very high .
+## The plant stopped operating.
+  ml | The plant stopped operating.
+       -> പ്ലാന്റ് പ്രവർത്തനം നിർത്തി .
+       <- The plant has been shut down .
+  ml | The solar power plant stopped operating.
+       -> സോളാർ പവർ പ്ലാന്റ് പ്രവർത്തനം നിർത്തി .
+       <- The solar power plant has stopped working .
+  ml | The solar plant stopped operating.
+       -> സോളാർ പ്ലാന്റ് പ്രവർത്തനം നിർത്തി .
+       <- The solar plant has stopped working .
+  hi | The plant stopped operating.
+       -> संयंत्र ने काम करना बंद कर दिया ।
+       <- The plant has stopped working .
+  hi | The solar power plant stopped operating.
+       -> सौर ऊर्जा संयंत्र ने काम करना बंद कर दिया ।
+       <- The solar power plant has stopped working .
+  hi | The solar plant stopped operating.
+       -> सौर संयंत्र ने काम करना बंद कर दिया ।
+       <- The solar plant has stopped working .
+  ta | The plant stopped operating.
+       -> ஆலை செயல்படுவதை நிறுத்தியது .
+       <- The plant had ceased to be operational .
+  ta | The solar power plant stopped operating.
+       -> சூரிய மின்சக்தி நிலையம் செயல்படுவதை நிறுத்தியது .
+       <- The solar power plant has stopped working .
+  ta | The solar plant stopped operating.
+       -> அந்த சோலார் ஆலை செயல்படுவதை நிறுத்தியது .
+       <- The solar power plant has stopped working .
+## Grid export was 125.4 kWh.
+  ml | Grid export was 125.4 kWh.
+       -> ഗ്രിഡ് കയറ്റുമതി 125.4 കിലോവാട്ട് ആയിരുന്നു .
+       <- Grid exports were at 125.4 kWh .
+  ml | Energy exported to the electricity grid was 125.4 kWh.
+       -> വൈദ്യുതി ഗ്രിഡിലേക്ക് കയറ്റുമതി ചെയ്ത ഊർജ്ജം 125.4 കിലോവാട്ട് ആയിരുന്നു .
+       <- The energy exported to the electricity grid was 125.4 kWh .
+  ml | Electricity supplied to the grid was 125.4 kWh.
+       -> ഗ്രിഡിലേക്ക് വിതരണം ചെയ്ത വൈദ്യുതി 125.4 കിലോവാട്ട് ആയിരുന്നു .
+       <- The power supplied to the grid was 125.4 kW .
+  ml | Grid export (electricity supplied to the grid) was 125.4 kWh.
+       -> ഗ്രിഡ് കയറ്റുമതി ( ഗ്രിഡിലേക്ക് വിതരണം ചെയ്ത വൈദ്യുതിയുടെ അളവ് 125.4 കിലോവാട്ട് ആയിരുന്നു .
+       <- Grid export ( the amount of electricity supplied to the grid was 125.4 kWh .
+  hi | Grid export was 125.4 kWh.
+       -> ग्रिड निर्यात 125.4 किलोवाट प्रति घंटा था ।
+       <- Grid exports were at 125.4 kWh .
+  hi | Energy exported to the electricity grid was 125.4 kWh.
+       -> बिजली ग्रिड को निर्यात की जाने वाली ऊर्जा 125.4 किलोवाट प्रति घंटा थी ।
+       <- The energy exported to the electricity grid was 125.4 kWh .
+  hi | Electricity supplied to the grid was 125.4 kWh.
+       -> ग्रिड को आपूर्ति की जाने वाली बिजली 125.4 किलोवाट प्रति घंटा थी ।
+       <- The electricity supplied to the grid was 125.4 kWh .
+  hi | Grid export (electricity supplied to the grid) was 125.4 kWh.
+       -> ग्रिड निर्यात ( ग्रिड को आपूर्ति की गई बिजली 125.4 किलोवाट प्रति घंटा थी ।
+       <- Grid exports ( power supplied to the grid was 125.4 kWh .
+  ta | Grid export was 125.4 kWh.
+       -> தொகுப்பு ஏற்றுமதி 125.4 கிலோவாட் மணி நேரமாக இருந்தது .
+       <- Package shipments were at 125.4 kWh .
+  ta | Energy exported to the electricity grid was 125.4 kWh.
+       -> மின் தொகுப்புக்கு ஏற்றுமதி செய்யப்படும் ஆற்றல் 125.4 கிலோவாட் மணி நேரமாக இருந்தது .
+       <- The energy exported to the grid was 125.4 kWh .
+  ta | Electricity supplied to the grid was 125.4 kWh.
+       -> மின் தொகுப்புக்கு 125.4 கிலோவாட் மின்சாரம் வழங்கப்பட்டது .
+       <- The power grid was supplied with 125.4 kW of power .
+  ta | Grid export (electricity supplied to the grid) was 125.4 kWh.
+       -> மின் தொகுப்பு ஏற்றுமதி ( மின் தொகுப்புக்கு வழங்கப்படும் மின்சாரம் 125.4 கிலோவாட் மணி நேரமாக இருந்தது .
+       <- Grid Export ( Power supplied to the grid was 125.4 kWh .
+## The breaker tripped.
+  ml | The breaker tripped.
+       -> ബ്രേക്കർ തെറിച്ചു .
+       <- The breaker was blown away .
+  ml | The circuit breaker tripped.
+       -> സർക്യൂട്ട് ബ്രേക്കർ തെറിച്ചു .
+       <- The circuit breaker was blown up .
+  ml | The circuit breaker switched off due to a protective trip.
+       -> ഒരു പ്രൊട്ടക്റ്റീവ് ട്രിപ്പ് കാരണം സർക്യൂട്ട് ബ്രേക്കർ ഓഫ് ചെയ്തു .
+       <- The circuit breaker was turned off because of a protective trip .
+  hi | The breaker tripped.
+       -> ब्रेकर फिसल गया ।
+       <- The breaker has slipped and fallen .
+  hi | The circuit breaker tripped.
+       -> सर्किट ब्रेकर फिसल गया ।
+       <- The circuit breaker has slipped .
+  hi | The circuit breaker switched off due to a protective trip.
+       -> सुरक्षात्मक यात्रा के कारण सर्किट ब्रेकर बंद हो गया ।
+       <- The circuit breaker shut down because of a safety trip .
+  ta | The breaker tripped.
+       -> பிரேக்கர் தடுமாறியது .
+       <- The breaker has come to a halt .
+  ta | The circuit breaker tripped.
+       -> சர்க்யூட் பிரேக்கர் தடுமாறியது .
+       <- The circuit breaker has gone out of order .
+  ta | The circuit breaker switched off due to a protective trip.
+       -> பாதுகாப்பு பயணத்தின் காரணமாக சர்க்யூட் பிரேக்கர் அணைக்கப்பட்டது .
+       <- The circuit breaker was turned off because of a safety trip .
+## Generation dropped today.
+  ml | Generation dropped today.
+       -> തലമുറ ഇന്ന് താഴ്ന്നു .
+       <- Today , the generation has come down .
+  ml | Electricity generation dropped today.
+       -> ഇന്ന് വൈദ്യുതി ഉൽപ്പാദനം കുറഞ്ഞു .
+       <- Today , there is less electricity generation .
+  ml | Solar power generation dropped today.
+       -> സൌരോർജ്ജ ഉൽപ്പാദനം ഇന്ന് കുറഞ്ഞു .
+       <- Solar power generation has decreased today .
+  hi | Generation dropped today.
+       -> आज पीढ़ी गिर गई ।
+       <- Today , the generation has fallen .
+  hi | Electricity generation dropped today.
+       -> आज बिजली उत्पादन में गिरावट आई ।
+       <- There was a drop in power generation today .
+  hi | Solar power generation dropped today.
+       -> आज सौर ऊर्जा उत्पादन में गिरावट आई है ।
+       <- Today , there is a decline in solar power generation .
+  ta | Generation dropped today.
+       -> தலைமுறை இன்று குறைந்தது .
+       <- Today , the generation is in decline .
+  ta | Electricity generation dropped today.
+       -> இன்று மின் உற்பத்தி குறைந்தது .
+       <- Today , there is a reduction in power generation .
+  ta | Solar power generation dropped today.
+       -> சூரிய மின்சக்தி உற்பத்தி இன்று குறைந்தது .
+       <- Solar power generation is down today .

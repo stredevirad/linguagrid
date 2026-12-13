@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 import sacrebleu  # noqa: E402
 
-from engine.backends.madlad_ct2 import MadladCt2Backend  # noqa: E402
+from engine.backends.indictrans2_ct2 import IndicTrans2Backend as MadladCt2Backend  # noqa: E402  (legacy harness; bench/ replaces it)
 from engine.bundles import flatten_strings, key_of  # noqa: E402
 from engine.formats.text import localize_texts  # noqa: E402
 from engine.paths import data_file  # noqa: E402

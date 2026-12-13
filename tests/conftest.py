@@ -1,4 +1,4 @@
-"""Shared test helpers: a scriptable fake backend (no model) and the real MADLAD backend (slow tests only)."""
+"""Shared test helpers: a scriptable fake backend (no model) and the real IndicTrans2 backend (slow tests only)."""
 from __future__ import annotations
 
 import sys
@@ -35,6 +35,7 @@ class CountingBackend:
     def __init__(self, inner) -> None:
         self.inner, self.name, self.calls, self.sentences = inner, inner.name, 0, 0
         self.cache_id = getattr(inner, "cache_id", None)
+        self.marker_styles = getattr(inner, "marker_styles", ("bracket", "zz"))
         self.inputs: list[list[str]] = []
 
     def translate_batch(self, texts, src, tgt):
@@ -52,8 +53,31 @@ def tm(tmp_path):
 
 @pytest.fixture(scope="session")
 def model():
-    """The real shipped model (MADLAD-400 3B), loaded once per test session. Slow tests only."""
-    from engine.backends.madlad_ct2 import DEFAULT_MODEL_DIR, MadladCt2Backend
-    if not (DEFAULT_MODEL_DIR / "model.bin").exists():
-        pytest.skip("MADLAD model not downloaded (run scripts/setup_models.py)")
-    return MadladCt2Backend()
+    """The real shipped models (IndicTrans2 200M, both directions), loaded once per test session. Slow tests only."""
+    from engine.backends.indictrans2_ct2 import IndicTrans2Backend
+    b = IndicTrans2Backend()
+    if not (b.is_installed("en-indic") and b.is_installed("indic-en")):
+        pytest.skip("IndicTrans2 models not downloaded (run scripts/setup_models.py)")
+    return b
+
+
+@pytest.fixture
+def packs(tmp_path):
+    """A PackManager on temporary folders: the repo's packs/ as the source, fake model files for both assets."""
+    import json
+    import shutil
+    from pathlib import Path
+
+    from engine.packs import PackManager
+    root = Path(__file__).resolve().parent.parent
+    src = tmp_path / "packs"
+    shutil.copytree(root / "packs", src)
+    models = tmp_path / "models"
+    for asset in json.loads((src / "assets.json").read_text(encoding="utf-8"))["assets"]:
+        for f in asset["files"]:
+            p = models / f["path"]
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"x")
+    pm = PackManager(source_dir=src, install_dir=tmp_path / "installed", models_dir=models)
+    pm.ensure_defaults()
+    return pm

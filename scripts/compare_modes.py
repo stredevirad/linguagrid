@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine import langs  # noqa: E402
-from engine.backends.madlad_ct2 import MadladCt2Backend  # noqa: E402
+from engine.backends.indictrans2_ct2 import IndicTrans2Backend as MadladCt2Backend  # noqa: E402
 from engine.glossary import get_glossary  # noqa: E402
 from engine.paths import data_file  # noqa: E402
 from engine.pipeline import MODES, localize_batch  # noqa: E402

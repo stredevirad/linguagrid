@@ -10,6 +10,10 @@ glossary do-not-translate term with a marker:
 Marker style: "[0]" survived NLLB best (82/85 tokens across hi/ml/ta/ar/sw, best of 7 styles tested,
 evidence/marker_survival.txt). "ZZ0ZZ" is the alternate used once for a retry (it rescued 3 of 3 failures).
 
+IndicTrans2 (event day, evidence/marker_survival_it2.txt): ZZ0ZZ 81/84, #0 78/84, [0] 68/84, <ID0> 0/84 - so a
+backend can choose its own order with a `marker_styles` attribute (IndicTrans2: ("zz", "hash")); the default is
+("bracket", "zz"). Masks are always stored in canonical "[N]" form and rewritten with with_style() for the model.
+
 Reading markers back is forgiving: "[ 0 ]", localized digits ("[൦]", "[٠]") and "zz0zz" are all accepted.
 """
 from __future__ import annotations
@@ -35,12 +39,12 @@ PROTECT_PATTERNS: dict[str, re.Pattern] = {
     # a number OR a placeholder together with its unit: 412.5 kWh, 8%, {{percent}}%, {{size}} MB
     # (P3: with only the placeholder hidden, ml wrote the word "percent" instead of "%")
     "number_unit": re.compile(
-        r"(?:(?<![\w.])\d+(?:[.,]\d+)*|\{\{[^{}]+\}\}|\{[A-Za-z_][\w.]*\})"
+        r"(?:(?<![\w.])[-−+]?\d+(?:[.,]\d+)*|\{\{[^{}]+\}\}|\{[A-Za-z_][\w.]*\})"
         r"\s?(?:kWh|MWh|GWh|kWp|MWp|kVA|kW|MW|Wp|W|V|A|Hz|°C|%|KB|MB|GB)(?![\w])"),
     # characters the model cannot write (it outputs " ⁇ ": — – ⚠ ...) or silently changes (CO₂ -> CO2), P3
     "symbol": re.compile(r"[A-Za-z]*[⁰-₟²³¹]+[A-Za-z0-9]*"   # CO₂  m²
                          r"|[—–™☀-➿\U0001F300-\U0001FAFF]"),
-    "code": re.compile(r"\b[A-Z]{1,5}-\d+[A-Z]?\b"),             # INV-02, E-21, SY-1042
+    "code": re.compile(r"\b[A-Z][A-Z0-9]{0,5}(?:-[A-Z0-9]{1,6})*-\d+[A-Z]?\b"),  # INV-02, E-21, DEMO-PV-1001
     "time": re.compile(r"\b\d{1,2}:\d{2}(?:\s?[AaPp][Mm]\b)?"),  # 11:40, 11:40 AM
     "date": re.compile(r"\b\d{4}-\d{2}-\d{2}\b"),                # 2026-12-05
 }
@@ -51,10 +55,11 @@ _LOCAL_DIGITS = "०१२३४५६७८९" "٠١٢٣٤٥٦٧٨٩" "۰۱۲�
 DIGIT_MAP = str.maketrans(_LOCAL_DIGITS, "0123456789" * 5)
 _D = "0-9" + _LOCAL_DIGITS
 
-STYLES = {"bracket": "[{}]", "zz": "ZZ{}ZZ"}
+STYLES = {"bracket": "[{}]", "zz": "ZZ{}ZZ", "hash": "#{}"}
 _READ = {
     "bracket": re.compile(rf"\[\s*([{_D}]+)\s*\]"),
     "zz": re.compile(rf"[Zz]{{2}}\s*([{_D}]+)\s*[Zz]{{2}}"),
+    "hash": re.compile(rf"#\s*([{_D}]+)(?![{_D}])"),
 }
 _CANONICAL = re.compile(r"\[(\d+)\]")
 

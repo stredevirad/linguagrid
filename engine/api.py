@@ -1,0 +1,134 @@
+"""The reusable translation module: one function, plain dicts in and out, no web code.
+
+    translate({"text": ..., "sourceLanguage": "en", "targetLanguage": "ml",
+               "context": {"domain": "solar", "protectedTerms": ["INV-03"], "glossaryOverrides": {...}},
+               "baseline": False})
+    -> {"text": ..., "warnings": [...], "metrics": {...}, "segments": [...]}
+
+What happens (engine/pipeline.py does steps 3-6 for every sentence):
+  1. checks that the language pack for the non-English side is installed and active (engine/packs.py) - otherwise a
+     "pack_missing" warning and no translation (never a network call);
+  2. splits the text into sentences, keeping line breaks (engine/segment.py);
+  3. builds the context (engine/context.py): domain sense choices, protected terms, preferred target terms;
+  4. protect -> translate -> restore -> post-fix -> validate + retry ladder (pipeline.localize_batch, memory=False);
+  5. critical-information safeguards compare every source sentence with its translation (engine/safeguards.py)
+     and add warnings that the UI can act on (edit, or use the source text for that sentence).
+baseline=True is the bare model on the same sentences (no protection, context, post-fix or safeguards repair) -
+the "baseline vs customized" comparison of the brief.
+
+NO translation memory is used here: scored inference must be uncached (metrics.cached is always false). Phase 1
+(proposals) keeps its own store of approved variants instead.
+
+metrics = {latencyMs, preprocessMs, inferenceMs, postprocessMs, segments, retries, model, cached}: latencyMs is the
+whole call; inferenceMs is the time inside the model; preprocessMs is the time before the first model call;
+postprocessMs is the rest (restore, post-fixes, validation, retries' non-model time, safeguards).
+"""
+from __future__ import annotations
+
+import time
+
+from engine import context as context_mod
+from engine import langs, pipeline, safeguards, segment
+from engine.packs import PackError, manager
+
+
+class _TimedBackend:
+    """Wraps a backend to measure the time spent inside the model, and when the first model call started."""
+
+    def __init__(self, inner) -> None:
+        self.inner = inner
+        self.name = inner.name
+        self.cache_id = getattr(inner, "cache_id", None)
+        self.marker_styles = getattr(inner, "marker_styles", ("bracket", "zz"))
+        self.model_ms = 0.0
+        self.first_call_at: float | None = None
+        self.calls = 0
+
+    def translate_batch(self, texts, src, tgt):
+        t0 = time.perf_counter()
+        if self.first_call_at is None:
+            self.first_call_at = t0
+        try:
+            return self.inner.translate_batch(texts, src, tgt)
+        finally:
+            self.model_ms += (time.perf_counter() - t0) * 1000
+            self.calls += 1
+
+
+def regional_side(src: str, tgt: str) -> str:
+    return tgt if src == "en" else src
+
+
+def translate(request: dict, *, backend=None, packs=None) -> dict:
+    """Translate request["text"]; see the module docstring for the request and result shapes."""
+    t_start = time.perf_counter()
+    text = request.get("text") or ""
+    src = request.get("sourceLanguage") or "en"
+    tgt = request.get("targetLanguage") or "ml"
+    ctx = request.get("context") or {}
+    baseline = bool(request.get("baseline"))
+    warnings: list[dict] = []
+    for code in (src, tgt):
+        langs.get(code)
+    if src == tgt or "en" not in (src, tgt):
+        raise ValueError("Translate between English and one installed regional language (en<->ml/hi/ta).")
+
+    packs = packs or manager()
+    try:
+        packs.require(regional_side(src, tgt))
+    except PackError as e:
+        return {"text": "", "warnings": [{"type": "pack_missing", "severity": "error", "message": str(e)}],
+                "metrics": _metrics(t_start, None, 0, 0, None), "segments": []}
+
+    timed = _TimedBackend(backend or pipeline.get_backend())
+    chunks = segment.split(text, src)
+    sentences = [c.text for c in chunks if c.is_sentence]
+
+    if baseline:
+        results = pipeline.localize_batch(sentences, src, tgt, mode="raw", backend=timed) if sentences else []
+        seg_out = []
+        for r in results:
+            seg_out.append({"source": r["source"], "text": r["text"], "warnings": [], "rung": "raw",
+                            "protected": []})
+        out_text = segment.join(chunks, [s["text"] for s in seg_out])
+        return {"text": out_text, "warnings": [], "segments": seg_out, "baseline": True,
+                "metrics": _metrics(t_start, timed, len(sentences), 0, timed)}
+
+    plan = context_mod.build(ctx, src, tgt, packs)
+    prepared = [plan.prepare_source(s) for s in sentences]
+    results = (pipeline.localize_batch(prepared, src, tgt, mode="full" if plan.glossary else "no_glossary",
+                                       backend=timed, glossary=plan.glossary, memory=False,
+                                       extra_protect=plan.protect_patterns) if prepared else [])
+    seg_out, retries = [], 0
+    for original, r in zip(sentences, results):
+        out = plan.finish_target(r["text"], original)
+        seg_warnings = [_issue_warning(i) for i in r["issues"] if i["type"] != "fallback_split"]
+        if r["fallback_split"]:
+            seg_warnings.append({"type": "fallback_split", "severity": "warning",
+                                 "message": "Translated in pieces around protected values; check the word order."})
+        seg_warnings += safeguards.check(original, out, src, tgt, plan)
+        retries += r["rung"] in ("zz_retry", "split", "needs_review")
+        seg_out.append({"source": original, "prepared": r["source"], "text": out, "warnings": seg_warnings,
+                        "rung": r["rung"], "protected": r["protected_tokens"],
+                        "contextApplied": plan.applied_for(original)})
+    for i, s in enumerate(seg_out):
+        for w in s["warnings"]:
+            warnings.append({**w, "segment": i})
+    out_text = segment.join(chunks, [s["text"] for s in seg_out])
+    return {"text": out_text, "warnings": warnings, "segments": seg_out, "baseline": False,
+            "context": plan.describe(), "metrics": _metrics(t_start, timed, len(sentences), retries, timed)}
+
+
+def _issue_warning(issue: dict) -> dict:
+    return {"type": issue["type"], "severity": "error" if issue["type"] in ("missing_token", "extra_token") else
+            "warning", "message": issue.get("message", issue["type"]), "value": issue.get("token")}
+
+
+def _metrics(t_start: float, timed, n_segments: int, retries: int, backend) -> dict:
+    total = (time.perf_counter() - t_start) * 1000
+    model_ms = timed.model_ms if timed else 0.0
+    pre = ((timed.first_call_at - t_start) * 1000) if (timed and timed.first_call_at) else 0.0
+    return {"latencyMs": round(total, 1), "preprocessMs": round(pre, 1), "inferenceMs": round(model_ms, 1),
+            "postprocessMs": round(max(total - pre - model_ms, 0.0), 1), "segments": n_segments,
+            "retries": retries, "modelCalls": timed.calls if timed else 0,
+            "model": backend.name if backend else None, "cached": False}

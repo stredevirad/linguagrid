@@ -1,11 +1,13 @@
-# HANDOFF — 13 Dec 2026 08:46 IST (paused for event brief)
+# HANDOFF — 13 Dec 2026 09:05 IST (EVENT_PLAN.md is the brief; OVERNIGHT_PLAN.md is obsolete)
 
-The overnight run (OVERNIGHT_PLAN.md, now OBSOLETE) finished: MADLAD-400 swap replacing CC-BY-NC NLLB (tests green,
-demo DB re-localized), the desktop app with no inference server (app_desktop.py + JS bridge) and the static phone pack
-(serve_phone.py), fastText removal, THIRD_PARTY_LICENSES.md, setup.bat/sh, verify_offline.py ("OFFLINE OK - no
-inference server"), the eval harness (eval/, 42-sentence stress set, metric tests), hardware_profile.md, and judge docs
-(README, SUBMISSION, DEMO, HOW_IT_WORKS, QA_PREP, PITCH) written for MADLAD + ar/sw. Fresh-clone rehearsal got as far
-as pip/npm/model copy + 229 fast tests passing; the .bat end-to-end run and the real eval were stopped. OBSOLETE under
-EVENT_PLAN.md: MADLAD as the shipped model, Arabic/Swahili, every MADLAD/ar/sw number and claim in the docs, the
-5-language eval report (dry-run outputs moved to _to_delete/dry_run/), MORNING_BRIEF.md. Next: STEP B (read
-EVENT_PLAN.md + event_docs), then tasks T1-T7.
+Done: STEP A/B; T1 core — IndicTrans2 200M backend (engine/backends/indictrans2_ct2.py: lazy per direction, unload(),
+script unification with chillu/danda fixes), setup_models.py (2 assets pinned + sha256, verified), packs
+(packs/<locale>/ + packs/assets.json via scripts/build_packs.py; engine/packs.py list/import/activate/remove + CLI),
+engine/api.py translate() (memory=False, metrics), server/event_routes.py (/api/v2/translate, /api/packs, /api/model),
+post-fix rule 7 detokenise, marker styles per backend (IT2: ZZ then #), tuning (beam 2, 6 threads,
+evidence/it2_tuning.md), marker + context probes (evidence/*_it2.txt). 258 fast tests pass.
+In progress: slow-test suite on IndicTrans2 (old MADLAD raw assertions will fail -> rewrite or skip as legacy).
+Next: T2 — packs/<locale>/domains.json (senses measured in evidence/context_probe_it2.txt), engine/context.py senses +
+target replaces + ambiguity warnings, engine/safeguards.py, glossary drafts, Playground tab + 3-tab nav (Proposals,
+Playground, Packs; legacy toggle).
+Broken: nothing known. Not done from T1: final-"?" post-fix (IT2 drops it in ml/hi).

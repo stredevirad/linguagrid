@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine import langs  # noqa: E402
-from engine.backends import madlad_ct2  # noqa: E402  (cheap: the model loads only in MadladCt2Backend())
+from engine.backends import indictrans2_ct2  # noqa: E402  (cheap: models load on first translation)
 from engine.bundles import BundleStore  # noqa: E402
 from engine.formats import i18n_json  # noqa: E402
 from engine.paths import data_file  # noqa: E402
@@ -50,10 +50,10 @@ TARGETS = [code for code in langs.CODES if code != "en"]
 
 
 class LazyBackend:
-    """Loads the model (MADLAD) on the first translation, so a run with nothing left to translate never loads the model."""
+    """Loads the model (IndicTrans2) on the first translation, so a run with nothing left to translate never loads the model."""
 
-    name = "MADLAD-400 3B (loaded on first use)"
-    cache_id = madlad_ct2.CACHE_ID  # same machine-TM key before and after the model is loaded
+    name = "IndicTrans2 200M (loaded on first use)"
+    cache_id = indictrans2_ct2.CACHE_ID  # same machine-TM key before and after the model is loaded
 
     def __init__(self) -> None:
         self.inner = None
@@ -61,7 +61,7 @@ class LazyBackend:
 
     def translate_batch(self, texts: list[str], src: str, tgt: str) -> list[str]:
         if self.inner is None:
-            self.inner = madlad_ct2.MadladCt2Backend()
+            self.inner = indictrans2_ct2.IndicTrans2Backend()
             self.name = self.inner.name
         self.calls += 1
         return self.inner.translate_batch(texts, src, tgt)

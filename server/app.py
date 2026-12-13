@@ -4,7 +4,7 @@ The server only translates HTTP into calls to engine/ - there is no translation 
 one listed in CLAUDE.md "API". OpenAPI docs: /docs. Nothing here talks to the internet (offline: true).
 
 Startup (create_app's lifespan) does four things and nothing else:
-  1. load and warm up the MADLAD-400 model (see evidence/hardware_profile.md) - or use the backend a test passes in;
+  1. load the IndicTrans2 models lazily (see evidence/hardware_profile.md) - or use the backend a test passes in;
   2. open the translation memory in data/linguagrid.db and add data/seed_tm.csv rows that are not there yet
      (insert-only: a correction made in the UI is never overwritten by the seed file);
   3. open the bundle store and the template store (the three sample templates are added if missing);
@@ -13,7 +13,7 @@ Nothing is translated at startup: localized app bundles and templates are served
 /api/health shows model_calls, so you can see that for yourself.
 
 Threads: every endpoint that may call the model is a plain `def`, so FastAPI runs it in its thread pool and the
-server stays responsive; the backend itself translates one batch at a time (a lock in backends/madlad_ct2.py).
+server stays responsive; the backend itself translates one batch at a time (a lock in backends/indictrans2_ct2.py).
 Document jobs run as background tasks and are kept in memory (they are lost when the server stops).
 """
 from __future__ import annotations
@@ -29,6 +29,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
 
+from server import event_routes  # noqa: E402  (Challenge 1 routes: /api/v2/translate, /api/packs, /api/model)
 from fastapi import APIRouter, BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.docs import get_swagger_ui_html
@@ -72,7 +73,7 @@ def _now() -> str:
 @dataclass
 class Engine:
     """The engine objects every request uses (one set per app; tests make their own on a temporary database)."""
-    backend: Any                    # MadladCt2Backend, or a fake in tests; None if the model files are missing
+    backend: Any                    # IndicTrans2Backend, or a fake in tests; None if the model files are missing
     tm: TranslationMemory
     bundles: BundleStore
     templates: TemplateStore
@@ -509,16 +510,16 @@ def _media_type(file: Path) -> str | None:
 
 
 def _load_backend():
-    """The shared MADLAD-400 model, loaded and warmed up; None if the model files are missing."""
+    """The shared IndicTrans2 backend (models load lazily); None if it cannot be created."""
     try:
         return pipeline.get_backend()
     except FileNotFoundError:
         return None
 
 
-def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | None = None) -> FastAPI:
+def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | None = None, packs=None) -> FastAPI:
     """Build the app. Tests pass a fake backend and a temporary database; app_desktop.py and dev_server.bat use the defaults
-    (the MADLAD model, data/linguagrid.db, data/seed_tm.csv)."""
+    (the IndicTrans2 models, data/linguagrid.db, data/seed_tm.csv)."""
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -529,6 +530,7 @@ def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | 
         glossary_mod.get_glossary()
         app.state.engine = Engine(backend=backend if backend is not None else _load_backend(), tm=tm,
                                   bundles=BundleStore(db_path), templates=templates)
+        app.state.packs = packs  # None = the shared PackManager (engine/packs.py); tests pass their own
         yield
 
     # FastAPI 0.165 has built-in OpenTelemetry hooks. Only the no-op opentelemetry-api package is installed (no SDK,
@@ -539,8 +541,8 @@ def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | 
     app = FastAPI(title="LinguaGrid", version="0.5.0", lifespan=lifespan, docs_url=None, redoc_url=None,
                   telemetry={"auto_configure": False, "tracing": False, "metrics": False, "logs": False,
                              "operation_spans": False},
-                  description="Offline translation & localization engine: English, Hindi, Malayalam, Tamil, "
-                              "Arabic, Swahili. MADLAD-400 3B (Apache-2.0) on the CPU; no internet, no API keys.")
+                  description="Offline translation & localization engine: English <-> Malayalam, Hindi, Tamil. "
+                              "IndicTrans2 200M (MIT) on the CPU; no internet, no API keys.")
     app.add_middleware(CORSMiddleware, allow_origin_regex=LOCAL_ORIGINS, allow_credentials=False,
                        allow_methods=["*"], allow_headers=["*"])
 
@@ -557,6 +559,7 @@ def create_app(backend=None, db_path: Path | str = DEFAULT_DB, seed_csv: Path | 
         return JSONResponse({"detail": str(e)}, status_code=400)
 
     app.include_router(api)
+    app.include_router(event_routes.router)
     app.mount("/static/swagger", StaticFiles(directory=SWAGGER), name="swagger")
 
     @app.get("/docs", include_in_schema=False)

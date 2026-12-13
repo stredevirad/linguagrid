@@ -331,7 +331,7 @@ def test_validate_flags_unknown_character():
 
 
 def test_curly_quotes_are_folded_for_the_model_only():
-    from engine.backends.madlad_ct2 import QUOTE_FOLD
+    from engine.backends.indictrans2_ct2 import QUOTE_FOLD
     assert "Today’s “normal” «x»".translate(QUOTE_FOLD) == "Today's \"normal\" \"x\""
 
 

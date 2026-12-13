@@ -1,20 +1,23 @@
-"""Download (or copy) the offline model LinguaGrid needs. Run once, while online. Safe to run again.
+"""Download (or copy) the offline models LinguaGrid needs. Run once, while online. Safe to run again.
 
 What it does, in plain words:
-1. For each file of MADLAD-400 3B MT (int8 CTranslate2 conversion, Hugging Face repo
-   SoybeanMilk/madlad400-3b-mt-ct2-int8_float16, pinned to one commit so the files can never change):
-   skip it if it is already there with the right SHA-256; otherwise download it (resumes a broken download) or copy
-   it from a folder you name with --offline-models (a USB stick, another clone), then check its SHA-256.
-2. Puts everything in models/madlad400-3b-mt-ct2-int8/ (about 2.97 GB).
+1. LinguaGrid uses IndicTrans2 distilled 200M (AI4Bharat, MIT licence) in CTranslate2 format, two models that are
+   shared by every language pack (packs/assets.json):
+     en-indic  English -> Malayalam / Hindi / Tamil   https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M
+     indic-en  Malayalam / Hindi / Tamil -> English   https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M
+   Each is pinned to one commit, so the files can never change.
+2. For each file: skip it if it is already there with the right SHA-256; otherwise download it (resumes a broken
+   download) or copy it from a folder you name with --offline-models, then check its SHA-256.
+3. Puts them in models/indictrans2-en-indic-dist-200M-ct2/ and models/indictrans2-indic-en-dist-200M-ct2/
+   (about 0.85 GB each, float weights; LinguaGrid quantises them to int8 in memory when loading - nothing on disk
+   is modified, so no custom model artifact exists).
 
 Usage:
   python scripts/setup_models.py                         # download from Hugging Face
-  python scripts/setup_models.py --offline-models D:\\madlad400-3b-mt-ct2-int8   # copy, no network
+  python scripts/setup_models.py --offline-models D:\\models   # copy, no network: D:\\models\\<asset folder>\\...
   python scripts/setup_models.py --verify                # only check what is on disk
 
 Only the Python standard library is used, so it works before the virtualenv exists.
-Licences: MADLAD-400 weights Apache-2.0 (Google); this CTranslate2 conversion is tagged MIT. Both allow commercial use
-and redistribution (THIRD_PARTY_LICENSES.md).
 """
 from __future__ import annotations
 
@@ -28,19 +31,50 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "models"
-MADLAD_DIR = MODELS / "madlad400-3b-mt-ct2-int8"
-HF_REPO = "SoybeanMilk/madlad400-3b-mt-ct2-int8_float16"
-HF_REVISION = "9e4271d719749689f9b5e885f8206de8727be126"
-BASE_URL = f"https://huggingface.co/{HF_REPO}/resolve/{HF_REVISION}/"
 
-# name -> (size in bytes, sha256). model.bin and spiece.model hashes are the Hugging Face LFS ids (= sha256);
-# the small files were hashed after download (13 Dec 2026). Only these four files are needed at runtime.
-FILES: dict[str, tuple[int, str]] = {
-    "model.bin": (2_949_874_427, "df0eb5ec1b781e7d979493715d81ab5ddc5afc86ed4ea6b010658a10bf8227bf"),
-    "spiece.model": (4_427_844, "ef11ac9a22c7503492f56d48dce53be20e339b63605983e9f27d2cd0e0f3922c"),
-    "config.json": (190, "a428c51cd35517554523b3c6b6974a5928bc35e82b130869a543566a34a83b93"),
-    "shared_vocabulary.json": (5_477_099, "c327551ce3ca6efc7b437e11a267f79979893332dda8a1d146e2c950815193f8"),
+# asset id -> (local folder, HF repo, pinned revision, sub-folder in the repo, {file: (size, sha256)})
+# Sizes and SHA-256 are the Hugging Face LFS metadata of the pinned revisions (checked 13 Dec 2026).
+ASSETS: dict[str, dict] = {
+    "en-indic": {
+        "dir": "indictrans2-en-indic-dist-200M-ct2",
+        "repo": "adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M",
+        "revision": "ee04de9a86e42920ac310a0fe5a1505c85671b68",
+        "subdir": "en-indic-200m-ct2/ctranslate2_model",
+        "licence": "MIT",
+        "files": {
+            "config.json": (197, "10874b31f398169314575b99a04560b6d8944fba1c7a0d96eb89f7676bf08979"),
+            "model.bin": (847_151_318, "2b4b4c195008f27e97f39be503f470b583c22fd670e67a9a886431df61348eba"),
+            "source_vocabulary.json": (543_560, "66919522447d51be41250cc780c656e2ef495c403f96a7e4294dc36472524b8d"),
+            "target_vocabulary.json": (4_531_604, "7f28e3f24fcd0a203eb307e8c56ac0b99350a6a1562c25b6e8ffd97d6016878c"),
+            "vocab/model.SRC": (759_425, "3cedc5cbcc740369b76201942a0f096fec7287fee039b55bdb956f301235b914"),
+            "vocab/model.TGT": (3_256_903, "ac9257c8e76b8b607705b959cc3d075656ea33032f7a974e467b8941df6e98d4"),
+        },
+    },
+    "indic-en": {
+        "dir": "indictrans2-indic-en-dist-200M-ct2",
+        "repo": "adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M",
+        "revision": "524aade4f724dccbc6cd5ffb5e3c5c832a2baee4",
+        "subdir": "indic-en-200m-ct2/ctranslate2_model",
+        "licence": "MIT",
+        "files": {
+            "config.json": (197, "10874b31f398169314575b99a04560b6d8944fba1c7a0d96eb89f7676bf08979"),
+            "model.bin": (847_167_702, "a88c1c56918d267c4003279b2b3d4ed47f7e18a859d38ebb8491da6c422e4de8"),
+            "source_vocabulary.json": (4_532_115, "26d1ba4b6e918bef2bdccf1e0370130a3d641d30f7a945898a00f56043a9d8ad"),
+            "target_vocabulary.json": (543_196, "debadde275c3afb460bf97913d02959537a4e24350376b93f1cba878e3661453"),
+            "vocab/model.SRC": (3_256_903, "ac9257c8e76b8b607705b959cc3d075656ea33032f7a974e467b8941df6e98d4"),
+            "vocab/model.TGT": (759_425, "3cedc5cbcc740369b76201942a0f096fec7287fee039b55bdb956f301235b914"),
+        },
+    },
 }
+
+
+def asset_dir(asset_id: str) -> Path:
+    return MODELS / ASSETS[asset_id]["dir"]
+
+
+def asset_url(asset_id: str, name: str) -> str:
+    a = ASSETS[asset_id]
+    return f"https://huggingface.co/{a['repo']}/resolve/{a['revision']}/{a['subdir']}/{name}"
 
 
 def sha256(path: Path) -> str:
@@ -91,46 +125,50 @@ def download(url: str, dest: Path, size: int) -> None:
     part.replace(dest)
 
 
-def setup(offline_dir: Path | None = None, verify_only: bool = False) -> bool:
-    """Make sure every model file is present and verified. Returns True when all are OK."""
-    MADLAD_DIR.mkdir(parents=True, exist_ok=True)
+def setup(offline_dir: Path | None = None, verify_only: bool = False, assets: list[str] | None = None) -> bool:
+    """Make sure every model file of the chosen assets (default: all) is present and verified."""
     all_ok = True
-    for name, (size, digest) in FILES.items():
-        dest = MADLAD_DIR / name
-        print(f"{name}: checking...", flush=True)
-        if is_ok(dest, size, digest):
-            print(f"{name}: OK (sha256 verified)")
-            continue
-        if verify_only:
-            print(f"{name}: MISSING or WRONG")
-            all_ok = False
-            continue
-        if offline_dir is not None:
-            src = offline_dir / name
-            if not src.exists():
-                raise FileNotFoundError(f"{src} not found (--offline-models must point at the model folder)")
-            print(f"{name}: copying from {offline_dir} ...", flush=True)
-            shutil.copyfile(src, dest)
-        else:
-            print(f"{name}: downloading ({size / 1e6:,.1f} MB)...", flush=True)
-            download(BASE_URL + name, dest, size)
-        if not is_ok(dest, size, digest):
-            bad = dest.with_name(dest.name + ".bad")
-            dest.replace(bad)
-            raise RuntimeError(f"{name}: checksum mismatch; moved to {bad.name}. Run again.")
-        print(f"{name}: OK (sha256 verified)")
+    for asset_id in assets or list(ASSETS):
+        base = asset_dir(asset_id)
+        for name, (size, digest) in ASSETS[asset_id]["files"].items():
+            dest = base / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            label = f"{asset_id}/{name}"
+            print(f"{label}: checking...", flush=True)
+            if is_ok(dest, size, digest):
+                print(f"{label}: OK (sha256 verified)")
+                continue
+            if verify_only:
+                print(f"{label}: MISSING or WRONG")
+                all_ok = False
+                continue
+            if offline_dir is not None:
+                src = offline_dir / ASSETS[asset_id]["dir"] / name
+                if not src.exists():
+                    raise FileNotFoundError(f"{src} not found (--offline-models must contain the asset folders)")
+                print(f"{label}: copying from {offline_dir} ...", flush=True)
+                shutil.copyfile(src, dest)
+            else:
+                print(f"{label}: downloading ({size / 1e6:,.1f} MB)...", flush=True)
+                download(asset_url(asset_id, name), dest, size)
+            if not is_ok(dest, size, digest):
+                bad = dest.with_name(dest.name + ".bad")
+                dest.replace(bad)
+                raise RuntimeError(f"{label}: checksum mismatch; moved to {bad.name}. Run again.")
+            print(f"{label}: OK (sha256 verified)")
     return all_ok
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--offline-models", type=Path, default=None,
-                    help="copy the model files from this folder instead of downloading")
+                    help="copy the model folders from this folder (it contains the asset folders) instead of downloading")
     ap.add_argument("--verify", action="store_true", help="only check the files on disk; never download")
+    ap.add_argument("--asset", action="append", choices=list(ASSETS), help="only this asset (repeatable)")
     args = ap.parse_args()
-    ok = setup(args.offline_models, args.verify)
+    ok = setup(args.offline_models, args.verify, args.asset)
     if ok:
-        print(f"Model ready in {MADLAD_DIR.relative_to(ROOT)}. Nothing else needs downloading at runtime.")
+        print("Models ready in models/. Nothing else needs downloading at runtime.")
         return 0
     print("Model files missing or wrong: run without --verify (online) or with --offline-models <folder>.")
     return 1

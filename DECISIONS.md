@@ -51,3 +51,25 @@
   number can be submitted. (Git history of 7d9fa39 still has the file; HEAD and Source_Code.zip will not.)
 - 13 Dec 08:45 · EVENT_PLAN.md, event_docs/, the playbook PDF and notes/ added to .gitignore (not committed) until
   the user decides what may be public · undo: remove those .gitignore lines.
+- 13 Dec 08:55 · EVENT_PLAN T1: IndicTrans2 distilled 200M (MIT, adalat-ai CT2 repos pinned ee04de9 / 524aade,
+  sha256 of all 12 files in scripts/setup_models.py) replaces MADLAD. models/madlad400-3b-mt-ct2-int8 and
+  engine/backends/madlad_ct2.py moved to `_to_delete/` (delete by hand). DB backed up to
+  data/backups/linguagrid-20261213-0846-pre-it2.db (TM key changes: new model id + RULES_VERSION 7).
+- 13 Dec 09:00 · Script unification lives inside the backend (pipeline stays language-agnostic). Measured:
+  indicnlp's transliterator leaves Malayalam atomic chillus (U+0D7A-0D7F) and the danda unmapped → chillus are
+  expanded to consonant+virama before ml→Devanagari; danda → "." and native digits → 0-9 after Devanagari→ml/ta.
+  This is part of the model recipe, so the raw baseline gets it too; detokenise is a post-fix (customized only).
+- 13 Dec 09:05 · Marker styles are per backend. IndicTrans2 (evidence/marker_survival_it2.txt, 12 sentences × ml/hi/ta):
+  ZZ0ZZ 81/84, #0 78/84, [0] 68/84, <ID0> 0/84, {0} 18/84 → primary ZZNZZ, retry #N. Default for other backends
+  stays [N] then ZZNZZ. Rung name "zz_retry" kept for compatibility (means "second marker style").
+- 13 Dec 09:05 · Protect: codes now allow several hyphenated parts (DEMO-PV-1001), and a sign belongs to a number with
+  a unit (-2.5 kW). Bare numbers stay unprotected (more markers = more chances to drop one); the T2 safeguards check
+  them instead.
+- 13 Dec 09:10 · Packs: distributable packs/<locale>/ (from the starter kit + pack.json built by scripts/build_packs.py),
+  installed copies in data/packs/installed/ (git-ignored), state in data/packs/state.json. Remove backs the pack folder
+  up to data/packs/removed/ and never touches proposals/dictionaries; a model asset is deleted only with
+  remove_unused_assets=True and no other installed pack needing it (UI never passes True).
+- 13 Dec 09:10 · Arabic/Swahili stay in engine/langs.py as data (legacy tabs/tests use them) but no pack, no model:
+  IndicTrans2Backend raises a clear error for them. Starter-kit Swahili texts are not copied into sample_content/.
+- 13 Dec 09:12 · setup.bat steps 5/6 changed: prepare_demo (legacy bundles) and export_phone_pack (legacy phone page)
+  replaced by "install language packs" and a Phase 1 sample-data check. The legacy scripts still exist.

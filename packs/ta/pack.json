@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "locale": "ta",
+  "name": "Tamil",
+  "nativeName": "தமிழ்",
+  "version": "1.0.0",
+  "directions": [
+    "en-ta",
+    "ta-en"
+  ],
+  "dependencies": [
+    "en-indic",
+    "indic-en"
+  ],
+  "glossary": "glossary.json",
+  "categories": "categories.json",
+  "resources": {
+    "glossary.json": {
+      "sizeBytes": 8607,
+      "sha256": "e35de576f607e329d63a91af3c8521f10d204092d46abdc0a6cbd16746aad770"
+    },
+    "categories.json": {
+      "sizeBytes": 305,
+      "sha256": "5ea29d440903e4bc95ab63d7fa78c584d96110f34c6020f6452c045df15abedd"
+    }
+  },
+  "models": {
+    "en-ta": {
+      "asset": "en-indic",
+      "model": "models/indictrans2-en-indic-dist-200M-ct2/model.bin",
+      "tokenizer": {
+        "source": "models/indictrans2-en-indic-dist-200M-ct2/vocab/model.SRC",
+        "target": "models/indictrans2-en-indic-dist-200M-ct2/vocab/model.TGT"
+      },
+      "sourceTag": "eng_Latn",
+      "targetTag": "tam_Taml",
+      "scriptUnification": true
+    },
+    "ta-en": {
+      "asset": "indic-en",
+      "model": "models/indictrans2-indic-en-dist-200M-ct2/model.bin",
+      "tokenizer": {
+        "source": "models/indictrans2-indic-en-dist-200M-ct2/vocab/model.SRC",
+        "target": "models/indictrans2-indic-en-dist-200M-ct2/vocab/model.TGT"
+      },
+      "sourceTag": "tam_Taml",
+      "targetTag": "eng_Latn",
+      "scriptUnification": true
+    }
+  },
+  "sizes": {
+    "packFilesBytes": 8912,
+    "sharedModelAssetsBytes": 1712502545
+  },
+  "licences": {
+    "pack data": "Starter-kit seed terms + LinguaGrid drafts (fictional sample data)",
+    "models": "MIT (IndicTrans2, AI4Bharat; CTranslate2 conversion by adalat-ai)"
+  }
+}

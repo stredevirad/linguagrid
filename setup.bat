@@ -5,7 +5,7 @@ REM unless you pass --offline-models <folder> to copy the model from a USB stick
 REM Safe to run again: every step skips what is already done.
 REM
 REM   setup.bat                                   download everything
-REM   setup.bat --offline-models D:\madlad400-3b-mt-ct2-int8
+REM   setup.bat --offline-models D:\models      (folder holding the two indictrans2-*-ct2 folders)
 REM   setup.bat --skip-verify                     skip the final offline check (saves 2-4 minutes)
 REM
 REM Needs: Python 3.11 (py launcher, uv, or python3.11 on PATH), Node.js 20+ with npm, ~8 GB free disk.
@@ -67,7 +67,7 @@ if not exist "web\dist\index.html" (
 echo   web UI OK
 
 echo.
-echo [4/7] Translation model (MADLAD-400 3B, ~2.97 GB, SHA-256 checked)
+echo [4/7] Translation models (IndicTrans2 200M en-indic + indic-en, ~1.7 GB, SHA-256 checked)
 if defined OFFLINE_MODELS (
   ".venv\Scripts\python.exe" scripts\setup_models.py --offline-models "%OFFLINE_MODELS%" || goto fail
 ) else (
@@ -75,13 +75,12 @@ if defined OFFLINE_MODELS (
 )
 
 echo.
-echo [5/7] Demo data: translation memory seeds, app strings, templates (first run: ~10-15 min on a laptop CPU)
-".venv\Scripts\python.exe" scripts\prepare_demo.py || goto fail
+echo [5/7] Language packs (Malayalam, Hindi, Tamil) - first run only; removed packs stay removed
+".venv\Scripts\python.exe" -m engine.packs install-defaults || goto fail
 
 echo.
-echo [6/7] Phone pack (static JSON for the phone page)
-".venv\Scripts\python.exe" scripts\export_phone_pack.py || goto fail
-
+echo [6/7] Phase 1 sample data check (starter-kit templates and customers in sample_content\)
+if not exist "sample_content\proposals\templates\annual_maintenance.json" (echo sample_content\proposals is missing & goto fail)
 echo.
 if defined SKIP_VERIFY (
   echo [7/7] Offline verification skipped (--skip-verify^)

@@ -1,4 +1,4 @@
-"""Small repairs for known NLLB quirks. Each works on the model output while markers are still "[N]".
+"""Small repairs for measured model quirks (rules 1-6 from NLLB/MADLAD, rule 7 from IndicTrans2). Each works on the model output while markers are still "[N]".
 
 1. Colon -> visarga/aytham. NLLB writes the colon of "Warning:" as ः (Hindi), ഃ (Malayalam) or ஃ (Tamil)
    (measured, evidence/probe_output.txt: "चेतावनीः", "ശ്രദ്ധഃ", "எச்சரிக்கைஃ"). We turn it back into ':' only when
@@ -28,6 +28,9 @@
    Fonts usually draw both the same, but search, sorting, our own chillu rules and the human seeds all use the
    atomic letters (ൺ ൻ ർ ൽ ൾ ൿ, U+0D7A-U+0D7F), so we convert. One exception: old "ന്‍റ" (the nta sound) becomes
    the modern "ന്റ", not "ൻറ". A virama + ZERO WIDTH NON-JOINER (U+200C, as in ഓഫ്‌ലൈൻ) is never touched.
+7. Detokenise (all languages, runs first). IndicTrans2 output is tokenised: a space before punctuation
+   ("ആയിരുന്നു .", "है ।", "faulty ?") and inside brackets/quotes ("( INV-03 )"). We remove the space before
+   . , ; : ! ? । ) ] and after ( [. Markers are already canonical "[N]" here (protect.canonicalize reads "[ 0 ]").
 """
 from __future__ import annotations
 
@@ -35,7 +38,7 @@ import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
-RULES_VERSION = "6"
+RULES_VERSION = "7"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -144,3 +147,16 @@ def fix_malayalam_zwj_chillu(masked_output: str) -> str:
     """Malayalam output: consonant + virama + ZWJ -> the atomic chillu letter (rule 6 in the module docstring)."""
     text = _OLD_NTA.sub(f"\u0d28{VIRAMA}\u0d31", masked_output)
     return _ZWJ_CHILLU.sub(lambda m: _ATOMIC_CHILLU[m.group(1)], text)
+
+
+# ---- 7. Detokenise ---------------------------------------------------------------------------------------------
+_SPACE_BEFORE_PUNCT = re.compile(r"[ \t]+(?=[.,;:!?।॥)\]%](?!\d))")
+_SPACE_AFTER_OPEN = re.compile(r"(?<=[(\[])[ \t]+")
+_DOUBLE_SPACE = re.compile(r"[ \t]{2,}")
+
+
+def detokenize(masked_output: str) -> str:
+    """Remove the spaces a tokenised model output has before closing punctuation and after opening brackets."""
+    text = _SPACE_BEFORE_PUNCT.sub("", masked_output)
+    text = _SPACE_AFTER_OPEN.sub("", text)
+    return _DOUBLE_SPACE.sub(" ", text).strip()
