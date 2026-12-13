@@ -150,7 +150,8 @@ def test_pipeline_no_glossary_mode_ignores_it(tm, glossary):
     fb = FakeBackend(lambda t, call: t.replace("inverter", "محول"))
     r = localize_batch(["SolYield: soiling on your inverter."], "en", "ar", "no_glossary", backend=fb, tm=tm,
                        glossary=glossary)[0]
-    assert fb.inputs[0] == ["SolYield: soiling on your inverter."]
+    # no glossary rewrite; the CamelCase brand is still hidden by the built-in "brand" pattern (13 Dec, round 2)
+    assert fb.inputs[0] == ["[0] : soiling on your inverter."]
     assert r["text"] == "SolYield: soiling on your محول."
 
 

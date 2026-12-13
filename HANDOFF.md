@@ -89,6 +89,16 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Unseen-text round 2 (engine only, 13 Dec ~13:30): eval/hidden_like_2.jsonl (120: SMS, CAPS, typos, lists, a
+  250-word paragraph, URLs/e-mails/+91 phones, "20 %", emojis, Manglish, Urdu-origin Hindi, Devanagari digits).
+  Before: hi-en 3 inputs with errors (Devanagari digits), plus silent damage (e-mail cut by the ml splitter, "+ 91",
+  emojis dropped / "†", list numbers glued, CAPS "INVERTER" -> "investor", 12° -> 12′, MΩ mangled, SolYield
+  misspelled, " | " for commas). Fixes: engine/normalize.py (native digits, CAPS -> sentence case), segment.py (list
+  markers + emoji runs as separators, no split inside e-mail/URL/decimal), protect.py (phone, brand, °/Ω,
+  dd-mm-yyyy), safeguards (e-mail/URL must survive, ° and Ω units), postfix rule 15. After: 0 errors in all 4
+  directions; round 1, context 64/64 and 0/102 false fires unchanged. Paragraph latency (contended machine):
+  en->ml 1.86 s, en->hi 1.92 s for 259 words (target 500 ms NOT met; smaller batches are slower, beam 1 is worse),
+  chunk-mode first sentence 150-270 ms (evidence/paragraph_latency.md).
 - Candidate freeze 1 (13 Dec ~12:30): docs pass (README For judges, HOW_IT_WORKS, SUBMISSION.md with background IP /
   AI tools / licences, DEMO.md 5-minute script with every input re-run, cram sheet in docs/WRITTEN_TEST_PREP.md,
   stale CLAUDE.md + engine/api.py docstrings fixed, history headers over PROGRESS/DECISIONS/OFFICIAL_RULES B),

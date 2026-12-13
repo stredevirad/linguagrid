@@ -45,7 +45,7 @@ import re
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
 log = logging.getLogger(__name__)
-RULES_VERSION = "14"
+RULES_VERSION = "15"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -105,6 +105,15 @@ def drop_stray_marker_symbols(masked_source: str, masked_output: str) -> str:
         if sym not in masked_source:
             out = re.sub(r"(\[\d+\])" + re.escape(sym), r"\1", out)
     return out
+
+
+def pipe_for_comma(masked_source: str, masked_output: str) -> str:
+    """Rule 15: the model sometimes writes " | " where the source lists items with commas ("2 inverters, 128 panels,
+    tilt 12°" -> "2 ഇൻവെർട്ടറുകൾ | 128 സോളാർ പാനലുകൾ | ...", en -> ml, 13 Dec round 2). Only when the source has no
+    "|" and does have a comma: the bar becomes a comma again."""
+    if "|" in masked_source or "," not in masked_source:
+        return masked_output
+    return re.sub(r"\s*\|\s*", ", ", masked_output)
 
 
 def drop_marker_fragments(masked_source: str, masked_output: str) -> str:

@@ -20,6 +20,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## 13 Dec 2026 autonomous round (U1-I5, newest first)
+- Round 2 unseen text: 120 messy inputs, systematic fixes (digits, CAPS, lists, emojis, e-mail split, phone/brand/°/Ω
+  /dd-mm-yyyy protection, rule 15) -> 0 errors in 4 directions. Paragraph 259 words en->xx ~1.9 s (target missed).
 - Candidate 1: docs pass, DEMO script re-run on the build, cram sheet, native_check.md, zip built + verified in a
   temp folder (SUBMISSION_STATUS.md). Fast 532 / slow 94 (+17 legacy skips) / ui_smoke 47/47 / verify_offline OK.
   Latency check run was CPU-contended (Defender); evidence/benchmark.md unchanged until the final freeze.

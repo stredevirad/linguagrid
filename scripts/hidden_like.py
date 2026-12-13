@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-SET = ROOT / "eval" / "hidden_like.jsonl"
+SET = ROOT / "eval" / "hidden_like.jsonl"  # --set hidden_like_2 for round 2 (eval/hidden_like_2.jsonl)
 
 # words that mean "solar" equipment in each output language; general text must not get them unless the source has them
 SOLAR_WORDS = {"ml": ["സോളാർ", "സൗരോർജ", "സൌരോർജ", "പി. വി.", "ഇൻവെർട്ടർ", "ഗ്രിഡ്"],
@@ -26,11 +26,12 @@ SOLAR_WORDS = {"ml": ["സോളാർ", "സൗരോർജ", "സൌരോർ�
 SOURCE_SOLAR = re.compile(r"solar|inverter|grid|\bPV\b|സോളാർ|ഇൻവെർട്ടർ|ഗ്രിഡ്|सोलर|सौर|इन्वर्टर|ग्रिड|power plant", re.I)
 
 
-def run(tag: str) -> dict:
+def run(tag: str, name: str = "hidden_like") -> dict:
     from engine import api, pipeline
 
     backend = pipeline.get_backend()
-    rows = [json.loads(line) for line in SET.read_text(encoding="utf-8").splitlines() if line.strip()]
+    rows = [json.loads(line) for line in (ROOT / "eval" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()]
     out = []
     t0 = time.perf_counter()
     for r in rows:
@@ -51,11 +52,11 @@ def run(tag: str) -> dict:
                     "rungs": [s["rung"] for s in res["segments"]],
                     "autoRepaired": res["metrics"].get("autoRepaired", 0),
                     "latencyMs": res["metrics"]["latencyMs"]})
-    report = {"tag": tag, "run": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.perf_counter() - t0, 1),
+    report = {"tag": tag, "set": name, "run": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.perf_counter() - t0, 1),
               "rows": out}
-    (ROOT / "evidence" / f"hidden_like_{tag}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1),
+    (ROOT / "evidence" / f"{name}_{tag}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1),
                                                                 encoding="utf-8")
-    (ROOT / "evidence" / f"hidden_like_{tag}.md").write_text(to_markdown(report), encoding="utf-8")
+    (ROOT / "evidence" / f"{name}_{tag}.md").write_text(to_markdown(report), encoding="utf-8")
     return report
 
 
@@ -75,7 +76,7 @@ def summary(report: dict) -> dict:
 
 def to_markdown(report: dict) -> str:
     L = [f"# Hidden-like stress set: {report['tag']} ({report['run']}, {report['seconds']} s)", "",
-         "eval/hidden_like.jsonl (written 13 Dec, none from the starter kit), engine/api.translate, real model, "
+         f"eval/{report.get('set', 'hidden_like')}.jsonl (written 13 Dec, none from the starter kit), engine/api.translate, real model, "
          "uncached. Back = the output translated back to English by the same engine (for a non-speaker only).", "",
          "| direction | inputs | inputs with an error | error | warning | info | general leaks | auto-repaired |",
          "|---|---|---|---|---|---|---|---|"]
@@ -96,9 +97,10 @@ def to_markdown(report: dict) -> str:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="run")
+    ap.add_argument("--set", default="hidden_like", help="eval/<set>.jsonl")
     a = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    rep = run(a.tag)
+    rep = run(a.tag, a.set)
     for k, v in summary(rep).items():
         print(k, v)

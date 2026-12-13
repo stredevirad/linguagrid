@@ -41,26 +41,32 @@ PROTECT_PATTERNS: dict[str, re.Pattern] = {
     # (P3: with only the placeholder hidden, ml wrote the word "percent" instead of "%")
     "number_unit": re.compile(
         r"(?:(?<![\w.])[-−+]?\d+(?:[.,]\d+)*|\{\{[^{}]+\}\}|\{[A-Za-z_][\w.]*\})"
-        r"\s?(?:kWh|MWh|GWh|kWp|MWp|kVA|kW|MW|Wp|W|V|A|Hz|°C|%|KB|MB|GB)(?![\w])"),
+        r"\s?(?:kWh|MWh|GWh|kWp|MWp|kVA|kW|MW|Wp|W|V|A|Hz|°C|°F|°|%|KB|MB|GB|MΩ|kΩ|Ω)(?![\w])"),
     # characters the model cannot write (it outputs " ⁇ ": — – ⚠ ...) or silently changes (CO₂ -> CO2), P3
     "symbol": re.compile(r"[A-Za-z]*[⁰-₟²³¹]+[A-Za-z0-9]*"   # CO₂  m²
                          r"|[—–™☀-➿\U0001F300-\U0001FAFF]"),
     "code": re.compile(r"\b[A-Z][A-Z0-9]{0,5}(?:-[A-Z0-9]{1,6})*-\d+[A-Z]?\b"),  # INV-02, E-21, DEMO-PV-1001
     "time": re.compile(r"\b\d{1,2}:\d{2}(?:\s?[AaPp][Mm]\b)?"),  # 11:40, 11:40 AM
-    "date": re.compile(r"\b\d{4}-\d{2}-\d{2}\b"),                # 2026-12-05
+    "date": re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}-\d{1,2}-\d{4}\b"),  # 2026-12-05, 05-02-2027 (round 2:
+    #                                                           en -> hi wrote "05-02-2027′" for "05-02-2027,")
     "slash_date": re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b"),       # 15/01/2027 (13 Dec: ml/hi -> en wrote "2022.pdf")
     # a day + month NAME with no year ("1 February", "March 3"): unprotected, ml wrote the day as a word
     # ("ഫെബ്രുവരി ഒന്നിന്", 13 Dec stress set). engine/api.localize_dates writes it the target language's way.
     "day_month": re.compile(r"\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|"
                             r"November|December)\b(?! \d{4})|\b(?:January|February|March|April|May|June|July|"
                             r"August|September|October|November|December) \d{1,2}\b(?!,? \d{4})(?![\d:])"),
-    "degree": re.compile(r"(?<![\w.])[-−+]?\d+(?:\.\d+)?\s?°C"),   # 45 °C (ml/hi -> en wrote "45 ° C")
+    "degree": re.compile(r"(?<![\w.])[-−+]?\d+(?:\.\d+)?\s?(?:°C|°F|°|MΩ|kΩ|Ω)"),   # 45 °C (ml/hi -> en wrote "45 ° C")
+    # round 2 (13 Dec): "+91 98470 12345" came back as "+ 91 98470 12345" (ml/hi -> en); "12°" became "12′" and
+    # "2.4 MΩ" became "2.4 എം." (en -> ml) - so phone numbers, degrees and ohms are hidden too
+    "phone": re.compile(r"(?<![\w+])\+\d{1,3}(?:[\s-]?\d){6,14}\b"),
+    # a CamelCase brand ("SolYield", "WhatsApp") stays in Latin script: en -> ml wrote സോൾഇൽഡ്, en -> hi "SolYild"
+    "brand": re.compile(r"\b[A-Z][a-z]+[A-Z][a-z]+[A-Za-z]*\b"),
 }
 
 # Indic -> English: the model copies plain numbers, percentages and times from an Indic sentence correctly, so only
 # the values it measurably mangled are hidden (13 Dec stress set: E-21 -> E21, 15/01/2027 -> "15 / 01 / 2022.pdf",
 # "₹640" -> "640", "45 °C" -> "45 ° C"). Everything else stays visible to the model, as before.
-XX_EN_KINDS = ("placeholder", "url", "email", "money", "code", "date", "slash_date", "degree")
+XX_EN_KINDS = ("placeholder", "url", "email", "money", "code", "date", "slash_date", "degree", "phone")
 
 
 def en_kinds(tgt: str) -> tuple[str, ...] | bool:

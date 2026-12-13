@@ -31,8 +31,8 @@ from engine import protect
 
 _NATIVE = str.maketrans("०१२३४५६७८९൦൧൨൩൪൫൬൭൮൯௦௧௨௩௪௫௬௭௮௯", "0123456789" * 3)
 _NUMBER = re.compile(r"(?<![\w.])([-−+]?)(\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\d])")
-_UNITS = ["MWh", "kWh", "GWh", "kWp", "MWp", "kVA", "kW", "MW", "Wp", "Hz", "°C", "%", "₹", "INR", "Rs", "KSh",
-          "V", "A", "W"]
+_UNITS = ["MWh", "kWh", "GWh", "kWp", "MWp", "kVA", "kW", "MW", "Wp", "Hz", "°C", "°F", "MΩ", "kΩ", "%", "₹", "INR",
+          "Rs", "KSh", "V", "A", "W", "Ω", "°"]
 _UNIT_RE = re.compile(r"(?<![A-Za-z])(" + "|".join(re.escape(u) for u in _UNITS) + r")(?![A-Za-z])")
 _ID = re.compile(r"\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9]+(?:-[A-Z0-9]+)+\b|\b0\d+\b")
 _MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
@@ -134,6 +134,10 @@ def check(source: str, output: str, src: str, tgt: str, plan=None) -> list[dict]
     for ident in sorted(set(_ID.findall(source))):
         if ident not in output:
             warnings.append(_w("id_altered", "error", f"The ID/code {ident} is missing or altered.", ident))
+    # e-mail addresses and URLs must come back character for character (round 2: an e-mail was cut in two)
+    for addr in sorted({m.group(0) for k in ("email", "url") for m in protect.PROTECT_PATTERNS[k].finditer(source)}):
+        if addr not in output:
+            warnings.append(_w("id_altered", "error", f"The address {addr} is missing or altered.", addr))
     for term in (plan.protected_terms if plan is not None else []):
         if term in source and term not in output:
             warnings.append(_w("protected_missing", "error", f"The protected term '{term}' is missing or altered.",

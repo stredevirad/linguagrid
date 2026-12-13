@@ -9,7 +9,8 @@ What happens (engine/pipeline.py does steps 3-6 for every sentence):
   1. checks that the language pack for the non-English side is installed and active (engine/packs.py) - otherwise a
      "pack_missing" warning and no translation (never a network call);
   2. splits the text into sentences, keeping line breaks (engine/segment.py);
-  3. builds the context (engine/context.py): domain sense choices, protected terms, preferred target terms;
+  3. cleans the input (engine/normalize.py: native digits -> 0-9, an ALL-CAPS English sentence -> sentence case)
+     and builds the context (engine/context.py): domain sense choices, protected terms, preferred target terms;
   4. protect -> translate -> restore -> post-fix -> validate + retry ladder (pipeline.localize_batch, memory=False);
   5. critical-information safeguards compare every source sentence with its translation (engine/safeguards.py);
   6. auto-repair (engine/repair.py): a sentence with an error-level warning is tried again (n-best beam 4, then
@@ -36,7 +37,7 @@ from datetime import date
 
 from engine import context as context_mod
 from engine import locale_fmt
-from engine import langs, pipeline, protect, repair, safeguards, segment
+from engine import langs, normalize, pipeline, protect, repair, safeguards, segment
 from engine.packs import PackError, manager
 
 
@@ -165,7 +166,7 @@ def translate(request: dict, *, backend=None, packs=None) -> dict:
                 "separators": _separators(chunks), "metrics": _metrics(t_start, timed, len(sentences), 0, timed)}
 
     plan = context_mod.build(ctx, src, tgt, packs)
-    prepared = [plan.prepare_source(s) for s in sentences]
+    prepared = [plan.prepare_source(normalize.prepare(s, src, plan.protected_terms)) for s in sentences]
     results = (pipeline.localize_batch(prepared, src, tgt, mode="full" if plan.glossary else "no_glossary",
                                        backend=timed, glossary=plan.glossary, memory=False,
                                        extra_protect=plan.protect_patterns if src == "en" else (),
@@ -260,7 +261,7 @@ def translate_texts(texts: list[str], src: str, tgt: str, ctx: dict | None = Non
         chunks = segment.split(text, src)
         layouts.append(chunks)
         flat += [c.text for c in chunks if c.is_sentence]
-    prepared = [plan.prepare_source(s) for s in flat]
+    prepared = [plan.prepare_source(normalize.prepare(s, src, plan.protected_terms)) for s in flat]
     results = (pipeline.localize_batch(prepared, src, tgt, mode="no_glossary", backend=timed, memory=False,
                                        extra_protect=plan.protect_patterns if src == "en" else (),
                                        mask_values=protect.en_kinds(tgt) if src == "en" else protect.XX_EN_KINDS) if prepared else [])

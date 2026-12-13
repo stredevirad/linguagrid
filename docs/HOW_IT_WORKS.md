@@ -36,6 +36,9 @@ triggered 0. It runs in ~0.1 s per sentence, on this laptop, with Wi-Fi off."
 
 ## What happens to one sentence
 
+0. **Clean-up.** The text is split into sentences; list markers ("1.", "-") and emojis stay outside the sentences
+   and come back unchanged. Hindi/Malayalam digits (६४) are read as 64, and a sentence in ALL CAPITALS is written in
+   normal case for the model (otherwise "INVERTER" can come back as "investor").
 1. **Context.** If the domain is solar, "string" is rewritten to "PV string" *before* translation, so the model
    can't misread it. With the hint "sewing" it becomes "thread". General text is left alone. From Malayalam or Hindi
    to English, the English *output* is corrected instead, and only when the source has the cue word (ബ്രേക്കർ →

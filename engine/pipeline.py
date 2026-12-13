@@ -90,6 +90,7 @@ def finish(source: str, masked: protect.Masked, output: str, style: str, rung: s
     canonical = postfix.detokenize(canonical)
     canonical = postfix.drop_stray_marker_symbols(masked.text, canonical)
     canonical = postfix.drop_marker_fragments(masked.text, canonical)
+    canonical = postfix.pipe_for_comma(masked.text, canonical)
     canonical = postfix.drop_stray_latin1(masked.text, canonical)
     canonical = postfix.fix_question_mark(masked.text, canonical)
     canonical = postfix.fix_hyphens(masked.text, canonical)

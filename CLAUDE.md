@@ -48,8 +48,8 @@ engine/safeguards.py   source vs output checks -> warnings (error / warning / in
 engine/pipeline.py     localize_batch(): protect -> translate -> restore -> post-fix -> validate + retry ladder
                        (memory=False for everything scored; mask_values=False for Indic -> English)
 engine/protect.py      placeholders, numbers+units (with sign), IDs (INV-03, DEMO-PV-1001) -> markers
-engine/postfix.py      rules 1-14 (RULES_VERSION "14"): detokenise, danda, chillus, "?" restore, hyphens, stray
-                       marker symbols/fragments, comma-read-as-colon, space after a sentence end, stray "Â"
+engine/postfix.py      rules 1-15 (RULES_VERSION "15"): detokenise, danda, chillus, "?" restore, hyphens, stray
+                       marker symbols/fragments, comma-read-as-colon, space after a sentence end, stray "Â", " | " for a comma
 engine/repair.py       auto-repair before flagging: n-best (beam 4), meaning-preserving rewrites, clause split;
                        accepted only if every safeguard passes against the original source
 engine/chunks.py       optional chunk mode: buffered fragments -> complete sentences translated in order

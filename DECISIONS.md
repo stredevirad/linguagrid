@@ -101,3 +101,12 @@
   pack removal on a temp copy). The legacy checks (chat, documents, phone pack export) were dropped from it.
 - Pre-event docs that describe MADLAD/Arabic/Swahili/legacy features (PITCH, QA_PREP, MORNING_BRIEF, eval/README)
   moved to _to_delete/docs_pre_event/ (git-ignored, not deleted). README / SUBMISSION / HOW_IT_WORKS / DEMO rewritten.
+
+## 13 Dec (round 2, ~13:30) - unseen text, engine only
+- 13 Dec 13:30 · ALL-CAPS English is sentence-cased for the model (acronym keep-list, digits, protected terms) · the
+  model read capitals as names ("INVERTER" -> investor) · remove normalize.sentence_case from normalize.prepare.
+- 13 Dec 13:30 · CamelCase words are protected as brands in en -> xx (SolYield stays Latin) · the model transliterated or
+  misspelled it · drop "brand" from protect.PROTECT_PATTERNS. A brand written in capitals ("SOLYIELD") is still not
+  recognised.
+- 13 Dec 13:40 · Paragraph latency target (500 ms) not met for en -> xx (~1.9 s for 259 words); not chasing it with beam 1
+  (measured worse) or smaller batches (measured slower). Chunk mode gives the first sentence in ~0.2 s.

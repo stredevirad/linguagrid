@@ -166,7 +166,8 @@ def test_raw_vs_no_glossary_vs_full_on_the_customer_sentence(db, fake):
     assert "SOLYIELD" in raw["text"]  # raw: brand names are translated too
     for out in (no_gloss, full):
         assert out["text"].count("{{customer}}") == 1 and out["text"].count("%s") == 1
-    assert "SolYield" in full["text"] and "SOLYIELD" in no_gloss["text"]  # dnt terms are glossary-only
+    # CamelCase brands are hidden by the built-in "brand" pattern in every mode except raw (13 Dec, round 2)
+    assert "SolYield" in full["text"] and "SolYield" in no_gloss["text"]
     seg = full["segments"][0]
     assert seg["source"].startswith("Hello {{customer}}") and seg["target"].startswith("ML:")
     assert {"issues", "from_memory", "fallback_split", "confidence", "needs_review", "protected_tokens"} <= set(seg)
