@@ -1,4 +1,4 @@
-# Hidden-like stress set: after_round2 (2026-12-13 12:33, 43.9 s)
+# Hidden-like stress set: after_round2 (2026-12-13 12:46, 115.7 s)
 
 eval/hidden_like.jsonl (written 13 Dec, none from the starter kit), engine/api.translate, real model, uncached. Back = the output translated back to English by the same engine (for a non-speaker only).
 

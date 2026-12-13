@@ -107,7 +107,7 @@ engine/  (pure Python library - the "module")
   pipeline.py     protect -> translate -> restore -> post-fix -> validate + retry ladder (per sentence, batched)
   safeguards.py   numbers/sign, units, IDs, protected terms, negation, conditions, direction, dates -> warnings
   repair.py       auto-repair of a flagged sentence (n-best, rewrites, clause split) before a warning is shown
-  postfix.py      15 deterministic fixes for measured model quirks (RULES_VERSION "15")
+  postfix.py      16 deterministic fixes for measured model quirks (RULES_VERSION "16")
   chunks.py       optional chunk mode: streamed fragments -> complete sentences, translated in order
   proposals.py    Phase 1 renderer, Decimal totals, variant + dictionary store
   packs.py        language packs: list / import (SHA-256) / activate / remove; shared assets kept while needed
@@ -151,7 +151,7 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
 1. **Domain context** that changes the interpretation (`engine/context.py`, editable `domains.json` per pack).
 2. **Critical-information safeguards** with visible warnings and a per-sentence fallback (`engine/safeguards.py`).
 3. **Value protection + retry ladder** (`engine/protect.py`, `pipeline.py`).
-4. **Post-fixes** for measured model quirks (`engine/postfix.py`, 15 rules): tokeniser spaces ("INV - 03",
+4. **Post-fixes** for measured model quirks (`engine/postfix.py`, 16 rules): tokeniser spaces ("INV - 03",
    "4: 30 PM"), the danda, Malayalam chillus, a dropped "?", spaced hyphens, stray marker pieces, "error.Pay" → "error. Pay",
    and a stray "Â" (the model's own vocabulary contains mojibake pieces; our I/O is UTF-8 throughout,
    `tests/test_encoding_roundtrip.py` round-trips ₹, dashes, NBSP and curly quotes through every export).
@@ -207,7 +207,7 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
   - the `translate()` module API (`engine/api.py`)
   - the domain context engine (`engine/context.py`, `domains.json`)
   - the critical-information safeguards (`engine/safeguards.py`)
-  - post-fix rules 7–15 and date localization
+  - post-fix rules 7–16 and date localization
   - all of Phase 1 (`engine/proposals.py`, routes, Proposals tab)
   - the Playground and Packs tabs, auto-repair (`engine/repair.py`), chunk mode (`engine/chunks.py`), the 17-term
     context rules in both directions and their precision set

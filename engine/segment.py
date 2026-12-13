@@ -11,7 +11,8 @@ Also kept as separators, never sent to the model (13 Dec, unseen-text round 2, e
     the number into the sentence ("Wait for 2. 5 minutes") or invented "a.c." / "b." after it;
   - emoji and pictograph runs (☀️👍 ⚠️ 🔋 🙏): the model dropped them, wrote "†" for 🙏, or broke the word order
     and the sentence had to be split around them.
-A dot inside an e-mail address, a URL or a decimal number is never a sentence end: the Malayalam splitter cut
+A dot inside an e-mail address, a URL, a decimal number or a common abbreviation ("approx.", "Rs.") is never a
+sentence end: the Malayalam splitter cut
 "support@solyield.in" after "solyield." and the e-mail was lost.
 
 Sentence splitters: pysbd for English and Arabic (Swahili uses the English rules), indic-nlp-library for Hindi,
@@ -32,7 +33,10 @@ _LIST_MARK = re.compile(r"^(?:[-•*▪●◦·–]|\(?\d{1,2}[.)]|\(?[a-z][.)])
 _EMOJI = re.compile(r"\s*(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF]"
                     r"[\uFE0F\u200D\u20E3\U0001F3FB-\U0001F3FF]*)+\s*")
 # dots that do not end a sentence: inside an e-mail, a URL or a decimal number
-_NO_SPLIT = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b|\b(?:https?://|www\.)\S+[^\s.,;:!?)]|\d\.\d")
+_NO_SPLIT = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b|\b(?:https?://|www\.)\S+[^\s.,;:!?)]|\d\.\d"
+                       # abbreviations that end with a dot inside a sentence (pysbd split "approx. 10.30 am", the
+                       # Malayalam splitter split "Rs. 1,250" - round 2b, 13 Dec)
+                       r"|\b(?:approx|e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|No|Nos|Rs|Ltd|Pvt|dept|qty|amt|min|max)\.(?=\s+\S)")
 _SHIELD = "\u2024"  # ONE DOT LEADER: looks like a dot, is not a sentence end for any splitter
 
 

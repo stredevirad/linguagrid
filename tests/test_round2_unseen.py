@@ -42,6 +42,16 @@ def test_normal_english_is_not_recased(text):
     assert normalize.prepare(text, "en") == text
 
 
+def test_sms_shorthand_is_expanded_and_dont_counts_as_a_negation(packs):
+    from engine import context
+    assert normalize.prepare("dont restart the inverter pls", "en") == "don't restart the inverter please"
+    assert normalize.prepare("bill amt 2450 paid", "en") == "bill amount 2450 paid"
+    assert normalize.prepare("Check the U-bolt and ur cable", "en") == "Check the U-bolt and ur cable"
+    plan = context.build({"domain": "solar"}, "en", "ml", packs)
+    w = safeguards.check("dont restart the inverter till i come", "ഞാൻ വരുന്നതുവരെ ഇൻവെർട്ടർ ആരംഭിക്കുക", "en", "ml", plan)
+    assert any(x["type"] == "negation_lost" for x in w)
+
+
 def test_list_markers_are_kept_out_of_the_sentence():
     assert parts("1. एसी ब्रेकर बंद करें।\n2. 5 मिनट रुकें।", "hi") == [
         ("1. ", False), ("एसी ब्रेकर बंद करें।", True), ("\n", False), ("2. ", False), ("5 मिनट रुकें।", True)]
@@ -84,6 +94,19 @@ def test_rule15_bar_back_to_comma():
         "[0], 2 ഇൻവെർട്ടറുകൾ, 128 പാനലുകൾ"
     assert postfix.pipe_for_comma("A | B, C", "A | B, C") == "A | B, C"  # a bar in the source stays
     assert postfix.pipe_for_comma("A or B", "A | B") == "A | B"  # no comma in the source: not this quirk
+
+
+def test_round2b_abbreviations_money_times_primes_and_number_abbreviation(packs):
+    from engine import context, postfix
+    assert parts("Mr. Kumar will visit at approx. 10.30 am today.", "en") == [
+        ("Mr. Kumar will visit at approx. 10.30 am today.", True)]
+    assert parts("ബിൽ തുക Rs. 1,250 ആണ്.", "ml") == [("ബിൽ തുക Rs. 1,250 ആണ്.", True)]
+    assert protect.mask("Pay ₹ 2,450/- at 10.30 am.").tokens == ["₹ 2,450/-", "10.30 am"]
+    assert postfix.prime_for_punctuation("by [0]; late fee", "[0]′ देरी शुल्क") == "[0], देरी शुल्क"
+    assert postfix.prime_for_punctuation("a 12′ pole", "12′ खंभा") == "12′ खंभा"
+    plan = context.build({"domain": "solar"}, "en", "hi", packs)
+    w = safeguards.check("Plant No. 5 generated 1,00,000 kWh.", "संयंत्र संख्या 5 ने 1,00,000 kWh बनाया।", "en", "hi", plan)
+    assert not any(x["type"] == "negation_lost" for x in w)
 
 
 @pytest.mark.slow

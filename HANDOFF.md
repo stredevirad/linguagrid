@@ -89,6 +89,9 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Round 2b (13 Dec ~13:00): SMS shorthand expanded (pls, amt, dont -> don't; "dont" now counts as a negation),
+  abbreviation dots (approx., Rs., Mr., No.) never end a sentence, "10.30 am" and "₹2,450/-" protected, rule 16
+  (stray "′" -> comma), "No. 5" is not a negation. Round 1 + round 2 still 0 errors, context 64/64.
 - Unseen-text round 2 (engine only, 13 Dec ~13:30): eval/hidden_like_2.jsonl (120: SMS, CAPS, typos, lists, a
   250-word paragraph, URLs/e-mails/+91 phones, "20 %", emojis, Manglish, Urdu-origin Hindi, Devanagari digits).
   Before: hi-en 3 inputs with errors (Devanagari digits), plus silent damage (e-mail cut by the ml splitter, "+ 91",

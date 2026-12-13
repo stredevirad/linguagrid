@@ -41,7 +41,8 @@ _MONTHS = ["january", "february", "march", "april", "may", "june", "july", "augu
 # other spellings of the month names that the app itself writes (Babel, engine/api.localize_dates): ml മേയ് = മെയ്
 _LOCAL_MONTHS = {4: ("മേയ്",)}
 
-EN_NEGATION = r"\b(?:\w+n't|not|no|never|don't|doesn't|didn't|cannot|can't|won't|mustn't|shouldn't|without|nor|neither|none)\b"
+EN_NEGATION = (r"\b(?:\w+n't|\w+n’t|not|no|never|don't|doesn't|didn't|cannot|can't|won't|mustn't|shouldn't|without|nor|"
+               r"neither|none|dont|doesnt|didnt|cant|wont|isnt|wasnt|arent|shouldnt|mustnt|havent|hasnt)\b")
 EN_CONDITIONAL = {"if": r"\bif\b", "unless": r"\bunless\b", "until": r"\buntil\b|\btill\b"}
 EN_DIRECTION = {
     "increase": r"\b(?:increas\w*|rise|rose|risen|rising|higher|more|up|grew|grow\w*|gain\w*)\b",
@@ -157,9 +158,12 @@ def check(source: str, output: str, src: str, tgt: str, plan=None) -> list[dict]
     return warnings
 
 
+_NUMBER_ABBR = re.compile(r"\bno\.?\s*(?=\d)|\bnos?\.\s", re.I)  # "Plant No. 5", "No.12": a number, not "no"
+
+
 def _check_en_to_xx(source: str, output: str, cues: dict, domain: str | None = None) -> list[dict]:
     out = []
-    low = source.lower().replace("’", "'")
+    low = _NUMBER_ABBR.sub(" ", source.lower().replace("’", "'"))
     if re.search(EN_NEGATION, low) and cues.get("negation") and not _cue_in(output, cues["negation"]):
         out.append(_w("negation_lost", "error", "The source contains a negation/prohibition, but no negation was "
                                                 "found in the translation.", re.search(EN_NEGATION, low).group(0)))
@@ -222,7 +226,7 @@ def check_terms(source: str, output: str, tgt: str, terms: list[dict], domain: s
 
 def _check_xx_to_en(source: str, output: str, cues: dict) -> list[dict]:
     out = []
-    low = output.lower().replace("’", "'")
+    low = _NUMBER_ABBR.sub(" ", output.lower().replace("’", "'"))
     if _cue_in(source, cues.get("negation")) and not re.search(EN_NEGATION, low):
         out.append(_w("negation_lost", "error", "The source contains a negation/prohibition, but the English has "
                                                 "none.", None))

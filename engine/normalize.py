@@ -11,6 +11,10 @@ Two things the model measurably misreads, both rewritten WITHOUT changing the me
    is put in sentence case for the model; acronyms, IDs and units keep their spelling (KEEP_UPPER, anything with a
    digit, the user's protected terms).
 
+3. SMS shorthand in English ("pls", "amt", "dont"): the model copied "pls" and "amt" untranslated into Malayalam and
+   Hindi, and "dont" (no apostrophe) is a negation the safeguards must see. Only unambiguous lower-case forms are
+   expanded (SMS_WORDS); "u" and "ur" are left alone (U-bolt, Ur).
+
 The safeguards always compare the translation with the ORIGINAL sentence, not with this rewritten one.
 """
 from __future__ import annotations
@@ -29,6 +33,18 @@ KEEP_UPPER = {
 UNIT_CASE = {"KWH": "kWh", "MWH": "MWh", "GWH": "GWh", "KWP": "kWp", "MWP": "MWp", "KVA": "kVA", "KW": "kW",
              "MW": "MW", "WP": "Wp", "HZ": "Hz", "KG": "kg", "KM": "km", "HRS": "hrs", "MIN": "min"}
 _WORD = re.compile(r"[A-Za-z][A-Za-z&/]*")
+SMS_WORDS = {"pls": "please", "plz": "please", "thx": "thanks", "thnx": "thanks", "amt": "amount", "msg": "message",
+             "asap": "as soon as possible", "tmrw": "tomorrow", "tmr": "tomorrow", "yday": "yesterday",
+             "b4": "before", "govt": "government", "dont": "don't", "cant": "can't", "doesnt": "doesn't",
+             "didnt": "didn't", "isnt": "isn't", "wasnt": "wasn't", "arent": "aren't", "shouldnt": "shouldn't",
+             "wouldnt": "wouldn't", "couldnt": "couldn't", "havent": "haven't", "hasnt": "hasn't", "im": "I'm",
+             "ive": "I've"}
+_SMS = re.compile(r"\b(" + "|".join(sorted(SMS_WORDS, key=len, reverse=True)) + r")\b")
+
+
+def expand_sms(sentence: str) -> str:
+    """'dont restart pls' -> "don't restart please" (lower-case shorthand only; 'PLS' in capitals is left)."""
+    return _SMS.sub(lambda m: SMS_WORDS[m.group(1)], sentence)
 
 
 def native_digits(text: str) -> str:
@@ -78,5 +94,5 @@ def sentence_case(sentence: str, protected=()) -> str:
 def prepare(sentence: str, src: str, protected=()) -> str:
     """The clean-ups above, for one source sentence before context and protection."""
     if src == "en":
-        return sentence_case(sentence, protected)
+        return expand_sms(sentence_case(sentence, protected))
     return native_digits(sentence)

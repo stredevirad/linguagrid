@@ -2,7 +2,7 @@
 
 ## Cram sheet (read this last, just before the test)
 
-1. **Pipeline (engine/api.translate):** 1 pack check (`pack_missing`, never a download) → 2 sentence split → 3 context (English pre-edit "string"→"PV string"; xx→en: English post-edit only with a cue word) → 4 protect values behind `ZZ0ZZ` markers → 5 one batched model call → 6 restore + 15 post-fix rules + dates → 7 validate + retry ladder → safeguards → auto-repair.
+1. **Pipeline (engine/api.translate):** 1 pack check (`pack_missing`, never a download) → 2 sentence split → 3 context (English pre-edit "string"→"PV string"; xx→en: English post-edit only with a cue word) → 4 protect values behind `ZZ0ZZ` markers → 5 one batched model call → 6 restore + 16 post-fix rules + dates → 7 validate + retry ladder → safeguards → auto-repair.
 2. **Why IndicTrans2 200M (MIT):** built for Indic; 0.82 GB per direction; ~70–150 ms/sentence; +523 MB RAM. NLLB-200 = CC-BY-NC (non-commercial, banned). M2M100 1.2B = 21/85 markers survived, ml/ta nonsense. MADLAD-400 3B = 5.2 GB peak RAM, ~1.2 s/sentence.
 3. **Script unification:** IndicTrans2 sees every Indic language in Devanagari. ml/ta are transliterated to Devanagari (chillus expanded to consonant + virama first) and back; danda → "." for ml/ta.
 4. **Retry ladder:** marker lost → retry with the other marker style (`#0`) → split around the value (amber) → `needs_review` (red). A value is never dropped silently.

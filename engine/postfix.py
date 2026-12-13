@@ -45,7 +45,7 @@ import re
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
 log = logging.getLogger(__name__)
-RULES_VERSION = "15"
+RULES_VERSION = "16"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -114,6 +114,15 @@ def pipe_for_comma(masked_source: str, masked_output: str) -> str:
     if "|" in masked_source or "," not in masked_source:
         return masked_output
     return re.sub(r"\s*\|\s*", ", ", masked_output)
+
+
+def prime_for_punctuation(masked_source: str, masked_output: str) -> str:
+    """Rule 16: a prime "′" the source does not have stands where the model dropped a comma or semicolon ("05-02-2027,"
+    -> "05-02-2027′", "5th Jan;" -> "5th Jan′", en -> hi, 13 Dec round 2). Rule 10 already drops one glued to a
+    marker; this one turns any other into a comma. A prime that IS in the source (12′ = 12 feet/minutes) stays."""
+    if "′" in masked_source:
+        return masked_output
+    return re.sub(r"\s*′", ",", masked_output)
 
 
 def drop_marker_fragments(masked_source: str, masked_output: str) -> str:

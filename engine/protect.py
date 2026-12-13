@@ -35,8 +35,8 @@ PROTECT_PATTERNS: dict[str, re.Pattern] = {
     "url": re.compile(r"\b(?:https?://|www\.)[^\s<>\"']*[^\s<>\"'.,;:!?)\]]"),
     "email": re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b"),
     # (a trailing comma is punctuation, not part of the amount: "₹2,450, due ..." -> "₹2,450")
-    "money": re.compile(r"[₹$€£]\s?(?:\d(?:[\d,]*\d)?(?:\.\d+)?|\{\{[^{}]+\}\})"     # ₹1,250  ₹{{amount}}
-                        r"|\b(?:Rs\.?|INR|KSh|Ksh|AED|USD)\s?\d(?:[\d,]*\d)?(?:\.\d+)?"),
+    "money": re.compile(r"(?:[₹$€£]\s?(?:\d(?:[\d,]*\d)?(?:\.\d+)?|\{\{[^{}]+\}\})"     # ₹1,250  ₹{{amount}}
+                        r"|\b(?:Rs\.?|INR|KSh|Ksh|AED|USD)\s?\d(?:[\d,]*\d)?(?:\.\d+)?)(?:/-)?"),  # ₹2,450/-
     # a number OR a placeholder together with its unit: 412.5 kWh, 8%, {{percent}}%, {{size}} MB
     # (P3: with only the placeholder hidden, ml wrote the word "percent" instead of "%")
     "number_unit": re.compile(
@@ -46,7 +46,8 @@ PROTECT_PATTERNS: dict[str, re.Pattern] = {
     "symbol": re.compile(r"[A-Za-z]*[⁰-₟²³¹]+[A-Za-z0-9]*"   # CO₂  m²
                          r"|[—–™☀-➿\U0001F300-\U0001FAFF]"),
     "code": re.compile(r"\b[A-Z][A-Z0-9]{0,5}(?:-[A-Z0-9]{1,6})*-\d+[A-Z]?\b"),  # INV-02, E-21, DEMO-PV-1001
-    "time": re.compile(r"\b\d{1,2}:\d{2}(?:\s?[AaPp][Mm]\b)?"),  # 11:40, 11:40 AM
+    "time": re.compile(r"\b\d{1,2}:\d{2}(?:\s?(?:[AaPp][Mm]\b|[AaPp]\.[Mm]\.))?"     # 11:40, 11:40 AM, 11:40 a.m.
+                       r"|\b\d{1,2}\.\d{2}\s?(?:[AaPp][Mm]\b|[AaPp]\.[Mm]\.)"),     # 10.30 am (round 2b: "10. 30")
     "date": re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}-\d{1,2}-\d{4}\b"),  # 2026-12-05, 05-02-2027 (round 2:
     #                                                           en -> hi wrote "05-02-2027′" for "05-02-2027,")
     "slash_date": re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b"),       # 15/01/2027 (13 Dec: ml/hi -> en wrote "2022.pdf")
