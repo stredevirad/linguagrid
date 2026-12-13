@@ -1,5 +1,7 @@
 # DECISIONS — judgment calls made without the user (one line each: time · decision · why · how to undo)
 
+> **History log, not current docs.** Everything that mentions NLLB-200, MADLAD-400, M2M100, fastText, Arabic or Swahili below is pre-brief history (rejected models / legacy features). The current system is described in README.md and docs/HOW_IT_WORKS.md.
+
 - 13 Dec 07:25 · The "overnight" run actually started at 07:25 IST (clock checked with `date`), ~1 h before the
   hackathon starts. Working on past 08:30 in the plan's never-cut order (Step 2 → 3 → 4.1–4.4 → 7.3), with
   MORNING_BRIEF.md kept current at every step end · the plan says compliance first and the 12-hour build allows it ·

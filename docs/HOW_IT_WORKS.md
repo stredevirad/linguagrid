@@ -27,14 +27,20 @@ triggered 0. It runs in ~0.1 s per sentence, on this laptop, with Wi-Fi off."
 2. **Playground** (Phase 2). Paste text, pick the languages and the context (solar, battery, billing, service,
    general, or a free hint like "sewing instructions"). You see the translation with and without context, the bare
    model if you want it, the time taken, and a warning next to any sentence where something important changed.
-   For each warning you can edit the sentence or keep the original text.
+   Before a warning is shown, LinguaGrid tries to fix the sentence itself (see step 7 below); if it succeeds, you
+   see a grey "auto-repaired" note instead. For each remaining warning you can edit the sentence or keep the
+   original text. Chunk mode translates text that arrives in pieces (like a chat or a live caption), one finished
+   sentence at a time.
 3. **Packs**. Each language is a small pack (~20 KB of dictionaries and a manifest). The two AI models (0.8 GB
    each) are shared by all packs. Removing Malayalam leaves Hindi working and keeps the saved proposals.
 
 ## What happens to one sentence
 
 1. **Context.** If the domain is solar, "string" is rewritten to "PV string" *before* translation, so the model
-   can't misread it. With the hint "sewing" it becomes "thread". General text is left alone.
+   can't misread it. With the hint "sewing" it becomes "thread". General text is left alone. From Malayalam or Hindi
+   to English, the English *output* is corrected instead, and only when the source has the cue word (ബ്രേക്കർ →
+   "circuit breaker"). Each rule has guards for the other readings: "trip to Munnar", "cell phone" and "bus ticket"
+   are never touched (102 such sentences, 0 false fires).
 2. **Protect.** Numbers with units ("-2.5 kW"), IDs ("INV-03"), placeholders ("{{customerName}}") and protected
    terms are swapped for markers such as `ZZ0ZZ`.
 3. **Translate.** IndicTrans2 (200M parameters, int8, CPU) translates all sentences in one batch.
@@ -43,7 +49,11 @@ triggered 0. It runs in ~0.1 s per sentence, on this laptop, with Wi-Fi off."
 5. **Check and retry.** If a marker went missing, the sentence is retried with another marker style, then in pieces.
    If it is still wrong, it is flagged for review. A value is never dropped silently.
 6. **Safeguards.** The source and the translation are compared: numbers and signs, units, IDs, protected terms,
-   "not", "if"/"until", import/export and charge/discharge, month names. Every difference becomes a visible warning.
+   "not", "if"/"until", import/export and charge/discharge, month names.
+7. **Auto-repair.** A sentence with an error is translated again: first the model's 4 best alternatives, then a
+   reworded source with the same meaning ("unless the battery is above 20%" → "except when …" or "if the battery
+   is not above 20%"; "do not A until B" → "before B"), then the sentence split at a clause boundary. The
+   first candidate that passes every check replaces the output. If none passes, the warning stays visible.
 
 ## What it does not do
 

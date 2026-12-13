@@ -445,9 +445,7 @@ def main() -> int:
     from playwright.sync_api import sync_playwright
 
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("*.png"):
-        if not old.name.startswith("phone_"):
-            old.unlink()
+    # earlier screenshots are committed evidence: never deleted here; a new run overwrites same-named files only
     log = Log()
     extra: list[str] = []
     only = set(args.only.split(","))

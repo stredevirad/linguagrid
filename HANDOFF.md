@@ -89,6 +89,12 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Candidate freeze 1 (13 Dec ~12:30): docs pass (README For judges, HOW_IT_WORKS, SUBMISSION.md with background IP /
+  AI tools / licences, DEMO.md 5-minute script with every input re-run, cram sheet in docs/WRITTEN_TEST_PREP.md,
+  stale CLAUDE.md + engine/api.py docstrings fixed, history headers over PROGRESS/DECISIONS/OFFICIAL_RULES B),
+  evidence/native_check.md (20 items, ml first). ui_smoke 47/47 (and it no longer deletes old screenshots: the
+  11 it deleted were restored from git). Benchmark re-run while Defender was busy -> evidence/benchmark_candidate1_run2.md
+  (ml-en +18%, bare model equally slower, engine overhead unchanged); evidence/benchmark.md kept as this morning's.
 - Precision pass (Kirito: precision beats recall): eval/context_false_positives.jsonl (102 items: 36 English
   sentences x ml/hi + 15 native ml + 15 native hi; voltage/price range, square meters, trip to Munnar, load the truck,
   string of lights, cell phone, ground floor, panel discussion, service charge, bus ticket, electricity bill, plant

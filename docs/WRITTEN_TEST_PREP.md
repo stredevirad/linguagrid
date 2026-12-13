@@ -1,6 +1,20 @@
 # Written test preparation: 25 technical questions with answers from the code
 
-Each answer names the file and function to open. Read the function once while reading the answer.
+## Cram sheet (read this last, just before the test)
+
+1. **Pipeline (engine/api.translate):** 1 pack check (`pack_missing`, never a download) → 2 sentence split → 3 context (English pre-edit "string"→"PV string"; xx→en: English post-edit only with a cue word) → 4 protect values behind `ZZ0ZZ` markers → 5 one batched model call → 6 restore + 14 post-fix rules + dates → 7 validate + retry ladder → safeguards → auto-repair.
+2. **Why IndicTrans2 200M (MIT):** built for Indic; 0.82 GB per direction; ~70–150 ms/sentence; +523 MB RAM. NLLB-200 = CC-BY-NC (non-commercial, banned). M2M100 1.2B = 21/85 markers survived, ml/ta nonsense. MADLAD-400 3B = 5.2 GB peak RAM, ~1.2 s/sentence.
+3. **Script unification:** IndicTrans2 sees every Indic language in Devanagari. ml/ta are transliterated to Devanagari (chillus expanded to consonant + virama first) and back; danda → "." for ml/ta.
+4. **Retry ladder:** marker lost → retry with the other marker style (`#0`) → split around the value (amber) → `needs_review` (red). A value is never dropped silently.
+5. **Safeguards:** numbers + sign, units, IDs, protected terms, negation, conditions (if/unless/until), direction (import/export, charge/discharge), dates → error / warning / info, each with Edit / Use source.
+6. **Auto-repair (engine/repair.py):** only for an error; tries n-best (beam 4) → meaning-preserving rewrite ("unless" → "except when", "not … until" → "before") → clause split; a candidate is kept only if EVERY safeguard passes against the ORIGINAL source; else the warning stays.
+7. **Context precision:** 17 terms both directions, 64/64 cases; 0 false fires on 102 "must not fire" sentences; general domain gets no rules. Rules with no measured benefit (meter, English bill) were dropped.
+8. **Phase 1 money:** Decimal from the JSON text, never float. line = qty × unitPrice (round); subtotal = Σ included lines; discount = subtotal × % / 100 (round); tax = (subtotal − discount) × % / 100 (round); total = subtotal − discount + tax. ROUND_HALF_UP to 2 places (2.675 → 2.68). Indian grouping ₹1,57,394.30 (Babel).
+9. **Phase 1 store:** variant per template+locale+source version; edits are `approved` and never overwritten; labels by canonical ID; render = 0 model calls, works after Unload model.
+10. **Headline numbers (evidence/benchmark.md):** short median en→ml 137 ms, ml→en 72, en→hi 146, hi→en 78; peak 1.17 GB; safeguard errors baseline 10–32 → 0; contrast 33/33; 532 fast tests.
+11. **Offline proof:** scripts/verify_offline.py blocks the network, runs every flow: 0 blocked attempts, 0 server sockets; the UI reaches the engine via pywebview's JS bridge in memory (no HTTP server).
+
+Each answer below names the file and function to open. Read the function once while reading the answer.
 
 ## The model
 
@@ -50,7 +64,8 @@ ever downloaded at runtime.
 `engine/api.py`, `translate(request)`.
 - Input: `{text, sourceLanguage, targetLanguage, context: {domain, hint, protectedTerms}, baseline?}`.
 - Output: `{text, warnings, segments, context, metrics}`.
-- `metrics` holds `latencyMs`, `inferenceMs`, `coldStart`, `cached` (always false), `segments` and `retries`.
+- `metrics` holds `latencyMs`, `inferenceMs`, `coldStart`, `cached` (always false), `segments`, `retries`,
+  `autoRepaired`, `repairAttempts` and `repairMs`.
 - Each warning has `type`, `severity` (error / warning / info), `message`, and the `segment` it belongs to.
 
 **7. Walk through what `translate()` does to one request.**
@@ -61,7 +76,9 @@ ever downloaded at runtime.
    with the retry ladder.
 5. Run the target fixes (`plan.finish_target`) and `localize_dates`.
 6. Run the safeguards (`safeguards.check`) and add the ambiguity notes (`plan.notes_for`).
-7. Rejoin the sentences with the original spacing (`segment.join`).
+7. If a sentence has an error, try auto-repair (`repair.repair_sentence`): n-best, rewrites, clause split; keep a
+   candidate only if every safeguard passes against the original.
+8. Rejoin the sentences with the original spacing (`segment.join`).
 
 **8. What is "baseline" mode?**
 `baseline: true` sends the same sentences to the bare model: `localize_batch(mode="raw")`, with no context,

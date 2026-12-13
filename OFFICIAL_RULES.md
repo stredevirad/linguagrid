@@ -32,6 +32,8 @@ Build with the resources you have. Demonstrate what your solution can do.
 ---------------------------------------------------------------------------------------------------------------------
 ## B. Challenge text and announcement (summary, from OVERNIGHT_PLAN.md section 1)
 
+> Pre-brief application text, kept for the record. It lists Arabic and Swahili; the official brief (section C) scopes the event to Malayalam + Hindi (+ Tamil optional), and LinguaGrid offers only those.
+
 ### 1a. Challenge 1 (application form, Dec 2026)
 Open-source, OFFLINE multilingual translation engine for English, Hindi, Malayalam, Tamil, Arabic, Swahili.
 Intelligent localization of application interfaces, chatbot conversations, static content and structured templates

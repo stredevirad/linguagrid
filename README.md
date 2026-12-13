@@ -11,7 +11,7 @@ Everything runs on a laptop CPU with the network off.
 | Tab | Brief | What you can do |
 |---|---|---|
 | **Proposals** | Phase 1 | Pick a starter-kit template + customer + language → **Localize**. Only missing or changed strings are translated, and missing category labels become drafts. Edit any paragraph or label: it is saved as *approved* and never overwritten. Export/import the variant and the dictionary as two JSON files. Render any other customer with **0 model calls**, even after **Unload model** |
-| **Playground** | Phase 2 | Paste text or import a UTF-8 .txt, pick the direction (installed packs only), domain, hint and protected terms. See **context OFF vs ON** side by side, plus the **Baseline (raw model)**. Each run shows its measured latency. Every safeguard warning sits next to its sentence, with **Edit** or **Use source text for this sentence** |
+| **Playground** | Phase 2 | Paste text or import a UTF-8 .txt, pick the direction (installed packs only), domain, hint and protected terms. See **context OFF vs ON** side by side, plus the **Baseline (raw model)**. Each run shows its measured latency. A flagged sentence is first **auto-repaired** if a safer translation passes every check (badge "auto-repaired"); otherwise the warning sits next to its sentence, with **Edit** or **Use source text for this sentence**. Optional **chunk mode** translates streamed fragments sentence by sentence |
 | **Packs** | Packs/module | Install / activate / remove language packs. Shared model assets are installed once and kept while any pack needs them. Edit each pack's dictionaries (domains, glossary, categories) |
 
 **Compliance at a glance**
@@ -43,8 +43,8 @@ Other checks:
 - `.venv\Scripts\python scripts\verify_offline.py`: every flow runs with the network blocked; it ends with
   "OFFLINE OK - no inference server".
 - `.venv\Scripts\python scripts\benchmark.py` → [evidence/benchmark.md](evidence/benchmark.md).
-- `.venv\Scripts\python -m pytest -m "not slow"` runs about 300 tests in about 40 s without the model. `-m slow` runs
-  the real-model tests.
+- `.venv\Scripts\python -m pytest -m "not slow"` runs 532 tests in about 70 s without the model. `-m slow` runs
+  the real-model tests (94 pass; 17 legacy tests are skipped).
 - `.venv\Scripts\python app_desktop.py --check` is a headless self-test.
 
 ### Model download: exact sources (`scripts/setup_models.py`, every file SHA-256 checked)
@@ -77,7 +77,17 @@ the bare model on identical inputs. Intel Core Ultra 5 125H, 16 GB, Windows 11, 
   loading both; peak process 1.17 GB during the whole benchmark.
 - **Size:** two shared model assets of 817 MB each, downloaded once. A language pack is about 20 KB (manifest +
   dictionaries). The inference runtime (ctranslate2 + sentencepiece + indic-nlp + pysbd + babel) is 101 MB.
-- **Context contrast:** 33/33 checks pass. T04 "The string is damaged." gives a PV string under solar
+- **Context contrast:** 33/33 checks pass (brief §9 sentences), plus 64/64 per-term cases for 17 ambiguous terms
+  in both directions ([evidence/context_terms.md](evidence/context_terms.md)) and **0 false fires** on 102
+  sentences where no rule may fire, e.g. "price range", "trip to Munnar", "string of lights", "cell phone", "bus
+  ticket" ([evidence/context_false_positives.md](evidence/context_false_positives.md)).
+- **Unseen-style text:** 160 sentences written today in the 4 required directions (not from the starter kit): 0
+  inputs with a safeguard error, 0 solar terms leaked into general text
+  ([evidence/hidden_like_after_precision.md](evidence/hidden_like_after_precision.md)).
+- **Auto-repair:** "Do not export power to the grid unless the battery is above 20%." (en → ml; the first
+  translation said "if … do not export") is fixed by the n-best step in 3/3 runs, 0.49 s median for the whole call
+  ([evidence/benchmark_candidate1_run2.md](evidence/benchmark_candidate1_run2.md), "Auto-repair path").
+- **T04** "The string is damaged." gives a PV string under solar
   (ml പി. വി. സ്ട്രിങ്, hi पी. वी. स्ट्रिंग, ta பி. வி. ஸ்ட்ரிங்) and a thread under sewing (നൂൽ / धागा / நூல்). With no
   context it gets an "ambiguous term" note. The other sentences from brief §9 are in the same file.
 - **What the baseline gets wrong** on these inputs (the value errors are all caught by the safeguards; see evidence/benchmark.md):
@@ -96,6 +106,9 @@ engine/  (pure Python library - the "module")
   context.py      domain plan from packs/<locale>/domains.json (sense pre-edits, hints, ambiguity notes)
   pipeline.py     protect -> translate -> restore -> post-fix -> validate + retry ladder (per sentence, batched)
   safeguards.py   numbers/sign, units, IDs, protected terms, negation, conditions, direction, dates -> warnings
+  repair.py       auto-repair of a flagged sentence (n-best, rewrites, clause split) before a warning is shown
+  postfix.py      14 deterministic fixes for measured model quirks (RULES_VERSION "14")
+  chunks.py       optional chunk mode: streamed fragments -> complete sentences, translated in order
   proposals.py    Phase 1 renderer, Decimal totals, variant + dictionary store
   packs.py        language packs: list / import (SHA-256) / activate / remove; shared assets kept while needed
   backends/indictrans2_ct2.py   the model adapter (CTranslate2 + SentencePiece, script unification)
@@ -109,8 +122,11 @@ web code: `from engine.api import translate`.
 **How context works.** Before an English sentence goes to the model, an ambiguous word is rewritten into the phrase
 that the model translates in the chosen sense. In solar, "string" becomes "PV string", "plant" becomes "solar power
 plant" and "generation" becomes "electricity generation". In battery management, "the charge" becomes "the battery
-charge level". In billing, "charge" becomes "fee". With the sewing hint, "string" becomes "thread". General text gets
-**no** rewrites, so unrelated text never receives solar terms. Each phrase was chosen by measurement
+charge level". In billing, "charge" becomes "fee". With the sewing hint, "string" becomes "thread". For Malayalam or
+Hindi → English, the English output is post-edited instead, only when the source contains the cue word (e.g.
+ബ്രേക്കർ → "circuit breaker", ട്രിപ്പ → "protective trip"). 17 ambiguous terms are covered in both directions; every
+rule has guards for its other readings ("trip to Munnar", "cell phone", "panel discussion" stay as they are). General
+text gets **no** rewrites, so unrelated text never receives solar terms. Each phrase was chosen by measurement
 ([evidence/context_probe_it2.txt](evidence/context_probe_it2.txt)). Pre-editing the English keeps the target grammar
 intact, because Malayalam, Hindi and Tamil attach case endings to the noun.
 
@@ -135,11 +151,18 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
 1. **Domain context** that changes the interpretation (`engine/context.py`, editable `domains.json` per pack).
 2. **Critical-information safeguards** with visible warnings and a per-sentence fallback (`engine/safeguards.py`).
 3. **Value protection + retry ladder** (`engine/protect.py`, `pipeline.py`).
-4. **Post-fixes** for measured model quirks (`engine/postfix.py`, 9 rules): tokeniser spaces ("INV - 03",
-   "4: 30 PM"), the danda, Malayalam chillus, a dropped "?", spaced hyphens.
-5. **Localized dates**: a protected "31 January 2027" is written "2027 ജനുവരി 31" in Malayalam (kept verbatim if
+4. **Post-fixes** for measured model quirks (`engine/postfix.py`, 14 rules): tokeniser spaces ("INV - 03",
+   "4: 30 PM"), the danda, Malayalam chillus, a dropped "?", spaced hyphens, stray marker pieces, "error.Pay" → "error. Pay",
+   and a stray "Â" (the model's own vocabulary contains mojibake pieces; our I/O is UTF-8 throughout,
+   `tests/test_encoding_roundtrip.py` round-trips ₹, dashes, NBSP and curly quotes through every export).
+5. **Auto-repair before flagging** (`engine/repair.py`): a flagged sentence is re-tried (n-best at beam 4, then a
+   meaning-preserving rewrite of "unless"/"until", then a clause split) and a candidate is kept only if every
+   safeguard passes against the original. Otherwise the warning stays, with Edit / Use source.
+6. **Chunk mode** (`engine/chunks.py`): fragments arriving one by one are buffered into sentences and translated in
+   order; the time to the first translated segment is reported.
+7. **Localized dates**: a protected "31 January 2027" is written "2027 ജനുവരി 31" in Malayalam (kept verbatim if
    the user protected it).
-6. **Phase 1 workflow**: generic renderer, exact Decimal totals, approved variants, label drafts, zero-model render.
+8. **Phase 1 workflow**: generic renderer, exact Decimal totals, approved variants, label drafts, zero-model render.
 
 ## Limitations (honest)
 
@@ -151,8 +174,11 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
   But they only check numbers, units, IDs, and negation, condition and direction cue words. They cannot prove that
   a fluent sentence means the same thing: T01 "decrease **by** 20%" became "decreased **to** 20%" in Malayalam, and
   no rule caught it.
-- **Context covers the words we measured** (string, plant, generation, grid export/import, charge, cell, trip).
-  Other ambiguous words pass through unchanged. Add them in `domains.json`.
+- **Context covers the words we measured**: string, plant, generation, grid export/import, and 17 terms checked in
+  both directions (array, breaker, capacity, cell, charge, credit, discharge, earth, fault, load, net metering,
+  panel, service, string, ticket, trip; bill for Indic → English). Rules were chosen for precision: meter and
+  "bill" (English) have no rule because the model already reads them right. Other ambiguous words pass through
+  unchanged; add them in `domains.json`.
 - The 200M model's English output is sometimes clumsy ("Do not restart the device until the insulation has fixed
   the defect").
 - **The mobile app is not built.** `mobile/` is an Expo scaffold. No phone numbers are claimed.
@@ -175,10 +201,11 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
   - the `translate()` module API (`engine/api.py`)
   - the domain context engine (`engine/context.py`, `domains.json`)
   - the critical-information safeguards (`engine/safeguards.py`)
-  - post-fix rules 7–9 and date localization
+  - post-fix rules 7–14 and date localization
   - all of Phase 1 (`engine/proposals.py`, routes, Proposals tab)
-  - the Playground and Packs tabs
-  - benchmarks, the mobile integration document and these docs.
+  - the Playground and Packs tabs, auto-repair (`engine/repair.py`), chunk mode (`engine/chunks.py`), the 17-term
+    context rules in both directions and their precision set
+  - benchmarks, stress sets (`eval/`), the mobile integration document and these docs.
 - **Credits and reuse:** IndicTrans2 / IndicTransToolkit by AI4Bharat (MIT): model weights and the tagging/script
   conventions. CTranslate2 conversions by adalat-ai (MIT). Ideas for CTranslate2 + SentencePiece + Indic sentence
   splitting from [ymoslem/DesktopTranslator](https://github.com/ymoslem/DesktopTranslator) (MIT). Indic NLP Library

@@ -1,16 +1,16 @@
-verify_offline.py - 2026-12-13 09:52 - network blocked, desktop bridge, real model
+verify_offline.py - 2026-12-13 12:01 - network blocked, desktop bridge, real model
 
 check                                                                                      result  time    detail
 -----------------------------------------------------------------------------------------------------------------------------------------------------
 network guard self-test (example.com refused)                                              PASS      0.0s  lookup + connect both refused
-desktop app start (engine in-process, model loads lazily)                                  PASS      0.9s  0.9 s
+desktop app start (engine in-process, model loads lazily)                                  PASS      0.7s  0.7 s
 bridge: GET /api/health                                                                    PASS      0.0s  IndicTrans2 distilled 200M · int8 · CTranslate2 (CPU)
-Phase 2: translate en -> ml (T02 source, uncached)                                         PASS      1.7s  1675 ms, safeguard errors: none
-Phase 2: translate ml -> en (T02 source, uncached)                                         PASS      1.2s  1222 ms, safeguard errors: none
-Phase 2: translate en -> hi (T02 source, uncached)                                         PASS      0.3s  326 ms, safeguard errors: none
-Phase 2: translate hi -> en (T02 source, uncached)                                         PASS      0.2s  209 ms, safeguard errors: none
+Phase 2: translate en -> ml (T02 source, uncached)                                         PASS      1.7s  1668 ms, safeguard errors: none
+Phase 2: translate ml -> en (T02 source, uncached)                                         PASS      1.2s  1210 ms, safeguard errors: none
+Phase 2: translate en -> hi (T02 source, uncached)                                         PASS      0.4s  427 ms, safeguard errors: none
+Phase 2: translate hi -> en (T02 source, uncached)                                         PASS      0.2s  222 ms, safeguard errors: none
 Phase 2: T04 context contrast (solar vs sewing, ml)                                        PASS      0.3s  solar: PV string / sewing: thread
-Phase 1: localize a proposal (ml), then render another customer after unloading the model  PASS      0.9s  rendered with 0 model calls, model unloaded; total ₹49,920.00
+Phase 1: localize a proposal (ml), then render another customer after unloading the model  PASS      1.1s  rendered with 0 model calls, model unloaded; total ₹49,920.00
 Packs: remove ml -> hi still works both ways, no network                                   PASS      2.5s  ml: explicit pack_missing warning; hi: en<->hi OK; ml variant kept
 no socket bound or listening in the engine process                                         PASS      0.0s  0 server sockets during the whole run (+1 internal socketpair wake-up pipe(s) of asyncio, not servers)
 phone server imports nothing from engine/ or server/                                       PASS      0.2s  serve_phone.py: static files only

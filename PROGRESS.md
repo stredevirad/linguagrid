@@ -1,5 +1,7 @@
 # PROGRESS — read this first, update it at the end of every phase
 
+> **History log, not current docs.** Everything that mentions NLLB-200, MADLAD-400, M2M100, fastText, Arabic or Swahili below is pre-brief history (rejected models / legacy features). The current system is described in README.md and docs/HOW_IT_WORKS.md.
+
 Status legend: [ ] not started · [~] in progress · [x] done and tested
 
 ## Phases (prompts in PROMPTS.md)
@@ -18,6 +20,10 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## 13 Dec 2026 autonomous round (U1-I5, newest first)
+- Candidate 1: docs pass, DEMO script re-run on the build, cram sheet, native_check.md, zip built + verified in a
+  temp folder (SUBMISSION_STATUS.md). Fast 532 / slow 94 (+17 legacy skips) / ui_smoke 47/47 / verify_offline OK.
+  Latency check run was CPU-contended (Defender); evidence/benchmark.md unchanged until the final freeze.
+- Context precision: 102 must-not-fire sentences, 0 fires; meter/bill/broad rules dropped; contrast 64/64, 33/33.
 - I5 chunk mode (engine/chunks.py, route, Playground panel): kit fragments -> 3 sentences in order, values intact,
   first segment ~142-237 ms warm; Tamil both directions + removal isolation tested; post-fix rule 13.
 - I4 proposals: 150/150 real-model renders (5x10x3) with independent Decimal totals; 10 fuzz variations never crash

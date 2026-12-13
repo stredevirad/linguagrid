@@ -11,15 +11,20 @@ What happens (engine/pipeline.py does steps 3-6 for every sentence):
   2. splits the text into sentences, keeping line breaks (engine/segment.py);
   3. builds the context (engine/context.py): domain sense choices, protected terms, preferred target terms;
   4. protect -> translate -> restore -> post-fix -> validate + retry ladder (pipeline.localize_batch, memory=False);
-  5. critical-information safeguards compare every source sentence with its translation (engine/safeguards.py)
-     and add warnings that the UI can act on (edit, or use the source text for that sentence).
+  5. critical-information safeguards compare every source sentence with its translation (engine/safeguards.py);
+  6. auto-repair (engine/repair.py): a sentence with an error-level warning is tried again (n-best beam 4, then
+     meaning-preserving rewrites, then a clause split); a candidate is kept only if every safeguard passes against
+     the ORIGINAL source, and the sentence then carries an "auto_repaired" info note;
+  7. anything still wrong keeps its warning, which the UI can act on (edit, or use the source text for that sentence).
+For Indic -> English, step 3 also has English post-edits (domains.json "toEnglish": cue word in the source + domain).
 baseline=True is the bare model on the same sentences (no protection, context, post-fix or safeguards repair) -
 the "baseline vs customized" comparison of the brief.
 
 NO translation memory is used here: scored inference must be uncached (metrics.cached is always false). Phase 1
 (proposals) keeps its own store of approved variants instead.
 
-metrics = {latencyMs, preprocessMs, inferenceMs, postprocessMs, segments, retries, model, cached}: latencyMs is the
+metrics = {latencyMs, preprocessMs, inferenceMs, postprocessMs, segments, retries, model, cached, autoRepaired,
+repairAttempts, repairMs}: latencyMs is the
 whole call; inferenceMs is the time inside the model; preprocessMs is the time before the first model call;
 postprocessMs is the rest (restore, post-fixes, validation, retries' non-model time, safeguards).
 """

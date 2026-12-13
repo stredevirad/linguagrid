@@ -34,19 +34,25 @@ holds the task list T1-T7 and time gates. notes/ (git-ignored) holds the obsolet
 - engine/backends/indictrans2_ct2.py: tokens = [src_tag, tgt_tag] + SentencePiece pieces; script unification
   (ml/ta are transliterated to Devanagari for the model and back; atomic chillus expanded first; danda -> "." for
   ml/ta). Beam 2, 6 threads (evidence/it2_tuning.md), decode length capped at 2x input + 16.
-- Measured: cold load ~5 s for both, +531 MB RSS, peak ~1.15 GB; warm ~60-150 ms per short sentence.
+- Measured (evidence/benchmark.md): cold load 4.5-6.4 s for both after a reboot, +523 MB RSS, peak 1.17 GB;
+  warm ~70-150 ms median per short sentence.
 - Rejected: NLLB-200 (CC-BY-NC licence), MADLAD-400 3B (5.2 GB peak RSS, ~1.2 s/sentence), M2M100 1.2B
   (21/85 placeholder markers survived; Malayalam/Tamil nonsense). Old weights are in _to_delete/.
 
 ## Architecture (Challenge 1 path)
 ```
 engine/api.py          translate(request) - the module API (Phase 2); translate_texts() batches many short texts
-engine/context.py      domain plan from packs/<locale>/domains.json: English sense pre-edits, hints, ambiguity notes
+engine/context.py      domain plan from packs/<locale>/domains.json: English sense pre-edits (en -> xx), English
+                       post-edits "toEnglish" (xx -> en, cue word in the source), hints, ambiguity notes
 engine/safeguards.py   source vs output checks -> warnings (error / warning / info)
 engine/pipeline.py     localize_batch(): protect -> translate -> restore -> post-fix -> validate + retry ladder
                        (memory=False for everything scored; mask_values=False for Indic -> English)
 engine/protect.py      placeholders, numbers+units (with sign), IDs (INV-03, DEMO-PV-1001) -> markers
-engine/postfix.py      rules 1-9 (RULES_VERSION "9"): detokenise, danda, chillus, "?" restore, hyphens, ...
+engine/postfix.py      rules 1-14 (RULES_VERSION "14"): detokenise, danda, chillus, "?" restore, hyphens, stray
+                       marker symbols/fragments, comma-read-as-colon, space after a sentence end, stray "Â"
+engine/repair.py       auto-repair before flagging: n-best (beam 4), meaning-preserving rewrites, clause split;
+                       accepted only if every safeguard passes against the original source
+engine/chunks.py       optional chunk mode: buffered fragments -> complete sentences translated in order
 engine/proposals.py    Phase 1: renderer, Decimal totals, variant + dictionary store (data/proposals/)
 engine/packs.py        PackManager: list / import (folder or zip, SHA-256 checked) / activate / remove
 engine/locale_fmt.py   Babel number/date/currency formatting (Indian grouping)
@@ -68,7 +74,9 @@ plant", generation -> "electricity generation", grid export -> "export of electr
 · 4 protect (en -> xx only) with markers ZZNZZ then #N (81/84 and 78/84 survival, evidence/marker_survival_it2.txt)
 · 5 translate (one batched call) · 6 restore, post-fix, Tamil target fix (சரம் -> ஸ்ட்ரிங் for PV string), localize
 month-name dates · 7 validate + retry ladder (other marker style, then split = amber, then needs_review = red) ·
-8 safeguards. baseline=True = bare model, safeguards only report.
+8 safeguards · 9 auto-repair of flagged sentences (engine/repair.py; badge "auto-repaired", else the warning
+stays with Edit / Use source). xx -> en: toEnglish post-edits for technical domains. baseline=True = bare model,
+safeguards only report. Precision set: eval/context_false_positives.jsonl must give 0 rule fires.
 
 ## Working rules for the coding agent
 - After EVERY task: fast tests (`.venv\Scripts\python -m pytest -m "not slow"`), commit "event: Tn ...", push,
