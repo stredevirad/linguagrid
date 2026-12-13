@@ -1,20 +1,21 @@
-# HANDOFF — 13 Dec 2026 09:30 IST (EVENT_PLAN.md is the brief; OVERNIGHT_PLAN.md is obsolete)
+# HANDOFF - 13 Dec 2026 ~10:00 IST (EVENT_PLAN.md is the task list; OVERNIGHT_PLAN.md is obsolete)
 
-Done:
-- T1: IndicTrans2 200M backend, packs (packs/<locale>/ + engine/packs.py), engine/api.py translate(), tuning
-  (beam 2, 6 threads), probes in evidence/.
-- T2: per-pack domains.json (scripts/domain_seed.py seeds it once; packs re-imported into data/packs/installed),
-  engine/context.py (senses, hints, ambiguity notes, ta target fix), engine/safeguards.py (numbers/sign/units/IDs/
-  protected/negation/conditionals/direction/months, word-level cues), post-fix rule 8 (?), Indic->en unmasked
-  (DECISIONS.md), baseline mode reports safeguard warnings, routes /api/v2/samples + /api/packs/{l}/files/{name} +
-  /api/packs/{l}/install. UI: 3 tabs (Proposals placeholder, Playground, Packs) + Legacy toggle. Checked in Chrome.
-  evidence/context_contrast.md (scripts/context_contrast.py) = §9 table + T04 in ml/hi/ta.
-- T3: engine/proposals.py (one renderer for all 5 templates, Decimal HALF-UP totals, variant store
-  data/proposals/variants/<tid>/<locale>/<sourceVersion>.json, dictionaries data/proposals/dictionaries/<locale>.json,
-  approved edits never overwritten, only changed strings re-translated, drafts for missing labels, render = 0 model
-  calls), server/proposal_routes.py, ProposalsTab.tsx (edit strings + labels in ml, export/import JSON, Unload model,
-  full preview). examples/ = ml + hi exports. Checked in Chrome.
-In progress: nothing.
-Next: T4 docs/MOBILE_INTEGRATION.md + Packs UI polish; T5 benchmarks (scripts/benchmark.py -> evidence/benchmark.md).
-Broken/known: glossary.json preferredTranslations drafts not yet filled (cut-list item for ta). Dates inside
-  protected spans stay English in the output ("31 January 2027") - could be localized via Babel later.
+Done (all committed + pushed):
+- T1 IndicTrans2 200M backend, packs + manifests, engine/api.translate(); T2 context engine (domains.json),
+  safeguards, Playground + Packs tabs (3-tab UI + Legacy toggle); T3 Phase 1 proposals (engine/proposals.py, routes,
+  Proposals tab, examples/); review fixes (localized dates, post-fixes, lazy placeholders); glossary drafts.
+- T4 docs/MOBILE_INTEGRATION.md (Packs UI was done in T2).
+- T5 scripts/benchmark.py -> evidence/benchmark.md + .json: warm uncached median 72-146 ms per short message,
+  cold 1.2 s/model (cache warm), +523 MB, peak 1.17 GB, safeguard errors baseline 10-32 -> 0 in all 6 directions,
+  context contrast 33/33.
+- T6 README "For judges" (model URLs/revisions/SHA-256, results, architecture, model choice, limitations,
+  Background IP & AI-use disclosure), SUBMISSION.md, DEMO.md (5-min video script), docs/HOW_IT_WORKS.md,
+  docs/WRITTEN_TEST_PREP.md (25 Q&A), THIRD_PARTY_LICENSES (IndicTrans2 rows), verify_offline.py for Challenge 1
+  (evidence/verify_offline.txt: OFFLINE OK).
+Tests: fast 295 passed; slow 20 passed + 17 skipped (legacy).
+In progress: T7 freeze.
+Next (T7): move strategy files (OVERNIGHT_PLAN.md, playbook PDF, PROMPTS.md) to git-ignored notes/ (default - the user
+  has not answered); build Source_Code.zip (git archive of HEAD, no personal files); record the final SHA.
+Broken/known: glossary/label drafts need native review (evidence/glossary_review_pending.md); T01 ml "decrease by 20%"
+  -> "to 20%" is not caught by any safeguard; the desktop window itself has not been clicked through by a person
+  today (app_desktop.py --check passes) - run LinguaGrid.bat once before recording.

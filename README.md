@@ -1,168 +1,185 @@
-# LinguaGrid: offline translation and localization for solar operations
+# LinguaGrid: offline translation and proposal localization for solar operations
+
+SolYield AI Hackathon 2026, **Challenge 1: Offline AI Translation & Intelligent Content Localization**.
+English ↔ **Malayalam** and English ↔ **Hindi**, both directions; English ↔ Tamil as the optional third language.
+Everything runs on a laptop CPU with the network off.
 
 ## For judges
 
-**What it is.** A desktop app that localizes what a solar O&M platform sends to people — app screens, technician ↔
-site-owner chat, weekly reports, quotes, service forms, Word / HTML / Markdown files — into **Hindi, Malayalam, Tamil,
-Arabic and Swahili** (and back to English), on a laptop CPU with **Wi-Fi off**. Around an open model it adds the
-"intelligent" part: placeholder/tag/number protection with a retry ladder, a solar glossary, a translation memory
-that learns from human fixes, reusable templates, and a phone page that keeps working after the laptop is unplugged.
+**What it is.** A desktop app (one window, three tabs) with a reusable Python translation module behind it:
 
-**Compliance at a glance** (details and evidence per rule: [SUBMISSION.md](SUBMISSION.md))
+| Tab | Brief | What you can do |
+|---|---|---|
+| **Proposals** | Phase 1 | Pick a starter-kit template + customer + language → **Localize**. Only missing or changed strings are translated, and missing category labels become drafts. Edit any paragraph or label: it is saved as *approved* and never overwritten. Export/import the variant and the dictionary as two JSON files. Render any other customer with **0 model calls**, even after **Unload model** |
+| **Playground** | Phase 2 | Paste text or import a UTF-8 .txt, pick the direction (installed packs only), domain, hint and protected terms. See **context OFF vs ON** side by side, plus the **Baseline (raw model)**. Each run shows its measured latency. Every safeguard warning sits next to its sentence, with **Edit** or **Use source text for this sentence** |
+| **Packs** | Packs/module | Install / activate / remove language packs. Shared model assets are installed once and kept while any pack needs them. Edit each pack's dictionaries (domains, glossary, categories) |
 
-| Rule | How LinguaGrid meets it |
-|---|---|
-| All inference on the local device; works with the network disabled | Model runs in-process on the CPU; `scripts/verify_offline.py` runs the whole demo with the network blocked ([evidence/verify_offline.txt](evidence/verify_offline.txt)) |
-| "A local static file server is allowed, but it must not execute AI inference" | The app is a **desktop window** (`LinguaGrid.bat`): the UI calls the engine through pywebview's JS bridge, in-process, **no inference server, no port**. The phone gets **static JSON files** from a stdlib file server that never imports the engine (test: `tests/test_desktop.py`) |
-| Models and dependencies permit commercial use + redistribution | **MADLAD-400 3B (Apache-2.0)**; every Python/npm package listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). NLLB-200 (CC-BY-NC) and fastText lid.176 (CC-BY-SA) were removed |
-| Improve with glossaries, translation memory, placeholder protection… ; show measurable improvement | No fine-tuning; measured raw model vs pipeline: [evidence/eval_report.md](evidence/eval_report.md) (headline below) |
+**Compliance at a glance**
 
-**Requirements.** Windows 10/11 (Edge WebView2 runtime is preinstalled on Windows 11; older Windows:
-https://developer.microsoft.com/microsoft-edge/webview2/). Python 3.11, Node.js 20+ (setup only). **RAM: 16 GB
-tested; the app process peaks at ~5.2 GB while loading the model and stays at ~2.9 GB, so 8 GB machines should work
-with other apps closed.** Disk: ~3 GB model + ~1 GB Python/npm packages. CPU only, no GPU.
+| Rule (brief) | How LinguaGrid meets it | Evidence |
+|---|---|---|
+| Scored inference on the device; external internet blocked | The model runs **in-process** on the CPU. No network calls at runtime | `scripts/verify_offline.py` blocks the network and runs every flow: [evidence/verify_offline.txt](evidence/verify_offline.txt) |
+| Local static hosting OK, **no server-side inference** | The app is a pywebview **desktop window**. The UI calls the engine through the JS bridge, in memory (no port, no HTTP server). `dev_server.bat` is a developer tool only | `tests/test_desktop.py`; verify_offline checks that no socket is bound |
+| No proprietary/paid API; commercial use + redistribution | IndicTrans2 distilled 200M (**MIT**), CTranslate2 (MIT); all packages listed | [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) |
+| Scored translation **uncached** | `engine/api.translate` never uses a translation memory; `metrics.cached` is always false | `tests/test_t1_engine.py`, benchmark asserts |
+| Missing pack → explicit warning, never a cloud request | `pack_missing` warning; nothing is downloaded at runtime | `tests/test_t1_engine.py`, verify_offline |
+| Mobile path; no mobile benchmark claims | Expo dev build + Hermes + ONNX Runtime Mobile path, **not yet run on a device** | [docs/MOBILE_INTEGRATION.md](docs/MOBILE_INTEGRATION.md) |
 
-**Setup (once, online) and run (offline):**
+### Setup (once, online) and run (offline)
+
+Requirements: Windows 10/11 (Edge WebView2 is preinstalled on Windows 11), Python 3.11, Node.js 20+ (setup only),
+CPU only. Tested on an Intel Core Ultra 5 125H with 16 GB RAM. The app peaks at about **1.2 GB RAM**. Disk: 1.7 GB
+of models + about 0.3 GB of Python packages.
 
 ```powershell
-setup.bat                       # venv + pinned packages + web build + model (2.97 GB, sha256-checked) + demo data + offline check
-                                # no internet for the model? setup.bat --offline-models D:\madlad400-3b-mt-ct2-int8
-LinguaGrid.bat                  # the app (turn Wi-Fi off first if you like)
+setup.bat          # venv + pinned packages + web build + models (SHA-256 checked) + language packs + offline check
+LinguaGrid.bat     # the app - turn Wi-Fi off first
 ```
 
-macOS/Linux: `./setup.sh` then `./linguagrid.sh` (pywebview needs GTK or Qt on Linux).
+Without internet for the models, copy the two model folders from a USB stick:
+`setup.bat --offline-models D:\models`. macOS/Linux: `./setup.sh`, then `./linguagrid.sh`.
 
-**Verify offline:** `.venv\Scripts\python scripts\verify_offline.py` → table + "OFFLINE OK - no inference server".
-**Evaluation:** `.venv\Scripts\python eval\run_eval.py` → [evidence/eval_report.md](evidence/eval_report.md).
-**Demo script:** [DEMO.md](DEMO.md). **Plain-English explainer:** [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+Other checks:
+- `.venv\Scripts\python scripts\verify_offline.py`: every flow runs with the network blocked; it ends with
+  "OFFLINE OK - no inference server".
+- `.venv\Scripts\python scripts\benchmark.py` → [evidence/benchmark.md](evidence/benchmark.md).
+- `.venv\Scripts\python -m pytest -m "not slow"` runs about 300 tests in about 40 s without the model. `-m slow` runs
+  the real-model tests.
+- `.venv\Scripts\python app_desktop.py --check` is a headless self-test.
 
-## Measurable improvements
+### Model download: exact sources (`scripts/setup_models.py`, every file SHA-256 checked)
 
-<!-- EVAL_HEADLINE -->
+| Asset | Hugging Face repo @ revision | Files (size, SHA-256 of model.bin) | Licence |
+|---|---|---|---|
+| `en-indic` | [adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M](https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M) @ `ee04de9a86e42920ac310a0fe5a1505c85671b68`, folder `en-indic-200m-ct2/ctranslate2_model` | model.bin 847,151,318 B `2b4b4c195008f27e97f39be503f470b583c22fd670e67a9a886431df61348eba` + config, vocabularies, SentencePiece `vocab/model.SRC`/`.TGT` | MIT |
+| `indic-en` | [adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M](https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M) @ `524aade4f724dccbc6cd5ffb5e3c5c832a2baee4`, folder `indic-en-200m-ct2/ctranslate2_model` | model.bin 847,167,702 B `a88c1c56918d267c4003279b2b3d4ed47f7e18a859d38ebb8491da6c422e4de8` + the same set | MIT |
 
-## Why this exists
+The SHA-256 of all 12 files is in `scripts/setup_models.py` and `packs/assets.json`. The weights are the official
+AI4Bharat IndicTrans2 distilled 200M checkpoints (MIT) converted to CTranslate2. We quantise them to int8 in memory
+when loading (`compute_type="int8"`), so there is **no custom model artifact** to distribute.
 
-A bare translation model breaks `{{customer}}` placeholders (MADLAD writes `{{ग्राहक}}`, `{{عميل}}`, `{{mteja}}`),
-transliterates brand names (SolYield → "सोलइल्ड"), turns "plant yield" into a crop harvest, "soiling" into "faeces"
-(Tamil) and "inverter" into "transformer" (Arabic). LinguaGrid wraps the model in a seven-step pipeline that hides what
-must not change, fixes solar jargon with an editable glossary, checks every sentence, retries when something goes
-missing and remembers human corrections. Reports become reusable templates: translate once, then fill them every
-week with local number formats (₹1,25,000) and no model call.
+## Results (measured, [evidence/benchmark.md](evidence/benchmark.md))
 
-Built for the SolYield AI Hackathon, Challenge 1.
+Warm, **uncached**, end-to-end (`engine/api.translate`: split, context, protection, model, post-fixes, retries,
+safeguards). Inputs are every sentence and every passage of the starter kit's T01–T05 **source** files. Baseline =
+the bare model on identical inputs. Intel Core Ultra 5 125H, 16 GB, Windows 11, beam 2, 6 threads.
 
-## How to run, in detail
+| Direction | short message median / P95 | passage median | safeguard errors baseline → LinguaGrid (16 sentences + 5 passages) |
+|---|---|---|---|
+| en → ml | 137 / 384 ms | 255 ms | 32 → **0** |
+| ml → en | 72 / 111 ms | 198 ms | 10 → **0** |
+| en → hi | 146 / 273 ms | 294 ms | 32 → **0** |
+| hi → en | 78 / 129 ms | 163 ms | 12 → **0** |
+| en → ta (optional) | 140 / 345 ms | 318 ms | 32 → **0** |
+| ta → en (optional) | 81 / 143 ms | 184 ms | 10 → **0** |
 
-- **The app:** `LinguaGrid.bat`. Loads the model (~10 s), then opens a window with six tabs: Translate · App UI
-  strings · Chat · Documents · Templates · Glossary & Memory. Every tab has "Load sample".
-- **Phone (offline after unplugging):** in the app, App UI strings → **Export phone pack**. Then `PhoneServer.bat`
-  (a static file server on port 8000: files only, no model), `adb reverse tcp:8000 tcp:8000`, and open
-  `http://localhost:8000/m` in Chrome on the phone:
-  `adb shell am start -n com.android.chrome/com.google.android.apps.chrome.Main -d http://localhost:8000/m`.
-  The page stores the pack in localStorage and installs a service worker, so after unplugging it still reloads,
-  switches languages (Arabic right-to-left) and shows the templates.
-- **Demo data:** `setup.bat` runs `scripts/prepare_demo.py` (imports human translations, localizes the field-app
-  bundle and the three templates). Re-running is cheap; `--relocalize` redoes everything after a model change (human
-  corrections still win).
-- **Tests:** `.venv\Scripts\python -m pytest -m "not slow"` (~230 tests, no model, ~1 min) or all tests with the real
-  model (~10 min).
-- **Developer server (NOT part of the submission):** `dev_server.bat` runs the same FastAPI app over HTTP on :8000
-  with Swagger docs at `/docs`. The rules forbid a server that runs inference, so the submitted app never uses it.
+- **Cold init:** 1.2 s per model with the OS file cache warm, 4.5–6.4 s for both after a reboot. +523 MB RSS after
+  loading both; peak process 1.17 GB during the whole benchmark.
+- **Size:** two shared model assets of 817 MB each, downloaded once. A language pack is about 20 KB (manifest +
+  dictionaries). The inference runtime (ctranslate2 + sentencepiece + indic-nlp + pysbd + babel) is 101 MB.
+- **Context contrast:** 33/33 checks pass. T04 "The string is damaged." gives a PV string under solar
+  (ml പി. വി. സ്ട്രിങ്, hi पी. वी. स्ट्रिंग, ta பி. வி. ஸ்ட்ரிங்) and a thread under sewing (നൂൽ / धागा / நூல்). With no
+  context it gets an "ambiguous term" note. The other sentences from brief §9 are in the same file.
+- **What the baseline gets wrong** on these inputs (the value errors are all caught by the safeguards; see evidence/benchmark.md):
+  "-2.5 kW" becomes "- 2.5 kilowatt" (sign lost), "125.4 kWh" becomes "125.4 kilowatt per hour" in Hindi (a
+  different unit), "INV-03" becomes "INV - 03" or "आईएनवी - 03", "SOC" is spelled out as "S. O. C.", Tamil "7.5%"
+  becomes "7 . 5 %", and "string" becomes a cord (hi डोरी) or a necklace string (ta சரம்).
+- Desktop numbers only: these are **not** mobile benchmarks.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Desktop["LinguaGrid.bat — one process, no inference server"]
-        UI["Web UI (React) in a pywebview window<br/>static files from 127.0.0.1"]
-        BR["DesktopApi.request()<br/>JS bridge, in-process"]
-        API["server/app.py routes<br/>(FastAPI app, called in memory)"]
-        subgraph Engine["engine/ (pure Python library)"]
-            FMT["formats/: text, i18n JSON,<br/>chat, HTML + Markdown, DOCX"]
-            TPL["templates.py + locale_fmt.py"]
-            PIPE["pipeline.py localize_batch"]
-            GL["glossary.py"]
-            TM["tm.py + bundles.py (SQLite)"]
-            BK["backends/madlad_ct2.py<br/>MADLAD-400 3B int8, CTranslate2"]
-        end
-    end
-    PACK["data/phone-pack/*.json<br/>(export, no model call)"]
-    PS["PhoneServer.bat<br/>static files only"]
-    PH["Phone /m<br/>PWA + localStorage"]
-    UI --> BR --> API --> FMT --> PIPE
-    API --> TPL --> FMT
-    PIPE --> GL
-    PIPE --> TM
-    PIPE --> BK
-    API -. export .-> PACK --> PS --> PH
+```
+web/ (React UI)  --window.pywebview.api.request()-->  app_desktop.py (bridge, in memory, no socket)
+                                                       └─ server/*_routes.py (FastAPI app, called in-process)
+engine/  (pure Python library - the "module")
+  api.py          translate({text, sourceLanguage, targetLanguage, context}) -> {text, warnings, metrics}
+  context.py      domain plan from packs/<locale>/domains.json (sense pre-edits, hints, ambiguity notes)
+  pipeline.py     protect -> translate -> restore -> post-fix -> validate + retry ladder (per sentence, batched)
+  safeguards.py   numbers/sign, units, IDs, protected terms, negation, conditions, direction, dates -> warnings
+  proposals.py    Phase 1 renderer, Decimal totals, variant + dictionary store
+  packs.py        language packs: list / import (SHA-256) / activate / remove; shared assets kept while needed
+  backends/indictrans2_ct2.py   the model adapter (CTranslate2 + SentencePiece, script unification)
+packs/<locale>/   pack.json (manifest: directions, dependencies, model paths, sizes, SHA-256, licences),
+                  glossary.json + categories.json (starter kit), domains.json (editable context dictionary)
 ```
 
-The engine has no web code (`from engine.pipeline import localize_batch`). The model sits behind one interface
-(`translate_batch(texts, src, tgt)` in `engine/backends/base.py`), so it can be swapped without touching the rest.
+UI, rendering, the model adapter and storage are separate modules. The same `engine/` is importable without any
+web code: `from engine.api import translate`.
 
-## The pipeline and its three modes
+**How context works.** Before an English sentence goes to the model, an ambiguous word is rewritten into the phrase
+that the model translates in the chosen sense. In solar, "string" becomes "PV string", "plant" becomes "solar power
+plant" and "generation" becomes "electricity generation". In battery management, "the charge" becomes "the battery
+charge level". In billing, "charge" becomes "fee". With the sewing hint, "string" becomes "thread". General text gets
+**no** rewrites, so unrelated text never receives solar terms. Each phrase was chosen by measurement
+([evidence/context_probe_it2.txt](evidence/context_probe_it2.txt)). Pre-editing the English keeps the target grammar
+intact, because Malayalam, Hindi and Tamil attach case endings to the noun.
 
-| Step | `full` | `no_glossary` | `raw` |
-|---|---|---|---|
-| 1. Exact memory lookup (human corrections win over machine answers) | yes | – | – |
-| 2. Glossary rewrite of the English ("soiling" → "dust on the panels") | yes | – | – |
-| 3. Protect: placeholders, tags, numbers + units, money, codes, URLs, brand names → `[0]`, `[1]`… | yes | yes (no glossary terms) | – |
-| 3b. Pattern memory on the masked sentence ("Generated [0] today.") | yes | – | – |
-| 4. Translate (batched MADLAD, beam 2) | yes | yes | yes |
-| 5. Restore tokens, fix measured model quirks, glossary replace rules | yes | yes (no replace rules) | – |
-| 6. Validate + retry ladder: `[N]` → `ZZNZZ` markers → split (amber) → needs review (red) | yes | yes | – |
-| 7. Store in memory (only when validation is clean) | yes | – | – |
+**How values are kept.** Placeholders, numbers with units and sign, IDs (INV-03, DEMO-PV-1001) and protected terms
+are hidden behind markers before translation and restored after. The marker style was picked by measurement:
+`ZZ0ZZ` survived 81/84 times against 68/84 for `[0]` ([evidence/marker_survival_it2.txt](evidence/marker_survival_it2.txt)).
+If a marker goes missing, the sentence is retried with another marker style, then split around the value (flagged
+amber), and finally flagged red. A token is never dropped silently. For Indic → English nothing is masked: the
+model copies Latin-script values unchanged, and the safeguards check them afterwards.
 
-- The Translate tab's **Compare** switch shows raw, no_glossary and full side by side; no_glossary never touches
-  memory, so the comparison is always live.
-- `[N]` markers survive 84/85 protected tokens on MADLAD ([evidence/marker_survival_madlad.txt](evidence/marker_survival_madlad.txt));
-  the ladder handles the rest and never drops a token silently.
-- Malayalam post-fixes (from the native review): atomic chillus (MADLAD writes the old ZWJ form), broken-chillu
-  repair, ZWNJ in ഓഫ്‌ലൈൻ. Hindi: sentence-final `.` → `।`.
-- The machine memory is keyed by glossary version + post-fix version + model id, so changing any of them never
-  reuses a stale answer; human translations always win.
-- Language detection: script first (Devanagari, Malayalam, Tamil, Arabic). Latin script: Swahili vs English word lists,
-  then a word-shape tie-break. No language-ID model.
-- Speed (Core Ultra 5 125H, 8 threads): ~1.2 s per sentence batched, ~3 s for one sentence
-  ([evidence/madlad_tuning.txt](evidence/madlad_tuning.txt)). Memory hits and template fills are instant.
+## Model choice
 
-## What is reused and what we built
+| Model | Licence | Why |
+|---|---|---|
+| **IndicTrans2 distilled 200M** (chosen) | MIT | Built for Indian languages; 0.82 GB per direction; ~70–150 ms per sentence warm on CPU; +523 MB RAM |
+| NLLB-200 distilled 600M | CC-BY-NC 4.0 | Rejected: non-commercial licence (the rules require commercial use + redistribution) |
+| MADLAD-400 3B MT (int8) | Apache-2.0 | Used before the brief, then replaced: 2.97 GB download, 5.2 GB peak RAM while loading, ~1.2 s per sentence batched |
+| M2M100 1.2B | MIT | Rejected: only 21/85 placeholder markers survived; Malayalam and Tamil output was nonsense |
 
-**Reused (open source; full list with versions: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)):**
-MADLAD-400 3B MT (Google, Apache-2.0) in a CTranslate2 int8 conversion (MIT) · CTranslate2 (MIT) · SentencePiece
-(Apache-2.0) · pysbd, Indic NLP Library (MIT) · python-docx, BeautifulSoup (MIT) · Babel (BSD) · sacrebleu
-(Apache-2.0) · FastAPI (MIT) · pywebview (BSD-3) · React, Vite, Tailwind, i18next, vite-plugin-pwa (MIT) · Noto
-fonts (OFL) · ideas from [ymoslem/DesktopTranslator](https://github.com/ymoslem/DesktopTranslator) (MIT).
+## Improvements over the bare model (what we added)
 
-**Built for this hackathon:** the pipeline with the retry ladder (`engine/pipeline.py`, `protect.py`, `validate.py`,
-`postfix.py`); the solar glossary (43 rules in `data/glossary.csv`); the translation memory with 60 human-approved
-sentences (`data/seed_tm.csv`, 56 from the native ml/hi/ta review); format adapters (i18next JSON with incremental
-sync, chat, HTML, Markdown, DOCX); templates with lakh grouping, Arabic-Indic digits and bidi-safe Arabic values; the
-desktop bridge, the static phone pack, the offline verification and the evaluation.
+1. **Domain context** that changes the interpretation (`engine/context.py`, editable `domains.json` per pack).
+2. **Critical-information safeguards** with visible warnings and a per-sentence fallback (`engine/safeguards.py`).
+3. **Value protection + retry ladder** (`engine/protect.py`, `pipeline.py`).
+4. **Post-fixes** for measured model quirks (`engine/postfix.py`, 9 rules): tokeniser spaces ("INV - 03",
+   "4: 30 PM"), the danda, Malayalam chillus, a dropped "?", spaced hyphens.
+5. **Localized dates**: a protected "31 January 2027" is written "2027 ജനുവരി 31" in Malayalam (kept verbatim if
+   the user protected it).
+6. **Phase 1 workflow**: generic renderer, exact Decimal totals, approved variants, label drafts, zero-model render.
 
-## Limitations
+## Limitations (honest)
 
-- **Speed:** a 3B model on a laptop CPU is ~1.2 s/sentence batched. Memory and templates hide this for repeated
-  content; a long new document takes minutes.
-- **Arabic and Swahili have not been reviewed by a native speaker** (including the Arabic "inverter" replace rule).
-  Malayalam, Hindi and Tamil were reviewed; their corrections are in the seed memory.
-- **The phone does not translate.** It shows content localized on the laptop (app strings, templates with example
-  values). Word templates are not on the phone.
-- The Expo React Native app was not built (`mobile/` is a scaffold); the phone pack's `bundles/<lang>.json` files are
-  i18next JSON that such an app can ship.
-- Hinglish is out of scope. Document jobs are kept in memory and lost on restart.
+- **Native review is still needed.** The glossary `preferredTranslations` and the category labels made by the
+  engine are marked `draft` ([evidence/glossary_review_pending.md](evidence/glossary_review_pending.md)). Some are
+  wrong: "soiling" → മണ്ണ് means "soil".
+- **Safeguards are rule-based.** They check numbers, units, IDs, negation, condition and direction cue words. They
+  cannot prove that a fluent sentence means the same thing: T01 "decrease **by** 20%" became "decreased **to** 20%"
+  in Malayalam, and no rule caught it.
+- **Context covers the words we measured** (string, plant, generation, grid export/import, charge, cell, trip).
+  Other ambiguous words pass through unchanged. Add them in `domains.json`.
+- The 200M model's English output is sometimes clumsy ("Do not restart the device until the insulation has fixed
+  the defect").
+- **The mobile app is not built.** `mobile/` is an Expo scaffold. No phone numbers are claimed.
+- Legacy features from before the brief (app strings, chat, documents, weekly-report templates, translation memory)
+  are still in the code behind a "Legacy" switch. They are not part of this submission.
 
-## Roadmap
+## Background IP & AI-use disclosure
 
-1. On-device translation on Android with a smaller commercial-friendly model (e.g. Mozilla's MPL-2.0 Firefox
-   Translations models), reusing the glossary and memory exported as files.
-2. An Expo app that ships the phone pack's i18next bundles.
-3. Native review of Arabic and Swahili; glossary terms learned from SolYield's own documents.
+- **Before the event (5 Dec 2026 – 13 Dec 2026 08:30 IST, commits `ad3db71` … `2500142`)**, the participant built
+  these with AI coding assistants (Claude Code, Gemini CLI): the engine core (CTranslate2 loading, sentence
+  splitting, placeholder protection and validation, retry ladder, post-fix rules 1–6, locale formatting), the
+  glossary/translation-memory machinery, the web UI shell and legacy tabs, the pywebview desktop bridge, the
+  offline-verification and licence scripts.
+- **On event day (13 Dec 2026, from commit `5c09bc2`, git history is the record)**, also with Claude Code: the switch
+  to IndicTrans2 200M (backend, script unification, marker and beam/thread tuning), language packs and manifests
+  (`engine/packs.py`, `packs/`), the `translate()` module API (`engine/api.py`), the domain context engine
+  (`engine/context.py`, `domains.json`), the critical-information safeguards (`engine/safeguards.py`), post-fix
+  rules 7–9 and date localization, all of Phase 1 (`engine/proposals.py`, routes, Proposals tab), the Playground and
+  Packs tabs, benchmarks, the mobile integration document and these docs.
+- **Credits and reuse:** IndicTrans2 / IndicTransToolkit by AI4Bharat (MIT): model weights and the tagging/script
+  conventions. CTranslate2 conversions by adalat-ai (MIT). Ideas for CTranslate2 + SentencePiece + Indic sentence
+  splitting from [ymoslem/DesktopTranslator](https://github.com/ymoslem/DesktopTranslator) (MIT). Indic NLP Library
+  (MIT). Every other dependency is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). Starter-kit data
+  (templates, customers, dictionaries, evaluation texts) is from the organisers and is used as provided.
 
 ## Project files
 
-- `app_desktop.py` (the app), `engine/` (library), `server/app.py` (routes; HTTP only in dev), `web/` (UI + phone page)
-- `data/glossary.csv`, `data/seed_tm.csv` (live glossary and human translations), `sample_content/` (demo inputs)
-- `eval/` (evaluation), `evidence/` (measurements), `scripts/` (setup, verification, demo prep), `tests/`
-- [SUBMISSION.md](SUBMISSION.md), [DEMO.md](DEMO.md), [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md),
-  [docs/QA_PREP.md](docs/QA_PREP.md), [docs/PITCH.md](docs/PITCH.md), [DECISIONS.md](DECISIONS.md)
+- `app_desktop.py` (the app), `engine/` (the module), `server/` (routes, called in-process), `web/` (UI)
+- `packs/` (language packs), `sample_content/proposals` + `sample_content/evaluation` (starter-kit inputs, copied)
+- `examples/` (exported ml + hi variants and dictionaries), `evidence/` (measurements), `scripts/`, `tests/`
+- [DEMO.md](DEMO.md) (5-minute video script), [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md),
+  [docs/MOBILE_INTEGRATION.md](docs/MOBILE_INTEGRATION.md), [DECISIONS.md](DECISIONS.md)

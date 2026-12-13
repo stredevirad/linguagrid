@@ -8,15 +8,15 @@ intended commercial use and redistribution." ✓ = permissive or weak-copyleft l
 
 | Kind | What | Licence | Commercial use | Redistribution | Link |
 |---|---|---|---|---|---|
-| Model | MADLAD-400 3B MT (Google) - weights | Apache-2.0 | ✓ | ✓ | https://huggingface.co/google/madlad400-3b-mt |
-| Model | CTranslate2 int8 conversion: SoybeanMilk/madlad400-3b-mt-ct2-int8_float16 @ 9e4271d | MIT (repo tag) | ✓ | ✓ | https://huggingface.co/SoybeanMilk/madlad400-3b-mt-ct2-int8_float16 |
+| Model | IndicTrans2 distilled 200M en-indic + indic-en (AI4Bharat) - weights | MIT | ✓ | ✓ | https://github.com/AI4Bharat/IndicTrans2 |
+| Model | CTranslate2 conversions: adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M @ ee04de9, adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M @ 524aade | MIT | ✓ | ✓ | https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M |
 | Font | Noto Sans, Noto Sans Arabic/Devanagari/Malayalam/Tamil (@fontsource packages) | OFL-1.1 | ✓ | ✓ | https://github.com/notofonts |
 | Web asset | Swagger UI copy in server/static/swagger (dev-only /docs page) | Apache-2.0 | ✓ | ✓ | https://github.com/swagger-api/swagger-ui |
 | Code ideas | ymoslem/DesktopTranslator (CTranslate2 + SentencePiece loading, Indic splitting ideas) | MIT | ✓ | ✓ | https://github.com/ymoslem/DesktopTranslator |
 | Runtime | Microsoft Edge WebView2 Runtime (preinstalled on Windows 11; used by pywebview) | Microsoft software licence - free to use and redistribute with apps | ✓ | ✓ | https://developer.microsoft.com/microsoft-edge/webview2/ |
 | Data | indic-nlp-library resources (sentence splitting rules, bundled in the package) | MIT | ✓ | ✓ | https://github.com/anoopkunchukuttan/indic_nlp_library |
 
-Removed on 13 Dec 2026 because they failed this rule: NLLB-200 distilled 600M (CC-BY-NC 4.0, non-commercial) and fastText lid.176.ftz (CC-BY-SA 3.0, share-alike).
+Removed on 13 Dec 2026 because they failed this rule: NLLB-200 distilled 600M (CC-BY-NC 4.0, non-commercial) and fastText lid.176.ftz (CC-BY-SA 3.0, share-alike). MADLAD-400 3B (Apache-2.0) was replaced by IndicTrans2 200M on event day for size and speed, not for licence reasons.
 
 ## Python packages (75, everything in requirements-lock.txt)
 

@@ -25,10 +25,11 @@ OK_PATTERNS = ["MIT", "BSD", "Apache", "ISC", "PSF", "Python Software Foundation
 
 # Hand-checked rows: things that are not pip/npm packages, or whose metadata is missing/unclear.
 MANUAL = [
-    ("Model", "MADLAD-400 3B MT (Google) - weights", "Apache-2.0",
-     "https://huggingface.co/google/madlad400-3b-mt"),
-    ("Model", "CTranslate2 int8 conversion: SoybeanMilk/madlad400-3b-mt-ct2-int8_float16 @ 9e4271d", "MIT (repo tag)",
-     "https://huggingface.co/SoybeanMilk/madlad400-3b-mt-ct2-int8_float16"),
+    ("Model", "IndicTrans2 distilled 200M en-indic + indic-en (AI4Bharat) - weights", "MIT",
+     "https://github.com/AI4Bharat/IndicTrans2"),
+    ("Model", "CTranslate2 conversions: adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M @ ee04de9, "
+              "adalat-ai/ct2-rotary-indictrans2-indic-en-dist-200M @ 524aade", "MIT",
+     "https://huggingface.co/adalat-ai/ct2-rotary-indictrans2-en-indic-dist-200M"),
     ("Font", "Noto Sans, Noto Sans Arabic/Devanagari/Malayalam/Tamil (@fontsource packages)", "OFL-1.1",
      "https://github.com/notofonts"),
     ("Web asset", "Swagger UI copy in server/static/swagger (dev-only /docs page)", "Apache-2.0",
@@ -124,7 +125,8 @@ def main() -> int:
     for kind, what, lic, link in MANUAL:
         out.append(f"| {kind} | {what} | {lic} | ✓ | ✓ | {link} |")
     out += ["", "Removed on 13 Dec 2026 because they failed this rule: NLLB-200 distilled 600M (CC-BY-NC 4.0, "
-            "non-commercial) and fastText lid.176.ftz (CC-BY-SA 3.0, share-alike).", "",
+            "non-commercial) and fastText lid.176.ftz (CC-BY-SA 3.0, share-alike). MADLAD-400 3B (Apache-2.0) was "
+            "replaced by IndicTrans2 200M on event day for size and speed, not for licence reasons.", "",
             f"## Python packages ({len(py)}, everything in requirements-lock.txt)", "",
             "| Package | Version | Licence | OK |", "|---|---|---|---|"]
     for name, ver, lic in py:

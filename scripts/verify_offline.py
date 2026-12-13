@@ -5,9 +5,9 @@ What it does
      to a host that is not this machine is refused AND recorded) and also records every socket bind() / listen():
      the engine must never open a port.
   2. Starts app_desktop.DesktopApi - exactly what the desktop window talks to - on a temporary COPY of
-     data/linguagrid.db, and runs the whole demo through DesktopApi.request(): health; translate raw / no_glossary /
-     full; app JSON sync; chat replay with auto-detect; template renders (no model call); a Word and an HTML document
-     (base64 upload + download, as the window does it); the phone-pack export.
+     data/linguagrid.db (and temporary pack / proposal folders), and runs the Challenge 1 flows through
+     DesktopApi.request(): Phase 2 translate in 4 directions, the T04 contrast, Phase 1 localize + render with the
+     model unloaded, removing the ml pack while hi keeps working.
   3. Checks the static side: web/dist has no external URL, and scripts/serve_phone.py (the phone's static server)
      imports nothing from engine/ or server/.
   Writes the table to evidence/verify_offline.txt. Exit code 0 = everything passed.
@@ -15,7 +15,7 @@ What it does
 The pywebview window itself adds one listener: its built-in static file server for web/dist on 127.0.0.1 (random
 port). It serves files only; it is not started here because no window is opened.
 
-Run:  .venv\\Scripts\\python scripts\\verify_offline.py     (about 2-4 minutes on the laptop: real model)
+Run:  .venv\\Scripts\\python scripts\\verify_offline.py     (about 30 s: real model)
 """
 from __future__ import annotations
 
@@ -79,9 +79,16 @@ def main() -> int:
             src.backup(dst)
     print(f"Network blocked in this process. Working on a copy of the database: {db}", flush=True)
 
+    # temporary copies: packs (so "remove ml" does not touch the real install) and the proposal store
+
+    from engine.packs import PackManager
+    from engine.proposals import ProposalStore
+    packs = PackManager(source_dir=ROOT / "packs", install_dir=tmp / "packs" / "installed")
+    packs.ensure_defaults()
+    store = ProposalStore(root=tmp / "proposals")
     t0 = time.perf_counter()
-    api = DesktopApi(db_path=db)
-    results.append(("desktop app start: load + warm up MADLAD in-process", not oc.ATTEMPTS,
+    api = DesktopApi(db_path=db, packs=packs, proposals=store)
+    results.append(("desktop app start (engine in-process, model loads lazily)", not oc.ATTEMPTS,
                     f"{time.perf_counter() - t0:.1f} s", time.perf_counter() - t0))
 
     def call(method, path, body=None, files=None):
@@ -93,84 +100,51 @@ def main() -> int:
     def _():
         h = call("GET", "/api/health")
         assert h["model_loaded"] and h["offline"] is True
-        return f"{h['engine']} · glossary {h['glossary_version']}"
+        return h["engine"]
 
-    for mode in ("raw", "no_glossary", "full"):
-        @check(f"bridge: translate mode={mode} (en -> 5 languages)")
-        def _(mode=mode):
-            out = call("POST", "/api/translate", {"text": CUSTOMER, "source": "en", "targets": TARGETS,
-                                                  "mode": mode})["targets"]
-            if mode != "raw":
-                lost = [lang for lang in TARGETS if "{{customer}}" not in out[lang]["text"]]
-                assert not lost, f"{{{{customer}}}} lost in {lost}"
-            else:
-                broken = [lang for lang in TARGETS if "{{customer}}" not in out[lang]["text"]]
-                return f"raw model broke {{{{customer}}}} in {len(broken)}/5: {broken}"
-            return "ml: " + out["ml"]["text"][:60]
+    evaluation = ROOT / "sample_content" / "evaluation" / "texts"
+    for src, tgt in (("en", "ml"), ("ml", "en"), ("en", "hi"), ("hi", "en")):
+        @check(f"Phase 2: translate {src} -> {tgt} (T02 source, uncached)")
+        def _(src=src, tgt=tgt):
+            text = (evaluation / f"T02_{src}.txt").read_text(encoding="utf-8").strip()
+            r = call("POST", "/api/v2/translate", {"text": text, "sourceLanguage": src, "targetLanguage": tgt,
+                                                   "context": {"domain": "battery_management"}})
+            assert r["text"].strip() and r["metrics"]["cached"] is False
+            errors = [w["type"] for w in r["warnings"] if w["severity"] == "error"]
+            return f"{r['metrics']['latencyMs']:.0f} ms, safeguard errors: {errors or 'none'}"
 
-    @check("bridge: app JSON sync (field_app)")
+    @check("Phase 2: T04 context contrast (solar vs sewing, ml)")
     def _():
-        data = json.loads((SAMPLES / "field_app.en.json").read_text(encoding="utf-8"))
-        out = call("POST", "/api/localize/json", {"data": data, "source": "en", "targets": TARGETS})["targets"]
-        return "; ".join(f"{k}: {len(v['translated_keys'])} new, {len(v['reused_keys'])} reused"
-                         for k, v in out.items())
+        s = "The string is damaged. Inspect it before continuing."
+        solar = call("POST", "/api/v2/translate", {"text": s, "sourceLanguage": "en", "targetLanguage": "ml",
+                                                   "context": {"domain": "solar"}})["text"]
+        sewing = call("POST", "/api/v2/translate", {"text": s, "sourceLanguage": "en", "targetLanguage": "ml",
+                                                    "context": {"domain": "general", "hint": "sewing"}})["text"]
+        assert solar != sewing and "നൂ" in sewing and "സ്ട്രിങ" in solar, (solar, sewing)
+        return "solar: PV string / sewing: thread"
 
-    @check("bridge: chat replay with auto-detect")
+    @check("Phase 1: localize a proposal (ml), then render another customer after unloading the model")
     def _():
-        session = json.loads((SAMPLES / "chat_session.json").read_text(encoding="utf-8"))
-        detected, owner_lang = [], "ml"
-        for m in session["messages"]:
-            if m["role"] == "owner":
-                r = call("POST", "/api/chat/translate", {"message": m["text"], "from": "auto", "to": "en"})
-                owner_lang = r["detected"]
-                detected.append(owner_lang)
-            else:
-                r = call("POST", "/api/chat/translate", {"message": m["text"], "from": "en", "to": owner_lang})
-            assert r["text"].strip()
-        assert detected == ["ml", "ml", "hi", "sw"], detected
-        return f"owner languages detected: {detected}"
+        call("POST", "/api/proposals/localize", {"templateId": "annual_maintenance", "locale": "ml"})
+        call("POST", "/api/model/unload")
+        before = call("GET", "/api/model")["calls"]
+        out = call("POST", "/api/proposals/render", {"templateId": "annual_maintenance", "locale": "ml",
+                                                     "customerId": "DEMO-C-010"})
+        assert call("GET", "/api/model")["calls"] == before and not call("GET", "/api/model")["loaded"]
+        total = next(b for b in out["blocks"] if b["type"] == "totals")["lines"][-1]["value"]
+        return f"rendered with 0 model calls, model unloaded; total {total}"
 
-    @check("bridge: template renders, no model call")
+    @check("Packs: remove ml -> hi still works both ways, no network")
     def _():
-        before = call("GET", "/api/health")["model_calls"]
-        done = 0
-        for t in call("GET", "/api/templates"):
-            for lang in ("ml", "ar", "hi"):
-                if lang in t["localized"]:
-                    call("POST", f"/api/templates/{t['id']}/render", {"lang": lang})
-                    done += 1
-        assert done, "no localized template (run scripts/prepare_demo.py)"
-        assert call("GET", "/api/health")["model_calls"] == before
-        return f"{done} renders, 0 model calls"
-
-    def run_document(path: Path) -> str:
-        files = {"file": {"name": path.name, "b64": base64.b64encode(path.read_bytes()).decode(), "type": ""}}
-        job_id = call("POST", "/api/documents", {"targets": "ml,ar", "source": "en"}, files)["job_id"]
-        job = call("GET", f"/api/documents/{job_id}")
-        assert job["status"] == "done", job.get("error")
-        sizes = []
-        for lang in ("ml", "ar"):
-            d = api.request("GET", f"/api/documents/{job_id}/{lang}")
-            assert d["status"] == 200 and d["b64"]
-            sizes.append(f"{d['filename']} {len(base64.b64decode(d['b64']))} B")
-        return ", ".join(sizes)
-
-    @check("bridge: document HTML -> ml, ar (base64 up/down)")
-    def _():
-        return run_document(SAMPLES / "maintenance_quote.template.html")
-
-    @check("bridge: document Word -> ml, ar (base64 up/down)")
-    def _():
-        return run_document(DOCX)
-
-    @check("phone pack export (static JSON, no model call)")
-    def _():
-        from scripts.export_phone_pack import export
-        before = call("GET", "/api/health")["model_calls"]
-        r = export(db, tmp / "phone-pack")
-        assert r["bundles"] >= 2 and r["templates"] >= 1, r
-        assert call("GET", "/api/health")["model_calls"] == before
-        return f"{r['bundles']} bundles, {r['templates']} templates"
+        r = call("DELETE", "/api/packs/ml")
+        assert r["assetsKept"] == ["en-indic", "indic-en"]
+        miss = call("POST", "/api/v2/translate", {"text": "Hello.", "sourceLanguage": "en", "targetLanguage": "ml"})
+        assert miss["warnings"][0]["type"] == "pack_missing"
+        for src, tgt, text in (("en", "hi", "Alarm 039 is active."), ("hi", "en", "अलार्म 039 सक्रिय है।")):
+            assert call("POST", "/api/v2/translate", {"text": text, "sourceLanguage": src,
+                                                      "targetLanguage": tgt})["text"].strip()
+        assert store.variant("annual_maintenance", "ml") is not None  # saved variant kept
+        return "ml: explicit pack_missing warning; hi: en<->hi OK; ml variant kept"
 
     api.close()
 

@@ -1,47 +1,41 @@
-# LinguaGrid — submission summary (SolYield AI Hackathon, Challenge 1)
+# LinguaGrid: submission summary (SolYield AI Hackathon 2026, Challenge 1)
 
-LinguaGrid is an offline translation and localization engine for SolYield's world (solar sites, inverters, service
-requests, weekly reports, AMC quotes) in English, Hindi, Malayalam, Tamil, Arabic and Swahili. It ships as a desktop
-app (`LinguaGrid.bat`) with the model running in-process on the CPU, plus a static "phone pack" for the field app.
+An offline desktop app and Python module that translate English ↔ Malayalam and English ↔ Hindi (English ↔ Tamil
+is the optional third pair) with IndicTrans2 distilled 200M (MIT) on the CPU. It has three parts:
+- **Proposals** (Phase 1): starter-kit templates, exact totals, approved variants that are never overwritten, and a
+  render with zero model calls.
+- **Playground** (Phase 2): context-aware free-text translation with critical-information safeguards.
+- **Packs**: language packs that can be installed and removed.
 
-## Compliance matrix
+Start with [README.md](README.md) "For judges". Measurements are in [evidence/benchmark.md](evidence/benchmark.md).
 
-Rules from [OFFICIAL_RULES.md](OFFICIAL_RULES.md) (Guidelines.docx + Challenge 1 text + 12 Dec announcement).
+## Compliance matrix ([OFFICIAL_RULES.md](OFFICIAL_RULES.md) section C)
 
-| # | Rule | How we comply | Evidence |
-|---|---|---|---|
-| 1 | "All translation … run on the local device. No remote inference, proprietary AI engines or paid inference APIs." | MADLAD-400 3B (open weights) runs in the app process via CTranslate2 on the CPU. No API keys anywhere. | `engine/backends/madlad_ct2.py`; `evidence/verify_offline.txt` |
-| 2 | "The submitted application must work after external network access is disabled." | Everything (model, packages, fonts) is local after setup. `verify_offline.py` blocks every non-local connection inside the process, records any attempt, and runs the whole demo through the desktop bridge: 0 attempts. web/dist has no CDN URL. | `scripts/verify_offline.py` → `evidence/verify_offline.txt`; `scripts/offline_check.py` |
-| 3 | "A local static file server is allowed, but it must not execute AI inference." | The desktop window gets its page from pywebview's static file server (127.0.0.1); every API call goes through `window.pywebview.api.request` → `DesktopApi.request` → the FastAPI app **in memory** (no socket). verify_offline records bind/listen: 0 server sockets in the engine process. The phone server (`scripts/serve_phone.py`, stdlib) serves files only and does not import the engine. `dev_server.bat` (HTTP API) is labelled developer-only. | `app_desktop.py`; `tests/test_desktop.py` (`test_bridge_opens_no_listening_socket`, `test_phone_server_never_imports_the_engine`, `test_phone_server_serves_files_and_nothing_else`) |
-| 4 | "Models, voice assets and dependencies must permit the intended commercial use and redistribution." | MADLAD-400 weights Apache-2.0; ct2 conversion MIT; fonts OFL; all Python/npm packages listed with licences, generated offline. NLLB-200 (CC-BY-NC) and fastText lid.176 (CC-BY-SA) were removed on 13 Dec. | `THIRD_PARTY_LICENSES.md` (`scripts/licenses.py`) |
-| 5 | "Download models and runtime assets in advance." | `setup.bat` downloads once (model pinned to a Hugging Face commit, sha256 per file) or copies from a folder (`--offline-models`). | `scripts/setup_models.py` |
-| 6 | "Reproducible offline application for evaluation on the common judging hardware." | One setup command, pinned versions (`requirements-lock.txt`, `package-lock.json`), idempotent, ends with the offline check. Fresh-clone rehearsal recorded. | `setup.bat` / `setup.sh`; `evidence/hardware_profile.md` |
-| 7 | "Improve results through glossaries, translation memory, placeholder protection, … preprocessing" | Exactly our pipeline: glossary rewrites/DNT/replace rules, exact + pattern translation memory, `[N]` protection with a retry ladder, measured post-fixes. | `engine/pipeline.py`; CLAUDE.md "Pipeline" |
-| 8 | "Fine-tuning earns credit only when it delivers measurable improvements" | We do not fine-tune. We measure the pipeline against the raw model with memory disabled. | `eval/run_eval.py` → `evidence/eval_report.md` |
-| 9 | Open-source model requirement (12 Dec) | MADLAD-400 is an open-weights Apache-2.0 model; our code is in this repo. | `THIRD_PARTY_LICENSES.md` |
+| Rule | How we comply | Evidence |
+|---|---|---|
+| Scored inference local, network blocked | The model runs in the app process (CTranslate2, CPU). Nothing at runtime opens a non-local connection | `scripts/verify_offline.py` → `evidence/verify_offline.txt` (0 blocked attempts) |
+| Static hosting allowed, no server-side inference | pywebview window; UI → `window.pywebview.api.request` → `DesktopApi.request` → FastAPI app in memory. 0 server sockets in the engine process. `dev_server.bat` is developer-only | `app_desktop.py`, `tests/test_desktop.py` |
+| No proprietary / paid AI; commercial use + redistribution | IndicTrans2 200M (MIT) + CTranslate2 conversion (MIT); all packages listed. NLLB-200 (CC-BY-NC) was rejected | `THIRD_PARTY_LICENSES.md` |
+| Exact model sources | Hugging Face repo, commit, and SHA-256 per file | README "Model download", `scripts/setup_models.py`, `packs/assets.json` |
+| Scored translation uncached | `engine/api.translate` uses no translation memory (`memory=False`); `metrics.cached` is false, asserted in tests and benchmarks | `tests/test_t1_engine.py`, `scripts/benchmark.py` |
+| Evaluation texts are sources only | Only the source-language files are read; target files and expectedChecks are never sent to inference (`/api/v2/samples` drops expectedChecks) | `server/event_routes.py`, `scripts/benchmark.py` |
+| Missing pack → explicit warning | `pack_missing` warning, no download | `engine/api.py`, verify_offline |
+| Phase 1: works with the model unloaded, 0 model calls to render | `POST /api/model/unload`, then render: the call counter does not change | `tests/test_t3_proposals.py`, verify_offline |
+| Mobile: integration path, no fake mobile benchmarks | Expo dev build + Hermes + ONNX Runtime Mobile plan, not verified on a device | `docs/MOBILE_INTEGRATION.md` |
 
-## Features mapped to Challenge 1
+## Rubric map
 
-| Challenge asks for | LinguaGrid |
+| Area (points) | Where |
 |---|---|
-| Application interfaces | App UI strings tab: i18next/React Native JSON, keys never translated, incremental sync (only new/changed keys go to the model), inline edits saved as human memory, phone mock incl. Arabic RTL, per-language JSON export |
-| Chatbot conversations | Chat tab: technician (English) ↔ site owner (auto-detected ml/hi/ta/ar/sw), original under each message, one-click replay |
-| Static content | Translate tab (+ Compare raw / no_glossary / full) and Documents tab (HTML, Markdown) |
-| Forms, reports, proposals | Templates tab: weekly solar health report, maintenance quote, service request form |
-| Save reusable templates | Localize once, then "Fill" any number of times with no model call; Indian lakh grouping, KSh, Arabic-Indic digits, bidi-safe Arabic values |
-| Preserve formatting | Placeholder/tag/number protection with validation; DOCX run formatting, tables, RTL; HTML tags; Markdown |
-| Customize | Glossary editor (DNT / rewrite / replace rules) and translation-memory editor; human edits win |
-| Android / iOS (React Native) | Phone pack: static i18next bundles per language (`data/phone-pack/bundles/<lang>.json`) + a PWA page that works offline after unplugging |
+| Phase 1 proposals (25) | `engine/proposals.py`, `server/proposal_routes.py`, `web/src/tabs/ProposalsTab.tsx`, `examples/`, `tests/test_t3_proposals.py` |
+| Phase 2 quality (20) | `engine/api.py`, `engine/pipeline.py`, `engine/postfix.py`; outputs in `evidence/benchmark.md` |
+| Phase 2 context (15) | `engine/context.py`, `packs/<l>/domains.json`; 33/33 contrast checks in `evidence/benchmark.md`, `evidence/context_contrast.md` |
+| Critical information (10) | `engine/safeguards.py`; Playground Edit / Use-source fallback; 0 safeguard errors customized vs 10–32 baseline |
+| Generalization (5) | General domain gets no rewrites; protected terms and IDs are kept in any text |
+| Latency / size / memory (15) | `evidence/benchmark.md`: 72–146 ms median per short message, +523 MB, peak 1.17 GB |
+| Packs / module (10) | `engine/packs.py`, `packs/`, Packs tab; `from engine.api import translate` |
 
-## Limitations (honest list)
+## Limitations
 
-- ~1.2 s per sentence on a laptop CPU (3B model). Memory, pattern memory and templates make repeated content
-  instant; new long documents take minutes.
-- Arabic and Swahili were not reviewed by a native speaker. Malayalam, Hindi and Tamil were (seeded corrections).
-- The phone shows pre-localized content; it does not translate on-device.
-- No Expo app was built; the phone pack is the integration point.
-
-## Roadmap
-
-On-device Android translation with a smaller commercial-friendly model, an Expo app consuming the phone pack,
-native review for Arabic/Swahili, glossary mining from SolYield documents.
+See README "Limitations". In short: the glossary drafts still need native review, the safeguards are rule-based,
+context covers only the measured ambiguous words, and the mobile app is not built.

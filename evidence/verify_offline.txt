@@ -1,22 +1,20 @@
-verify_offline.py - 2026-12-13 08:23 - network blocked, desktop bridge, real model
+verify_offline.py - 2026-12-13 09:52 - network blocked, desktop bridge, real model
 
-check                                                   result  time    detail
-------------------------------------------------------------------------------------------------------------------
-network guard self-test (example.com refused)           PASS      0.0s  lookup + connect both refused
-desktop app start: load + warm up MADLAD in-process     PASS     10.2s  10.2 s
-bridge: GET /api/health                                 PASS      0.1s  MADLAD-400 3B MT · int8 · CTranslate2 (CPU) · glossary e2534729af
-bridge: translate mode=raw (en -> 5 languages)          PASS     16.6s  raw model broke {{customer}} in 5/5: ['hi', 'ml', 'ta', 'ar', 'sw']
-bridge: translate mode=no_glossary (en -> 5 languages)  PASS     13.1s  ml: ഹലോ {{customer}}, നിങ്ങളുടെ സങ്റോ ഇൻവർട്ടറിൽ സോൾയീൽഡ് ഒരു പി
-bridge: translate mode=full (en -> 5 languages)         PASS      7.5s  ml: നമസ്കാരം {{customer}}, നിങ്ങളുടെ Sungrow ഇൻവെർട്ടറിൽ SolYiel
-bridge: app JSON sync (field_app)                       PASS      0.1s  hi: 0 new, 19 reused; ml: 0 new, 19 reused; ta: 0 new, 19 reused; ar: 0 new, 19 reused; sw: 0 new, 19 reused
-bridge: chat replay with auto-detect                    PASS     15.7s  owner languages detected: ['ml', 'ml', 'hi', 'sw']
-bridge: template renders, no model call                 PASS      0.2s  9 renders, 0 model calls
-bridge: document HTML -> ml, ar (base64 up/down)        PASS      0.4s  maintenance_quote.template.ml.html 1052 B, maintenance_quote.template.ar.html 816 B
-bridge: document Word -> ml, ar (base64 up/down)        PASS     20.4s  sample_report.ml.docx 38077 B, sample_report.ar.docx 37929 B
-phone pack export (static JSON, no model call)          PASS      0.2s  6 bundles, 3 templates
-no socket bound or listening in the engine process      PASS      0.0s  0 server sockets during the whole run (+1 internal socketpair wake-up pipe(s) of asyncio, not servers)
-phone server imports nothing from engine/ or server/    PASS      0.4s  serve_phone.py: static files only
-web/dist: no external http(s) asset/CDN URL             PASS      0.1s  clean
+check                                                                                      result  time    detail
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+network guard self-test (example.com refused)                                              PASS      0.0s  lookup + connect both refused
+desktop app start (engine in-process, model loads lazily)                                  PASS      0.9s  0.9 s
+bridge: GET /api/health                                                                    PASS      0.0s  IndicTrans2 distilled 200M · int8 · CTranslate2 (CPU)
+Phase 2: translate en -> ml (T02 source, uncached)                                         PASS      1.7s  1675 ms, safeguard errors: none
+Phase 2: translate ml -> en (T02 source, uncached)                                         PASS      1.2s  1222 ms, safeguard errors: none
+Phase 2: translate en -> hi (T02 source, uncached)                                         PASS      0.3s  326 ms, safeguard errors: none
+Phase 2: translate hi -> en (T02 source, uncached)                                         PASS      0.2s  209 ms, safeguard errors: none
+Phase 2: T04 context contrast (solar vs sewing, ml)                                        PASS      0.3s  solar: PV string / sewing: thread
+Phase 1: localize a proposal (ml), then render another customer after unloading the model  PASS      0.9s  rendered with 0 model calls, model unloaded; total ₹49,920.00
+Packs: remove ml -> hi still works both ways, no network                                   PASS      2.5s  ml: explicit pack_missing warning; hi: en<->hi OK; ml variant kept
+no socket bound or listening in the engine process                                         PASS      0.0s  0 server sockets during the whole run (+1 internal socketpair wake-up pipe(s) of asyncio, not servers)
+phone server imports nothing from engine/ or server/                                       PASS      0.2s  serve_phone.py: static files only
+web/dist: no external http(s) asset/CDN URL                                                PASS      0.1s  clean
 
 blocked network attempts: 0; server sockets: 0; socketpair internals: 2
 OFFLINE OK - no inference server

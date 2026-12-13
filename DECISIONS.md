@@ -86,3 +86,16 @@
   "!w" exclusions (ml അല്ലെങ്കിൽ = "or").
 - max_decoding_length capped at 2x input tokens + 16 (a confused retry cannot run to 256 tokens).
 - Post-fix rule 8: restore a dropped final "?" (measured in ml/hi). detokenise also joins English clitics ("What 's").
+
+## 13 Dec (T5/T6, ~10:00) — benchmarks, docs
+- Benchmarks (scripts/benchmark.py): short messages = every sentence of the T01-T05 SOURCE files (16 per English
+  side), passages = the 5 files whole, 3 repeats each, context = the sample's suggested context. One untimed warm-up
+  per direction; every timed run asserts cached=false and coldStart=false. Cold init is measured separately with a
+  fresh backend (OS file cache warm: 1.2 s/model; after reboot 4.5-6.4 s for both, evidence/it2_tuning.md).
+  Memory via scripts/memory.py (Windows GetProcessMemoryInfo) - no psutil dependency added.
+- A user-protected date ("31 January 2027" in protectedTerms) is kept verbatim; localize_dates only rewrites month
+  dates the user did not protect (the benchmark showed protected_missing errors otherwise).
+- verify_offline.py rewritten for Challenge 1 (Phase 2 in 4 directions, T04, Phase 1 render with the model unloaded,
+  pack removal on a temp copy). The legacy checks (chat, documents, phone pack export) were dropped from it.
+- Pre-event docs that describe MADLAD/Arabic/Swahili/legacy features (PITCH, QA_PREP, MORNING_BRIEF, eval/README)
+  moved to _to_delete/docs_pre_event/ (git-ignored, not deleted). README / SUBMISSION / HOW_IT_WORKS / DEMO rewritten.
