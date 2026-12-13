@@ -15,8 +15,8 @@ one on SolYield-style text it broke `{{customer}}` in all five languages. In Hin
 Malayalam, Tamil and Arabic it just disappeared, so the app would print nonsense. It also translated 'plant yield' as
 a crop harvest. LinguaGrid wraps the AI model with a safety layer. It hides the parts that must not change, fixes
 solar vocabulary, checks every answer and remembers corrections. Reports become reusable templates: translate once,
-then fill in each site's numbers every week. It all runs on this laptop with Wi-Fi off. The phone connects to it with
-a USB cable or over the phone's hotspot, and it keeps working after I unplug it."
+then fill in each site's numbers every week. It all runs on this laptop with Wi-Fi off, inside one desktop app - no server runs the AI. The phone gets
+ready-made files from the laptop and keeps working after I unplug it."
 
 ## What it can do
 
@@ -61,9 +61,9 @@ LinguaGrid is the editor standing next to them. For every sentence:
 3. **Hide what must not change.** Replace things like `{{customer}}`, `412.5 kWh`, `₹1,250`, `<b>`, web addresses
    and brand names with numbered stickers (`[0]`, `[1]`…), so the translator can't touch them. If we have already
    translated the same sentence with only the hidden numbers or names changed, reuse that answer now.
-4. **Translate.** The AI model is Meta's NLLB-200, the 600-million-parameter version, shrunk to 582 MB so it runs
-   on a normal laptop processor. It translates all the sentences of a screen or document together, because that is
-   faster.
+4. **Translate.** The AI model is Google's MADLAD-400 (3 billion parameters, Apache-2.0 licence, so a company may
+   use it commercially), shrunk to 3 GB so it runs on a normal laptop processor. It translates all the sentences of
+   a screen or document together, because that is faster.
 5. **Put things back.** Peel off the stickers and put the original pieces back where they belong. Then fix small
    quirks we measured:
    - The model sometimes turns a colon into an Indian-script symbol.
@@ -83,7 +83,7 @@ There is also an optional **confidence score**. LinguaGrid translates its answer
 close that is to the original, from 0 to 100.
 
 The Translate tab has a **Compare** switch with three columns side by side:
-- **Raw NLLB:** the bare model, none of the steps.
+- **Raw model:** the bare model, none of the steps.
 - **Glossary off:** stickers and checks, but no glossary and no memory.
 - **LinguaGrid:** all seven steps.
 
@@ -94,10 +94,10 @@ Judges can see exactly what each layer adds.
 | What | Result |
 |---|---|
 | Languages | 6: English, Hindi, Malayalam, Tamil, Arabic, Swahili |
-| Speed | about **0.15 s per sentence** when sentences are translated together (0.12–0.19 s depending on the language). A single sentence on its own takes about 0.5 s. Loading the model takes under a second. |
-| Protected pieces kept | **85 of 85**: 17 protected pieces (placeholders, numbers with units, money, codes, tags) in 10 test sentences × 5 languages. The first try kept 82. The retry with different stickers rescued the other 3, so the amber split step was never needed. |
-| Raw model on `Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.` | broke `{{customer}}` in all 5 languages: Hindi `{{ग्राहक}}`, Swahili `mteja}}`, and dropped it in Malayalam, Tamil and Arabic. LinguaGrid keeps it in all 5. |
-| Offline proof (`scripts/offline_check.py`) | **16 of 16 checks passed, 0 network attempts.** Every internet connection is blocked inside the program, then the whole demo runs: all three translate modes, app strings, chat, templates, Word and HTML documents, the web page and the phone page. It also checks that the built web app has no internet links and that all 44 font files are saved for offline use. |
+| Speed | about **1.2 s per sentence** when sentences are translated together, about 3 s for one sentence on its own (8 processor threads). Loading the model takes about 10 s. Anything already in the memory, and every template fill, is instant. |
+| Protected pieces kept | **84 of 85** on the first try (17 protected pieces in 10 test sentences × 5 languages); the one miss (Arabic wrote the word "zero" instead of the sticker) is caught by the checker and retried. Full raw-vs-LinguaGrid numbers: `evidence/eval_report.md`. |
+| Raw model on `Hello {{customer}}, SolYield detected a fault on your Sungrow inverter.` | broke `{{customer}}` in all 5 languages (`{{ग्राहक}}`, `{{കസ്റ്റമര്‍}}`, `{{வாடிக்கையாளர்}}`, `{{عميل}}`, `{{mteja}}`) and spelled SolYield in Hindi/Malayalam/Tamil/Arabic letters. LinguaGrid keeps both in all 5. |
+| Offline proof (`scripts/verify_offline.py`) | every internet connection is blocked inside the program, then the whole demo runs through the desktop app's bridge: all three translate modes, app strings, chat, templates, Word and HTML documents, the phone pack. **0 network attempts, 0 server sockets** (evidence/verify_offline.txt). |
 | Filling a template | under 0.1 s for all six languages (measured 9–96 ms per template), no AI model call |
 | Automated tests | **224 tests** (190 of them run in about 30 s without the AI model) |
 | Phone unplug test | passed on a Samsung S24. With the cable pulled, the page reloaded, Arabic flipped right-to-left, and Malayalam and Tamil drew correctly. |
@@ -107,18 +107,16 @@ Judges can see exactly what each layer adds.
 Technicians work on rooftops and remote solar farms with weak signal. Customer data stays on the device. There is no
 per-word bill from a paid translation service.
 
-Today the engine runs on the laptop. The phone reaches it over a USB cable or the phone's hotspot, and it keeps the
-translated app text and reports saved on the phone, so it still works after it's disconnected. Running the model on
-the phone itself is the next step, and it has already been shown to work: the open-source RTranslator app runs NLLB
-on Android phones.
+Today the engine runs inside the desktop app on the laptop. The phone gets the translated app text and reports as
+plain files (the "phone pack") from a simple file server on the laptop, saves them, and still works after it is
+disconnected. Running a smaller model on the phone itself is the next step.
 
 ## What I reused and what I built
 
 **Reused (open source):**
-- The NLLB-200 AI model from Meta, and CTranslate2 to run it fast on a CPU.
-- Ideas and code from DesktopTranslator (MIT licence) for loading the model, splitting Indian-language sentences
-  and calling the language-ID model.
-- fastText's language-ID model.
+- The MADLAD-400 AI model from Google (Apache-2.0), and CTranslate2 to run it fast on a CPU.
+- Ideas from DesktopTranslator (MIT licence) for loading the model and splitting Indian-language sentences.
+- pywebview, to show the app in a desktop window.
 - Libraries for Word files, web pages, sentence splitting and local number and date formats (python-docx,
   BeautifulSoup, pysbd, Indic NLP Library, Babel).
 - The Noto fonts, React and FastAPI.
@@ -131,14 +129,15 @@ on Android phones.
 - The format handling for app files, chat, web pages, Markdown, Word documents and templates.
 - Local number, money and date formatting, including our own Indian 1,25,000 grouping.
 - The translation memory.
-- The six-tab web app, the offline phone page (`/m`, installable from Chrome), the offline proof script and the
-  tests.
+- The desktop app (no AI server), the six-tab interface, the offline phone page (`/m`, installable from Chrome),
+  the offline proof script, the evaluation and the tests.
 
 ## Honest limits and what comes next
 
-- **Licence.** The NLLB model is for non-commercial use only (CC-BY-NC 4.0). It is fine for a prototype but not for
-  production. The engine is built so the model can be swapped. For production, Mozilla's Firefox Translations models
-  (MPL-2.0) or Google's TranslateGemma are candidates.
+- **Speed.** A 3-billion-parameter model on a laptop processor needs about 1.2 s per sentence. The memory and the
+  templates make repeated content instant, but a long new document takes minutes.
+- **Licences.** Everything we ship allows commercial use and redistribution (THIRD_PARTY_LICENSES.md). We first
+  used Meta's NLLB model, but its licence is non-commercial, so we replaced it with MADLAD-400.
 - **Review.** Malayalam, Hindi and Tamil were checked by a native speaker, and their corrections are in the memory.
   **Arabic and Swahili have not been reviewed by a native speaker.** That includes the Arabic "inverter" rule.
 - **Weak spots.** Short button labels ("Mark as resolved") and rare technical sentences are the model's weakest
@@ -161,13 +160,14 @@ on Android phones.
 
 ## Questions the judges may ask
 
-**"Isn't this just Google Translate / NLLB?"** The model is one of seven steps. Turn on Compare and show the raw
+**"Isn't this just Google Translate / a model wrapper?"** The model is one of seven steps. Turn on Compare and show the raw
 output next to ours. The raw model broke `{{customer}}` in all five languages and read "plant yield" as a crop
 harvest. Ours didn't.
 
-**"Why NLLB and not a bigger model like an LLM?"** It covers all six languages, it's 582 MB, and it runs on a laptop
-CPU at about 0.15 s per sentence. A 4-billion-parameter language model is better at context but much slower without
-a graphics card. The model can be swapped later without touching the other steps.
+**"Why MADLAD and not NLLB or an LLM?"** NLLB's licence is non-commercial, which the rules forbid. M2M100 kept only
+21 of 85 protected pieces and wrote nonsense Malayalam. MADLAD-400 is Apache-2.0, covers all six languages, kept 84
+of 85 pieces and gave the best Malayalam in our tests. A general LLM of similar quality is much slower without a
+graphics card. The model can be swapped later without touching the other steps.
 
 **"How do you know the translations are right?"** Three ways:
 - The checker makes sure nothing that must survive goes missing.

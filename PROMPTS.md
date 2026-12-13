@@ -305,3 +305,31 @@ Explain engine/<file>.py to me as if I am a second-year student who will be ques
 what problem it solves, how it works step by step, one example input and output, and the one question a judge is
 most likely to ask about it with a good answer. Do not change any code.
 ```
+
+## Day-of (13 Dec) — when the submission guidelines arrive
+
+D1 — compare the guidelines to the repo (paste the guidelines first):
+```
+The organisers just published the submission guidelines. I pasted them at the bottom of OFFICIAL_RULES.md
+(section C). Read OFFICIAL_RULES.md, SUBMISSION.md, README.md ("For judges"), MORNING_BRIEF.md and HANDOFF.md.
+1. List every requirement in the new guidelines (format, deadline, video, repo visibility, licence file, hardware,
+   how judges will run it, evaluation criteria). For each: already met (cite file/test), partly met, or missing.
+2. Give me a timed plan for the gaps, most important first (disqualification risks first), with what I must do by
+   hand (video, form, phone test) vs what you can do.
+3. Do not change code yet. Wait for my OK on the plan.
+```
+
+D2 — fix gaps step by step (after the plan is agreed):
+```
+Do gap #N from the plan. Small steps: change, run `.venv\Scripts\python -m pytest -m "not slow"`, and if the change
+touches the engine also `.venv\Scripts\python scripts\verify_offline.py`. Update SUBMISSION.md's compliance matrix,
+commit with "day: <gap>", push, update HANDOFF.md. Then stop and tell me what changed.
+```
+
+D3 — final freeze (60 minutes before the deadline):
+```
+Freeze. Run: the fast tests, verify_offline.py, eval/run_eval.py only if the engine changed since the last report,
+prepare_demo.py, export_phone_pack.py. Check README "For judges" and SUBMISSION.md match reality (numbers, file
+names, commands). Make sure nothing in the repo is CC-BY-NC/GPL (THIRD_PARTY_LICENSES.md) and that the playbook PDF
+and any personal files are NOT committed. Commit "final", push, and print the exact submission checklist.
+```
