@@ -48,11 +48,19 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   proposal strings: 0 changed (checked old vs new service-domain pre-edits on all 64 template/dictionary strings).
   Post-fix rule 12 drops a stray "zz" marker fragment. ui_smoke 46/46.
 
+- I4 (11:21-11:27) proposal robustness: tests/test_i4_proposal_robustness.py (18 fast) + scripts/proposal_matrix.py
+  (real model) -> evidence/proposal_matrix.md: 150/150 renders (5 templates x 10 customers x en/ml/hi) with totals
+  recomputed independently (numbers AND formatted strings), no {{...}}, literals unchanged, 0 model calls, 1.9 ms per
+  render. Fuzz (new block, condition on another field, unknown service ID, unknown enum, missing optional fields, USD,
+  12,34,567.89, discount+tax, zero qty, bad/negative numbers): no crash, visible issue where something is off,
+  deterministic output. New: proposals.number()/customer_issues()/humanize()/customer_enum_ids(); a new ID used by an
+  imported customer gets an engine-drafted label at the next Localize; missing value shows "—"; info issues grey in UI.
+
 ## In progress
-- I4 proposal robustness.
+- I5 Tamil + chunk mode.
 
 ## Next
-- I4 -> I5 -> FREEZE at 17:00.
+- I5 -> FREEZE at 17:00.
 
 ## Broken / known
 
@@ -73,6 +81,10 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- I4: large amounts and discount+tax raise no issue (nothing is wrong); they are checked for exact, deterministic
+  formatting instead. A non-INR amount keeps the file's currency symbol with the reader's (Indian) digit grouping,
+  as before ($1,57,394.30) - plus an info note that nothing is converted.
+- I4: a non-number price/quantity counts as 0 with a warning instead of a 500 error.
 - I3: Indic -> English context is an English post-edit (not a pre-edit of the Indic): English has no case endings,
   and a rule fires only if the source has its cue word. Tamil pack not extended (optional language, unmeasured).
 - I3: billing "charge" stays "शुल्क"/fee in general Hindi too (the everyday reading is already the billing one), so

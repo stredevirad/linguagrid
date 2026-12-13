@@ -16,7 +16,10 @@ localize(template, locale)  translates only what is missing or whose English cha
                             made by the engine. All of it in ONE batched model call.
 render(template, customer, locale, variant, dictionary)   never touches the model: fills {{placeholders}} with
                             values formatted by engine/locale_fmt.py (Babel, Indian digit grouping), resolves enums by
-                            ID, evaluates visibleWhen, builds the service table and the totals.
+                            ID, evaluates visibleWhen, builds the service table and the totals. Bad input never
+                            crashes it: a missing value shows "—", an ID with no label shows its English (or the ID
+                            made readable), a non-number counts as 0 - each with a visible issue (customer_issues).
+                            A new ID used by an imported customer gets an engine-drafted label at the next Localize.
 
 Totals (starter-kit rules, Decimal, ROUND_HALF_UP to 2 places):
   line = quantity x unitPrice (rounded); subtotal = sum of included lines; discount = subtotal x discount% / 100
@@ -25,11 +28,12 @@ Totals (starter-kit rules, Decimal, ROUND_HALF_UP to 2 places):
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
 from datetime import datetime, timezone
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 
 from engine import locale_fmt
@@ -54,22 +58,76 @@ def money(value) -> Decimal:
     return Decimal(str(value)).quantize(CENT, rounding=ROUND_HALF_UP)
 
 
+def number(value) -> Decimal | None:
+    """The exact Decimal of a JSON number (or numeric string); None when it is missing or not a number."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        d = Decimal(str(value).strip())
+    except (InvalidOperation, ValueError):
+        return None
+    return d if d.is_finite() else None
+
+
 def included_services(customer: dict) -> list[dict]:
     """The rows of the service table: battery_inspection is left out when the customer has no battery."""
-    rows = customer.get("services") or []
+    rows = [r for r in (customer.get("services") or []) if isinstance(r, dict)]
     if not customer.get("hasBattery"):
         rows = [r for r in rows if r.get("serviceId") != "battery_inspection"]
     return rows
 
 
 def totals(customer: dict) -> dict:
-    """Line totals and totals as Decimals (see the module docstring for the rules)."""
-    lines = [money(Decimal(str(r["quantity"])) * Decimal(str(r["unitPrice"]))) for r in included_services(customer)]
+    """Line totals and totals as Decimals (see the module docstring for the rules). A missing or non-numeric
+    quantity, price or percentage counts as 0 (render() reports it as an issue)."""
+    lines = [money((number(r.get("quantity")) or 0) * (number(r.get("unitPrice")) or 0))
+             for r in included_services(customer)]
     subtotal = sum(lines, Decimal("0.00"))
-    discount = money(subtotal * Decimal(str(customer.get("discountPercent") or 0)) / 100)
-    tax = money((subtotal - discount) * Decimal(str(customer.get("taxPercent") or 0)) / 100)
+    discount = money(subtotal * (number(customer.get("discountPercent")) or 0) / 100)
+    tax = money((subtotal - discount) * (number(customer.get("taxPercent")) or 0) / 100)
     return {"lines": lines, "subtotal": subtotal, "discount": discount, "tax": tax,
             "total": subtotal - discount + tax}
+
+
+def humanize(label_id: str) -> str:
+    """English text for an ID that has no English label: 'drone_thermography' -> 'Drone thermography'."""
+    text = re.sub(r"[_\-]+", " ", str(label_id)).strip()
+    return text[:1].upper() + text[1:]
+
+
+def customer_issues(customer: dict) -> list[dict]:
+    """Data problems render() shows (never fixed silently): bad or missing numbers, zero / negative quantities,
+    a currency other than rupees (shown as given, never converted)."""
+    issues = []
+    for i, r in enumerate(customer.get("services") or []):
+        if not isinstance(r, dict):
+            issues.append({"type": "bad_row", "severity": "warning", "message": f"Service row {i + 1} is not an object;"
+                                                                                " it is left out."})
+            continue
+        sid = r.get("serviceId") or f"row {i + 1}"
+        for field in ("quantity", "unitPrice"):
+            n = number(r.get(field))
+            if n is None:
+                issues.append({"type": "bad_number", "severity": "warning",
+                               "message": f"{sid}: {field} {r.get(field)!r} is not a number; counted as 0."})
+            elif n < 0:
+                issues.append({"type": "negative_value", "severity": "warning",
+                               "message": f"{sid}: {field} is negative ({n}); check the customer file."})
+        if number(r.get("quantity")) == 0:
+            issues.append({"type": "zero_quantity", "severity": "info",
+                           "message": f"{sid}: quantity is 0, so its line total is 0."})
+    for field in ("discountPercent", "taxPercent"):
+        if customer.get(field) is not None and number(customer.get(field)) is None:
+            issues.append({"type": "bad_number", "severity": "warning",
+                           "message": f"{field} {customer.get(field)!r} is not a number; counted as 0."})
+    currency = customer.get("currency")
+    if not currency:
+        issues.append({"type": "missing_currency", "severity": "warning",
+                       "message": "The customer file has no currency; amounts are shown in rupees (INR)."})
+    elif str(currency).upper() != "INR":
+        issues.append({"type": "currency_note", "severity": "info",
+                       "message": f"Amounts are in {str(currency).upper()} as in the customer file (not converted)."})
+    return issues
 
 
 # ---- source strings and versions -------------------------------------------------------------------------------
@@ -209,6 +267,21 @@ def enum_dictionaries(template: dict) -> set[str]:
     return names
 
 
+def customer_enum_ids(template: dict, customers) -> set[tuple[str, str]]:
+    """(dictionary, id) pairs that customers use with this template: enum variables and enum table columns."""
+    out = set()
+    for c in customers:
+        for v in template.get("variables", {}).values():
+            if v.get("type") == "enum" and isinstance(c.get(v["source"]), str) and c.get(v["source"]):
+                out.add((v["dictionary"], c[v["source"]]))
+        for b in template.get("blocks", []):
+            for col in b.get("columns", []) if b["type"] == "serviceTable" else []:
+                if col.get("type") == "enum":
+                    out |= {(col["dictionary"], r[col["id"]]) for r in c.get(b.get("repeatFrom", "services")) or []
+                            if isinstance(r, dict) and isinstance(r.get(col["id"]), str) and r.get(col["id"])}
+    return out
+
+
 def plan_localize(template: dict, locale: str, store: ProposalStore, packs=None) -> dict:
     """What localize() would do, without the model: which strings / labels need translating."""
     version = source_version(template)
@@ -222,7 +295,9 @@ def plan_localize(template: dict, locale: str, store: ProposalStore, packs=None)
         else:
             todo.append(key)
     dictionary = store.dictionary(locale, packs)
-    english = store.english_labels()
+    english = copy.deepcopy(store.english_labels())
+    for d, i in sorted(customer_enum_ids(template, store.customers().values())):
+        english.setdefault(d, {}).setdefault(i, humanize(i))  # a new ID (e.g. an imported customer's service)
     missing = [(d, i) for d in sorted(enum_dictionaries(template)) for i in english.get(d, {})
                if not dictionary["translations"].get(d, {}).get(i)]
     return {"version": version, "strings": strings, "todo": todo, "kept": kept, "dictionary": dictionary,
@@ -312,9 +387,14 @@ def format_variable(spec: dict, customer: dict, locale: str, dictionary: dict, e
                     issues: list) -> str:
     value = customer.get(spec["source"])
     kind = spec.get("type", "literal")
-    if value is None:
-        issues.append({"type": "missing_value", "message": f"The customer has no '{spec['source']}'."})
-        return ""
+    if value is None or value == "":
+        issues.append({"type": "missing_value", "severity": "warning",
+                       "message": f"The customer has no '{spec['source']}'; shown as '—'."})
+        return "—"
+    if kind in ("number", "currency") and number(value) is None:
+        issues.append({"type": "bad_number", "severity": "warning",
+                       "message": f"'{spec['source']}' is {value!r}, not a number; shown as given."})
+        return str(value)
     if kind == "literal":
         return str(value)
     if kind == "number":
@@ -329,12 +409,18 @@ def format_variable(spec: dict, customer: dict, locale: str, dictionary: dict, e
 
 
 def label(dictionary_name: str, value: str, locale: str, dictionary: dict, english: dict, issues: list) -> str:
+    if value is None or value == "":
+        issues.append({"type": "missing_value", "severity": "warning", "message": f"No {dictionary_name} value."})
+        return "—"
     text = (dictionary.get("translations", {}).get(dictionary_name) or {}).get(value)
     if text:
         return text
-    issues.append({"type": "missing_label", "message": f"No {locale} label for {dictionary_name}.{value}; "
-                                                       f"showing English. Localize or add it in the dictionary."})
-    return (english.get(dictionary_name) or {}).get(value, value)
+    known = (english.get(dictionary_name) or {}).get(value)
+    issues.append({"type": "missing_label", "severity": "warning",
+                   "message": f"No {locale} label for {dictionary_name}.{value}"
+                              f"{'' if known else ' (a new ID, not in the English dictionary)'}; showing English. "
+                              f"Localize to draft it, or add it in the dictionary."})
+    return known or humanize(value)
 
 
 def fill(text: str, value_of, issues: list) -> str:
@@ -383,12 +469,18 @@ def render(template: dict, customer: dict, locale: str, variant: dict | None, di
             cache[name] = format_variable(variables[name], customer, locale, dictionary, english, issues)
         return cache[name]
     t = totals(customer)
-    currency = customer.get("currency")
+    currency = customer.get("currency") or "INR"
+    issues += customer_issues(customer)
     out_blocks = []
     for b in template.get("blocks", []):
         bid = b["id"]
         if b["type"] == "conditionalText":
             cond = b.get("visibleWhen") or {}
+            if cond.get("field") not in customer:
+                issues.append({"type": "condition_field_missing", "severity": "info",
+                               "message": f"Block '{bid}' is shown only when '{cond.get('field')}' is "
+                                          f"{cond.get('equals')!r}; the customer has no '{cond.get('field')}', "
+                                          f"so it is hidden."})
             if customer.get(cond.get("field")) != cond.get("equals"):
                 continue
         if b["type"] in ("text", "conditionalText"):
@@ -404,9 +496,10 @@ def render(template: dict, customer: dict, locale: str, variant: dict | None, di
                     elif c.get("type") == "enum":
                         row.append(label(c["dictionary"], r.get(c["id"]), locale, dictionary, english, issues))
                     elif c.get("type") == "currency":
-                        row.append(locale_fmt.format_money(r.get(c["id"]), locale, currency, always_cents=True))
+                        row.append(locale_fmt.format_money(number(r.get(c["id"])) or 0, locale, currency,
+                                                           always_cents=True))
                     elif c.get("type") == "number":
-                        row.append(locale_fmt.format_number(r.get(c["id"]), locale))
+                        row.append(locale_fmt.format_number(number(r.get(c["id"])) or 0, locale))
                     else:
                         row.append(str(r.get(c["id"], "")))
                 rows.append(row)
@@ -423,8 +516,10 @@ def render(template: dict, customer: dict, locale: str, variant: dict | None, di
                 lines.append({"key": name, "label": text_of(f"totals:{name}"),
                               "value": locale_fmt.format_money(amount, locale, currency, always_cents=True)})
             out_blocks.append({"id": bid, "type": "totals", "lines": lines})
+    title = fill(text_of("title"), value_of, issues)
+    unique = list({i["message"]: i for i in issues}.values())  # one line per problem, in the order found
     return {"templateId": template["templateId"], "customerId": customer.get("customerId"), "locale": locale,
-            "title": fill(text_of("title"), value_of, issues), "blocks": out_blocks, "issues": issues,
+            "title": title, "blocks": out_blocks, "issues": unique,
             "totals": {k: str(v) for k, v in t.items() if k != "lines"},
             "variantStatus": None if locale == "en" else _status_counts(variant)}
 

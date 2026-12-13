@@ -325,7 +325,7 @@ export interface Rendered {
   locale: string
   title: string
   blocks: RenderedBlock[]
-  issues: { type: string; message: string }[]
+  issues: { type: string; message: string; severity?: 'error' | 'warning' | 'info' }[]
   totals: Record<string, string>
   variantStatus: Record<string, number> | null
 }

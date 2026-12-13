@@ -419,7 +419,12 @@ export default function ProposalsTab() {
             ) : null}
           </p>
           {rendered?.issues.map((i, k) => (
-            <p key={k} className="rounded bg-amber-50 p-2 text-xs text-amber-900">
+            <p
+              key={k}
+              data-testid={`render-issue:${i.type}`}
+              className={`rounded p-2 text-xs ${i.severity === 'info' ? 'bg-slate-100 text-slate-700' : 'bg-amber-50 text-amber-900'}`}
+            >
+              {i.severity === 'info' ? 'Note: ' : ''}
               {i.message}
             </p>
           ))}
