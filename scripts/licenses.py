@@ -134,7 +134,7 @@ def main() -> int:
         if not good:
             flagged.append(f"python {name} ({lic})")
         out.append(f"| {name} | {ver} | {lic} | {'✓' if good else 'CHECK'} |")
-    out += ["", "Note: pytest, sacrebleu and the FastAPI/uvicorn dev server run on the laptop only; all are permissive.",
+    out += ["", "Note: pytest, sacrebleu and the FastAPI/uvicorn dev server run on the laptop only; all are permissive. DEV-ONLY, not shipped and not in requirements.txt: Playwright for Python 1.66.0 (Apache-2.0, https://github.com/microsoft/playwright-python) drives the installed Microsoft Edge in scripts/ui_smoke.py (no browser download).",
             "", f"## npm packages shipped in the web UI ({len(prod)}: production dependencies and what they pull in)",
             "", "| Package | Version | Licence | OK |", "|---|---|---|---|"]
     for name, (ver, lic) in sorted(prod.items()):

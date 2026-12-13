@@ -1,26 +1,32 @@
-# HANDOFF - 13 Dec 2026 ~10:15 IST (EVENT_PLAN.md is the task list; OVERNIGHT_PLAN.md is obsolete)
+# HANDOFF - 13 Dec 2026 (autonomous round U1-I5 + FREEZE; Kirito busy all day)
 
-Done (all committed + pushed):
-- T1 IndicTrans2 200M backend, packs + manifests, engine/api.translate(); T2 context engine (domains.json),
-  safeguards, Playground + Packs tabs (3-tab UI + Legacy toggle); T3 Phase 1 proposals (engine/proposals.py, routes,
-  Proposals tab, examples/); review fixes (localized dates, post-fixes, lazy placeholders); glossary drafts.
-- T4 docs/MOBILE_INTEGRATION.md (Packs UI was done in T2).
-- T5 scripts/benchmark.py -> evidence/benchmark.md + .json: warm uncached median 72-146 ms per short message,
-  cold 1.2 s/model (cache warm), +523 MB, peak 1.17 GB, safeguard errors baseline 10-32 -> 0 in all 6 directions,
-  context contrast 33/33.
-- T6 README "For judges" (model URLs/revisions/SHA-256, results, architecture, model choice, limitations,
-  Background IP & AI-use disclosure), SUBMISSION.md, DEMO.md (5-min video script), docs/HOW_IT_WORKS.md,
-  docs/WRITTEN_TEST_PREP.md (25 Q&A), THIRD_PARTY_LICENSES (IndicTrans2 rows), verify_offline.py for Challenge 1
-  (evidence/verify_offline.txt: OFFLINE OK).
-Tests: fast 295 passed; slow 20 passed + 17 skipped (legacy).
-- T7 freeze: OVERNIGHT_PLAN.md, PROMPTS.md and the playbook PDF moved to git-ignored notes/ (the default; the user
-  has not answered). They are still in the pushed git HISTORY - purging needs a history rewrite + force push, which only
-  the user should decide. Source_Code.zip = `git archive --format=zip -o exports/Source_Code.zip HEAD` of the commit
-  that contains this file (the final SHA is `git log -1`). Checked: the zip has sample_content, packs, examples, lock
-  files; it has no EVENT_PLAN/notes/_to_delete/event_docs/models/db and no email; the fast tests pass inside the
-  extracted zip (295). Any later commit -> rebuild the zip and take the new SHA.
-In progress: nothing.
-Next (optional, before 18:30): the user clicks through LinguaGrid.bat and records DEMO.md; native review of the drafts.
-Broken/known: glossary/label drafts need native review (evidence/glossary_review_pending.md); T01 ml "decrease by 20%"
-  -> "to 20%" is not caught by any safeguard; the desktop window itself has not been clicked through by a person
-  today (app_desktop.py --check passes) - run LinguaGrid.bat once before recording.
+Freeze procedure (unchanged from T7): Source_Code.zip = `git archive --format=zip -o exports/Source_Code.zip HEAD` of
+the final commit; check it has no notes/, EVENT_PLAN/OVERNIGHT_PLAN/PROMPTS/playbook, *.db, models; extract to a temp
+folder and run the fast tests + verify_offline there. Any later commit -> rebuild the zip and take the new SHA.
+
+## Done today (all committed + pushed)
+- U1 (10:16-10:30) GUI click-through: `scripts/ui_smoke.py` drives the real web/dist in the installed Edge
+  (Playwright, dev-only) with the pywebview bridge injected and routed into an in-process DesktopApi on a temp copy
+  of the data (no server for the API; real data/ untouched). 45 steps ALL PASS, 0 console errors, 0 failed requests:
+  evidence/ui_smoke/report.md + one PNG per step. `scripts/desktop_smoke.py` opened the REAL pywebview window and ran
+  one en->hi translation through window.pywebview.api.request (evidence/ui_smoke/desktop_window.txt). No S24 attached
+  (adb devices empty) -> phone screenshots skipped.
+  Fixed: Packs row of a removed pack said "available" -> "not installed · ready to install"; Playground now names
+  every pack that is not installed / inactive / missing model files.
+
+## In progress
+- U2 glossary + label self-review.
+
+## Next
+- U2 -> I1 -> I2 -> I3 -> I4 -> I5 -> FREEZE at 17:00.
+
+## Broken / known
+- ml->en and hi->en turn "E-21" into "E21" (safeguard ERROR shown) - found by U1, to fix in I1.
+- en->ml "Do not export ... unless the battery is above 20%" flips the condition (safeguard ERROR shown) - I2.
+
+## Decisions taken without Kirito
+- U1: the UI test injects the same `window.pywebview.api` bridge the desktop window provides instead of starting
+  dev_server.bat, so the click-through exercises the desktop transport and never runs an inference server.
+- U1: the test imports a renamed copy of a kit template (`ui_smoke_annual`) and a new customer (`UI-SMOKE-C-11`,
+  150 kWp, 5 % discount) to test unseen ids; edits keep the {{placeholders}}.
+- U1: Playwright installed into .venv as a dev-only tool (not in requirements.txt), noted in THIRD_PARTY_LICENSES.md.

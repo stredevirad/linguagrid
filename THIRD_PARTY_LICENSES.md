@@ -98,7 +98,7 @@ Removed on 13 Dec 2026 because they failed this rule: NLLB-200 distilled 600M (C
 | watchfiles | 1.3.0 | MIT | ✓ |
 | websockets | 17.4 | BSD-3-Clause | ✓ |
 
-Note: pytest, sacrebleu and the FastAPI/uvicorn dev server run on the laptop only; all are permissive.
+Note: pytest, sacrebleu and the FastAPI/uvicorn dev server run on the laptop only; all are permissive. DEV-ONLY, not shipped and not in requirements.txt: Playwright for Python 1.66.0 (Apache-2.0, https://github.com/microsoft/playwright-python) drives the installed Microsoft Edge in scripts/ui_smoke.py (no browser download).
 
 ## npm packages shipped in the web UI (15: production dependencies and what they pull in)
 

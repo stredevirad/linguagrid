@@ -17,6 +17,11 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [ ] P7 (stretch) Expo React Native app using /api/bundles/{lang}
 - [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
+## 13 Dec 2026 autonomous round (U1-I5, newest first)
+- U1 GUI click-through: scripts/ui_smoke.py (Playwright + installed Edge, pywebview bridge injected, temp data) 45/45 pass,
+  0 console errors; scripts/desktop_smoke.py opened the real window + translated through the bridge. Packs/Playground now
+  say "not installed" clearly. Found: ml/hi->en "E-21"->"E21"; "unless" flipped in en->ml (flagged, fixed later).
+
 ## 13 Dec 2026 (compliance overhaul — see OVERNIGHT_PLAN.md, DECISIONS.md, HANDOFF.md)
 - Model: **MADLAD-400 3B MT** (Apache-2.0), `engine/backends/madlad_ct2.py`; NLLB-200 (CC-BY-NC) removed.
 - App: **`LinguaGrid.bat`** = desktop window (pywebview), engine in-process, no inference server

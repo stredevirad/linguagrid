@@ -1,0 +1,5 @@
+desktop smoke 2026-12-13 10:23:46 - app_desktop.DesktopApi + pywebview ? (WebView2), web/dist as static files
+DesktopApi ready in 1.2 s
+window opened, bridge ready after 2.3 s
+translation through window.pywebview.api.request: {"status": 200, "text": "जब तक दोष साफ नहीं हो जाता तब तक इन्वर्टर को फिर से शुरू न करें।", "warnings": 0, "latencyMs": 1488.4, "roundTripMs": 1515, "title": "LinguaGrid", "tabs": ["Proposals", "Playground", "Packs"]}
+RESULT: PASS - window opened, translation completed through the bridge, window closed

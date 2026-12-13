@@ -135,7 +135,7 @@ export default function PacksTab() {
                 </td>
                 <td>
                   {!p.installed ? (
-                    <span className="text-slate-500">available</span>
+                    <span className="font-semibold text-slate-600">not installed · ready to install</span>
                   ) : p.missingAssets.length ? (
                     <span className="text-red-700">needs {p.missingAssets.join(', ')}</span>
                   ) : p.active ? (

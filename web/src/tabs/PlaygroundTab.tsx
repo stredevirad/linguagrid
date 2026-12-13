@@ -209,6 +209,7 @@ function ResultColumn({
 
 export default function PlaygroundTab() {
   const [installed, setInstalled] = useState<string[]>([])
+  const [unavailable, setUnavailable] = useState<{ locale: string; why: string }[]>([])
   const [src, setSrc] = useState('en')
   const [tgt, setTgt] = useState('ml')
   const [text, setText] = useState('')
@@ -226,7 +227,17 @@ export default function PlaygroundTab() {
   const loadPacks = () =>
     api
       .packs()
-      .then((p) => setInstalled(p.packs.filter((x) => x.active && !x.missingAssets.length).map((x) => x.locale)))
+      .then((p) => {
+        setInstalled(p.packs.filter((x) => x.active && !x.missingAssets.length).map((x) => x.locale))
+        setUnavailable(
+          p.packs
+            .filter((x) => !(x.active && !x.missingAssets.length))
+            .map((x) => ({
+              locale: x.locale,
+              why: !x.installed ? 'not installed' : x.missingAssets.length ? 'model files missing' : 'inactive',
+            })),
+        )
+      })
       .catch(() => setInstalled([]))
   useEffect(() => {
     loadPacks()
@@ -302,6 +313,12 @@ export default function PlaygroundTab() {
         {installed.length === 0 ? (
           <p className="mb-2 rounded bg-red-50 p-2 text-sm text-red-800">
             No language pack is active. Install or activate one in the Packs tab.
+          </p>
+        ) : null}
+        {unavailable.length ? (
+          <p className="mb-2 rounded bg-amber-50 p-2 text-sm text-amber-900" data-testid="packs-unavailable">
+            {unavailable.map((u) => `${langInfo(u.locale).name} (${u.locale}): pack ${u.why}`).join(' · ')}. Install or
+            activate it in the Packs tab to translate to and from that language.
           </p>
         ) : null}
         <div className="flex flex-wrap items-end gap-3">
