@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "templateId": "annual_maintenance",
+  "locale": "ml",
+  "sourceVersion": "9d3fe0622336",
+  "sourceLocale": "en",
+  "strings": {
+    "title": {
+      "source": "Annual solar maintenance proposal",
+      "sourceHash": "8168bc6318b9",
+      "text": "വാർഷിക സോളാർ അറ്റകുറ്റപ്പണി നിർദ്ദേശം",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:recipient": {
+      "source": "Prepared for {{customerName}}. Proposal reference: {{proposalId}}.",
+      "sourceHash": "bba11e2b18ac",
+      "text": "{{customerName}}-നായി തയ്യാറാക്കിയത്. നിർദ്ദേശ നമ്പർ: {{proposalId}}.",
+      "status": "approved",
+      "warnings": []
+    },
+    "block:intro": {
+      "source": "We propose scheduled maintenance for the {{capacity}} kWp {{category}} solar plant at site {{siteId}}.",
+      "sourceHash": "78aef966085f",
+      "text": "{{siteId}} സൈറ്റിലെ {{capacity}} kWp {{category}} സോളാർ പ്ലാന്റിന് ഷെഡ്യൂൾ ചെയ്ത അറ്റകുറ്റപ്പണികൾ ഞങ്ങൾ നിർദ്ദേശിക്കുന്നു.",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:schedule": {
+      "source": "Service frequency: {{frequency}}.",
+      "sourceHash": "1cb9ca511ef1",
+      "text": "സേവന ആവൃത്തി: {{frequency}}.",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:battery": {
+      "source": "Battery inspection is included for the {{batteryCapacity}} kWh storage system.",
+      "sourceHash": "56585d6fb959",
+      "text": "{{batteryCapacity}} kWh സംഭരണ സംവിധാനത്തിനായി ബാറ്ററി പരിശോധന ഉൾപ്പെടുത്തിയിട്ടുണ്ട്.",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:heading": {
+      "source": "Proposed services",
+      "sourceHash": "c98838a7d5d4",
+      "text": "നിർദ്ദിഷ്ട സേവനങ്ങൾ",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:col:serviceId": {
+      "source": "Service",
+      "sourceHash": "d677190e0a99",
+      "text": "സേവനം",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:col:quantity": {
+      "source": "Quantity",
+      "sourceHash": "822bab8d41bc",
+      "text": "അളവ്",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:col:unitPrice": {
+      "source": "Unit price",
+      "sourceHash": "e5018fc94505",
+      "text": "യൂണിറ്റ് വില",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:col:lineTotal": {
+      "source": "Line total",
+      "sourceHash": "ab8055a39c03",
+      "text": "ആകെ തുക",
+      "status": "approved",
+      "warnings": []
+    },
+    "totals:subtotal": {
+      "source": "Subtotal",
+      "sourceHash": "8c0f2cb34079",
+      "text": "ഉപമൊത്തം",
+      "status": "approved",
+      "warnings": []
+    },
+    "totals:discount": {
+      "source": "Discount",
+      "sourceHash": "cb72ec985b5f",
+      "text": "ഡിസ്കൌണ്ട്",
+      "status": "machine",
+      "warnings": []
+    },
+    "totals:tax": {
+      "source": "Tax",
+      "sourceHash": "47e2886ee5d3",
+      "text": "നികുതി",
+      "status": "machine",
+      "warnings": []
+    },
+    "totals:total": {
+      "source": "Total proposal value",
+      "sourceHash": "92c89623fa8b",
+      "text": "മൊത്തം നിർദ്ദേശ മൂല്യം",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:validity": {
+      "source": "This offer is valid until {{validUntil}}.",
+      "sourceHash": "e37089ac0878",
+      "text": "ഈ ഓഫർ {{validUntil}} വരെ സാധുതയുള്ളതാണ്.",
+      "status": "machine",
+      "warnings": []
+    }
+  },
+  "updatedAt": "2026-12-13T04:03:34+00:00"
+}

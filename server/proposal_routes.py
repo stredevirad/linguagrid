@@ -7,6 +7,7 @@
   GET  /api/proposals/variant/{templateId}/{locale} the variant for the template's current English (404 if none)
   PUT  /api/proposals/variant/{templateId}/{locale} {key, text} -> approved edit
   POST /api/proposals/variant/import                the exported variant JSON
+  GET  /api/proposals/english-labels                the English enum labels (sample_content/.../categories.json)
   GET  /api/proposals/dictionary/{locale}           the locale's enum labels (seeded from the pack)
   PUT  /api/proposals/dictionary/{locale}           {dictionary, id, text} -> approved label
   POST /api/proposals/dictionary/import             the exported dictionary JSON
@@ -121,6 +122,11 @@ def import_variant(body: dict[str, Any], store: P.ProposalStore = Depends(get_st
         return P.import_variant(store, body)
     except P.ProposalError as e:
         raise HTTPException(400, str(e)) from None
+
+
+@router.get("/english-labels")
+def english_labels(store: P.ProposalStore = Depends(get_store)) -> dict:
+    return store.english_labels()
 
 
 @router.get("/dictionary/{locale}")

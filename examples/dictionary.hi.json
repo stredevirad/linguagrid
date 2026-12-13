@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "locale": "hi",
+  "translations": {
+    "plantCategory": {
+      "residential": "आवासीय",
+      "commercial": "व्यावसायिक",
+      "industrial": "औद्योगिक"
+    },
+    "mountingType": {
+      "rooftop": "छत",
+      "ground_mounted": "ग्राउंड-माउंटेड"
+    },
+    "serviceFrequency": {
+      "monthly": "मासिक",
+      "quarterly": "तिमाही",
+      "half_yearly": "अर्धवार्षिक",
+      "annual": "वार्षिक"
+    },
+    "serviceId": {
+      "panel_cleaning": "सौर पैनल की सफाई",
+      "inverter_inspection": "इन्वर्टर निरीक्षण",
+      "electrical_test": "विद्युत सुरक्षा परीक्षण",
+      "battery_inspection": "बैटरी निरीक्षण",
+      "performance_review": "प्रदर्शन समीक्षा",
+      "monitoring": "दूरस्थ निगरानी"
+    }
+  },
+  "status": {
+    "plantCategory.residential": "seed",
+    "plantCategory.commercial": "seed",
+    "plantCategory.industrial": "seed",
+    "mountingType.rooftop": "draft",
+    "mountingType.ground_mounted": "draft",
+    "serviceFrequency.monthly": "draft",
+    "serviceFrequency.quarterly": "draft",
+    "serviceFrequency.half_yearly": "draft",
+    "serviceFrequency.annual": "draft",
+    "serviceId.panel_cleaning": "draft",
+    "serviceId.inverter_inspection": "draft",
+    "serviceId.electrical_test": "draft",
+    "serviceId.battery_inspection": "draft",
+    "serviceId.performance_review": "draft",
+    "serviceId.monitoring": "draft"
+  },
+  "updatedAt": "2026-12-13T04:03:24+00:00"
+}

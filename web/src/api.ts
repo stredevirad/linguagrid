@@ -271,6 +271,62 @@ export interface ModelState {
   sentences: number | null
 }
 
+// ---- Phase 1: proposals ------------------------------------------------------------------------------------------
+export interface ProposalTemplate {
+  templateId: string
+  title: string
+  sourceVersion: string
+  blocks: { id: string; type: string }[]
+}
+export interface Customer {
+  customerId: string
+  customerName: string
+  [k: string]: unknown
+}
+export interface VariantString {
+  source: string
+  sourceHash: string
+  text: string
+  status: 'machine' | 'approved'
+  warnings: V2Warning[]
+}
+export interface Variant {
+  schemaVersion: number
+  templateId: string
+  locale: string
+  sourceVersion: string
+  updatedAt?: string
+  strings: Record<string, VariantString>
+}
+export interface ProposalDictionary {
+  schemaVersion?: number
+  locale: string
+  translations: Record<string, Record<string, string>>
+  status: Record<string, 'seed' | 'draft' | 'approved'>
+}
+export interface LocalizeResult {
+  variant: Variant
+  dictionary: ProposalDictionary
+  translated: string[]
+  reused: string[]
+  draftedLabels: string[]
+  metrics: V2Metrics | null
+}
+export type RenderedBlock =
+  | { id: string; type: 'text'; text: string }
+  | { id: string; type: 'table'; heading: string; columns: string[]; numeric: boolean[]; rows: string[][] }
+  | { id: string; type: 'totals'; lines: { key: string; label: string; value: string }[] }
+export interface Rendered {
+  templateId: string
+  customerId: string
+  locale: string
+  title: string
+  blocks: RenderedBlock[]
+  issues: { type: string; message: string }[]
+  totals: Record<string, string>
+  variantStatus: Record<string, number> | null
+}
+
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -510,6 +566,25 @@ export const api = {
     request<unknown>('PUT', `/api/packs/${locale}/files/${name}`, body),
   model: () => request<ModelState>('GET', '/api/model'),
   unloadModel: () => request<ModelState>('POST', '/api/model/unload'),
+
+  // Phase 1
+  proposalTemplates: () => request<ProposalTemplate[]>('GET', '/api/proposals/templates'),
+  proposalCustomers: () => request<Customer[]>('GET', '/api/proposals/customers'),
+  importProposalJson: (kind: 'templates' | 'customers', body: unknown) =>
+    request<{ id: string }>('POST', `/api/proposals/import/${kind}`, body),
+  localizeProposal: (templateId: string, locale: string) =>
+    request<LocalizeResult>('POST', '/api/proposals/localize', { templateId, locale }),
+  variant: (templateId: string, locale: string) => request<Variant>('GET', `/api/proposals/variant/${templateId}/${locale}`),
+  editVariant: (templateId: string, locale: string, key: string, text: string) =>
+    request<Variant>('PUT', `/api/proposals/variant/${templateId}/${locale}`, { key, text }),
+  importVariant: (body: unknown) => request<Variant>('POST', '/api/proposals/variant/import', body),
+  englishLabels: () => request<Record<string, Record<string, string>>>('GET', '/api/proposals/english-labels'),
+  proposalDictionary: (locale: string) => request<ProposalDictionary>('GET', `/api/proposals/dictionary/${locale}`),
+  editLabel: (locale: string, dictionary: string, id: string, text: string) =>
+    request<ProposalDictionary>('PUT', `/api/proposals/dictionary/${locale}`, { dictionary, id, text }),
+  importDictionary: (body: unknown) => request<ProposalDictionary>('POST', '/api/proposals/dictionary/import', body),
+  renderProposal: (templateId: string, locale: string, customerId: string) =>
+    request<Rendered>('POST', '/api/proposals/render', { templateId, locale, customerId }),
 }
 
 /** "Something went wrong" text for the UI: never a stack trace. */

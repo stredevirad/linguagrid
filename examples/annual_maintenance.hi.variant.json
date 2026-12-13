@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "templateId": "annual_maintenance",
+  "locale": "hi",
+  "sourceVersion": "9d3fe0622336",
+  "sourceLocale": "en",
+  "strings": {
+    "title": {
+      "source": "Annual solar maintenance proposal",
+      "sourceHash": "8168bc6318b9",
+      "text": "वार्षिक सौर रखरखाव प्रस्ताव",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:recipient": {
+      "source": "Prepared for {{customerName}}. Proposal reference: {{proposalId}}.",
+      "sourceHash": "bba11e2b18ac",
+      "text": "{{customerName}} के लिए तैयार। प्रस्ताव संदर्भ: {{proposalId}}।",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:intro": {
+      "source": "We propose scheduled maintenance for the {{capacity}} kWp {{category}} solar plant at site {{siteId}}.",
+      "sourceHash": "78aef966085f",
+      "text": "हम साइट {{siteId}} पर {{capacity}} kWp {{category}} सौर संयंत्र के लिए निर्धारित रखरखाव का प्रस्ताव करते हैं।",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:schedule": {
+      "source": "Service frequency: {{frequency}}.",
+      "sourceHash": "1cb9ca511ef1",
+      "text": "सेवा आवृत्ति: {{frequency}}।",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:battery": {
+      "source": "Battery inspection is included for the {{batteryCapacity}} kWh storage system.",
+      "sourceHash": "56585d6fb959",
+      "text": "{{batteryCapacity}} kWh भंडारण प्रणाली के लिए बैटरी निरीक्षण शामिल है।",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:heading": {
+      "source": "Proposed services",
+      "sourceHash": "c98838a7d5d4",
+      "text": "प्रस्तावित सेवाएं",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:col:serviceId": {
+      "source": "Service",
+      "sourceHash": "d677190e0a99",
+      "text": "सेवा",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:col:quantity": {
+      "source": "Quantity",
+      "sourceHash": "822bab8d41bc",
+      "text": "मात्रा",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:col:unitPrice": {
+      "source": "Unit price",
+      "sourceHash": "e5018fc94505",
+      "text": "इकाई मूल्य",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:services:col:lineTotal": {
+      "source": "Line total",
+      "sourceHash": "ab8055a39c03",
+      "text": "लाइन कुल",
+      "status": "machine",
+      "warnings": []
+    },
+    "totals:subtotal": {
+      "source": "Subtotal",
+      "sourceHash": "8c0f2cb34079",
+      "text": "उप-योग",
+      "status": "approved",
+      "warnings": []
+    },
+    "totals:discount": {
+      "source": "Discount",
+      "sourceHash": "cb72ec985b5f",
+      "text": "छूट",
+      "status": "machine",
+      "warnings": []
+    },
+    "totals:tax": {
+      "source": "Tax",
+      "sourceHash": "47e2886ee5d3",
+      "text": "टैक्स",
+      "status": "machine",
+      "warnings": []
+    },
+    "totals:total": {
+      "source": "Total proposal value",
+      "sourceHash": "92c89623fa8b",
+      "text": "कुल प्रस्ताव मूल्य",
+      "status": "machine",
+      "warnings": []
+    },
+    "block:validity": {
+      "source": "This offer is valid until {{validUntil}}.",
+      "sourceHash": "e37089ac0878",
+      "text": "यह प्रस्ताव {{validUntil}} तक वैध है।",
+      "status": "machine",
+      "warnings": []
+    }
+  },
+  "updatedAt": "2026-12-13T04:03:24+00:00"
+}
