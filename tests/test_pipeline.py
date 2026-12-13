@@ -61,6 +61,18 @@ def test_detect_other_scripts_and_short_swahili():
     assert detect("Inverter INV-02 is offline.") == "en"
 
 
+@pytest.mark.parametrize("text,lang", [
+    ("Asante", "sw"), ("Habari", "sw"), ("Habari yako?", "sw"), ("Mambo vipi", "sw"),
+    ("Paneli imeharibika", "sw"),                      # no list word: decided by word shape (vowel endings)
+    ("Fundi atakuja lini?", "sw"),
+    ("Hello", "en"), ("Thanks!", "en"), ("Inverter offline", "en"),
+    ("Ya, the panel is fine now.", "en"),              # English with a "ya"-like token
+    ("Check string 3 na INV-02", "en"),                # a stray "na" does not make it Swahili
+])
+def test_detect_short_latin_messages_without_a_model(text, lang):
+    assert detect(text) == lang
+
+
 # ---- placeholders --------------------------------------------------------------------------------------------
 @pytest.mark.slow
 def test_raw_model_translates_placeholder_names(model):

@@ -3,22 +3,18 @@
 Step 1 - script. Hindi, Malayalam, Tamil and Arabic each have their own alphabet, so counting characters per
          Unicode block settles them with no model at all. The biggest non-Latin script wins, so a Malayalam message
          that contains "E-21" is still Malayalam.
-Step 2 - Latin script means English or Swahili. We check a list of very common Swahili words FIRST, because
-         fastText (lid.176) labelled our short Swahili chat line "Asante sana. Je, paneli zinahitaji kusafishwa
-         pia?" as Italian (measured in P0, PROGRESS.md).
-Step 3 - only if the word lists are undecided, ask fastText which of en/sw it rates higher. We call
-         model.f.predict(...) because model.predict() crashes on NumPy 2 (workaround from ymoslem/DesktopTranslator,
-         MIT). If fastText is missing, the answer is English.
+Step 2 - Latin script means English or Swahili. We count very common Swahili words and very common English words;
+         the bigger count wins.
+Step 3 - a tie: Swahili words almost always end in a vowel, English words mostly do not ("word-shape").
+         Too little text to tell: English.
+No language-ID model is used. fastText's lid.176 was removed (13 Dec): its licence is CC-BY-SA (share-alike, a
+doubt for commercial redistribution) and it labelled our short Swahili chat line "Asante sana. Je, paneli
+zinahitaji kusafishwa pia?" as Italian anyway (P0, PROGRESS.md).
 Hindi typed in Latin letters ("Hinglish") is out of scope.
 """
 from __future__ import annotations
 
 import re
-import threading
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
-LID_MODEL = ROOT / "models" / "lid.176.ftz"
 
 # Unicode blocks of the non-Latin scripts we support.
 SCRIPT_RANGES: dict[str, list[tuple[int, int]]] = {
@@ -30,7 +26,7 @@ SCRIPT_RANGES: dict[str, list[tuple[int, int]]] = {
 
 # Very common Swahili words that are not English words (no "a", "i", "ya" - they also occur in English text).
 SWAHILI_WORDS = frozenset("""
-ni na wa kwa za je sana asante hii ili la cha vya katika kwenye hapana ndiyo ndio lakini pia leo kesho jana habari
+ni na wa kwa za je sana asante mambo vipi shikamoo poa nzuri samahani hii ili la cha vya katika kwenye hapana ndiyo ndio lakini pia leo kesho jana habari
 nini gani sasa tu bado yangu yako yake wangu wako mimi wewe sisi yeye wao hakuna kuna karibu tafadhali hapa huko
 kama kwamba hiyo huu hizi zile wala au tena kila mbili moja tatu siku saa wiki mwezi umeme jua fundi paneli
 """.split())
@@ -63,48 +59,23 @@ def _script_counts(text: str) -> tuple[dict[str, int], int]:
     return counts, latin
 
 
-class _FastText:
-    """Lazy, thread-safe loader for lid.176.ftz. If fastText cannot load, `model` stays None."""
-
-    def __init__(self) -> None:
-        self._lock = threading.Lock()
-        self._loaded = False
-        self.model = None
-
-    def get(self):
-        with self._lock:
-            if not self._loaded:
-                self._loaded = True
-                try:
-                    import fasttext
-                    fasttext.FastText.eprint = lambda *args, **kwargs: None  # silence its load-time warning
-                    self.model = fasttext.load_model(str(LID_MODEL))
-                except Exception:  # missing package or model file: the word lists still work
-                    self.model = None
-            return self.model
+_VOWELS = set("aeiou")
 
 
-_fasttext = _FastText()
-
-
-def _fasttext_en_or_sw(text: str) -> tuple[str, float] | None:
-    """Ask fastText for its top guesses and return whichever of en/sw it rates higher (None if unavailable)."""
-    model = _fasttext.get()
-    if model is None:
+def _swahili_shape(words: list[str]) -> tuple[str, float] | None:
+    """Tie-break for Latin text the word lists could not settle. Swahili words almost always end in a vowel
+    ("paneli imeharibika", "mambo vipi"); English words mostly do not. Needs at least two words of 2+ letters."""
+    long_words = [w for w in words if len(w) >= 2]
+    if len(long_words) < 2:
         return None
-    try:
-        preds = model.f.predict(text.replace("\n", " "), 20, 0.0, "strict")
-    except Exception:
-        return None
-    scores = {label.replace("__label__", ""): prob for prob, label in preds}
-    en, sw = scores.get("en", 0.0), scores.get("sw", 0.0)
-    return ("sw", sw) if sw > en else ("en", en)
+    share = sum(w[-1] in _VOWELS for w in long_words) / len(long_words)
+    return ("sw", share) if share >= 0.85 else ("en", 1 - share)
 
 
 def detect_details(text: str) -> dict:
     """Detect the language and say how: {"lang", "method", "confidence"}.
 
-    method is one of: "script", "swahili-words", "english-words", "fasttext", "default".
+    method is one of: "script", "swahili-words", "english-words", "word-shape", "default".
     """
     counts, latin = _script_counts(text)
     best = max(counts, key=counts.get)
@@ -115,14 +86,17 @@ def detect_details(text: str) -> dict:
     words = [w.lower() for w in _WORD.findall(text)]
     sw_hits = sum(w in SWAHILI_WORDS for w in words)
     en_hits = sum(w in ENGLISH_WORDS for w in words)
+    shape = _swahili_shape(words)
     if sw_hits > en_hits:
-        return {"lang": "sw", "method": "swahili-words", "confidence": round(sw_hits / max(1, len(words)), 2)}
+        # one short Swahili-list word ("na", "ya") inside English-shaped text is not enough
+        if sw_hits >= 2 or shape is None or shape[0] == "sw":
+            return {"lang": "sw", "method": "swahili-words", "confidence": round(sw_hits / max(1, len(words)), 2)}
+        return {"lang": "en", "method": "word-shape", "confidence": round(shape[1], 2)}
     if en_hits > sw_hits:
         return {"lang": "en", "method": "english-words", "confidence": round(en_hits / max(1, len(words)), 2)}
 
-    guess = _fasttext_en_or_sw(text) if words else None
-    if guess is not None:
-        return {"lang": guess[0], "method": "fasttext", "confidence": round(guess[1], 2)}
+    if shape is not None:
+        return {"lang": shape[0], "method": "word-shape", "confidence": round(shape[1], 2)}
     return {"lang": "en", "method": "default", "confidence": 0.0}
 
 

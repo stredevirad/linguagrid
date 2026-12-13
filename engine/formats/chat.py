@@ -1,6 +1,6 @@
 """Chatbot / support conversations: each message is shown in the other side's language, with the original kept.
 
-Language detection is engine/detect.py (script first, then Swahili/English word lists, then fastText) - this module
+Language detection is engine/detect.py (script first, then Swahili/English word lists, then word shape; no model) - this module
 does not detect anything itself.
 
 Who speaks which language:

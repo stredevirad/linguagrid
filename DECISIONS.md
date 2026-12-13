@@ -16,3 +16,28 @@
 - 13 Dec 07:26 · MADLAD downloaded with plain `curl -C -` (resumable HTTPS, no new dependency) from revision
   `9e4271d719749689f9b5e885f8206de8727be126`; `scripts/setup_models.py` will do the same in Python with sha256
   checks · pinning a commit hash means the files can never change under us.
+- 13 Dec 07:45 · MADLAD threads: default `min(8, CPU cores)` (measured 8 > 6 > 4, 12 no better; evidence/madlad_tuning.txt),
+  `LINGUAGRID_THREADS` overrides · the 3B model is memory-bound so more cores help, unlike NLLB · set the env var.
+- 13 Dec 07:40 · Machine-TM key = glossary hash + post-fix version + model id (`madlad400-3b@9e4271d`), no schema
+  change · NLLB machine answers can never be reused; human entries (no key) still win · revert engine/pipeline.py
+  `machine_tm_version`.
+- 13 Dec 07:40 · New `scripts/prepare_demo.py --relocalize` (re-translates bundle + templates; human TM still wins) ·
+  needed because bundle sync reuses saved targets upstream of the TM · n/a.
+- 13 Dec 08:12 · Re-localized the LIVE DB directly (no separate run on a copy first) · time; the 07:32 backup
+  (data/backups/linguagrid-20261213-0732.db) is the safety net · copy the backup back.
+- 13 Dec 08:10 · Two slow tests asserted NLLB's specific raw mistakes; rewritten with MADLAD's measured raw mistakes
+  (hi उपज, ar نبات, sw mazao, ta மலம் "faeces" for soiling, "generation" → human generation in hi/ml/ta/sw); the
+  {site_name}/kWh test now checks full mode (raw MADLAD keeps them) · plan 2.7 · git history.
+- 13 Dec 07:50 · Phone pack is written to `data/phone-pack/` (git-ignored), not `web/dist/phone-pack/` as the plan
+  said · `npm run build` empties web/dist and would wipe it; serve_phone.py maps /phone-pack/ to that folder · change
+  DEFAULT_OUT in scripts/export_phone_pack.py.
+- 13 Dec 07:50 · `run.bat`/`run.sh` renamed `dev_server.bat`/`.sh` with a "DEVELOPER TOOL ONLY" header; the submitted
+  launcher is `LinguaGrid.bat` (desktop) + `PhoneServer.bat` (static) · rules forbid an inference server · git mv back.
+- 13 Dec 07:50 · Desktop bridge uses Starlette's TestClient over the unchanged FastAPI app (in-memory ASGI, no
+  socket). Document upload through the bridge returns only when the translation is finished (TestClient runs the
+  background task inside the call); the UI simply waits · keeps every route and test unchanged · n/a.
+- 13 Dec 08:15 · fastText removed: en/sw tie-break is now "word shape" (≥85% of words end in a vowel → sw) and a
+  single Swahili-list word inside English-shaped text no longer makes it Swahili · CC-BY-SA licence doubt + it
+  misread Swahili anyway · git history of engine/detect.py.
+- 13 Dec 08:16 · Moved to `_to_delete/` (git-ignored; delete by hand): models/nllb-200-distilled-600M-int8/,
+  models/lid.176.ftz, engine/backends/nllb_ct2.py (also removed from git; history keeps it).

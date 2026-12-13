@@ -2,7 +2,6 @@
 # Full transitive lock: requirements-lock.txt
 ctranslate2==4.9.2
 sentencepiece==0.2.3
-fasttext-wheel==0.9.2      # language ID; call model.f.predict(...) - model.predict() crashes on NumPy 2
 pysbd==0.3.4
 indic-nlp-library==0.92
 fastapi==0.165.1
@@ -14,3 +13,4 @@ sacrebleu==2.6.0
 beautifulsoup4==4.15.0
 pytest==9.2.0
 httpx==0.29.0
+pywebview==6.2.1           # desktop window (BSD-3); on Windows it uses the preinstalled Edge WebView2

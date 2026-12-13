@@ -230,7 +230,7 @@ def main() -> int:
             return (f"sw translated {len(out['sw']['translated_keys'])} keys; "
                     f"ml reused {len(out['ml']['reused_keys'])}")
 
-        @check("chat replay with auto-detect (script + fastText/stop-words)")
+        @check("chat replay with auto-detect (script + word lists, no model)")
         def _():
             session = json.loads((SAMPLES / "chat_session.json").read_text(encoding="utf-8"))
             detected, owner_lang = [], "ml"

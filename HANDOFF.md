@@ -1,27 +1,36 @@
 # HANDOFF — current state for whoever continues (Claude or Gemini). Brief: OVERNIGHT_PLAN.md (wins over CLAUDE.md)
 
-**Updated:** 13 Dec 2026 07:35 IST
+**Updated:** 13 Dec 2026 08:25 IST. Run started 07:25 (not overnight). Judgment calls: DECISIONS.md.
 
 ## Steps done
-- STEP 1 Orient ✓ — baseline: full suite 224/224 green (154 s, NLLB). OFFICIAL_RULES.md written from
-  Guidelines.docx (verbatim) + plan §1. DECISIONS.md created. DB backed up (data/backups/linguagrid-20261213-0732.db).
-  Steps 2–6 had NOT been started before tonight (no MADLAD, no desktop app, fastText still in use).
+- STEP 1 ✓ (OFFICIAL_RULES.md, DECISIONS.md, DB backup data/backups/linguagrid-20261213-0732.db).
+- STEP 2 code ✓: engine/backends/madlad_ct2.py is the default and only backend (NLLB moved to _to_delete/);
+  model id in the machine-TM key (pipeline.machine_tm_version); ml ZWJ-chillu → atomic post-fix (RULES_VERSION 6);
+  setup_models.py downloads/copies MADLAD with sha256 (rev 9e4271d…); prepare_demo.py --relocalize; threads
+  default min(8, cores) (evidence/madlad_tuning.txt). Slow suite on MADLAD: 34/34 after fixing 2 NLLB-specific tests.
+- STEP 3 code ✓ (not yet GUI-verified): app_desktop.py (pywebview + in-process TestClient bridge), web/src/api.ts
+  bridge, Documents download via base64, /m reads /phone-pack/pack.json only, scripts/export_phone_pack.py
+  (→ data/phone-pack/), scripts/serve_phone.py (stdlib static server; test proves it imports no engine),
+  LinguaGrid.bat / linguagrid.sh / PhoneServer.bat; run.bat → dev_server.bat (dev only). tests/test_desktop.py 6/6.
+  scripts/verify_offline.py (whole demo through the bridge, network blocked, bind/listen recorded).
+- STEP 4.1 ✓: fastText removed (detect.py word lists + word-shape tie-break, tests added), requirements updated,
+  pywebview 6.2.1 pinned, lock regenerated.
 
 ## Step in progress
-- STEP 2 (MADLAD swap). Sub-state: model files downloading into models/madlad400-3b-mt-ct2-int8/ (small files done;
-  model.bin 2,949,874,427 bytes, sha256 df0eb5ec1b781e7d979493715d81ab5ddc5afc86ed4ea6b010658a10bf8227bf, resumable:
-  `curl -sSL -C - -o model.bin https://huggingface.co/SoybeanMilk/madlad400-3b-mt-ct2-int8_float16/resolve/9e4271d719749689f9b5e885f8206de8727be126/model.bin`).
-  `<2ml>` etc. are single SentencePiece pieces in spiece.model (checked).
+- Background chain (scratchpad chain.sh): probe_markers_madlad → compare_modes → prepare_demo --relocalize (LIVE DB)
+  → export_phone_pack → verify_offline. Results land in evidence/marker_survival_madlad.txt,
+  evidence/compare_modes.txt, evidence/verify_offline.txt.
 
-## Broken
-- nothing yet
+## Broken / not done
+- GUI window not launched yet (Step 3.7). CLAUDE.md/README/docs still describe NLLB (Steps 2.9 / 6).
+- Not done: evidence/ml_review_pending.md (2.8), THIRD_PARTY_LICENSES.md (4.2), setup.bat/sh (4.3),
+  fresh-clone rehearsal (4.4), hardware_profile.md (4.5), Step 5 eval, Step 6 docs, Step 7.
 
 ## Next 3 actions
-1. engine/backends/madlad_ct2.py + backend id in the TM cache key (pipeline.py `version`, line ~207).
-2. Malayalam ZWJ-chillu → atomic-chillu post-fix + tests, bump postfix.RULES_VERSION.
-3. When model.bin is complete: verify sha256, smoke test, tune threads → evidence/madlad_tuning.txt.
+1. When the chain finishes: check verify_offline passes; write evidence/ml_review_pending.md from the live DB.
+2. Launch LinguaGrid.bat once; then THIRD_PARTY_LICENSES.md + setup.bat/setup.sh + fresh-clone rehearsal.
+3. Update CLAUDE.md (model, desktop app, detection), then Step 5 eval.
 
 ## Notes
-- MADLAD peaks ~5 GB RAM at load: never run two model-loading processes at once.
-- prepare_demo / bundle sync reuse existing targets upstream of the TM: changing the cache key alone will NOT
-  re-translate the demo; a force/relocalize path is needed (Step 2.6).
+- MADLAD: ~1.2 s/sentence batched, ~3 s single, peak 5.2 GB RAM at load, 2.9 GB steady. Never run two model
+  processes at once.
