@@ -1,0 +1,3160 @@
+{
+ "tag": "after_i2",
+ "run": "2026-12-13 11:00",
+ "seconds": 39.0,
+ "rows": [
+  {
+   "id": "en-ml-01",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Set the export limit to -2.5 kW at night.",
+   "output": "രാത്രിയിൽ കയറ്റുമതി പരിധി -2.5 kW ആയി നിശ്ചയിക്കുക.",
+   "back": "Set the export limit at night at -2.5 kW.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 1221.8
+  },
+  {
+   "id": "en-ml-02",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Battery SOC must stay between 20–80% during the monsoon.",
+   "output": "മൺസൂൺ കാലത്ത് ബാറ്ററി SOC 20–80%-ന് ഇടയിൽ നിലനിൽക്കണം.",
+   "back": "The battery SOC should be between 20-80% during the monsoon.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 276.0
+  },
+  {
+   "id": "en-ml-03",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "The technician will arrive at 4:30 PM on 15/01/2027.",
+   "output": "ടെക്നീഷ്യൻ 15/01/2027-ൽ 4:30 PM-ൽ എത്തും.",
+   "back": "The technician will arrive at 15/01/2027-4:30 PM.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 223.4
+  },
+  {
+   "id": "en-ml-04",
+   "src": "en",
+   "tgt": "ml",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "Your invoice INV-2027-0042 of ₹12,450.75 is due on 2027-02-05.",
+   "output": "₹12,450.75-ലെ നിങ്ങളുടെ ഇൻവോയ്സ് INV-2027-0042 2027-02-05-ൽ അടയ്ക്കേണ്ടതാണ്.",
+   "back": "₹12,450.75 Your invoice INV-2027-0042 must be paid at 2027-02-05.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "zz_retry"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 363.6
+  },
+  {
+   "id": "en-ml-05",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Inverter INV-07 raised alarm E-21 at 06:45 and tripped twice.",
+   "output": "ഇൻവെർട്ടർ INV-07 06:45-ൽ അലാറം E-21 ഉയർത്തുകയും രണ്ടുതവണ സംരക്ഷണത്തിനായി യാന്ത്രികമായി ഓഫ് ചെയ്യുകയും ചെയ്തു.",
+   "back": "Inverter INV-07 06:45-The alarm E-21 was raised and turned off automatically for protection twice.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "zz_retry"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 639.4
+  },
+  {
+   "id": "en-ml-06",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Do not open the DC isolator unless the inverter shows 0 V.",
+   "output": "ഇൻവെർട്ടർ 0 V കാണിക്കുന്നില്ലെങ്കിൽ DC ഐസൊലേറ്റർ തുറക്കരുത്.",
+   "back": "Do not open the DC isolator if the inverter does not show 0 V.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 258.1
+  },
+  {
+   "id": "en-ml-07",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Charge the battery only if the grid voltage is above 210 V.",
+   "output": "ഗ്രിഡ് വോൾട്ടേജ് 210 V-ന് മുകളിലാണെങ്കിൽ മാത്രം ബാറ്ററി ചാർജ് ചെയ്യുക.",
+   "back": "Charge the battery only if the grid voltage is above 210 V.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 234.3
+  },
+  {
+   "id": "en-ml-08",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Keep the breaker off until the earth fault is cleared.",
+   "output": "എർത്ത് ഫോൾട്ട് നീക്കം ചെയ്യുന്നതുവരെ ബ്രേക്കർ ഓഫ് ചെയ്യുക.",
+   "back": "Turn off the breaker until the earth fault is removed.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 137.2
+  },
+  {
+   "id": "en-ml-09",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Generation increased by 12% while grid import decreased by 8%.",
+   "output": "വൈദ്യുതി ഉൽപ്പാദനം 12% വർദ്ധിച്ചപ്പോൾ ഗ്രിഡിൽ നിന്നുള്ള വൈദ്യുതി ഇറക്കുമതി 8% കുറഞ്ഞു.",
+   "back": "Electricity generation increased by 12% while electricity imports from the grid decreased by 8%.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 266.8
+  },
+  {
+   "id": "en-ml-10",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "The battery discharged 4.2 kWh overnight and charged 5.1 kWh by noon.",
+   "output": "ബാറ്ററി 4.2 kWh ഒറ്റരാത്രികൊണ്ട് ഡിസ്ചാർജ് ചെയ്യുകയും ഉച്ചയോടെ 5.1 kWh ചാർജ് ചെയ്യുകയും ചെയ്തു.",
+   "back": "The battery discharged 4.2 kWh overnight and charged 5.1 kWh by afternoon.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 245.9
+  },
+  {
+   "id": "en-ml-11",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Export to the grid fell from 18.6 kWh to 11.2 kWh after the panels were shaded.",
+   "output": "പാനലുകൾ നിഴലിട്ടതിന് ശേഷം ഗ്രിഡിലേക്കുള്ള കയറ്റുമതി 18.6 kWh-ൽ നിന്ന് 11.2 kWh-ലേക്ക് താഴ്ന്നു.",
+   "back": "Exports to the grid fell from 18.6 kWh to 11.2 kWh after the panels were shaded.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 275.8
+  },
+  {
+   "id": "en-ml-12",
+   "src": "en",
+   "tgt": "ml",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "A late fee of $25 will be added if payment is not received by 10 March 2027.",
+   "output": "2027 മാർച്ച് 10 നകം പേയ്മെന്റ് ലഭിച്ചില്ലെങ്കിൽ $25 ന്റെ ലേറ്റ് ഫീസ് ചേർക്കും.",
+   "back": "$25 's late fee will be added if payment is not received by March 10, 2027.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 275.3
+  },
+  {
+   "id": "en-ml-13",
+   "src": "en",
+   "tgt": "ml",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "A net metering credit of ₹1,830 was applied to your March bill.",
+   "output": "നിങ്ങളുടെ മാർച്ച് ബില്ലിൽ ₹1,830 ന്റെ നെറ്റ് മീറ്ററിംഗ് ക്രെഡിറ്റ് പ്രയോഗിച്ചു.",
+   "back": "₹1,830 's net metering credit applied to your March bill.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 245.1
+  },
+  {
+   "id": "en-ml-14",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Service ticket SR-4471 was closed on 3 Jan 2027 after the meter was replaced.",
+   "output": "മീറ്റർ മാറ്റിസ്ഥാപിച്ചതിന് ശേഷം 2027 ജനുവരി 3-ന് സർവീസ് ടിക്കറ്റ് SR-4471 അടച്ചു.",
+   "back": "The service ticket SR-4471 was closed on 3 January 2027 after the meter was replaced.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 254.1
+  },
+  {
+   "id": "en-ml-15",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Never clean the panels between 11 AM and 3 PM.",
+   "output": "രാവിലെ 11 മണി മുതൽ വൈകുന്നേരം 3 മണി വരെ ഒരിക്കലും പാനലുകൾ വൃത്തിയാക്കരുത്.",
+   "back": "Never clean the panels between 11 am and 3 pm.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 209.9
+  },
+  {
+   "id": "en-ml-16",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "If the alarm E-07 appears again, restart the inverter once and call support.",
+   "output": "E-07 എന്ന അലാറം വീണ്ടും പ്രത്യക്ഷപ്പെട്ടാൽ ഒരിക്കൽ ഇൻവെർട്ടർ പുനരാരംഭിക്കുകയും പിന്തുണ വിളിക്കുകയും ചെയ്യുക.",
+   "back": "Once the alarm E-07 reappears restart the inverter and call support.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 275.3
+  },
+  {
+   "id": "en-ml-17",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The current on string 3 dropped to 0.8 A, which is below the expected 8–9 A range.",
+   "output": "പിവി സ്ട്രിംഗ് 3-ലെ കറന്റ് പ്രതീക്ഷിച്ച 8–9 A ശ്രേണിയിൽ താഴെയുള്ള 0.8 A-ലേക്ക് താഴ്ന്നു.",
+   "back": "The PV String 3rd current dropped to 0.8A below the expected 8-9A range.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 324.9
+  },
+  {
+   "id": "en-ml-18",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The temperature reached 47 °C and the output was limited to 4.5 kW.",
+   "output": "താപനില 47 °C-ൽ എത്തുകയും ഔട്ട്പുട്ട് 4.5 kW-ൽ പരിമിതപ്പെടുത്തുകയും ചെയ്തു.",
+   "back": "The temperature reached 47 °C and the output was limited to 4.5 kW.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 287.8
+  },
+  {
+   "id": "en-ml-19",
+   "src": "en",
+   "tgt": "ml",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "Please pay €140.00 before 31/12/2026 to avoid disconnection.",
+   "output": "വിച്ഛേദിക്കപ്പെടുന്നത് ഒഴിവാക്കാൻ ദയവായി 31/12/2026-ന് മുമ്പ് €140.00 അടയ്ക്കുക.",
+   "back": "Please close €140.00 before 31/12/2026 to avoid disconnection.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 322.1
+  },
+  {
+   "id": "en-ml-20",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Cell voltage must not exceed 3.65 V during charging.",
+   "output": "ചാർജ് ചെയ്യുമ്പോൾ ബാറ്ററി സെൽ വോൾട്ടേജ് 3.65 V കവിയാൻ പാടില്ല.",
+   "back": "The battery cell voltage should not exceed 3.65 V when charging.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 241.4
+  },
+  {
+   "id": "en-ml-21",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The site DEMO-PV-2204 has a capacity of 75 kWp and a 30 kWh battery.",
+   "output": "സൈറ്റ് DEMO-PV-2204 ന് 75 kWp ശേഷിയും ഒരു 30 kWh ബാറ്ററിയും ഉണ്ട്.",
+   "back": "Site DEMO-PV-2204 has a capacity of 75 kWp and a 30 kWh battery.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 313.6
+  },
+  {
+   "id": "en-ml-22",
+   "src": "en",
+   "tgt": "ml",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Reduce the charging current by 50% if the battery temperature rises above 45 °C.",
+   "output": "ബാറ്ററി താപനില 45 °C-ന് മുകളിൽ ഉയരുകയാണെങ്കിൽ ചാർജിംഗ് കറന്റ് 50% കുറയ്ക്കുക.",
+   "back": "Reduce the charging current by 50% if the battery temperature is rising above 45 °C.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "direction_unverified",
+     "severity": "info",
+     "message": "Could not confirm the direction 'charge' in the translation; please check it.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 327.9
+  },
+  {
+   "id": "en-ml-23",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The fault was not caused by the inverter.",
+   "output": "ഇൻവെർട്ടർ മൂലമല്ല തകരാർ സംഭവിച്ചത്.",
+   "back": "The fault was not caused by the inverter.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 144.4
+  },
+  {
+   "id": "en-ml-24",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Do not export power unless the meter reading is confirmed.",
+   "output": "മീറ്റർ റീഡിംഗ് സ്ഥിരീകരിച്ചിട്ടില്ലെങ്കിൽ വൈദ്യുതി കയറ്റുമതി ചെയ്യരുത്.",
+   "back": "Do not export electricity if the meter reading is not confirmed.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 122.2
+  },
+  {
+   "id": "en-ml-25",
+   "src": "en",
+   "tgt": "ml",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Our engineer cannot visit on Sunday, 20 December.",
+   "output": "ഞങ്ങളുടെ എഞ്ചിനീയർക്ക് ഞായറാഴ്ച ഡിസംബർ 20 സന്ദർശിക്കാൻ കഴിയില്ല.",
+   "back": "Our engineer can't visit on Sunday December 20.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 172.0
+  },
+  {
+   "id": "en-ml-26",
+   "src": "en",
+   "tgt": "ml",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Import from the grid should not exceed 3 kW between 6 PM and 10 PM.",
+   "output": "ഗ്രിഡിൽ നിന്നുള്ള ഇറക്കുമതി 6 PM നും 10 PM നും ഇടയിൽ 3 kW കവിയാൻ പാടില്ല.",
+   "back": "Imports from the grid should not exceed 3 kW between 6 PM and 10 PM.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 193.8
+  },
+  {
+   "id": "en-ml-27",
+   "src": "en",
+   "tgt": "ml",
+   "category": "passage",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Yesterday the plant produced 412.5 kWh. The inverter INV-02 stopped at 14:10 because of grid overvoltage. It restarted automatically after 15 minutes. Please check the string fuses before Friday.",
+   "output": "ഇന്നലെ സോളാർ പവർ പ്ലാന്റ് 412.5 kWh നിർമ്മിച്ചു. ഗ്രിഡ് ഓവർവോൾട്ടേജ് കാരണം ഇൻവെർട്ടർ INV-02 14:10 ൽ നിർത്തി. 15 മിനിറ്റിനുശേഷം അത് സ്വയമേവ പുനരാരംഭിച്ചു. വെള്ളിയാഴ്ചയ്ക്ക് മുമ്പ് പി. വി. സ്ട്രിംഗ് ഫ്യൂസുകൾ പരിശോധിക്കുക.",
+   "back": "Yesterday the solar power plant produced 412.5 kWh. The inverter INV-02 was stopped at 14:10 due to grid overvoltage. After 15 minutes it restarted on its own. Check the P.V. string fuses before Friday.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 343.2
+  },
+  {
+   "id": "en-ml-28",
+   "src": "en",
+   "tgt": "ml",
+   "category": "passage",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "Your bill for November is ₹3,240. It includes a fixed charge of ₹150 and GST at 18%. If you pay by 5 December, you get a 2% discount. Contact support if any amount looks wrong.",
+   "output": "നവംബറിലെ നിങ്ങളുടെ ബിൽ ₹3,240 ആണ്. ഇതിൽ ₹150 എന്ന നിശ്ചിത ഫീസും 18%-ലെ ജിഎസ്ടിയും ഉൾപ്പെടുന്നു. നിങ്ങൾ ഡിസംബർ 5 വഴി പണമടയ്ക്കുകയാണെങ്കിൽ, നിങ്ങൾക്ക് ഒരു 2% കിഴിവ് ലഭിക്കും. ഏതെങ്കിലും തുക തെറ്റായി തോന്നിയാൽ പിന്തുണയുമായി ബന്ധപ്പെടുക.",
+   "back": "Your bill for November is ₹3,240. This includes a fixed fee called ₹150 and 18% GST. If you pay by December 5th, you'll get a 2% discount. Contact support if any amount seems to be incorrect.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 401.2
+  },
+  {
+   "id": "en-ml-29",
+   "src": "en",
+   "tgt": "ml",
+   "category": "passage",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "The battery bank was discharged to 15% last night. Do not let it go below 10%. Charge it from the solar panels first, and use the grid only if the sky stays cloudy until 2 PM.",
+   "output": "ബാറ്ററി ബാങ്ക് ഇന്നലെ രാത്രി 15%-ലേക്ക് ഡിസ്ചാർജ് ചെയ്തു. ഇത് 10% ന് താഴേക്ക് പോകാൻ അനുവദിക്കരുത്. ആദ്യം സോളാർ പാനലുകളിൽ നിന്ന് ചാർജ് ചെയ്യുകയും ഉച്ചയ്ക്ക് 2 മണി വരെ ആകാശം മേഘാവൃതമായി തുടരുകയാണെങ്കിൽ മാത്രം ഗ്രിഡ് ഉപയോഗിക്കുകയും ചെയ്യുക.",
+   "back": "The battery bank discharged to 15% last night. Don't let it go below 10%. Charge from solar panels first and use the grid only if the sky remains cloudy till 2 pm.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 388.1
+  },
+  {
+   "id": "en-ml-30",
+   "src": "en",
+   "tgt": "ml",
+   "category": "passage",
+   "context": {
+    "domain": "service"
+   },
+   "text": "The service visit is booked for 9:00–11:00 AM on 22/01/2027. The technician will replace meter M-5521 and test the earthing. The power will be off for about 30 minutes.",
+   "output": "സർവീസ് സന്ദർശനം 22/01/2027-ൽ 9:00–11:00 AM-നായി ബുക്ക് ചെയ്തിരിക്കുന്നു. ടെക്നീഷ്യൻ മീറ്റർ M-5521 മാറ്റിസ്ഥാപിക്കുകയും എർത്തിംഗ് പരിശോധിക്കുകയും ചെയ്യും. ഏകദേശം 30 മിനിറ്റോളം വൈദ്യുതി നിലയ്ക്കും.",
+   "back": "The service visit is booked for 9:00-11:00 AM on 22/01/2027. The technician will replace the meter M-5521 and check the earthing. The power will go out for about 30 minutes.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 317.4
+  },
+  {
+   "id": "en-ml-31",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The city council approved a new bus route that will start running on 1 February.",
+   "output": "ഫെബ്രുവരി 1-ൽ പ്രവർത്തനം ആരംഭിക്കുന്ന ഒരു പുതിയ ബസ് റൂട്ടിന് സിറ്റി കൌൺസിൽ അംഗീകാരം നൽകി.",
+   "back": "The city council approved a new bus route that will start operating on February 1.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 300.7
+  },
+  {
+   "id": "en-ml-32",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The parcel left the warehouse at 7:15 AM and should arrive within 2–3 days.",
+   "output": "പാഴ്സൽ 7:15 AM-ൽ വെയർഹൌസിൽ നിന്ന് പുറപ്പെട്ടു, 2–3 ദിവസത്തിനുള്ളിൽ എത്തണം.",
+   "back": "The parcel left the warehouse at 7:15 AM and should arrive within 2-3 days.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 297.3
+  },
+  {
+   "id": "en-ml-33",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Boil the rice for 12 minutes, then let it rest for 5 minutes before serving.",
+   "output": "അരി 12 മിനിറ്റ് തിളപ്പിക്കുക തുടർന്ന് വിളമ്പുന്നതിന് മുമ്പ് 5 മിനിറ്റ് വിശ്രമിക്കുക.",
+   "back": "Boil the rice for 12 minutes and rest for 5 minutes before serving.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 214.7
+  },
+  {
+   "id": "en-ml-34",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Pull the string tight and tie a double knot before cutting the thread.",
+   "output": "നൂൽ മുറിക്കുന്നതിനുമുമ്പ് ചരട് വലുതായി വലിച്ച് ഇരട്ട കെട്ടുക.",
+   "back": "Before cutting the thread, pull the string big and tie it in double.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "ambiguous_term",
+     "severity": "info",
+     "message": "'string' can mean a PV string (solar) or a thread/cord (general). Choose a domain (or a hint) to fix the sense.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 190.9
+  },
+  {
+   "id": "en-ml-35",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The plant on my balcony needs water every two days.",
+   "output": "എൻറെ ബാൽക്കണിയിലെ ചെടിക്ക് രണ്ട് ദിവസം കൂടുമ്പോൾ വെള്ളം വേണം.",
+   "back": "The plant on my balcony needs water every two days.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "ambiguous_term",
+     "severity": "info",
+     "message": "'plant' can mean a power plant (solar) or a living plant / factory. Choose a domain (or a hint) to fix the sense.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 174.2
+  },
+  {
+   "id": "en-ml-36",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Our school trip to the museum was cancelled because of heavy rain.",
+   "output": "കനത്ത മഴ കാരണം മ്യൂസിയത്തിലേക്കുള്ള ഞങ്ങളുടെ സ്കൂൾ യാത്ര റദ്ദാക്കി.",
+   "back": "Our school trip to the museum was cancelled due to heavy rain.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "ambiguous_term",
+     "severity": "info",
+     "message": "'trip' can mean a protective electrical trip (solar) or a journey. Choose a domain (or a hint) to fix the sense.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 167.0
+  },
+  {
+   "id": "en-ml-37",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The charge for the concert ticket is 500 rupees.",
+   "output": "500 രൂപയാണ് കച്ചേരി ടിക്കറ്റിന്റെ നിരക്ക്.",
+   "back": "The concert ticket is priced at Rs 500.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "ambiguous_term",
+     "severity": "info",
+     "message": "'charge' can mean battery charge (battery) or a fee (billing). Choose a domain (or a hint) to fix the sense.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 108.4
+  },
+  {
+   "id": "en-ml-38",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "She works at a garment factory near the river.",
+   "output": "അവൾ നദിക്കടുത്തുള്ള ഒരു വസ്ത്രനിർമ്മാണശാലയിൽ ജോലി ചെയ്യുന്നു.",
+   "back": "She works in a garment factory near the river.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 157.6
+  },
+  {
+   "id": "en-ml-39",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Add a pinch of salt and stir until the sugar dissolves.",
+   "output": "ഒരു നുള്ള് ഉപ്പ് ചേർത്ത് പഞ്ചസാര ലയിക്കുന്നതുവരെ ഇളക്കുക.",
+   "back": "Add a pinch of salt and stir until sugar dissolves.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 183.7
+  },
+  {
+   "id": "en-ml-40",
+   "src": "en",
+   "tgt": "ml",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The train to Kochi will depart from platform 3 at 18:40.",
+   "output": "കൊച്ചിയിലേക്കുള്ള ട്രെയിൻ 18:40-ൽ പ്ലാറ്റ്ഫോം 3-ൽ നിന്ന് പുറപ്പെടും.",
+   "back": "The train to Kochi will leave from Platform 3 at 18:40 hrs.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 203.4
+  },
+  {
+   "id": "en-hi-01",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Set the export limit to -2.5 kW at night.",
+   "output": "रात में निर्यात सीमा -2.5 kW निर्धारित करें।",
+   "back": "Set the export limit at night at -2.5 kW.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 142.1
+  },
+  {
+   "id": "en-hi-02",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Battery SOC must stay between 20–80% during the monsoon.",
+   "output": "बैटरी SOC मानसून के दौरान 20–80% के बीच रहना चाहिए।",
+   "back": "The battery SOC should be between 20-80% during the monsoon.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 185.5
+  },
+  {
+   "id": "en-hi-03",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "The technician will arrive at 4:30 PM on 15/01/2027.",
+   "output": "तकनीशियन 15/01/2027 पर 4:30 PM पर पहुंचेगा।",
+   "back": "The technician will arrive at 4:30 PM on 15/01/2027.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 148.3
+  },
+  {
+   "id": "en-hi-04",
+   "src": "en",
+   "tgt": "hi",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "Your invoice INV-2027-0042 of ₹12,450.75 is due on 2027-02-05.",
+   "output": "₹12,450.75 का आपका चालान INV-2027-0042 2027-02-05 पर देय है।",
+   "back": "Your invoice of ₹12,450.75 is due at INV-2027-0042 2027-02-05.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "zz_retry"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 266.4
+  },
+  {
+   "id": "en-hi-05",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Inverter INV-07 raised alarm E-21 at 06:45 and tripped twice.",
+   "output": "इनवर्टर INV-07 ने 06:45 पर अलार्म E-21 उठाया और सुरक्षा के लिए दो बार स्वचालित रूप से बंद कर दिया।",
+   "back": "The inverter INV-07 picked up the alarm E-21 at 06:45 and automatically turned off twice for safety.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "term_not_used",
+     "severity": "info",
+     "message": "Glossary: 'inverter' is usually 'इन्वर्टर' (Packs tab, glossary.json); check the wording.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 293.4
+  },
+  {
+   "id": "en-hi-06",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Do not open the DC isolator unless the inverter shows 0 V.",
+   "output": "जब तक इन्वर्टर 0 V नहीं दिखाता तब तक DC आइसोलेटर न खोलें।",
+   "back": "Do not open the DC isolator until the inverter shows 0 V.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 278.0
+  },
+  {
+   "id": "en-hi-07",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Charge the battery only if the grid voltage is above 210 V.",
+   "output": "बैटरी को तभी चार्ज करें जब ग्रिड वोल्टेज 210 V से ऊपर हो।",
+   "back": "Charge the battery only when the grid voltage is above 210 V.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 185.0
+  },
+  {
+   "id": "en-hi-08",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Keep the breaker off until the earth fault is cleared.",
+   "output": "जब तक पृथ्वी का दोष साफ नहीं हो जाता तब तक ब्रेकर को बंद रखें।",
+   "back": "Keep the breaker closed until the earth is cleared of the fault.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 161.5
+  },
+  {
+   "id": "en-hi-09",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Generation increased by 12% while grid import decreased by 8%.",
+   "output": "बिजली उत्पादन में 12% की वृद्धि हुई जबकि ग्रिड से बिजली के आयात में 8% की कमी आई।",
+   "back": "Power generation increased by 12% while electricity imports from the grid decreased by 8%.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 254.3
+  },
+  {
+   "id": "en-hi-10",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "The battery discharged 4.2 kWh overnight and charged 5.1 kWh by noon.",
+   "output": "बैटरी ने रात भर में 4.2 kWh को डिस्चार्ज किया और दोपहर तक 5.1 kWh को चार्ज कर लिया।",
+   "back": "The battery discharged 4.2 kWh overnight and charged 5.1 kWh by noon.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 248.6
+  },
+  {
+   "id": "en-hi-11",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Export to the grid fell from 18.6 kWh to 11.2 kWh after the panels were shaded.",
+   "output": "पैनलों के छायांकित होने के बाद ग्रिड में निर्यात 18.6 kWh से 11.2 kWh तक गिर गया।",
+   "back": "Exports to the grid fell from 18.6 kWh to 11.2 kWh after the panels were shaded.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 251.8
+  },
+  {
+   "id": "en-hi-12",
+   "src": "en",
+   "tgt": "hi",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "A late fee of $25 will be added if payment is not received by 10 March 2027.",
+   "output": "यदि 10 मार्च 2027 तक भुगतान प्राप्त नहीं होता है तो $25 का विलंब शुल्क जोड़ा जाएगा।",
+   "back": "If payment is not received by 10 March 2027 the late fee of $25 will be added.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 223.5
+  },
+  {
+   "id": "en-hi-13",
+   "src": "en",
+   "tgt": "hi",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "A net metering credit of ₹1,830 was applied to your March bill.",
+   "output": "आपके मार्च के बिल पर ₹1,830 का शुद्ध मीटरिंग क्रेडिट लागू किया गया था।",
+   "back": "₹1,830 's net metering credit was applied to your March bill.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 219.3
+  },
+  {
+   "id": "en-hi-14",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Service ticket SR-4471 was closed on 3 Jan 2027 after the meter was replaced.",
+   "output": "मीटर को बदलने के बाद 3 जनवरी 2027 को सेवा टिकट SR-4471 को बंद कर दिया गया था।",
+   "back": "On 3 January 2027 the service ticket SR-4471 was discontinued after the meter was replaced.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 244.0
+  },
+  {
+   "id": "en-hi-15",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Never clean the panels between 11 AM and 3 PM.",
+   "output": "सुबह 11 बजे से दोपहर 3 बजे के बीच कभी भी पैनलों को साफ न करें।",
+   "back": "Never clean the panels between 11 a.m. and 3 p.m.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 186.2
+  },
+  {
+   "id": "en-hi-16",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "If the alarm E-07 appears again, restart the inverter once and call support.",
+   "output": "यदि अलार्म E-07 फिर से दिखाई देता है तो इन्वर्टर को एक बार फिर से शुरू करें और समर्थन पर कॉल करें।",
+   "back": "If the alarm E-07 appears again restart the inverter once again and call support.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 240.9
+  },
+  {
+   "id": "en-hi-17",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The current on string 3 dropped to 0.8 A, which is below the expected 8–9 A range.",
+   "output": "पीवी स्ट्रिंग 3 पर करंट 0.8 A तक गिर गया, जो अपेक्षित 8–9 A रेंज से नीचे है।",
+   "back": "The current at PV String 3 dropped to 0.8A, which is below the expected 8-9A range.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 255.6
+  },
+  {
+   "id": "en-hi-18",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The temperature reached 47 °C and the output was limited to 4.5 kW.",
+   "output": "तापमान 47 °C तक पहुंच गया और उत्पादन 4.5 kW तक सीमित था।",
+   "back": "Temperatures reached 47 °C and production was limited to 4.5 kW.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 208.6
+  },
+  {
+   "id": "en-hi-19",
+   "src": "en",
+   "tgt": "hi",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "Please pay €140.00 before 31/12/2026 to avoid disconnection.",
+   "output": "डिस्कनेक्शन से बचने के लिए कृपया 31/12/2026 से पहले €140.00 का भुगतान करें।",
+   "back": "Please pay €140.00 before 31/12/2026 to avoid disconnection.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 236.3
+  },
+  {
+   "id": "en-hi-20",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Cell voltage must not exceed 3.65 V during charging.",
+   "output": "चार्जिंग के दौरान बैटरी सेल वोल्टेज 3.65 V से अधिक नहीं होना चाहिए।",
+   "back": "The battery cell voltage should not exceed 3.65 V during charging.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 179.5
+  },
+  {
+   "id": "en-hi-21",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The site DEMO-PV-2204 has a capacity of 75 kWp and a 30 kWh battery.",
+   "output": "साइट DEMO-PV-2204 में 75 kWp की क्षमता और एक 30 kWh बैटरी है।",
+   "back": "Site DEMO-PV-2204 has a capacity of 75 kWp and a 30 kWh battery.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 247.0
+  },
+  {
+   "id": "en-hi-22",
+   "src": "en",
+   "tgt": "hi",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Reduce the charging current by 50% if the battery temperature rises above 45 °C.",
+   "output": "यदि बैटरी का तापमान 45 °C से ऊपर बढ़ जाता है तो चार्जिंग करंट को 50% से कम करें।",
+   "back": "If the battery temperature rises above 45 °C lower the charging current by 50%.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 260.3
+  },
+  {
+   "id": "en-hi-23",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "The fault was not caused by the inverter.",
+   "output": "गलती इन्वर्टर के कारण नहीं हुई थी।",
+   "back": "The error was not caused by the inverter.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 123.4
+  },
+  {
+   "id": "en-hi-24",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Do not export power unless the meter reading is confirmed.",
+   "output": "जब तक मीटर रीडिंग की पुष्टि नहीं हो जाती तब तक बिजली का निर्यात न करें।",
+   "back": "Do not export electricity until the meter reading has been confirmed.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 161.1
+  },
+  {
+   "id": "en-hi-25",
+   "src": "en",
+   "tgt": "hi",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Our engineer cannot visit on Sunday, 20 December.",
+   "output": "हमारा इंजीनियर रविवार 20 दिसंबर को नहीं आ सकता।",
+   "back": "Our engineer can't come on Sunday December 20.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 93.9
+  },
+  {
+   "id": "en-hi-26",
+   "src": "en",
+   "tgt": "hi",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Import from the grid should not exceed 3 kW between 6 PM and 10 PM.",
+   "output": "ग्रिड से आयात शाम 6 बजे से 10 बजे के बीच 3 kW से अधिक नहीं होना चाहिए।",
+   "back": "Imports from the grid must not exceed 3 kW between 6 pm and 10 pm.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 197.8
+  },
+  {
+   "id": "en-hi-27",
+   "src": "en",
+   "tgt": "hi",
+   "category": "passage",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "Yesterday the plant produced 412.5 kWh. The inverter INV-02 stopped at 14:10 because of grid overvoltage. It restarted automatically after 15 minutes. Please check the string fuses before Friday.",
+   "output": "कल सौर ऊर्जा संयंत्र ने 412.5 kWh का उत्पादन किया। ग्रिड ओवरवोल्टेज के कारण इन्वर्टर INV-02 14:10 पर बंद हो गया। यह 15 मिनट के बाद स्वचालित रूप से फिर से शुरू हुआ। कृपया शुक्रवार से पहले पी. वी. स्ट्रिंग फ्यूज की जाँच करें।",
+   "back": "Yesterday the solar power plant produced 412.5 kWh. The inverter INV-02 shut down at 14:10 due to grid overvoltage. It was restarted automatically after 15 minutes. Please check the P.V. string fuse before Friday.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 320.6
+  },
+  {
+   "id": "en-hi-28",
+   "src": "en",
+   "tgt": "hi",
+   "category": "passage",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "Your bill for November is ₹3,240. It includes a fixed charge of ₹150 and GST at 18%. If you pay by 5 December, you get a 2% discount. Contact support if any amount looks wrong.",
+   "output": "नवंबर के लिए आपका बिल ₹3,240 है। इसमें ₹150 का एक निश्चित शुल्क और 18% पर जीएसटी शामिल है। यदि आप 5 दिसंबर तक भुगतान करते हैं तो आपको 2% छूट मिलती है। यदि कोई राशि गलत लगती है तो सहायता से संपर्क करें।",
+   "back": "Your bill for the month of November is ₹3,240. This includes a fixed charge of ₹150 and GST at 18%. If you pay by December 5th, you get a 2% discount. If an amount seems wrong, contact assistance.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 306.3
+  },
+  {
+   "id": "en-hi-29",
+   "src": "en",
+   "tgt": "hi",
+   "category": "passage",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "The battery bank was discharged to 15% last night. Do not let it go below 10%. Charge it from the solar panels first, and use the grid only if the sky stays cloudy until 2 PM.",
+   "output": "बैटरी बैंक को कल रात 15% में डिस्चार्ज कर दिया गया था। इसे 10% से नीचे न जाने दें। इसे पहले सौर पैनलों से चार्ज करें और केवल तभी ग्रिड का उपयोग करें जब दोपहर 2 बजे तक आसमान में बादल छाए रहें।",
+   "back": "The battery bank was discharged last night at 15%. Do not let it go below 10%. Charge it first with solar panels and use the grid only if the sky is cloudy until 2 p.m.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 319.1
+  },
+  {
+   "id": "en-hi-30",
+   "src": "en",
+   "tgt": "hi",
+   "category": "passage",
+   "context": {
+    "domain": "service"
+   },
+   "text": "The service visit is booked for 9:00–11:00 AM on 22/01/2027. The technician will replace meter M-5521 and test the earthing. The power will be off for about 30 minutes.",
+   "output": "सेवा यात्रा 22/01/2027 पर 9:00–11:00 AM के लिए बुक की गई है। तकनीशियन मीटर M-5521 को बदल देगा और अर्थिंग का परीक्षण करेगा। बिजली लगभग 30 मिनट तक बंद रहेगी।",
+   "back": "The service trip is booked for 9:00-11:00 AM on 22/01/2027. The technician will replace the meter M-5521 and test the earthing. The power will be off for about 30 minutes.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 264.9
+  },
+  {
+   "id": "en-hi-31",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The city council approved a new bus route that will start running on 1 February.",
+   "output": "नगर परिषद ने एक नए बस मार्ग को मंजूरी दे दी जो 1 फरवरी से चलना शुरू हो जाएगा।",
+   "back": "The city council approved a new bus route that will start running on February 1.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 218.6
+  },
+  {
+   "id": "en-hi-32",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The parcel left the warehouse at 7:15 AM and should arrive within 2–3 days.",
+   "output": "पार्सल गोदाम से 7:15 AM पर चला गया और 2–3 दिनों के भीतर आना चाहिए।",
+   "back": "The parcel left the warehouse at 7:15 AM and should arrive within 2-3 days.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 247.3
+  },
+  {
+   "id": "en-hi-33",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Boil the rice for 12 minutes, then let it rest for 5 minutes before serving.",
+   "output": "चावल को 12 मिनट उबालें फिर परोसने से पहले इसे 5 मिनट के लिए आराम करने दें।",
+   "back": "Boil the rice for 12 minutes then let it rest for 5 minutes before serving.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 218.5
+  },
+  {
+   "id": "en-hi-34",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Pull the string tight and tie a double knot before cutting the thread.",
+   "output": "धागे को कसकर खींचें और धागे को काटने से पहले एक दोहरी गाँठ बाँधें।",
+   "back": "Pull the thread tightly and tie a double knot before cutting the thread.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "ambiguous_term",
+     "severity": "info",
+     "message": "'string' can mean a PV string (solar) or a thread/cord (general). Choose a domain (or a hint) to fix the sense.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 177.4
+  },
+  {
+   "id": "en-hi-35",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The plant on my balcony needs water every two days.",
+   "output": "मेरी बालकनी के पौधे को हर दो दिन में पानी की जरूरत होती है।",
+   "back": "My balcony plant needs water every two days.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "ambiguous_term",
+     "severity": "info",
+     "message": "'plant' can mean a power plant (solar) or a living plant / factory. Choose a domain (or a hint) to fix the sense.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 156.8
+  },
+  {
+   "id": "en-hi-36",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Our school trip to the museum was cancelled because of heavy rain.",
+   "output": "भारी बारिश के कारण संग्रहालय की हमारी स्कूल यात्रा रद्द कर दी गई थी।",
+   "back": "Our school trip to the museum was cancelled because of heavy rain.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "ambiguous_term",
+     "severity": "info",
+     "message": "'trip' can mean a protective electrical trip (solar) or a journey. Choose a domain (or a hint) to fix the sense.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 144.6
+  },
+  {
+   "id": "en-hi-37",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The charge for the concert ticket is 500 rupees.",
+   "output": "कॉन्सर्ट के टिकट का शुल्क 500 रुपये है।",
+   "back": "The fee for the concert ticket is Rs 500.",
+   "leak": [],
+   "warnings": [
+    {
+     "type": "ambiguous_term",
+     "severity": "info",
+     "message": "'charge' can mean battery charge (battery) or a fee (billing). Choose a domain (or a hint) to fix the sense.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 118.8
+  },
+  {
+   "id": "en-hi-38",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "She works at a garment factory near the river.",
+   "output": "वह नदी के पास एक परिधान कारखाने में काम करती है।",
+   "back": "She works in a garment factory near the river.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 125.9
+  },
+  {
+   "id": "en-hi-39",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "Add a pinch of salt and stir until the sugar dissolves.",
+   "output": "एक चुटकी नमक डालें और चीनी घुलने तक हिलाएं।",
+   "back": "Add a pinch of salt and stir until the sugar dissolves.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 124.2
+  },
+  {
+   "id": "en-hi-40",
+   "src": "en",
+   "tgt": "hi",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "The train to Kochi will depart from platform 3 at 18:40.",
+   "output": "कोच्चि के लिए ट्रेन 18:40 पर प्लेटफॉर्म 3 से प्रस्थान करेगी।",
+   "back": "The train to Kochi will depart from Platform 3 at 18:40.",
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 171.0
+  },
+  {
+   "id": "ml-en-01",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഇൻവെർട്ടർ E-21 കാണിക്കുന്നു, grid export 125.4 kWh.",
+   "output": "Inverter E-21 shows, grid export 125.4 kWh.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 132.0
+  },
+  {
+   "id": "ml-en-02",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "ബാറ്ററി ചാർജ് 20%-ൽ താഴെ പോകരുത്.",
+   "output": "The battery charge should not go below 20%.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 91.2
+  },
+  {
+   "id": "ml-en-03",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഇന്നലെ പ്ലാന്റ് 312.6 kWh വൈദ്യുതി ഉൽപ്പാദിപ്പിച്ചു.",
+   "output": "Yesterday the plant produced 312.6 kWh of power.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 102.0
+  },
+  {
+   "id": "ml-en-04",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "INV-03 ഇൻവെർട്ടർ രാവിലെ 7:45-ന് ഓഫായി.",
+   "output": "The INV-03 inverter went off at 7:45 a.m.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "zz_retry"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 268.2
+  },
+  {
+   "id": "ml-en-05",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഫോൾട്ട് പരിഹരിക്കുന്നതുവരെ ഇൻവെർട്ടർ റീസ്റ്റാർട്ട് ചെയ്യരുത്.",
+   "output": "Do not restart the inverter until the fault has been fixed.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 92.2
+  },
+  {
+   "id": "ml-en-06",
+   "src": "ml",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "നിങ്ങളുടെ ബിൽ തുക ₹2,450 ആണ്, അവസാന തീയതി 15/01/2027.",
+   "output": "Your bill amount is ₹2,450 and the due date is 15/01/2027.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "zz_retry"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 239.2
+  },
+  {
+   "id": "ml-en-07",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഗ്രിഡ് വോൾട്ടേജ് 250 V-ന് മുകളിലാണെങ്കിൽ എക്സ്പോർട്ട് നിർത്തുക.",
+   "output": "Stop exporting if the grid voltage is above 250 V.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 92.8
+  },
+  {
+   "id": "ml-en-08",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "ബാറ്ററി ഡിസ്ചാർജ് ചെയ്യുമ്പോൾ താപനില 45 °C കവിയരുത്.",
+   "output": "The temperature should not exceed 45 °C at the time of battery discharge.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 121.0
+  },
+  {
+   "id": "ml-en-09",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "ടെക്നീഷ്യൻ നാളെ ഉച്ചയ്ക്ക് 2 മണിക്ക് വരും.",
+   "output": "The technician will arrive at 2 pm tomorrow.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 71.8
+  },
+  {
+   "id": "ml-en-10",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "സർവീസ് ടിക്കറ്റ് SR-1029 അടച്ചു.",
+   "output": "The service ticket SR-1029 is closed.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 89.3
+  },
+  {
+   "id": "ml-en-11",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഈ മാസം ഗ്രിഡിൽ നിന്നുള്ള ഇറക്കുമതി 15% കുറഞ്ഞു.",
+   "output": "Imports from the grid fell 15% this month.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 87.7
+  },
+  {
+   "id": "ml-en-12",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "സോളാർ പാനലുകളിൽ പൊടി ഉള്ളതിനാൽ ഉൽപ്പാദനം കുറഞ്ഞു.",
+   "output": "The presence of dust in the solar panels has reduced production.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 82.8
+  },
+  {
+   "id": "ml-en-13",
+   "src": "ml",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "മീറ്റർ റീഡിംഗ് സ്ഥിരീകരിക്കാതെ പണം അടയ്ക്കരുത്.",
+   "output": "Do not pay without verifying the meter reading.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 73.2
+  },
+  {
+   "id": "ml-en-14",
+   "src": "ml",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "നെറ്റ് മീറ്ററിംഗ് ക്രെഡിറ്റ് ₹640 നിങ്ങളുടെ അക്കൗണ്ടിൽ ചേർത്തു.",
+   "output": "Add Net Metering Credit ₹640 to your account.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 101.3
+  },
+  {
+   "id": "ml-en-15",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "സ്ട്രിംഗ് 2-ലെ കറന്റ് -0.5 A ആയി രേഖപ്പെടുത്തി.",
+   "output": "The current in string 2 is recorded as -0.5 A.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 92.2
+  },
+  {
+   "id": "ml-en-16",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "ബാറ്ററി 80% വരെ മാത്രം ചാർജ് ചെയ്യുക.",
+   "output": "Charge the battery to only 80%.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 58.7
+  },
+  {
+   "id": "ml-en-17",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "മഴയുള്ള ദിവസങ്ങളിൽ ഉൽപ്പാദനം 30–40% വരെ കുറയാം.",
+   "output": "On rainy days, production can be reduced by 30-40%.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 88.0
+  },
+  {
+   "id": "ml-en-18",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "ബ്രേക്കർ ട്രിപ്പ് ആയാൽ ഉടൻ ഞങ്ങളെ വിളിക്കുക.",
+   "output": "Give us a call soon if you have a breaker trip.",
+   "back": null,
+   "leak": [],
+   "warnings": [
+    {
+     "type": "auto_repaired",
+     "severity": "info",
+     "message": "Auto-repaired (n-best): the first translation failed conditional_lost; this one passes every check.",
+     "segment": 0
+    }
+   ],
+   "rungs": [
+    "auto_repaired"
+   ],
+   "autoRepaired": 1,
+   "latencyMs": 187.5
+  },
+  {
+   "id": "ml-en-19",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "പാനൽ വൃത്തിയാക്കുന്നതിന് മുമ്പ് DC ഐസൊലേറ്റർ ഓഫ് ചെയ്യുക.",
+   "output": "Turn off the DC isolator before cleaning the panel.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 81.6
+  },
+  {
+   "id": "ml-en-20",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "2027 മാർച്ച് 3-ന് ഇൻസ്പെക്ഷൻ നടക്കും.",
+   "output": "The inspection will take place on March 3, 2027.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 77.8
+  },
+  {
+   "id": "ml-en-21",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "ബാറ്ററി ചാർജ് ചെയ്യുന്നില്ല, പക്ഷേ ഡിസ്ചാർജ് ചെയ്യുന്നു.",
+   "output": "The battery does not charge but is discharged.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 72.2
+  },
+  {
+   "id": "ml-en-22",
+   "src": "ml",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "എക്സ്പോർട്ട് കൂടി, ഇമ്പോർട്ട് കുറഞ്ഞു.",
+   "output": "Exports increased and imports decreased.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 58.7
+  },
+  {
+   "id": "ml-en-23",
+   "src": "ml",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "നിങ്ങളുടെ ഇൻവോയ്സ് INV-2027-118-ലെ തുക $120.50 ആണ്.",
+   "output": "The amount in your invoice INV-2027-118 is $120.50.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 122.6
+  },
+  {
+   "id": "ml-en-24",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "എർത്തിംഗ് ഇതുവരെ പരിശോധിച്ചിട്ടില്ല.",
+   "output": "The Earthing has not yet been verified.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 67.9
+  },
+  {
+   "id": "ml-en-25",
+   "src": "ml",
+   "tgt": "en",
+   "category": "passage",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "ഇന്ന് രാവിലെ 10:15-ന് ഇൻവെർട്ടർ E-07 അലാറം കാണിച്ചു. ഞങ്ങൾ അത് റീസ്റ്റാർട്ട് ചെയ്തു. ഇപ്പോൾ ഉൽപ്പാദനം സാധാരണ നിലയിലാണ്.",
+   "output": "This morning at 10:15 AM the inverter E-07 showed the alarm. We have restarted it. Production is now at a normal level.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 159.4
+  },
+  {
+   "id": "ml-en-26",
+   "src": "ml",
+   "tgt": "en",
+   "category": "passage",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "നവംബർ മാസത്തെ ബിൽ ₹1,980 ആണ്. ഡിസംബർ 10-ന് മുമ്പ് അടച്ചാൽ 2% ഇളവ് ലഭിക്കും. വൈകിയാൽ ₹50 പിഴ ഈടാക്കും.",
+   "output": "The bill for the month of November is ₹1,980. 2% off if paid before December 10. If it is too late, ₹50 will be fined.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 137.9
+  },
+  {
+   "id": "ml-en-27",
+   "src": "ml",
+   "tgt": "en",
+   "category": "passage",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "ബാറ്ററി ഇന്നലെ രാത്രി 12% വരെ ഡിസ്ചാർജ് ആയി. 10%-ൽ താഴെ പോകാൻ അനുവദിക്കരുത്. ആദ്യം സോളാറിൽ നിന്ന് ചാർജ് ചെയ്യുക.",
+   "output": "The battery was discharged up to 12% last night. Don't let it go below 10%. Charge from the solar first.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 99.2
+  },
+  {
+   "id": "ml-en-28",
+   "src": "ml",
+   "tgt": "en",
+   "category": "passage",
+   "context": {
+    "domain": "service"
+   },
+   "text": "സർവീസ് സന്ദർശനം 22/01/2027-ന് രാവിലെ 9 മുതൽ 11 വരെയാണ്. ടെക്നീഷ്യൻ മീറ്റർ M-5521 മാറ്റും. ഏകദേശം 30 മിനിറ്റ് വൈദ്യുതി ഉണ്ടാകില്ല.",
+   "output": "The service visit is from 9 to 11 a.m. on 22/01/2027. The technician will change the meter M-5521. There will be no power for about 30 minutes.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 159.8
+  },
+  {
+   "id": "ml-en-29",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "നാളെ സ്കൂളിന് അവധിയാണ്.",
+   "output": "Tomorrow is a holiday for school.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 63.6
+  },
+  {
+   "id": "ml-en-30",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "ഈ കറി ഉണ്ടാക്കാൻ 20 മിനിറ്റ് എടുക്കും.",
+   "output": "It takes 20 minutes to make this curry.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 74.5
+  },
+  {
+   "id": "ml-en-31",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "നൂൽ സൂചിയിൽ കോർത്ത് രണ്ട് തവണ കെട്ടുക.",
+   "output": "Twice tie the cord on the yarn needle.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 75.0
+  },
+  {
+   "id": "ml-en-32",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "ട്രെയിൻ വൈകുന്നേരം 6:40-ന് എറണാകുളത്ത് എത്തും.",
+   "output": "The train will reach Ernakulam at 6:40 pm.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 82.1
+  },
+  {
+   "id": "ml-en-33",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "നഗരസഭ ഫെബ്രുവരി 1 മുതൽ പുതിയ ബസ് റൂട്ട് ആരംഭിക്കും.",
+   "output": "The municipality will start the new bus route from February 1.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 84.9
+  },
+  {
+   "id": "ml-en-34",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "എന്റെ വീട്ടിലെ ചെടികൾക്ക് എല്ലാ ദിവസവും വെള്ളം ഒഴിക്കണം.",
+   "output": "The plants in my house need to be watered every day.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 83.3
+  },
+  {
+   "id": "ml-en-35",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "പാർസൽ 2–3 ദിവസത്തിനുള്ളിൽ എത്തും.",
+   "output": "The parcel will arrive in 2-3 days.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 59.4
+  },
+  {
+   "id": "ml-en-36",
+   "src": "ml",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "അരി 12 മിനിറ്റ് വേവിക്കുക.",
+   "output": "Cook the rice for 12 minutes.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 61.1
+  },
+  {
+   "id": "ml-en-37",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Inverter ഓഫ് ആണ്, please check ചെയ്യുക.",
+   "output": "The inverter is off, please check.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 62.0
+  },
+  {
+   "id": "ml-en-38",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Battery SOC 35% ആണ്, grid import തുടരുന്നു.",
+   "output": "Battery SOC is 35%, continues to import grid.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 102.1
+  },
+  {
+   "id": "ml-en-39",
+   "src": "ml",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "ഗ്രിഡ് ലഭ്യമല്ലെങ്കിൽ ബാറ്ററിയിൽ നിന്ന് മാത്രം വൈദ്യുതി ഉപയോഗിക്കുക.",
+   "output": "Use electricity only from the battery if the grid isn't available.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 99.8
+  },
+  {
+   "id": "ml-en-40",
+   "src": "ml",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "കണക്ഷൻ പരിശോധിക്കുന്നതുവരെ സിസ്റ്റം ഓൺ ചെയ്യരുത്.",
+   "output": "Do not turn on the system until the connection is checked.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 86.6
+  },
+  {
+   "id": "hi-en-01",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "इन्वर्टर E-21 दिखा रहा है, grid export 125.4 kWh है।",
+   "output": "The inverter E-21 is showing, grid export is 125.4 kWh.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 124.0
+  },
+  {
+   "id": "hi-en-02",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "बैटरी चार्ज 20% से नीचे नहीं जाना चाहिए।",
+   "output": "The battery charge should not go below 20%.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 65.0
+  },
+  {
+   "id": "hi-en-03",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "कल प्लांट ने 312.6 kWh बिजली पैदा की।",
+   "output": "Yesterday the plant generated 312.6 kWh of power.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 82.4
+  },
+  {
+   "id": "hi-en-04",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "INV-03 इन्वर्टर सुबह 7:45 बजे बंद हो गया।",
+   "output": "The INV-03 inverter shut down at 7:45 am.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 108.4
+  },
+  {
+   "id": "hi-en-05",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "जब तक फॉल्ट ठीक नहीं होता, इन्वर्टर को रीस्टार्ट न करें।",
+   "output": "Do not restart the inverter until the fault is fixed.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 96.0
+  },
+  {
+   "id": "hi-en-06",
+   "src": "hi",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "आपका बिल ₹2,450 है, अंतिम तिथि 15/01/2027 है।",
+   "output": "Your bill is ₹2,450; the last date is 15/01/2027.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 118.9
+  },
+  {
+   "id": "hi-en-07",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "अगर ग्रिड वोल्टेज 250 V से ऊपर है तो एक्सपोर्ट बंद करें।",
+   "output": "If the grid voltage is above 250 V, turn off the export.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 87.9
+  },
+  {
+   "id": "hi-en-08",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "डिस्चार्ज के दौरान बैटरी का तापमान 45 °C से अधिक नहीं होना चाहिए।",
+   "output": "The temperature of the battery during discharge should not exceed 45 °C.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 102.6
+  },
+  {
+   "id": "hi-en-09",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "तकनीशियन कल दोपहर 2 बजे आएगा।",
+   "output": "The technician will arrive tomorrow at 2 p.m.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 81.3
+  },
+  {
+   "id": "hi-en-10",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "सर्विस टिकट SR-1029 बंद कर दिया गया है।",
+   "output": "The service ticket SR-1029 has been discontinued.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 78.3
+  },
+  {
+   "id": "hi-en-11",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "इस महीने ग्रिड से आयात 15% कम हुआ।",
+   "output": "Imports from the grid were down 15% this month.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 79.1
+  },
+  {
+   "id": "hi-en-12",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "सोलर पैनलों पर धूल होने से उत्पादन घट गया।",
+   "output": "The dust on the solar panels reduced the output.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 64.2
+  },
+  {
+   "id": "hi-en-13",
+   "src": "hi",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "मीटर रीडिंग की पुष्टि किए बिना भुगतान न करें।",
+   "output": "Do not pay without verifying the meter reading.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 70.8
+  },
+  {
+   "id": "hi-en-14",
+   "src": "hi",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "नेट मीटरिंग क्रेडिट ₹640 आपके खाते में जोड़ा गया।",
+   "output": "Net Metering Credit ₹640 added to your account.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 98.7
+  },
+  {
+   "id": "hi-en-15",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "स्ट्रिंग 2 का करंट -0.5 A दर्ज किया गया।",
+   "output": "The current of string 2 was recorded as -0.5 A.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 83.2
+  },
+  {
+   "id": "hi-en-16",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "बैटरी को केवल 80% तक चार्ज करें।",
+   "output": "Charge the battery to 80% only.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 60.4
+  },
+  {
+   "id": "hi-en-17",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "बारिश के दिनों में उत्पादन 30–40% तक घट सकता है।",
+   "output": "On rainy days, the yield may decrease by 30-40%.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 87.8
+  },
+  {
+   "id": "hi-en-18",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "अगर ब्रेकर ट्रिप हो जाए तो तुरंत हमें कॉल करें।",
+   "output": "Call us right away if the breaker trip happens.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 77.9
+  },
+  {
+   "id": "hi-en-19",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "पैनल साफ करने से पहले DC आइसोलेटर बंद करें।",
+   "output": "Turn off the DC isolator before cleaning the panel.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 74.2
+  },
+  {
+   "id": "hi-en-20",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "निरीक्षण 3 मार्च 2027 को होगा।",
+   "output": "The inspection will take place on March 3, 2027.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 79.0
+  },
+  {
+   "id": "hi-en-21",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "बैटरी चार्ज नहीं हो रही, लेकिन डिस्चार्ज हो रही है।",
+   "output": "The battery is not charging, but it is discharging.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 83.4
+  },
+  {
+   "id": "hi-en-22",
+   "src": "hi",
+   "tgt": "en",
+   "category": "solar",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "एक्सपोर्ट बढ़ा और इंपोर्ट घटा।",
+   "output": "Exports increased and imports decreased.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 55.2
+  },
+  {
+   "id": "hi-en-23",
+   "src": "hi",
+   "tgt": "en",
+   "category": "billing",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "आपके इनवॉइस INV-2027-118 की राशि $120.50 है।",
+   "output": "The amount of your invoice INV-2027-118 is $120.50.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 117.0
+  },
+  {
+   "id": "hi-en-24",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "अर्थिंग की जाँच अभी तक नहीं की गई है।",
+   "output": "The earth has not yet been examined.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 61.7
+  },
+  {
+   "id": "hi-en-25",
+   "src": "hi",
+   "tgt": "en",
+   "category": "passage",
+   "context": {
+    "domain": "solar"
+   },
+   "text": "आज सुबह 10:15 बजे इन्वर्टर ने E-07 अलार्म दिखाया। हमने उसे रीस्टार्ट किया। अब उत्पादन सामान्य है।",
+   "output": "At 10:15 this morning the inverter showed the E-07 alarm. We restarted it. Production is now back to normal.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 136.2
+  },
+  {
+   "id": "hi-en-26",
+   "src": "hi",
+   "tgt": "en",
+   "category": "passage",
+   "context": {
+    "domain": "billing"
+   },
+   "text": "नवंबर का बिल ₹1,980 है। 10 दिसंबर से पहले भुगतान करने पर 2% छूट मिलेगी। देर होने पर ₹50 जुर्माना लगेगा।",
+   "output": "The bill for the month of November is ₹1,980. There will be a 2% discount if you pay before December 10. Being late will result in a ₹50 penalty.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 130.7
+  },
+  {
+   "id": "hi-en-27",
+   "src": "hi",
+   "tgt": "en",
+   "category": "passage",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "बैटरी कल रात 12% तक डिस्चार्ज हो गई। इसे 10% से नीचे न जाने दें। पहले सोलर से चार्ज करें।",
+   "output": "The battery discharged up to 12% last night. Do not let it go below 10%. Charge it with a solar battery first.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 104.6
+  },
+  {
+   "id": "hi-en-28",
+   "src": "hi",
+   "tgt": "en",
+   "category": "passage",
+   "context": {
+    "domain": "service"
+   },
+   "text": "सर्विस विज़िट 22/01/2027 को सुबह 9 से 11 बजे तक है। तकनीशियन मीटर M-5521 बदलेगा। लगभग 30 मिनट बिजली नहीं रहेगी।",
+   "output": "The service visit is to 22/01/2027 from 9 am to 11 am. The technician meter will change to M-5521. There will be no power for about 30 minutes.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary",
+    "primary",
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 145.6
+  },
+  {
+   "id": "hi-en-29",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "कल स्कूल की छुट्टी है।",
+   "output": "It is a school holiday tomorrow.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 51.5
+  },
+  {
+   "id": "hi-en-30",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "यह सब्ज़ी बनाने में 20 मिनट लगते हैं।",
+   "output": "It takes 20 minutes to make this vegetable.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 65.2
+  },
+  {
+   "id": "hi-en-31",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "सुई में धागा डालकर दो बार गाँठ लगाएँ।",
+   "output": "Put the thread in the needle and knot it twice.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 74.7
+  },
+  {
+   "id": "hi-en-32",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "ट्रेन शाम 6:40 बजे दिल्ली पहुँचेगी।",
+   "output": "The train will reach Delhi at 6:40 pm.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 80.9
+  },
+  {
+   "id": "hi-en-33",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "नगर निगम 1 फरवरी से नया बस रूट शुरू करेगा।",
+   "output": "The city corporation will start the new bus route from February 1.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 80.0
+  },
+  {
+   "id": "hi-en-34",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "मेरे घर के पौधों को रोज़ पानी देना पड़ता है।",
+   "output": "I have to water the plants in my house every day.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 72.7
+  },
+  {
+   "id": "hi-en-35",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "पार्सल 2–3 दिनों में पहुँच जाएगा।",
+   "output": "The parcel will arrive in 2-3 days.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 58.1
+  },
+  {
+   "id": "hi-en-36",
+   "src": "hi",
+   "tgt": "en",
+   "category": "general",
+   "context": {
+    "domain": "general"
+   },
+   "text": "चावल को 12 मिनट तक उबालें।",
+   "output": "Boil the rice for 12 minutes.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 52.7
+  },
+  {
+   "id": "hi-en-37",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "Inverter बंद है, please check करें।",
+   "output": "The inverter is turned off, please check.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 68.6
+  },
+  {
+   "id": "hi-en-38",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "Battery SOC 35% है, grid import जारी है।",
+   "output": "Battery SOC is 35%, grid continues to import.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 91.7
+  },
+  {
+   "id": "hi-en-39",
+   "src": "hi",
+   "tgt": "en",
+   "category": "battery",
+   "context": {
+    "domain": "battery_management"
+   },
+   "text": "अगर ग्रिड उपलब्ध नहीं है तो केवल बैटरी से बिजली इस्तेमाल करें।",
+   "output": "If the grid isn't available, only use the power from the battery.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 100.0
+  },
+  {
+   "id": "hi-en-40",
+   "src": "hi",
+   "tgt": "en",
+   "category": "service",
+   "context": {
+    "domain": "service"
+   },
+   "text": "कनेक्शन जाँचने तक सिस्टम चालू न करें।",
+   "output": "Do not start the system until you have checked the connection.",
+   "back": null,
+   "leak": [],
+   "warnings": [],
+   "rungs": [
+    "primary"
+   ],
+   "autoRepaired": 0,
+   "latencyMs": 84.4
+  }
+ ]
+}

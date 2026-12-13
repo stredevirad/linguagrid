@@ -44,16 +44,23 @@ function Metrics({ r }: { r: V2Result }) {
     <p className="text-xs text-slate-500" data-testid="metrics">
       <b className="text-slate-800">{Math.round(m.latencyMs)} ms</b> end-to-end · model {Math.round(m.inferenceMs)} ms ·
       pre {Math.round(m.preprocessMs)} · post {Math.round(m.postprocessMs)} · {m.segments} sentence(s) · {m.modelCalls}{' '}
-      model call(s){m.retries ? ` · ${m.retries} retry` : ''} · uncached
+      model call(s){m.retries ? ` · ${m.retries} retry` : ''}
+      {m.autoRepaired ? <span className="font-semibold text-green-700"> · {m.autoRepaired} sentence(s) auto-repaired</span> : null} · uncached
       {m.coldStart ? <span className="text-amber-700"> · includes model load (first run)</span> : null}
     </p>
   )
 }
 
 function WarningLine({ w, onEdit, onSource }: { w: V2Warning; onEdit?: () => void; onSource?: () => void }) {
+  const repaired = w.type === 'auto_repaired'
   return (
-    <div className={`mt-1 flex flex-wrap items-center gap-2 rounded border px-2 py-1 text-xs ${sevStyle[w.severity]}`}>
-      <span className="font-bold uppercase">{w.severity === 'info' ? 'note' : w.severity}</span>
+    <div
+      className={`mt-1 flex flex-wrap items-center gap-2 rounded border px-2 py-1 text-xs ${
+        repaired ? 'border-green-300 bg-green-50 text-green-900' : sevStyle[w.severity]
+      }`}
+      data-testid={repaired ? 'auto-repaired' : undefined}
+    >
+      <span className="font-bold uppercase">{repaired ? 'auto-repaired' : w.severity === 'info' ? 'note' : w.severity}</span>
       <span>{w.message}</span>
       {w.severity !== 'info' && onEdit ? (
         <span className="ml-auto flex gap-1">

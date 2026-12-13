@@ -162,16 +162,49 @@ class IndicTrans2Backend:
 
     def translate_batch(self, texts: list[str], src: str, tgt: str) -> list[str]:
         """Translate texts from src to tgt (en<->hi/ml/ta). Texts with no letters come back unchanged."""
+        return [h[0] for h in self._translate(texts, src, tgt, self.beam_size, 1)]
+
+    def translate_nbest(self, texts: list[str], src: str, tgt: str, n: int = 4) -> list[list[str]]:
+        """The n best translations per text (beam search with beam n). Used only by the auto-repair step
+        (engine/api.py) for a sentence the safeguards flagged, so clean sentences never pay for it."""
+        return self._translate(texts, src, tgt, max(n, self.beam_size), n)
+
+    def _translate(self, texts: list[str], src: str, tgt: str, beam: int, n: int) -> list[list[str]]:
         for code in (src, tgt):
             langs.get(code)
             if code not in SUPPORTED:
                 raise ValueError(f"IndicTrans2 does not translate {code!r} here; installed languages: {SUPPORTED}")
         if (src == "en") == (tgt == "en"):
             raise ValueError("One side must be English (en<->hi/ml/ta)")
-        outputs = list(texts)
+        outputs = [[t] for t in texts]
         todo = [i for i, t in enumerate(texts) if any(ch.isalpha() for ch in t)]
         if not todo:
             return outputs
+        asset = asset_for(src, tgt)
+        src_tag, tgt_tag = langs.to_flores(src), langs.to_flores(tgt)
+        with self._lock:
+            tr, sp_src, sp_tgt = self.load(asset)
+            batch = []
+            for i in todo:
+                text = to_devanagari(self._normalize(texts[i].strip().translate(QUOTE_FOLD), src), src)
+                batch.append([src_tag, tgt_tag] + sp_src.encode(text, out_type=str))
+            t0 = time.perf_counter()
+            # a translation is rarely > 2x the source in tokens; the cap stops a confused retry from looping to 256
+            limit = min(MAX_DECODING_LENGTH, 2 * max(len(b) for b in batch) + 16)
+            results = tr.translate_batch(batch, beam_size=beam, num_hypotheses=n, max_decoding_length=limit,
+                                         max_batch_size=MAX_BATCH_SIZE)
+            self.last_model_ms = (time.perf_counter() - t0) * 1000
+            self.calls += 1
+            self.sentences += len(batch)
+        for i, r in zip(todo, results):
+            outs = []
+            for hyp in r.hypotheses:
+                out = from_devanagari(sp_tgt.decode(hyp), tgt).strip()
+                if "\u2047" in out and "?" in texts[i]:  # "⁇" = unknown piece; measured: the source's "?" (hi -> en)
+                    out = re.sub(r"\s*\u2047", "?", out)
+                outs.append(out)
+            outputs[i] = outs
+        return outputs
         asset = asset_for(src, tgt)
         src_tag, tgt_tag = langs.to_flores(src), langs.to_flores(tgt)
         with self._lock:

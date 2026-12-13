@@ -28,14 +28,22 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   general-text leaks. 9 systematic causes fixed (Indic->en value masking XX_EN_KINDS, day-month dates, comma read as
   colon, money trailing comma, 5 safeguard cue gaps). Fast tests 300.
 
+- I2 (10:53-11:00) auto-repair before flagging: engine/repair.py (n-best at beam 4 via CTranslate2 num_hypotheses ->
+  meaning-preserving rewrites unless->except when / if..not, do-not..until->before -> clause split), only for
+  sentences with a meaning/value error or warning; accepted only if every safeguard passes against the ORIGINAL
+  source. metrics.autoRepaired / repairAttempts / repairMs; segment.repair {method, fixed, before}; Playground shows a
+  green AUTO-REPAIRED line + "n sentence(s) auto-repaired". tests/test_i2_repair.py (incl. the brief's "unless"
+  sentence, real model, ml + hi). Benchmark rerun to evidence/benchmark_i2.md: no clean-latency regression (short
+  medians en-ml 137.8, ml-en 68.8, en-hi 120.0, hi-en 64.2 ms vs 137.2/72.3/146.2/77.8 this morning), peak RSS
+  1170 MB, 33/33 contrast, T01-T05 need 0 repairs.
+
 ## In progress
-- I2 auto-repair.
+- I3 broader domain context.
 
 ## Next
-- I2 -> I3 -> I4 -> I5 -> FREEZE at 17:00.
+- I3 -> I4 -> I5 -> FREEZE at 17:00.
 
 ## Broken / known
-- en->ml "Do not export ... unless the battery is above 20%" flips the condition (safeguard ERROR shown) - I2.
 
 ## Decisions taken without Kirito
 - U1: the UI test injects the same `window.pywebview.api` bridge the desktop window provides instead of starting
@@ -54,4 +62,8 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- I2: a repaired candidate must pass the safeguards against the original sentence; rewrites never weaken a check.
+  "do not A until B" -> "before B" is only tried when the sentence has a negation (otherwise it changes meaning).
+- I2: the UI smoke test's "stays flagged" case is a user-protected Malayalam word in ml->en (it can never appear in
+  English): deterministic, because real-model flags are now mostly auto-repaired.
 - U1: Playwright installed into .venv as a dev-only tool (not in requirements.txt), noted in THIRD_PARTY_LICENSES.md.

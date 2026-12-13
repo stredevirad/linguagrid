@@ -48,3 +48,11 @@ Tests added: tests/test_engine_units.py (marker spacing, stray symbols, comma-as
 - hi -> en "अर्थिंग" -> "The earth"; "सर्विस टिकट ... बंद" -> "discontinued" (closed).
 - ml -> en sewing "നൂൽ സൂചിയിൽ കോർത്ത് രണ്ട് തവണ കെട്ടുക" -> "Twice tie the cord on the yarn needle".
 - en -> ml "₹12,450.75-ലെ നിങ്ങളുടെ ഇൻവോയ്സ്" ("your invoice in ₹12,450.75") - awkward with two adjacent values.
+
+## After I2 (auto-repair, `evidence/hidden_like_after_i2.md`)
+
+Same 160 inputs, auto-repair on: 0 inputs with an error or warning in all four directions; 1 sentence auto-repaired
+(ml -> en "ബ്രേക്കർ ട്രിപ്പ് ആയാൽ ഉടൻ ഞങ്ങളെ വിളിക്കുക": the first translation "Give us a call as soon as you have a breaker
+trip" lost the "if"; the n-best candidate "Give us a call soon if you have a breaker trip" passes). The brief's own
+example "Do not export power to the grid unless the battery is above 20%." (en -> ml, the bare model turns "unless"
+into "if") is repaired by the n-best step: ...മുകളിലല്ലാതെ ... ചെയ്യരുത് ("do not export other than when above 20%").

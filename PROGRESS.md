@@ -18,6 +18,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## 13 Dec 2026 autonomous round (U1-I5, newest first)
+- I2 auto-repair (engine/repair.py: n-best beam 4 -> rewrites -> split) only for flagged sentences; brief's "unless"
+  example now repaired; metrics.autoRepaired + UI badge; benchmark_i2: no latency regression, peak 1170 MB.
 - I1 hidden-like stress set (160 new inputs): inputs with a safeguard error 18 -> 0, 0 general leaks; 9 systematic
   fixes (Indic->en value masking, day-month dates, comma-as-colon, money regex, safeguard cue gaps).
   evidence/hidden_like_report.md; fast tests 300 pass.

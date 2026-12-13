@@ -31,7 +31,7 @@ from datetime import date
 
 from engine import context as context_mod
 from engine import locale_fmt
-from engine import langs, pipeline, protect, safeguards, segment
+from engine import langs, pipeline, protect, repair, safeguards, segment
 from engine.packs import PackError, manager
 
 
@@ -47,6 +47,20 @@ class _TimedBackend:
         self.first_call_at: float | None = None
         self.calls = 0
         self.cold_start = False  # True when this request had to load the model first (included in inferenceMs)
+
+    def translate_nbest(self, texts, src, tgt, n=4):
+        """n-best translations (auto-repair only); timed and counted like translate_batch."""
+        t0 = time.perf_counter()
+        try:
+            return self.inner.translate_nbest(texts, src, tgt, n)
+        finally:
+            self.model_ms += (time.perf_counter() - t0) * 1000
+            self.calls += 1
+
+    def __getattr__(self, name):  # translate_nbest only exists when the real backend has it
+        if name == "translate_nbest_supported":
+            return hasattr(self.inner, "translate_nbest")
+        raise AttributeError(name)
 
     def translate_batch(self, texts, src, tgt):
         t0 = time.perf_counter()
@@ -152,18 +166,36 @@ def translate(request: dict, *, backend=None, packs=None) -> dict:
                                        extra_protect=plan.protect_patterns if src == "en" else (),
                                        mask_values=protect.en_kinds(tgt) if src == "en" else protect.XX_EN_KINDS)
                if prepared else [])
-    seg_out, retries = [], 0
+    seg_out, retries, repaired, repair_tries, repair_ms = [], 0, 0, 0, 0.0
+    mask_values = protect.en_kinds(tgt) if src == "en" else protect.XX_EN_KINDS
+    extra = plan.protect_patterns if src == "en" else ()
     for original, r in zip(sentences, results):
-        out = localize_dates(plan.finish_target(r["text"], original), tgt, plan.protected_terms)
+        def finish(t: str, original=original) -> str:
+            return localize_dates(plan.finish_target(t, original), tgt, plan.protected_terms)
+        out = finish(r["text"])
         seg_warnings = [_issue_warning(i) for i in r["issues"] if i["type"] != "fallback_split"]
         if r["fallback_split"]:
             seg_warnings.append({"type": "fallback_split", "severity": "warning",
                                  "message": "Translated in pieces around protected values; check the word order."})
         seg_warnings += safeguards.check(original, out, src, tgt, plan)
+        rung, repair_info = r["rung"], None
+        if repair.needs_repair(seg_warnings):  # step 7b: auto-repair BEFORE a warning is shown (flagged only)
+            repair_tries += 1
+            fixed = repair.repair_sentence(original, r["source"], src, tgt, plan, timed, finish, mask_values, extra)
+            if fixed:
+                repaired += 1
+                repair_ms += fixed["ms"]
+                fixed_types = sorted({w["type"] for w in seg_warnings if w["type"] in repair.REPAIRABLE})
+                repair_info = {"method": fixed["method"], "fixed": fixed_types, "before": out}
+                out, rung = fixed["text"], "auto_repaired"
+                seg_warnings = fixed["warnings"] + [{
+                    "type": "auto_repaired", "severity": "info", "value": fixed["method"],
+                    "message": f"Auto-repaired ({fixed['method']}): the first translation failed "
+                               f"{', '.join(fixed_types)}; this one passes every check."}]
         seg_warnings += plan.notes_for(original)
         retries += r["rung"] in ("zz_retry", "split", "needs_review")
         seg_out.append({"source": original, "prepared": r["source"], "text": out, "warnings": seg_warnings,
-                        "rung": r["rung"], "protected": r["protected_tokens"],
+                        "rung": rung, "protected": r["protected_tokens"], "repair": repair_info,
                         "contextApplied": plan.applied_for(original)})
     for i, s in enumerate(seg_out):
         for w in s["warnings"]:
@@ -171,7 +203,9 @@ def translate(request: dict, *, backend=None, packs=None) -> dict:
     out_text = segment.join(chunks, [s["text"] for s in seg_out])
     return {"text": out_text, "warnings": warnings, "segments": seg_out, "baseline": False,
             "separators": _separators(chunks),
-            "context": plan.describe(), "metrics": _metrics(t_start, timed, len(sentences), retries, timed)}
+            "context": plan.describe(),
+            "metrics": {**_metrics(t_start, timed, len(sentences), retries, timed), "autoRepaired": repaired,
+                        "repairAttempts": repair_tries, "repairMs": round(repair_ms, 1)}}
 
 
 def _separators(chunks) -> list[str]:

@@ -51,12 +51,12 @@ HI_PARAGRAPH = "हम साइट {{siteId}} पर {{capacity}} kWp {{categor
 HI_MARK = "नियमित रखरखाव"
 HI_LABEL = "औद्योगिक संयंत्र"
 
-FLAG_CANDIDATES = [  # (src, tgt, text, domain): inputs the safeguards have flagged in earlier runs
-    ("en", "ml", "Do not export power to the grid unless the battery is above 20%.", "solar"),
-    ("en", "ml", "Never discharge the battery below 10% unless the grid is down.", "battery_management"),
-    ("ml", "en", "ഇൻവെർട്ടർ E-21 കാണിക്കുന്നു.", "solar"),
-    ("en", "hi", "Reduce the import by 2 kW only if the export is not above 5 kW.", "solar"),
+FLAG_CANDIDATES = [  # (src, tgt, text, domain, protected terms): inputs that stay flagged after auto-repair
+    # the user protects a Malayalam word in ml -> en: it can never appear in the English, so no repair can pass and
+    # the warning must be shown with Edit / Use source (deterministic, does not depend on the model's mood)
+    ("ml", "en", "ഇൻവെർട്ടർ ഓഫ് ആണ്, ദയവായി പരിശോധിക്കുക.", "solar", "ഇൻവെർട്ടർ"),
 ]
+REPAIR_CASE = ("en", "ml", "Do not export power to the grid unless the battery is above 20%.", "solar")
 
 BRIDGE_JS = """
 window.pywebview = { api: {
@@ -340,16 +340,23 @@ def flow_playground(page, api, log: Log) -> None:
     b = run_playground(page, root, "en", "ml", "The string is damaged.", "general", "sewing instructions")
     log.check(page, "playground context: general + hint 'sewing'", a["text"] != b["text"] and ("നൂൽ" in b["text"] or "നൂല" in b["text"]),
               f"solar {a['text'][:50]!r} vs sewing {b['text'][:50]!r}")
-    # a sentence the safeguards flag: Edit + Use source. The engine repairs most problems itself, so try a few
-    # known-hard inputs and use the first one that still carries an actionable warning.
+    # auto-repair: the brief's "unless" sentence is repaired before any warning is shown
+    r = run_playground(page, root, *REPAIR_CASE)
+    badge = root.get_by_test_id("col-on").get_by_test_id("auto-repaired").count()
+    log.step(page, "playground auto-repaired badge (unless sentence)", True,
+             f"{'badge shown' if badge else 'right first time, no repair needed'} · {r['text'][:70]!r}")
+    # a sentence that stays flagged: Edit + Use source
     col = root.get_by_test_id("col-on")
-    for src, tgt, text, dom in FLAG_CANDIDATES:
+    terms = root.locator("label:has(span:text-is('Protected terms (comma-separated)')) input")
+    for src, tgt, text, dom, protected in FLAG_CANDIDATES:
+        terms.fill(protected)
         run_playground(page, root, src, tgt, text, dom)
+        terms.fill("")
         btn = col.get_by_role("button", name="Use source text for this sentence")
         if btn.count():
             break
     else:
-        log.step(page, "playground flagged sentence", True, "no candidate was flagged (the engine repaired all)")
+        log.check(page, "playground flagged sentence", False, "no candidate stayed flagged")
         return
     log.step(page, "playground flagged sentence shows the warning", True, f"{src}->{tgt}: {text[:60]!r}")
     btn.first.click()

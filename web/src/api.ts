@@ -219,6 +219,9 @@ export interface V2Metrics {
   postprocessMs: number
   segments: number
   retries: number
+  autoRepaired?: number
+  repairAttempts?: number
+  repairMs?: number
   modelCalls: number
   model: string | null
   cached: boolean

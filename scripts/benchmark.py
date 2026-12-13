@@ -107,7 +107,7 @@ def run_direction(src: str, tgt: str, samples: list[dict], backend, packs, repea
     result = {}
     for kind, items in (("short", shorts), ("passage", passages)):
         for mode in ("baseline", "customized"):
-            lat, inf, errors, warns, outputs = [], [], 0, 0, []
+            lat, inf, errors, warns, outputs, clean, repaired, attempts = [], [], 0, 0, [], [], 0, 0
             for rep in range(repeats):
                 for sid, text, ctx in items:
                     r = api.translate({"text": text, "sourceLanguage": src, "targetLanguage": tgt, "context": ctx,
@@ -116,7 +116,11 @@ def run_direction(src: str, tgt: str, samples: list[dict], backend, packs, repea
                     assert not m.get("coldStart") and m["cached"] is False, m
                     lat.append(m["latencyMs"])
                     inf.append(m["inferenceMs"])
+                    if not m.get("repairAttempts"):  # no sentence needed a repair: the clean-path latency
+                        clean.append(m["latencyMs"])
                     if rep == 0:
+                        repaired += m.get("autoRepaired", 0)
+                        attempts += m.get("repairAttempts", 0)
                         errors += sum(w["severity"] == "error" for w in r["warnings"])
                         warns += sum(w["severity"] == "warning" for w in r["warnings"])
                         outputs.append({"id": sid, "source": text, "output": r["text"],
@@ -125,6 +129,8 @@ def run_direction(src: str, tgt: str, samples: list[dict], backend, packs, repea
             result[f"{kind}:{mode}"] = {"n": len(items), "runs": len(lat), "medianMs": round(statistics.median(lat), 1),
                                         "p95Ms": round(pct(lat, 95), 1),
                                         "modelMedianMs": round(statistics.median(inf), 1),
+                                        "cleanMedianMs": round(statistics.median(clean), 1) if clean else None,
+                                        "autoRepaired": repaired, "repairAttempts": attempts,
                                         "errors": errors, "warnings": warns, "outputs": outputs}
     return result
 
@@ -185,6 +191,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--langs", nargs="+", default=["ml", "hi", "ta"])
+    ap.add_argument("--out", default="benchmark", help="evidence/<out>.md + .json (default: benchmark)")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -217,10 +224,10 @@ def main() -> int:
                   f"({time.perf_counter() - t0:.0f} s)", flush=True)
     report["contextContrast"] = contrast(args.langs, backend, packs)
     report["memory"] = {"peakRssMB": round(peak_rss_mb(), 0), "peakIncrementalMB": round(peak_rss_mb() - rss0, 0)}
-    (ROOT / "evidence" / "benchmark.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
-                                                      encoding="utf-8")
-    (ROOT / "evidence" / "benchmark.md").write_text(to_markdown(report), encoding="utf-8")
-    print("evidence/benchmark.md written")
+    (ROOT / "evidence" / f"{args.out}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+                                                        encoding="utf-8")
+    (ROOT / "evidence" / f"{args.out}.md").write_text(to_markdown(report), encoding="utf-8")
+    print(f"evidence/{args.out}.md written")
     return 0
 
 
@@ -246,7 +253,9 @@ def to_markdown(r: dict) -> str:
          "- Short messages: every sentence of the starter kit's T01-T05 **source** files of the source language. "
          "Passages: the five T01-T05 source files whole. Context = the sample's suggested context. Baseline = the "
          "bare model on the identical inputs (no protection, context or post-fixes; the safeguards only report).",
-         "- Parallel target files and expectedChecks are never read.", "",
+         "- Parallel target files and expectedChecks are never read.",
+         "- Auto-repair (engine/repair.py) runs only for a sentence the safeguards flagged; its time is inside the "
+         "customized latency. 'auto-repaired (attempts)' counts sentences in the first run.", "",
          "## Size and memory", "",
          "| item | size |", "|---|---|"]
     for k, v in s["modelAssetsBytes"].items():
@@ -267,13 +276,14 @@ def to_markdown(r: dict) -> str:
           f"(+{r['memory']['peakIncrementalMB']:.0f} MB over the process before the model loaded).", "",
           "## Latency per direction (warm, uncached, end-to-end)", "",
           "| direction | input | n (runs) | baseline median / P95 ms | customized median / P95 ms | model-only median ms "
-          "(customized) | safeguard errors baseline -> customized |",
-          "|---|---|---|---|---|---|---|"]
+          "(customized) | safeguard errors baseline -> customized | auto-repaired (attempts) |",
+          "|---|---|---|---|---|---|---|---|"]
     for d, v in r["directions"].items():
         for kind in ("short", "passage"):
             b, cst = v[f"{kind}:baseline"], v[f"{kind}:customized"]
             L.append(f"| {d} | {kind} | {cst['n']} ({cst['runs']}) | {b['medianMs']} / {b['p95Ms']} | "
-                     f"{cst['medianMs']} / {cst['p95Ms']} | {cst['modelMedianMs']} | {b['errors']} -> {cst['errors']} |")
+                     f"{cst['medianMs']} / {cst['p95Ms']} | {cst['modelMedianMs']} | {b['errors']} -> {cst['errors']} | "
+                     f"{cst.get('autoRepaired', 0)} ({cst.get('repairAttempts', 0)}) |")
     cc = r["contextContrast"]
     L += ["", f"## Context contrast: {cc['passed']}/{cc['total']} checks pass", "",
           "| sentence | lang | context | output | checks |", "|---|---|---|---|---|"]

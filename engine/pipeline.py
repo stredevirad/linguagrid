@@ -150,6 +150,17 @@ def marker_styles(backend) -> tuple[str, str]:
     return tuple(getattr(backend, "marker_styles", ("bracket", "zz")))
 
 
+def localize_nbest(text: str, src: str, tgt: str, *, backend, n: int = 4, extra_protect: tuple = (),
+                   mask_values: bool | tuple = True) -> list[Attempt]:
+    """The model's n best translations of one sentence, each restored, post-fixed and validated like the normal path
+    (no glossary, no memory). Used only by engine/repair.py for a sentence the safeguards flagged."""
+    kinds = mask_values if isinstance(mask_values, tuple) else None
+    masked = protect.mask(text, tuple(extra_protect), builtin=bool(mask_values), kinds=kinds)
+    first, _ = marker_styles(backend)
+    hyps = backend.translate_nbest([protect.with_style(masked.text, first)], src, tgt, n)[0]
+    return [finish(text, masked, h, first, "nbest", src, tgt, None) for h in hyps]
+
+
 def translate_with_ladder(sources: list[str], maskeds: list[protect.Masked], backend: TranslationBackend,
                           src: str, tgt: str, glossary: Glossary | None) -> list[Attempt]:
     """Steps 4-6 for many segments: one batched model call per rung, only failing segments go to the next rung."""
