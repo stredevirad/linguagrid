@@ -123,6 +123,14 @@ def test_tamil_negation_suffix_and_inflected_month(packs):
     assert any(x["type"] == "date_altered" for x in w)
 
 
+def test_rule11_keeps_the_source_colons_and_swaps_only_extra_ones():
+    from engine import postfix
+    assert postfix.fix_comma_read_as_colon("സൈറ്റ് [0]: [1], 2 ഇൻവെർട്ടറുകൾ", "Site [0]: [1]: 2 inverters") == \
+        "Site [0]: [1], 2 inverters"
+    assert postfix.fix_comma_read_as_colon("ഇത്: ഒന്ന്, രണ്ട്", "This: one, two") == "This: one, two"
+    assert postfix.fix_comma_read_as_colon("at 7:45, check", "At 7:45, check") == "At 7:45, check"
+
+
 def test_dash_probe_fixes():
     from engine import postfix
     assert protect.mask("ആകെ തുക ₹1,23,456.50 — 7 ദിവസത്തിനകം", kinds=protect.XX_EN_KINDS).tokens == ["₹1,23,456.50", "—"]

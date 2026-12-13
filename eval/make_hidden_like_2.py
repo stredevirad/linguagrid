@@ -142,10 +142,29 @@ HI = [
     (V, HI_PARAGRAPH),
 ]
 
+TA = [  # Tamil (optional language): 15 sources in the same styles, ta -> en
+    (V, "இன்வெர்ட்டர் காலையிலிருந்து வேலை செய்யவில்லை யாரையாவது அனுப்புங்கள்"),
+    (B, "பேட்டரி 15 சதவீதம் மட்டுமே காட்டுகிறது என்ன செய்வது"),
+    (V, "இன்று panel cleaning முடிந்தது, next visit 20 ஆம் தேதி."),
+    (V, "வாரண்டி கோரிக்கைக்கு support@solyield.in என்ற முகவரிக்கு எழுதுங்கள்."),
+    (S, "இன்வெர்ட்டரில் சிவப்பு விளக்கு தெரிந்தால் +91 98470 12345 என்ற எண்ணை அழைக்கவும்."),
+    (S, "மழைக்காலத்திற்குப் பிறகு உற்பத்தி 20 % குறைந்தது."),
+    (S, "இன்று 18.6 kWh உற்பத்தி ☀️👍"),
+    (S, "நான் வரும் வரை இன்வெர்ட்டரை மீண்டும் தொடங்க வேண்டாம்."),
+    (B, "SOC 20% க்கு கீழே போனால் இன்வெர்ட்டர் ஏற்றுமதியை நிறுத்தும்."),
+    (S, "தளம் DEMO-PV-1010: 51.2 kWp, 2 இன்வெர்ட்டர்கள், 128 பேனல்கள்."),
+    (L, "உங்கள் பில் ₹3,250.50, ஜனவரி 15க்குள் செலுத்தவும்."),
+    (S, "1. AC பிரேக்கரை அணைக்கவும்.\n2. 5 நிமிடம் காத்திருக்கவும்.\n3. இன்வெர்ட்டர் மூடியைத் திறக்கவும்."),
+    (B, "பேட்டரி வெப்பநிலை 55°C ஐ தாண்டியது, உடனே அமைப்பை அணைக்கவும்."),
+    (G, "உங்களுக்கும் உங்கள் குடும்பத்துக்கும் பொங்கல் வாழ்த்துக்கள்!"),
+    (S, "கிரிட்டிலிருந்து இறக்குமதி 8% குறைந்தது, ஏற்றுமதி 12% அதிகரித்தது."),
+]
+
 rows = []
 # Tamil is the optional third language: the same 30 English inputs, en -> ta only (no Tamil sources written)
-for src, tgt, items in (("en", "ml", EN), ("en", "hi", EN), ("ml", "en", ML), ("hi", "en", HI), ("en", "ta", EN)):
-    assert len(items) == 30, (src, tgt, len(items))
+for src, tgt, items in (("en", "ml", EN), ("en", "hi", EN), ("ml", "en", ML), ("hi", "en", HI), ("en", "ta", EN),
+                        ("ta", "en", TA)):
+    assert len(items) == (15 if src == "ta" else 30), (src, tgt, len(items))
     for i, (dom, text) in enumerate(items, 1):
         rows.append({"id": f"r2-{src}-{tgt}-{i:02d}", "src": src, "tgt": tgt, "category": CAT[dom],
                      "context": {"domain": dom}, "text": text})

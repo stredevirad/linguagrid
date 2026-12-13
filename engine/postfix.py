@@ -170,20 +170,25 @@ def fix_comma_read_as_colon(masked_source: str, masked_output: str) -> str:
     """Rule 11 (Indic -> English): IndicTrans2 wrote " : " for a comma ("ഇൻവെർട്ടർ ... കാണിക്കുന്നു, grid export" ->
     "Inverter ... shows : Grid export", 13 Dec stress set, ml and hi). When the source has commas but no colon, a
     colon with a space after it becomes a comma again (at most as many as the source has commas). Times (7:45) have
-    no space after the colon and are never touched."""
-    if ":" in masked_source or "," not in masked_source:
+    no space after the colon and are never touched. A source with its own colons keeps that many, left to right, and
+    only the extra ones are swapped ("Site [0]: [1], 2 inverters" -> "Site [0]: [1]: 2 inverters", round 2, ml/ta)."""
+    if "," not in masked_source:
         return masked_output
+    keep = len(re.findall(r":\s", masked_source))
     budget = masked_source.count(",")
 
     def swap(m: re.Match) -> str:
-        nonlocal budget
+        nonlocal budget, keep
+        if keep > 0:
+            keep -= 1
+            return m.group(0)
         if budget <= 0:
             return m.group(0)
         budget -= 1
         nxt = m.group(1)
         return ", " + (nxt.lower() if nxt.isupper() and not m.group(2) else nxt) + m.group(2)
 
-    return re.sub(r"\s?:\s+([A-Za-z])([A-Z]?)", swap, masked_output)
+    return re.sub(r"\s?:\s+([A-Za-z\d\[])([A-Z]?)", swap, masked_output)
 
 
 def tidy_spaces(text: str) -> str:

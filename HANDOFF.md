@@ -89,6 +89,9 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Round 2e (13 Dec ~13:45): ta -> en, 15 Tamil sources in the round-2 styles: 0 errors. Rule 11 now also works when
+  the source has its own colons (keeps that many, swaps only the extra ones): "51.2 kWp: 2 inverters" -> ", 2".
+  Round 1 + round 2 (6 directions, 165 inputs) 0 errors, context 64/64, slow I3 + round-2 tests green.
 - Safety fixes (13 Dec ~13:35, advisor review): "No." must have its dot to be read as a number ("no 5 kW inverters"
   stays a negation); "cant"/"wont" are not expanded or counted as negations ("cant" = panel tilt angle). Full slow
   suite 96 passed + 17 legacy skips; benchmark check run (hot machine) -> errors 0 x 6, contrast 33/33, overhead

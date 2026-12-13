@@ -164,9 +164,9 @@ model copies Latin-script values unchanged, and the safeguards check them afterw
    Malayalam digits are read as 0–9, an ALL-CAPS English sentence is sentence-cased for the model, list markers and
    emojis are kept out of the sentence, a dot inside an e-mail/URL/decimal never ends a sentence, and phone numbers,
    dd-mm-yyyy dates, degrees, ohms and CamelCase brands ("SolYield") are protected
-   ([evidence/hidden_like_2_with_tamil_fixed.md](evidence/hidden_like_2_with_tamil_fixed.md): 150 SMS-style, caps,
-   typo, list, emoji, URL/e-mail/phone, Urdu-origin and Devanagari-digit inputs in 5 directions incl. en → ta,
-   0 safeguard errors).
+   ([evidence/hidden_like_2_after_rule11.md](evidence/hidden_like_2_after_rule11.md): 165 SMS-style, caps, typo,
+   list, emoji, URL/e-mail/phone, Urdu-origin and Devanagari-digit inputs in 6 directions incl. Tamil, 0 safeguard
+   errors).
 8. **Localized dates**: a protected "31 January 2027" is written "2027 ജനുവരി 31" in Malayalam (kept verbatim if
    the user protected it).
 9. **Phase 1 workflow**: generic renderer, exact Decimal totals, approved variants, label drafts, zero-model render.
