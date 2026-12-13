@@ -436,3 +436,11 @@ def test_drop_marker_fragments():
         "Credit of [0] applied to your bill."
     assert postfix.drop_marker_fragments("[0] the band", "[0] jazz band zz") == "[0] jazz band"  # jazz kept
     assert postfix.drop_marker_fragments("Sleep zz now", "Sleep zz now") == "Sleep zz now"  # in the source: kept
+
+
+def test_space_after_sentence_end():
+    from engine import postfix
+    assert postfix.space_after_sentence_end("", "The inverter displays the [0] error.Pay [1] on [2].") == \
+        "The inverter displays the [0] error. Pay [1] on [2]."
+    for keep in ("Made in the U.S. Today", "It is 2.5 kW", "See file.txt now", "e.g. Kochi"):
+        assert postfix.space_after_sentence_end("", keep) == keep

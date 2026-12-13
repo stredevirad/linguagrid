@@ -56,11 +56,19 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   deterministic output. New: proposals.number()/customer_issues()/humanize()/customer_enum_ids(); a new ID used by an
   imported customer gets an engine-drafted label at the next Localize; missing value shows "—"; info issues grey in UI.
 
+- I5 (11:28-11:45) optional chunk mode + Tamil: engine/chunks.py (ChunkSession.feed/end, run), POST
+  /api/v2/translate/chunks, GET /api/v2/chunk-sample, Playground "Chunk mode (optional)" panel. Buffers until a
+  sentence is complete (splitter found the next sentence, or . ! ? । + whitespace), so "INV-", "125." and "-" are never
+  translated alone; full api.translate per sentence (safeguards + auto-repair); in order; timeToFirstSegmentMs
+  ~142-237 ms warm (evidence/chunks_tamil.md). Tamil: both directions checked, removing ta leaves ml/hi working
+  (tests/test_i5_chunks_tamil.py, 6 fast + 5 slow). Post-fix rule 13: space after a glued full stop (-> English).
+  ui_smoke playground 12/12 incl. chunk panel.
+
 ## In progress
-- I5 Tamil + chunk mode.
+- FREEZE (started early: I1-I5 all done; no feature work after this point).
 
 ## Next
-- I5 -> FREEZE at 17:00.
+- FREEZE steps 1-7, final report.
 
 ## Broken / known
 
@@ -81,6 +89,8 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- I5: chunk mode feeds fragments back to back and REPORTS when each sentence would be ready with the kit's 400 ms
+  gaps (readyAtMs) instead of sleeping - honest numbers without slowing tests; both are shown.
 - I4: large amounts and discount+tax raise no issue (nothing is wrong); they are checked for exact, deterministic
   formatting instead. A non-INR amount keeps the file's currency symbol with the reader's (Indian) digit grouping,
   as before ($1,57,394.30) - plus an info note that nothing is converted.

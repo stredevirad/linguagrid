@@ -368,6 +368,16 @@ def flow_playground(page, api, log: Log) -> None:
     edit.fill("ഉപയോക്താവ് തിരുത്തിയ വാക്യം" if tgt == "ml" else "Sentence edited by the user")
     edit.evaluate("e => e.blur()")
     log.check(page, "playground flagged: Edit", col.get_by_text("Edited by you").count() > 0)
+    # optional chunk mode: the kit's fragments, sentences in order, time to first segment shown
+    run_playground(page, root, "en", "ml", "The inverter is online.", "battery_management")
+    root.get_by_test_id("chunk-run").locator("button").click()
+    root.get_by_test_id("chunk-result").wait_for(timeout=60_000)
+    segs = root.get_by_test_id("chunk-segment").all_inner_texts()
+    metrics = root.get_by_test_id("chunk-metrics").inner_text()
+    joined = " ".join(segs)
+    log.check(page, "playground chunk mode (kit fragments)", len(segs) == 3 and all(
+        v in joined for v in ("INV-03", "125.4 kWh", "-2.5 kW")) and "first sentence translated" in metrics,
+        metrics[:140])
 
 
 def flow_packs(page, api, log: Log) -> None:

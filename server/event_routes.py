@@ -4,7 +4,9 @@ They are thin wrappers - every decision is in engine/ (api.py, packs.py, context
 desktop app they are called in memory through the pywebview bridge (app_desktop.py); no socket serves them.
 
   POST   /api/v2/translate              engine.api.translate request -> {text, warnings, metrics, segments, ...}
+  POST   /api/v2/translate/chunks       optional chunk mode (engine/chunks.py): {chunks[], ...} -> segments in order
   GET    /api/v2/samples                the starter kit's evaluation texts T01-T05, as SOURCE texts for the playground
+  GET    /api/v2/chunk-sample           the starter kit's optional_chunks.json (fragments + context)
   GET    /api/packs                     installed + available packs, manifest info, missing model assets
   POST   /api/packs/import              {path} folder or .zip  -> manifest   (local file, never a download)
   POST   /api/packs/{locale}/install    install a pack shipped in packs/ (the "available" list)
@@ -26,6 +28,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from engine import api as engine_api
+from engine import chunks as engine_chunks
 from engine.packs import PackError, PackManager, manager
 
 router = APIRouter(prefix="/api")
@@ -50,6 +53,15 @@ class TranslateV2(BaseModel):
     baseline: bool = False
 
 
+class ChunksV2(BaseModel):
+    chunks: list[str] = Field(max_length=2_000)
+    sourceLanguage: str
+    targetLanguage: str
+    context: dict[str, Any] | None = None
+    intervalMs: float = 0
+    endOfInput: bool = True
+
+
 class PackImport(BaseModel):
     path: str
 
@@ -64,7 +76,19 @@ def translate_v2(req: TranslateV2, request: Request, packs: PackManager = Depend
     return engine_api.translate(req.model_dump(), backend=backend, packs=packs)
 
 
+@router.post("/v2/translate/chunks")
+def translate_chunks(req: ChunksV2, request: Request, packs: PackManager = Depends(get_packs)) -> dict:
+    backend = get_backend(request)
+    return engine_chunks.run(req.model_dump(), backend=backend, packs=packs)
+
+
 SAMPLES = Path(__file__).resolve().parent.parent / "sample_content" / "evaluation"
+
+
+@router.get("/v2/chunk-sample")
+def chunk_sample() -> dict:
+    """The kit's optional chunk-mode input (fragments, context, interval) - an input, never an expected output."""
+    return json.loads((SAMPLES / "optional_chunks.json").read_text(encoding="utf-8"))
 
 
 @router.get("/v2/samples")

@@ -212,6 +212,22 @@ export interface V2Segment {
   contextApplied?: { term: string; from: string; to: string; sense: string; origin: string }[]
 }
 
+export interface ChunkSample {
+  chunks: string[]
+  sourceLanguage: string
+  context: V2Context | null
+  intervalMs: number
+  endOfInput: boolean
+}
+
+export interface ChunkResult {
+  text: string
+  segments: { index: number; source: string; text: string; warnings: V2Warning[]; completedByFragment: number;
+    translateMs: number; readyAtMs: number }[]
+  metrics: { fragments: number; segments: number; timeToFirstSegmentMs: number | null;
+    simulatedFirstSegmentAtMs: number | null; intervalMs: number; cached: boolean }
+}
+
 export interface V2Metrics {
   latencyMs: number
   preprocessMs: number
@@ -558,6 +574,9 @@ export const api = {
   translateV2: (text: string, sourceLanguage: string, targetLanguage: string, context: V2Context | null, baseline = false) =>
     request<V2Result>('POST', '/api/v2/translate', { text, sourceLanguage, targetLanguage, context, baseline }),
   samples: () => request<EvalSample[]>('GET', '/api/v2/samples'),
+  chunkSample: () => request<ChunkSample>('GET', '/api/v2/chunk-sample'),
+  translateChunks: (req: ChunkSample & { targetLanguage: string }) =>
+    request<ChunkResult>('POST', '/api/v2/translate/chunks', req),
   packs: () => request<PacksState>('GET', '/api/packs'),
   installPack: (locale: string) => request<unknown>('POST', `/api/packs/${locale}/install`),
   importPack: (path: string) => request<unknown>('POST', '/api/packs/import', { path }),

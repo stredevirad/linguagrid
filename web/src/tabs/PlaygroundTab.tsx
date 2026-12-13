@@ -10,6 +10,7 @@ import {
   langAttrs,
   langInfo,
   saveBlob,
+  type ChunkResult,
   type Domain,
   type EvalSample,
   type V2Context,
@@ -211,6 +212,68 @@ function ResultColumn({
         </div>
       ) : null}
     </div>
+  )
+}
+
+/** Optional chunk mode: feeds the kit's optional_chunks.json fragments in order; sentences come back as soon as each
+ * is complete (numbers, signs and IDs cut across fragments are buffered). */
+function ChunkPanel({ tgt }: { tgt: string }) {
+  const [res, setRes] = useState<ChunkResult | null>(null)
+  const [fragments, setFragments] = useState<string[]>([])
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const go = async () => {
+    setBusy(true)
+    setError('')
+    try {
+      const sample = await api.chunkSample()
+      setFragments(sample.chunks)
+      setRes(await api.translateChunks({ ...sample, targetLanguage: tgt }))
+    } catch (e) {
+      setError(errorText(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <Card>
+      <div className="flex flex-wrap items-center gap-3">
+        <h3 className="font-semibold">Chunk mode (optional)</h3>
+        <span data-testid="chunk-run">
+          <Button onClick={go} disabled={busy || !tgt}>
+            Run the kit's chunk sample → {tgt}
+          </Button>
+        </span>
+        {busy ? <span className="text-sm text-slate-500">Translating…</span> : null}
+      </div>
+      {error ? <ErrorBox error={error} /> : null}
+      {res ? (
+        <div className="mt-2 space-y-1 text-sm" data-testid="chunk-result">
+          <p className="text-xs text-slate-500">
+            Fragments: {fragments.map((f) => `“${f}”`).join(' · ')}
+          </p>
+          <p className="text-xs text-slate-600" data-testid="chunk-metrics">
+            {res.metrics.segments} sentence(s) from {res.metrics.fragments} fragments · first sentence translated{' '}
+            {res.metrics.timeToFirstSegmentMs} ms after the first fragment (fed back to back) · with the kit's{' '}
+            {res.metrics.intervalMs} ms between fragments it would be ready at {res.metrics.simulatedFirstSegmentAtMs} ms ·
+            uncached
+          </p>
+          {res.segments.map((s) => (
+            <div key={s.index} className="rounded border border-slate-200 p-2" data-testid="chunk-segment">
+              <div className="text-xs text-slate-500">
+                #{s.index + 1} · complete after fragment {s.completedByFragment} · {s.translateMs} ms · ready at{' '}
+                {s.readyAtMs} ms
+              </div>
+              <div className="text-slate-500">{s.source}</div>
+              <div lang={tgt}>{s.text}</div>
+              {s.warnings.filter((w) => w.severity !== 'info').map((w, k) => (
+                <WarningLine key={k} w={w} />
+              ))}
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </Card>
   )
 }
 
@@ -461,6 +524,7 @@ export default function PlaygroundTab() {
           )}
         </div>
       ) : null}
+      {tgt && src === 'en' ? <ChunkPanel tgt={tgt} /> : null}
       {results.on?.context?.senses?.length ? (
         <p className="text-xs text-slate-500">
           Context used: {results.on.context.domain ?? 'none'}

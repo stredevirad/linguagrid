@@ -43,7 +43,7 @@ import re
 
 # Bump when a rule changes what the model's output turns into: it is part of the machine TM key (pipeline.py), so
 # translations cached with the old rules are not reused.
-RULES_VERSION = "12"
+RULES_VERSION = "13"
 
 COLON_LOOKALIKES = "ःഃஃ"  # Devanagari visarga ः, Malayalam visarga ഃ, Tamil aytham ஃ
 _COLON_AT_WORD_END = re.compile(rf"[{COLON_LOOKALIKES}](?=\s|\[|<|$|[.,;!?)\]\"'”’])")
@@ -111,6 +111,13 @@ def drop_marker_fragments(masked_source: str, masked_output: str) -> str:
     if "zz" in re.sub(r"\[\d+\]", "", masked_source).lower():
         return masked_output
     return re.sub(r"\s?(?<![A-Za-z\d])[zZ]{2}(?![A-Za-z\d])", "", masked_output)
+
+
+def space_after_sentence_end(masked_source: str, masked_output: str) -> str:
+    """Rule 13 (-> English): "...the E-21 error.Pay ₹2,450" (ta -> en, 13 Dec) - a full stop, ! or ? glued to the
+    next sentence gets its space back. Only between a lower-case word (2+ letters) and a capitalised word, so
+    abbreviations (U.S.), decimals (2.5), codes and hidden values (URLs, e-mails are markers) are never touched."""
+    return re.sub(r"(?<=[a-z]{2})([.!?])(?=[A-Z][a-z])", r"\1 ", masked_output)
 
 
 def fix_comma_read_as_colon(masked_source: str, masked_output: str) -> str:

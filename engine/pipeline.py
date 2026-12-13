@@ -96,6 +96,7 @@ def finish(source: str, masked: protect.Masked, output: str, style: str, rung: s
     canonical = postfix.fix_colons(masked.text, canonical)
     if tgt == "en":
         canonical = postfix.fix_comma_read_as_colon(masked.text, canonical)
+        canonical = postfix.space_after_sentence_end(masked.text, canonical)
     if tgt == "hi":
         canonical = postfix.fix_hindi_full_stop(masked.text, canonical)
     if tgt == "ml":

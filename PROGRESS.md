@@ -18,6 +18,8 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
 ## 13 Dec 2026 autonomous round (U1-I5, newest first)
+- I5 chunk mode (engine/chunks.py, route, Playground panel): kit fragments -> 3 sentences in order, values intact,
+  first segment ~142-237 ms warm; Tamil both directions + removal isolation tested; post-fix rule 13.
 - I4 proposals: 150/150 real-model renders (5x10x3) with independent Decimal totals; 10 fuzz variations never crash
   and show issues; new IDs get engine-drafted labels; evidence/proposal_matrix.md; 403 fast tests.
 - I3 context for 17 terms in both directions (en->xx pre-edits; new xx->en "toEnglish" post-edits with source cues);
