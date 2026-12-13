@@ -89,6 +89,10 @@ folder and run the fast tests + verify_offline there. Any later commit -> rebuil
   kept and hiding hurt the postposition).
 - I1: xx->en "until" check accepts to/for/yet/...: വരെ/तक are mostly "up to"/durations, a true lost "until" in that
   direction is rarer than the false alarms were (5 of 5 flagged were false).
+- Safety fixes (13 Dec ~13:35, advisor review): "No." must have its dot to be read as a number ("no 5 kW inverters"
+  stays a negation); "cant"/"wont" are not expanded or counted as negations ("cant" = panel tilt angle). Full slow
+  suite 96 passed + 17 legacy skips; benchmark check run (hot machine) -> errors 0 x 6, contrast 33/33, overhead
+  unchanged (evidence/benchmark_round2_check.md).
 - Round 2d (13 Dec ~13:45, "hidden data will contain ₹ and dashes"): Indic -> English hides a spaced em/en dash
   ("dash" kind; it came back as a glued hyphen "₹1,23,456.50-payable"), rule 17 glues "− 5" back to "−5" when the
   source glued it (was a sign_changed error), rule 13 also after a hidden value / % ("°C.The"). Dash probe (8

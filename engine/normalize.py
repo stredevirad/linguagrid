@@ -13,7 +13,7 @@ Two things the model measurably misreads, both rewritten WITHOUT changing the me
 
 3. SMS shorthand in English ("pls", "amt", "dont"): the model copied "pls" and "amt" untranslated into Malayalam and
    Hindi, and "dont" (no apostrophe) is a negation the safeguards must see. Only unambiguous lower-case forms are
-   expanded (SMS_WORDS); "u" and "ur" are left alone (U-bolt, Ur).
+   expanded (SMS_WORDS); "u", "ur", "cant" (a panel's tilt angle) and "wont" are left alone.
 
 The safeguards always compare the translation with the ORIGINAL sentence, not with this rewritten one.
 """
@@ -35,7 +35,7 @@ UNIT_CASE = {"KWH": "kWh", "MWH": "MWh", "GWH": "GWh", "KWP": "kWp", "MWP": "MWp
 _WORD = re.compile(r"[A-Za-z][A-Za-z&/]*")
 SMS_WORDS = {"pls": "please", "plz": "please", "thx": "thanks", "thnx": "thanks", "amt": "amount", "msg": "message",
              "asap": "as soon as possible", "tmrw": "tomorrow", "tmr": "tomorrow", "yday": "yesterday",
-             "b4": "before", "govt": "government", "dont": "don't", "cant": "can't", "doesnt": "doesn't",
+             "b4": "before", "govt": "government", "dont": "don't", "doesnt": "doesn't",
              "didnt": "didn't", "isnt": "isn't", "wasnt": "wasn't", "arent": "aren't", "shouldnt": "shouldn't",
              "wouldnt": "wouldn't", "couldnt": "couldn't", "havent": "haven't", "hasnt": "hasn't", "im": "I'm",
              "ive": "I've"}

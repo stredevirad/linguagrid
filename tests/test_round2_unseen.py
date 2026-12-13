@@ -107,6 +107,9 @@ def test_round2b_abbreviations_money_times_primes_and_number_abbreviation(packs)
     plan = context.build({"domain": "solar"}, "en", "hi", packs)
     w = safeguards.check("Plant No. 5 generated 1,00,000 kWh.", "संयंत्र संख्या 5 ने 1,00,000 kWh बनाया।", "en", "hi", plan)
     assert not any(x["type"] == "negation_lost" for x in w)
+    w = safeguards.check("There are no 5 kW inverters in stock.", "स्टॉक में 5 kW इन्वर्टर हैं।", "en", "hi", plan)
+    assert any(x["type"] == "negation_lost" for x in w)  # "no 5 kW" without a dot is a real negation
+    assert normalize.prepare("Set the panel cant angle to 12 degrees", "en") == "Set the panel cant angle to 12 degrees"
 
 
 def test_tamil_negation_suffix_and_inflected_month(packs):

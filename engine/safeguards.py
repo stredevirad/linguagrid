@@ -42,7 +42,8 @@ _MONTHS = ["january", "february", "march", "april", "may", "june", "july", "augu
 _LOCAL_MONTHS = {4: ("മേയ്",)}
 
 EN_NEGATION = (r"\b(?:\w+n't|\w+n’t|not|no|never|don't|doesn't|didn't|cannot|can't|won't|mustn't|shouldn't|without|nor|"
-               r"neither|none|dont|doesnt|didnt|cant|wont|isnt|wasnt|arent|shouldnt|mustnt|havent|hasnt)\b")
+               r"neither|none|dont|doesnt|didnt|isnt|wasnt|arent|shouldnt|mustnt|havent|hasnt)\b")
+# (no "cant" / "wont": "cant" is the tilt angle of a panel and "wont" a word - precision first)
 EN_CONDITIONAL = {"if": r"\bif\b", "unless": r"\bunless\b", "until": r"\buntil\b|\btill\b"}
 EN_DIRECTION = {
     "increase": r"\b(?:increas\w*|rise|rose|risen|rising|higher|more|up|grew|grow\w*|gain\w*)\b",
@@ -158,7 +159,8 @@ def check(source: str, output: str, src: str, tgt: str, plan=None) -> list[dict]
     return warnings
 
 
-_NUMBER_ABBR = re.compile(r"\bno\.?\s*(?=\d)|\bnos?\.\s", re.I)  # "Plant No. 5", "No.12": a number, not "no"
+# "Plant No. 5", "No.12": a number, not "no" - the dot is required ("no 5 kW inverters in stock" IS a negation)
+_NUMBER_ABBR = re.compile(r"\bnos?\.\s*(?=\d)", re.I)
 
 
 def _check_en_to_xx(source: str, output: str, cues: dict, domain: str | None = None) -> list[dict]:
