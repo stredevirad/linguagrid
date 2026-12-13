@@ -17,6 +17,19 @@ Status legend: [ ] not started · [~] in progress · [x] done and tested
 - [ ] P7 (stretch) Expo React Native app using /api/bundles/{lang}
 - [x] P8 Docs: README, docs/HOW_IT_WORKS.md (simple judges' explainer), sync DEMO.md with what was built
 
+## 13 Dec 2026 (compliance overhaul — see OVERNIGHT_PLAN.md, DECISIONS.md, HANDOFF.md)
+- Model: **MADLAD-400 3B MT** (Apache-2.0), `engine/backends/madlad_ct2.py`; NLLB-200 (CC-BY-NC) removed.
+- App: **`LinguaGrid.bat`** = desktop window (pywebview), engine in-process, no inference server
+  (`app_desktop.py`). Phone: App UI strings → "Export phone pack", then **`PhoneServer.bat`** (static files only).
+  `run.bat`/`run.sh` are now `dev_server.bat`/`.sh` (developer tool only).
+- Setup: **`setup.bat`** (or `setup.sh`), `--offline-models <dir>` to copy the model.
+- Proof: `scripts/verify_offline.py` (evidence/verify_offline.txt). Eval: `eval/run_eval.py` (evidence/eval_report.md).
+- fastText removed (detect.py: word lists + word shape). Licences: THIRD_PARTY_LICENSES.md (`scripts/licenses.py`).
+- **Measurements (MADLAD, Core Ultra 5 125H):** load ~9 s; ~1.2 s/sentence batched, ~3 s single (8 threads);
+  peak RSS 5.2 GB at load, 2.9 GB steady (evidence/madlad_tuning.txt). [N] markers 84/85
+  (evidence/marker_survival_madlad.txt). Hardware/RAM/disk: evidence/hardware_profile.md.
+- Everything below this section describes P0–P8 (NLLB era); commands like `run.bat` there are now `dev_server.bat`.
+
 ## How to run (keep this current)
 - Start: `run.bat` (PowerShell/cmd) or `./run.sh` (Git Bash). Serves UI + API on http://0.0.0.0:8000 and prints the
   LAN URLs. Builds web/dist first if it is missing. API docs: http://localhost:8000/docs
