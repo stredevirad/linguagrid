@@ -1,0 +1,42 @@
+{"id": "s01", "kind": "alert", "text": "Inverter {inverter_id} at {site_name} stopped exporting at 14:05."}
+{"id": "s02", "kind": "alert", "text": "{{customer}}, your system generated 18.6 kWh today, 12% below forecast."}
+{"id": "s03", "kind": "alert", "text": "Error E-37 detected on your SolarEdge inverter. A technician has been notified."}
+{"id": "s04", "kind": "alert", "text": "Grid voltage was above 250 V for 15 minutes on string 2."}
+{"id": "s05", "kind": "alert", "text": "Battery state of charge dropped to %s by 6:30 PM."}
+{"id": "s06", "kind": "alert", "text": "Your Growatt inverter INV-07 is offline since %1$s."}
+{"id": "s07", "kind": "alert", "text": "Heavy soiling detected: clean the panels to recover about 9% output."}
+{"id": "s08", "kind": "alert", "text": "<b>Urgent:</b> the DC isolator on INV-03 is tripped."}
+{"id": "s09", "kind": "alert", "text": "Plant yield this month is 4,250 kWh against a target of 4,800 kWh."}
+{"id": "s10", "kind": "alert", "text": "Communication with the Fronius datalogger was lost at 09:12 AM."}
+{"id": "s11", "kind": "chat", "text": "Hi {{customer}}, I will reach {site_name} around 11:30 tomorrow."}
+{"id": "s12", "kind": "chat", "text": "Please send a photo of the inverter display showing code E-21."}
+{"id": "s13", "kind": "chat", "text": "The replacement MPPT board costs ₹8,450 including GST."}
+{"id": "s14", "kind": "chat", "text": "Your AMC covers two cleanings per year at no extra cost."}
+{"id": "s15", "kind": "chat", "text": "I have reset the Sungrow inverter; generation is back to normal."}
+{"id": "s16", "kind": "chat", "text": "Can you switch off the AC breaker before I arrive?"}
+{"id": "s17", "kind": "chat", "text": "Your service request SY-2291 is now closed."}
+{"id": "s18", "kind": "chat", "text": "The earthing resistance measured 1.8 ohm, which is within limits."}
+{"id": "s19", "kind": "chat", "text": "Call our helpline at +91 98470 12345 if the red light comes back."}
+{"id": "s20", "kind": "chat", "text": "Thank you, {{name}}! We will email the report to {email}."}
+{"id": "s21", "kind": "form", "text": "Site address"}
+{"id": "s22", "kind": "form", "text": "Inverter serial number"}
+{"id": "s23", "kind": "form", "text": "Describe the problem (max. 500 characters)"}
+{"id": "s24", "kind": "form", "text": "Preferred visit date: {{visit_date}}"}
+{"id": "s25", "kind": "form", "text": "Upload a photo of the meter (JPG or PNG, up to 5 MB)"}
+{"id": "s26", "kind": "form", "text": "Submit service request"}
+{"id": "s27", "kind": "form", "text": "I agree to the <a href=\"/terms\">terms of service</a>."}
+{"id": "s28", "kind": "form", "text": "Panel capacity (kWp)"}
+{"id": "s29", "kind": "report", "text": "Weekly summary for {site_name}: {{total_kwh}} kWh generated, {{co2}} kg CO₂ avoided."}
+{"id": "s30", "kind": "report", "text": "Performance ratio for the week was 78.4%, up from 74.1%."}
+{"id": "s31", "kind": "report", "text": "Two service visits were completed between 1 Dec 2026 and 7 Dec 2026."}
+{"id": "s32", "kind": "report", "text": "Estimated savings this month: KSh 14,200."}
+{"id": "s33", "kind": "report", "text": "The **lowest output** was recorded on Tuesday because of cloud cover."}
+{"id": "s34", "kind": "report", "text": "Next scheduled cleaning: {{next_cleaning}}."}
+{"id": "s35", "kind": "report", "text": "Energy yield loss due to shading is estimated at 3.2%."}
+{"id": "s36", "kind": "proposal", "text": "This quote for {{customer}} is valid until {{valid_until}}."}
+{"id": "s37", "kind": "proposal", "text": "Replacing the 5 kW Enphase microinverters costs ₹1,25,000 plus 18% GST."}
+{"id": "s38", "kind": "proposal", "text": "The annual maintenance contract includes remote monitoring through SolYield."}
+{"id": "s39", "kind": "proposal", "text": "Payment terms: 50% advance, 50% on completion."}
+{"id": "s40", "kind": "proposal", "text": "Warranty on the new SMA inverter is 10 years from installation."}
+{"id": "s41", "kind": "html", "text": "<p>Your site <strong>{site_name}</strong> is <em>online</em>.</p>"}
+{"id": "s42", "kind": "markdown", "text": "- **Status:** online\n- **Today:** 21.4 kWh"}

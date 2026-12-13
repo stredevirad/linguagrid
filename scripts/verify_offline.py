@@ -29,17 +29,25 @@ sys.path.insert(0, str(ROOT))
 # Importing offline_check installs its network guard before anything from engine/ or server/ is loaded.
 from scripts import offline_check as oc  # noqa: E402
 
-LISTENERS: list[str] = []
+LISTENERS: list[str] = []   # real listeners: a server socket someone could connect to
+SOCKETPAIRS: list[str] = []  # Python's socket.socketpair() on Windows: a loopback listen that is connected and
+                             # closed at once (asyncio uses it internally as a wake-up pipe) - not a server
 _real_bind, _real_listen = socket.socket.bind, socket.socket.listen
 
 
+def _inside_socketpair() -> bool:
+    import inspect
+    return any(f.function in ("socketpair", "_fallback_socketpair") and f.filename.replace("\\", "/").endswith("/socket.py")
+               for f in inspect.stack()[2:12])
+
+
 def guarded_bind(self, address):
-    LISTENERS.append(f"bind {address}")
+    (SOCKETPAIRS if _inside_socketpair() else LISTENERS).append(f"bind {address}")
     return _real_bind(self, address)
 
 
 def guarded_listen(self, *args):
-    LISTENERS.append(f"listen {self.getsockname() if self.fileno() != -1 else '?'}")
+    (SOCKETPAIRS if _inside_socketpair() else LISTENERS).append(f"listen {self.getsockname()}")
     return _real_listen(self, *args)
 
 
@@ -169,7 +177,9 @@ def main() -> int:
     @check("no socket bound or listening in the engine process")
     def _():
         assert not LISTENERS, LISTENERS[:5]
-        return "0 bind / 0 listen during the whole run"
+        note = f" (+{len(SOCKETPAIRS) // 2} internal socketpair wake-up pipe(s) of asyncio, not servers)" \
+            if SOCKETPAIRS else ""
+        return "0 server sockets during the whole run" + note
 
     @check("phone server imports nothing from engine/ or server/")
     def _():
@@ -193,7 +203,8 @@ def main() -> int:
     for name, ok, detail, secs in results:
         lines.append(f"{name.ljust(width)}  {'PASS' if ok else 'FAIL'}    {secs:5.1f}s  {detail}")
     failed = [r for r in results if not r[1]]
-    lines += ["", f"blocked network attempts: {len(oc.ATTEMPTS)}; sockets bound/listening: {len(LISTENERS)}",
+    lines += ["", f"blocked network attempts: {len(oc.ATTEMPTS)}; server sockets: {len(LISTENERS)}; "
+              f"socketpair internals: {len(SOCKETPAIRS)}",
               "OFFLINE OK - no inference server" if not failed else f"{len(failed)} CHECK(S) FAILED"]
     text = "\n".join(lines) + "\n"
     (ROOT / "evidence" / "verify_offline.txt").write_text(text, encoding="utf-8")

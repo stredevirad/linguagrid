@@ -1,0 +1,22 @@
+verify_offline.py - 2026-12-13 08:21 - network blocked, desktop bridge, real model
+
+check                                                   result  time    detail
+------------------------------------------------------------------------------------------------------------------
+network guard self-test (example.com refused)           PASS      0.0s  lookup + connect both refused
+desktop app start: load + warm up MADLAD in-process     PASS      5.8s  5.8 s
+bridge: GET /api/health                                 PASS      0.0s  MADLAD-400 3B MT · int8 · CTranslate2 (CPU) · glossary e2534729af
+bridge: translate mode=raw (en -> 5 languages)          PASS     12.0s  raw model broke {{customer}} in 5/5: ['hi', 'ml', 'ta', 'ar', 'sw']
+bridge: translate mode=no_glossary (en -> 5 languages)  PASS      9.6s  ml: ഹലോ {{customer}}, നിങ്ങളുടെ സങ്റോ ഇൻവർട്ടറിൽ സോൾയീൽഡ് ഒരു പി
+bridge: translate mode=full (en -> 5 languages)         PASS      5.6s  ml: നമസ്കാരം {{customer}}, നിങ്ങളുടെ Sungrow ഇൻവെർട്ടറിൽ SolYiel
+bridge: app JSON sync (field_app)                       PASS      0.0s  hi: 0 new, 19 reused; ml: 0 new, 19 reused; ta: 0 new, 19 reused; ar: 0 new, 19 reused; sw: 0 new, 19 reused
+bridge: chat replay with auto-detect                    PASS     11.3s  owner languages detected: ['ml', 'ml', 'hi', 'sw']
+bridge: template renders, no model call                 PASS      0.1s  9 renders, 0 model calls
+bridge: document HTML -> ml, ar (base64 up/down)        PASS      0.2s  maintenance_quote.template.ml.html 1052 B, maintenance_quote.template.ar.html 816 B
+bridge: document Word -> ml, ar (base64 up/down)        PASS     14.0s  sample_report.ml.docx 38077 B, sample_report.ar.docx 37929 B
+phone pack export (static JSON, no model call)          PASS      0.2s  6 bundles, 3 templates
+no socket bound or listening in the engine process      FAIL      0.0s  ["bind ('127.0.0.1', 0)", "listen ('127.0.0.1', 62215)"]
+phone server imports nothing from engine/ or server/    PASS      0.4s  serve_phone.py: static files only
+web/dist: no external http(s) asset/CDN URL             PASS      0.3s  clean
+
+blocked network attempts: 0; sockets bound/listening: 2
+1 CHECK(S) FAILED
