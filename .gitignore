@@ -6,3 +6,5 @@ data/*.db
 __pycache__/
 *.pyc
 .env
+data/backups/
+_to_delete/
