@@ -197,3 +197,9 @@ def test_postfix_hyphen_and_question_mark():
     assert postfix.fix_hyphens("Phase 1 - proposals", "चरण 1 - प्रस्ताव") == "चरण 1 - प्रस्ताव"
     assert postfix.fix_question_mark("Why did it stop?", "അത് എന്തുകൊണ്ട് നിന്നു.") == "അത് എന്തുകൊണ്ട് നിന്നു?"
     assert postfix.fix_question_mark("It stopped.", "അത് നിന്നു.") == "അത് നിന്നു."
+
+
+def test_month_dates_localized_unless_protected():
+    assert api.localize_dates("ഈ ഓഫർ 31 January 2027 വരെ", "ml") == "ഈ ഓഫർ 2027 ജനുവരി 31 വരെ"
+    assert api.localize_dates("उद्धरण 31 January 2027 तक", "hi", ["31 January 2027"]) == "उद्धरण 31 January 2027 तक"
+    assert api.localize_dates("valid 2027-01-31", "ml") == "valid 2027-01-31"
